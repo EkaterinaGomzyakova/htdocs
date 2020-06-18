@@ -1,0 +1,12 @@
+/cgi-bin
+/bitrix
+/upload
+.htaccess
+web.config
+*.log
+sitemap*
+.htpasswd
+.idea/
+local/log.txt
+/local/php_interface/include/const.php
+/awstats
