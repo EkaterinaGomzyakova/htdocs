@@ -1,0 +1,83 @@
+$(function () {
+    $('.inline-search-show').click(function () {
+        $('#title-search-input').focus()
+    });
+});
+
+let needChangePassword = false;
+let formValid = false;
+
+$(document).on('input', '#USER_LOGIN_POPUP', function () {
+    let phone = $(this).val().replace(/\D+/g, "");
+
+    if (phone.length === 11) {
+        let formatPhone = '+' + phone;
+        $.post('/ajax/wl_check_auth_phone.php', {phone: formatPhone}, function (response) {
+            $('#USER_LOGIN_CLEAR').val(response.user.LOGIN);
+            $('[name="USER_ID"]').val(response.user.ID);
+            if (response.user_valid) {
+                if (response.new_user) {
+                    needChangePassword = true;
+                }
+            }
+            if (needChangePassword) {
+                $('.js-password-block').slideUp();
+                $('.js-new-password-block').slideDown();
+            } else {
+                $('.js-new-password-block').slideUp();
+                $('.js-password-block').slideDown();
+            }
+        }, 'json');
+    }
+})
+
+$(document).on('submit', '#avtorization-form', function () {
+    $('#avtorization-form .js-error').fadeOut();
+    if (needChangePassword) {
+        let data = {
+            PHONE: $('#USER_LOGIN_POPUP').val(),
+            USER_ID: $('[name="USER_ID"]').val(),
+            NEW_USER_PASSWORD: $('[name="NEW_USER_PASSWORD"]').val(),
+            NEW_USER_PASSWORD_CONFIRM: $('[name="NEW_USER_PASSWORD_CONFIRM"]').val(),
+            type: 'send'
+        };
+        if(formValid){
+            data.type = 'confirm';
+            data.CODE = $('#LOGIN_CONFIRM_CODE').val();
+            $.post('/ajax/wl_change_password.php', data, function (response) {
+                if (response.success) {
+                    location.reload();
+                } else {
+                    $('#avtorization-form .js-error').html(response.error).fadeIn();
+                }
+            }, 'json');
+        }else {
+            $.post('/ajax/wl_change_password.php', data, function (response) {
+                if (response.success) {
+                    $('.js-login-block').fadeOut();
+                    $('.js-password-block').fadeOut();
+                    $('.js-new-password-block').fadeOut();
+                    $('.js-sms-code').fadeIn();
+                    formValid = true;
+                } else {
+                    $('#avtorization-form .js-error').html(response.error).fadeIn();
+                }
+            }, 'json');
+        }
+
+    } else {
+        $.post($(this).attr('action'), $(this).serialize(), function (html) {
+            if ($(html).find('.alert').length) {
+                $('#ajax_auth').html( html );
+            }else {
+                location.reload();
+            }
+        });
+
+    }
+    return false;
+});
+
+function InitPhoneMask() {
+    $('.phone').inputmask("+7(999)999-99-99");
+}

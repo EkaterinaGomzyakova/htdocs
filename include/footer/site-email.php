@@ -1,0 +1,1 @@
+<a href="mailto:snail.shop.rus@gmail.com">snail.shop.rus@gmail.com</a>

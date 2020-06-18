@@ -1,0 +1,8 @@
+<script src="/bitrix/js/main/jquery/jquery-2.1.3.min.js"></script>
+<script src="/local/templates/aspro_next_custom/js/jquery.inputmask.bundle.min.js"></script>
+<script>
+    setTimeout(function() {
+        jQuery("#order_properties_container input[name=PROPERTIES\\[3\\]]").inputmask('+79999999999');
+    }, 2000);
+    
+</script>

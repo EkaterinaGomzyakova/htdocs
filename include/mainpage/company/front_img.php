@@ -1,0 +1,1 @@
+<img alt="Корейская косметика в Липецке" src="<?=SITE_TEMPLATE_PATH?>/images/snail-logo.svg" title="Корейская косметика в Липецке">

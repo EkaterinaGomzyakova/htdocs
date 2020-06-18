@@ -1,0 +1,44 @@
+<?php
+
+use Bitrix\Sale;
+
+require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php');
+global $USER;
+if ($USER->IsAdmin()) {
+    $orderId = $_REQUEST['order_id'];
+    $order = Sale\Order::load($orderId);
+    $fields = $order->getAvailableFields();
+    $propertyCollection = $order->getPropertyCollection()->getArray();
+    $properties = [];
+    foreach ($propertyCollection['properties'] as $prop) {
+        $properties[$prop['CODE']] = $prop;
+    }
+
+    $paymentCollection = $order->getPaymentCollection();
+    foreach ($paymentCollection as $payment) {
+        $paymentName = $payment->getField('PAY_SYSTEM_NAME');
+    }
+
+    ?>
+    <textarea style="width: 100%;    height: -webkit-fill-available;">Заказ №<?= $_REQUEST['order_id'] ?>
+
+<?= $properties['FIO']['VALUE'][0] ?>
+
+<?= $properties['PHONE']['VALUE'][0] ?>
+
+<?= CCurrencyLang::CurrencyFormat($order->getPrice(), 'RUB'); ?>
+
+<?if(!empty($properties['ADDRESS']['VALUE'][0])):?>
+<?= $properties['ADDRESS']['VALUE'][0] ?>
+<?endif;?>
+<?if(!empty($order->getField('USER_DESCRIPTION'))):?>
+
+    Комм.: <?= $order->getField('USER_DESCRIPTION'); ?>
+<?endif;?>
+
+<?= $paymentName ?>: <? if ($order->isPaid()): ?>оплачено<? else: ?>не оплачено<? endif; ?>
+    </textarea>
+    <?
+}
+
+
