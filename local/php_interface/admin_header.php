@@ -6,3 +6,18 @@
     }, 2000);
     
 </script>
+<?
+if(!$USER->isAdmin() && SITE_ID == "ru") {?>
+    <script>
+        setTimeout(
+            function() {
+                try {
+                    BX.Sale.Admin.OrderBasketEdit.prototype.onPriceEditEnable = function(){};
+                } catch(e) {
+
+                }
+            },
+            1500
+        )
+    </script>
+<?}

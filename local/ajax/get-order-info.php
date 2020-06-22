@@ -31,12 +31,15 @@ if ($USER->IsAdmin()) {
 <?if(!empty($properties['ADDRESS']['VALUE'][0])):?>
 <?= $properties['ADDRESS']['VALUE'][0] ?>
 <?endif;?>
-<?if(!empty($order->getField('USER_DESCRIPTION'))):?>
-
-    Комм.: <?= $order->getField('USER_DESCRIPTION'); ?>
-<?endif;?>
 
 <?= $paymentName ?>: <? if ($order->isPaid()): ?>оплачено<? else: ?>не оплачено<? endif; ?>
+
+<?if(!empty($order->getField('USER_DESCRIPTION'))):?>
+Комм. клиента: <?= $order->getField('USER_DESCRIPTION'); ?>
+<?endif;?>
+<?if(!empty($order->getField('COMMENTS'))):?>
+Комм. менеджера: <?= $order->getField('COMMENTS'); ?>
+<?endif;?>
     </textarea>
     <?
 }
