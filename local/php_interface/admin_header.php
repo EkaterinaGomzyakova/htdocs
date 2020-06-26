@@ -1,4 +1,5 @@
 <link rel="stylesheet" type="text/css" href="/local/admin/custom.css">
+<link rel="stylesheet" type="text/css" href="/bitrix/templates/aspro_next/css/custom_admin.css">
 
 <script src="/bitrix/js/main/jquery/jquery-2.1.3.min.js"></script>
 <script src="/local/templates/aspro_next_custom/js/jquery.inputmask.bundle.min.js"></script>

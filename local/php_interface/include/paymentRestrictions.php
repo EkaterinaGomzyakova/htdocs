@@ -3,11 +3,26 @@ use Bitrix\Sale\Services\Base;
 use Bitrix\Sale\Internals\Entity;
 use Bitrix\Sale\Payment;
 
+Bitrix\Main\EventManager::getInstance()->addEventHandler(
+    'sale',
+    'onSalePaySystemRestrictionsClassNamesBuildList',
+    'myPayFunction'
+);
+
+function myPayFunction() {
+    return new \Bitrix\Main\EventResult(
+        \Bitrix\Main\EventResult::SUCCESS,
+        array(
+            '\MyPayRestriction' => '/local/php_interface/include/paymentRestrictions.php',
+        )
+    );
+}
+
 class MyPayRestriction extends Base\Restriction
 {
     public static function getClassTitle()
     {
-        return 'показать в админ панели';
+        return 'Скрывать в публичной части';
     }
 
     public static function getClassDescription()
@@ -55,7 +70,7 @@ class MyPayRestriction extends Base\Restriction
             "AVAIL_SCORE" => array(
                 "TYPE"     => "ENUM",
                 'MULTIPLE' => 'N',
-                "LABEL"    => "показать в админ панели",
+                "LABEL"    => "Скрывать в публичной части",
                 "OPTIONS"  => ["Y" => "Да"],
             ),
         );

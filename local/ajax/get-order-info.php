@@ -3,8 +3,10 @@
 use Bitrix\Sale;
 
 require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php');
-global $USER;
-if ($USER->IsAdmin()) {
+
+CModule::IncludeModule("wl.snailshop");
+
+if (WL\SnailShop::userIsStaff()) {
     $orderId = $_REQUEST['order_id'];
     $order = Sale\Order::load($orderId);
     $fields = $order->getAvailableFields();
