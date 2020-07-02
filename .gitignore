@@ -3,6 +3,7 @@
 /upload
 .htaccess
 web.config
+dev_log.txt
 *.log
 sitemap*
 .htpasswd
