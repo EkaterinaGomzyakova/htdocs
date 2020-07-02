@@ -1,10 +1,10 @@
 <?
 $aMenuLinks = Array(
 	Array(
-		"Каталог товаров", 
-		"/catalog/", 
+		"SALE", 
+		"/discount/", 
 		Array(), 
-		Array("NOT_VISIBLE"=>"Y", "CLASS"=>"catalog wide_menu"), 
+		Array(), 
 		"" 
 	),
 	Array(
@@ -12,6 +12,13 @@ $aMenuLinks = Array(
 		"/info/brands/", 
 		Array(), 
 		Array(), 
+		"" 
+	),
+	Array(
+		"Каталог товаров", 
+		"/catalog/", 
+		Array(), 
+		Array("NOT_VISIBLE"=>"Y", "CLASS"=>"catalog wide_menu"), 
 		"" 
 	)
 );
