@@ -18,9 +18,9 @@ if (WL\SnailShop::userIsStaff()) {
             $arElement['PROPERTIES']['STICKER_MANUFACTURER'] = CIBlockFormatProperties::GetDisplayValue($arElement, $arElement['PROPERTIES']['STICKER_MANUFACTURER'], false);
             $arElement['PROPERTIES']['STICKER_IMPORTER'] = CIBlockFormatProperties::GetDisplayValue($arElement, $arElement['PROPERTIES']['STICKER_IMPORTER'], false);
 
-			$maxLength = 350;
-			if(strlen($arElement['PROPERTIES']['STICKER_DETAIL']['VALUE']) > $maxLength) {
-				$arElement['PROPERTIES']['STICKER_DETAIL']['VALUE'] = substr($arElement['PROPERTIES']['STICKER_DETAIL']['VALUE'], 0, 335) . '..';
+			$maxLength = 480;
+			if(strlen($arElement['PROPERTIES']['STICKER_DETAIL']['DISPLAY_VALUE']) > $maxLength) {
+				$arElement['PROPERTIES']['STICKER_DETAIL']['DISPLAY_VALUE'] = substr($arElement['PROPERTIES']['STICKER_DETAIL']['DISPLAY_VALUE'], 0, $maxLength) . '..';
 			}
             ?>
             <div class="stickerTable">
@@ -28,7 +28,7 @@ if (WL\SnailShop::userIsStaff()) {
                     <?= $arElement['NAME'] ?>
                 </div>
                 <div class="row description">
-                    <?= $arElement['PROPERTIES']['STICKER_DETAIL']['VALUE'] ?>
+                    <?= $arElement['PROPERTIES']['STICKER_DETAIL']['DISPLAY_VALUE'] ?>
                 </div>
                 <div class="row manufacturer">
                     Производство: <?= $arElement['PROPERTIES']['STICKER_MANUFACTURER']['DISPLAY_VALUE'] ?>
@@ -42,7 +42,6 @@ if (WL\SnailShop::userIsStaff()) {
                 </div>
             </div>
             <?
-            
         }
     }
 }
@@ -67,7 +66,8 @@ if (WL\SnailShop::userIsStaff()) {
 
     .stickerTable .description {
         font-size: 0.9em;
-        word-break: break-word;
+        overflow-wrap: anywhere;
+        word-break: break-all;
     }
 
     .stickerTable .row {
