@@ -39,6 +39,14 @@ if($USER->isAdmin())
 				'module_id'	  => 'custom.reports',
 				'more_url'    => Array("wl_shipments.php"),
 			),
+			3 => Array(
+				'sort'        => 100,
+				'text'        => "Продажи сотрудников за период",
+				'title'       => "Продажи сотрудников за период",
+				'url'         => 'wl_orders_salary.php?lang='.LANG,
+				'module_id'	  => 'custom.reports',
+				'more_url'    => Array("wl_orders_salary.php"),
+			),
 		)
 	);
 }

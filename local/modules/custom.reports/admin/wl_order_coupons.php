@@ -20,8 +20,11 @@ IncludeModuleLangFile(__FILE__);
 require_once($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/sale/prolog.php");
 
 $sTableID = "tbl_coupons_orders";
-$oSort = new CAdminSorting($sTableID, "ID", "desc");
+$oSort = new CAdminSorting($sTableID, "ID", "DESC");
 $lAdmin = new CAdminList($sTableID, $oSort);
+
+global $sort_order;
+$sort_order = $_REQUEST['order'];
 
 $arFilterFields = array(
 	"filter_status_date_from",
@@ -106,7 +109,7 @@ else
 $arFilter['CANCELED'] = "N";
 
 $arSelectedFields = Array("ID", "RESPONSIBLE_ID", "STATUS_ID", "DATE_STATUS", "PRICE_DELIVERY", "PRICE", "PAY_SYSTEM_ID","DATE_INSERT");
-$dbOrder = CSaleOrder::GetList(Array(), $arFilter, false, false, $arSelectedFields);
+$dbOrder = CSaleOrder::GetList(Array("ID" => "DESC"), $arFilter, false, false, $arSelectedFields);
 
 $key = 0;
 while($arOrder = $dbOrder->Fetch())
@@ -164,9 +167,9 @@ while($arOrder = $dbOrder->Fetch())
 
 function bxOrdersSort($a, $b)
 {
-	global $by, $order;
+	global $by, $sort_order;
 	$by = toUpper($by);
-	$order = toUpper($order);
+	$order = toUpper($sort_order);
 
 	if(in_array($by, Array("ID", "PRICE", "PAY_SYSTEM")))
 	{
