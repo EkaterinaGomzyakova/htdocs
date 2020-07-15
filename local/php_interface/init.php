@@ -32,6 +32,10 @@ if (file_exists($_SERVER["DOCUMENT_ROOT"].'/local/php_interface/include/generate
 	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/generateStickersAdmin.php';
 }
 
+if (file_exists($_SERVER["DOCUMENT_ROOT"].'/local/php_interface/include/offDiscountsForNonCatalogProducts.php')) {
+	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/offDiscountsForNonCatalogProducts.php';
+}
+
 function dump($data, $allUsers = false, $die = false)
 {
     global $USER;
