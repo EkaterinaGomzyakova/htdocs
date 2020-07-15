@@ -13,10 +13,10 @@ $(document).on('input', '#USER_LOGIN_POPUP', function () {
     if (phone.length === 11) {
         let formatPhone = '+' + phone;
         $.post('/ajax/wl_check_auth_phone.php', {phone: formatPhone}, function (response) {
-            $('#USER_LOGIN_CLEAR').val(response.user.LOGIN);
-            $('[name="USER_ID"]').val(response.user.ID);
-            if (response.user_valid) {
-                if (response.new_user) {
+            $('#USER_LOGIN_CLEAR').val(response.user_login);
+            $('[name="USER_ID"]').val(response.user_id);
+            if (response.is_new_user === false) {
+                if (response.need_change_password) {
                     needChangePassword = true;
                 }
             }

@@ -1,7 +1,7 @@
 <?
 
 use Bitrix\Main\Web\Json;
-
+use Bitrix\Main\UserPhoneAuthTable;
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_before.php");
 global $USER;
 switch ($_REQUEST['type']) {
@@ -28,13 +28,22 @@ switch ($_REQUEST['type']) {
         try {
             $phone = '+' . preg_replace("/[^0-9]/", '', $_REQUEST['PHONE']);
             $arUser = ValidateData($_REQUEST['NEW_USER_PASSWORD'], $_REQUEST['NEW_USER_PASSWORD_CONFIRM'], $_REQUEST['USER_ID']);
+            if($_SESSION['SMS_CODE'] != $_REQUEST['CODE']){
+                throw new Exception('Неверный код подтверждения');
+            }
+
             $user = new CUser;
             $fields = array(
                 "PASSWORD" => $_REQUEST['NEW_USER_PASSWORD'],
                 "CONFIRM_PASSWORD" => $_REQUEST['NEW_USER_PASSWORD_CONFIRM'],
-                'UF_NEED_CHANGE_PAS' => 0
+                "LOGIN" => $phone
             );
             $user->Update($_REQUEST['USER_ID'], $fields);
+
+            $row = UserPhoneAuthTable::getList(['filter' => ['USER_ID' => $_REQUEST['USER_ID']]])->fetchObject();
+            $row->set('CONFIRMED', "Y");
+            $row->set('DATE_SENT', date('d.m.Y H:i:s'));
+            $row->save();
             $USER->Authorize($_REQUEST['USER_ID']);
             $result['success'] = true;
 
@@ -56,7 +65,7 @@ function ValidateData($password, $confirmPassword, $userID)
     }
 
     $filter = ['ID' => $_REQUEST['USER_ID']];
-    $select = ['FIELDS' => ['ID', 'LOGIN'], 'SELECT' => ['UF_NEED_CHANGE_PAS']];
+    $select = ['FIELDS' => ['ID', 'LOGIN']];
     $arUser = CUser::GetList(($by = "id"), ($order = "desc"), $filter, $select)->fetch();
     if (empty($arUser)) {
         throw new Exception('Пользователь не найден');
