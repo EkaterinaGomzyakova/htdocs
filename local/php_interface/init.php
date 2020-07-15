@@ -28,8 +28,8 @@ if (file_exists($_SERVER["DOCUMENT_ROOT"].'/local/php_interface/include/courierA
 	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/courierAdminMessage.php';
 }
 
-if (file_exists($_SERVER["DOCUMENT_ROOT"].'/local/php_interface/include/generateStickersAdmin.php')) {
-	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/generateStickersAdmin.php';
+if (file_exists($_SERVER["DOCUMENT_ROOT"].'/local/php_interface/include/adminAdditionalMenus.php')) {
+	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/adminAdditionalMenus.php';
 }
 
 if (file_exists($_SERVER["DOCUMENT_ROOT"].'/local/php_interface/include/offDiscountsForNonCatalogProducts.php')) {

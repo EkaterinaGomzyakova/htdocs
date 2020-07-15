@@ -685,7 +685,7 @@ $lAdmin->AddGroupActionTable(
 );
 
 
-$lAdmin->AddAdminContextMenu($aContext, false, true);
+$lAdmin->AddAdminContextMenu($aContext, true, true);
 $lAdmin->CheckListMode();
 
 $errorMessage = "";
