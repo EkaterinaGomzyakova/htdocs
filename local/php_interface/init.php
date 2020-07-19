@@ -1,39 +1,39 @@
-<?
+<?php
 
-if (file_exists($_SERVER["DOCUMENT_ROOT"].'/local/php_interface/include/const.php')) {
-	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/const.php';
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/const.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/const.php';
 }
 
-if (file_exists($_SERVER["DOCUMENT_ROOT"].'/local/php_interface/include/CatalogActionDiscount.php')) {
-	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/CatalogActionDiscount.php';
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/CatalogActionDiscount.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/CatalogActionDiscount.php';
 }
 
-if (file_exists($_SERVER["DOCUMENT_ROOT"].'/local/php_interface/include/fillBarcodeProperty.php')) {
-	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/fillBarcodeProperty.php';
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/fillBarcodeProperty.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/fillBarcodeProperty.php';
 }
 
-if (file_exists($_SERVER["DOCUMENT_ROOT"].'/local/php_interface/include/addWatermark.php')) {
-	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/addWatermark.php';
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/addWatermark.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/addWatermark.php';
 }
 
-if (file_exists($_SERVER["DOCUMENT_ROOT"].'/local/php_interface/include/orderAdminTweaks.php')) {
-	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/orderAdminTweaks.php';
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/orderAdminTweaks.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/orderAdminTweaks.php';
 }
 
-if (file_exists($_SERVER["DOCUMENT_ROOT"].'/local/php_interface/include/paymentRestrictions.php')) {
-	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/paymentRestrictions.php';
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/paymentRestrictions.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/paymentRestrictions.php';
 }
 
-if (file_exists($_SERVER["DOCUMENT_ROOT"].'/local/php_interface/include/courierAdminMessage.php')) {
-	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/courierAdminMessage.php';
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/courierAdminMessage.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/courierAdminMessage.php';
 }
 
-if (file_exists($_SERVER["DOCUMENT_ROOT"].'/local/php_interface/include/adminAdditionalMenus.php')) {
-	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/adminAdditionalMenus.php';
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/adminAdditionalMenus.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/adminAdditionalMenus.php';
 }
 
-if (file_exists($_SERVER["DOCUMENT_ROOT"].'/local/php_interface/include/offDiscountsForNonCatalogProducts.php')) {
-	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/offDiscountsForNonCatalogProducts.php';
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/offDiscountsForNonCatalogProducts.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/offDiscountsForNonCatalogProducts.php';
 }
 
 function dump($data, $allUsers = false, $die = false)
@@ -45,7 +45,7 @@ function dump($data, $allUsers = false, $die = false)
         print_r($data);
         echo '</pre>';
     }
-    
+
     if ($die) {
         die();
     }

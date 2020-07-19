@@ -94,17 +94,6 @@ else
 
 
 $arResult = Array();
-$arCurUsed = Array();
-
-$minDate = 0;
-$maxDate = 0;
-
-if(strlen($filter_status_date_from) > 0)
-	$minDate = MakeTimeStamp($filter_status_date_from);
-if(strlen($filter_insert_date_from) > 0)
-	$maxDate = MakeTimeStamp($filter_insert_date_from);
-else
-	$maxDate = mktime(0, 0, 0, date("n"), date("j")+1, date("Y"));
 
 $arFilter['CANCELED'] = "N";
 $arFilter['STATUS_ID'] = "F";

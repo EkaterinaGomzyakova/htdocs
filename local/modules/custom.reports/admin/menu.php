@@ -5,6 +5,7 @@ global $USER;
 if($USER->isAdmin())
 {
 	$aMenu = array();
+	$salary_filter = '?set_filter=Y&filter_status_date_from_FILTER_PERIOD=month&filter_status_date_from_FILTER_DIRECTION=current&filter_status_date_from='.date('01.m.Y');
 	$aMenu[] = array(
 		'parent_menu' => 'global_menu_store',
 		'sort'        => 600,
@@ -43,7 +44,7 @@ if($USER->isAdmin())
 				'sort'        => 100,
 				'text'        => "Продажи сотрудников за период",
 				'title'       => "Продажи сотрудников за период",
-				'url'         => 'wl_orders_salary.php?lang='.LANG,
+				'url'         => 'wl_orders_salary.php' . $salary_filter,
 				'module_id'	  => 'custom.reports',
 				'more_url'    => Array("wl_orders_salary.php"),
 			),
