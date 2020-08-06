@@ -1,3 +1,11 @@
 .adm-s-order-person-choose .adm-s-bus-morelinkqhsw {
     display: inline-block;
 }
+
+#bigdatabar {
+    display: none;
+}
+
+.adm-shipment-block-short-info .delivery-status {
+    display: none;
+}
