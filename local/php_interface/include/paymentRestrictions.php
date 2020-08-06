@@ -6,28 +6,28 @@ use Bitrix\Sale\Payment;
 Bitrix\Main\EventManager::getInstance()->addEventHandler(
     'sale',
     'onSalePaySystemRestrictionsClassNamesBuildList',
-    'myPayFunction'
+    'displayOnlyInAdminPanelFunction'
 );
 
-function myPayFunction() {
+function displayOnlyInAdminPanelFunction() {
     return new \Bitrix\Main\EventResult(
         \Bitrix\Main\EventResult::SUCCESS,
         array(
-            '\MyPayRestriction' => '/local/php_interface/include/paymentRestrictions.php',
+            '\DisplayOnlyInAdminPanel' => '/local/php_interface/include/paymentRestrictions.php',
         )
     );
 }
 
-class MyPayRestriction extends Base\Restriction
+class DisplayOnlyInAdminPanel extends Base\Restriction
 {
     public static function getClassTitle()
     {
-        return 'Скрывать в публичной части';
+        return 'показывать только в админке';
     }
 
     public static function getClassDescription()
     {
-        return 'Скрывать в публичной части';
+        return 'Показывать только в админке';
     }
 
     /**
@@ -39,7 +39,7 @@ class MyPayRestriction extends Base\Restriction
      */
     public static function check($params, array $restrictionParams, $serviceId = 0)
     {
-        if(!empty(SITE_ID)) {
+        if(SITE_ID == LANGUAGE_ID) {
             return true;
         }
 
@@ -67,10 +67,10 @@ class MyPayRestriction extends Base\Restriction
     public static function getParamsStructure($entityId = 0)
     {
         return array(
-            "AVAIL_SCORE" => array(
+            "IS_ADMIN_PANEL" => array(
                 "TYPE"     => "ENUM",
                 'MULTIPLE' => 'N',
-                "LABEL"    => "Скрывать в публичной части",
+                "LABEL"    => "Показывать только в админке",
                 "OPTIONS"  => ["Y" => "Да"],
             ),
         );
