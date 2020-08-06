@@ -211,7 +211,7 @@ $oFilter->Begin();
 		</td>
 	</tr>
 	<tr>
-		<td>Дата присвоения заказу статуса «Получен»:</td>
+		<td>Дата присвоения заказу статуса Выполнен:</td>
 		<td>
 			<?echo CalendarPeriod("filter_status_date_from", $filter_status_date_from, "filter_status_date_to", $filter_status_date_to, "find_form", "Y")?>
 		</td>

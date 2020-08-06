@@ -20,7 +20,7 @@ IncludeModuleLangFile(__FILE__);
 require_once($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/sale/prolog.php");
 
 $sTableID = "tbl_coupons_orders";
-$oSort = new CAdminSorting($sTableID, "ID", "DESC");
+$oSort = new CAdminSorting($sTableID, "DATE_INSERT", "desc");
 $lAdmin = new CAdminList($sTableID, $oSort);
 
 global $sort_order;
@@ -109,7 +109,7 @@ else
 $arFilter['CANCELED'] = "N";
 
 $arSelectedFields = Array("ID", "RESPONSIBLE_ID", "STATUS_ID", "DATE_STATUS", "PRICE_DELIVERY", "PRICE", "PAY_SYSTEM_ID","DATE_INSERT");
-$dbOrder = CSaleOrder::GetList(Array("ID" => "DESC"), $arFilter, false, false, $arSelectedFields);
+$dbOrder = CSaleOrder::GetList(['DATE_INSERT' => 'DESC'], $arFilter, false, false, $arSelectedFields);
 
 $key = 0;
 while($arOrder = $dbOrder->Fetch())
