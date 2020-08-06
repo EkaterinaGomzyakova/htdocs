@@ -75,13 +75,13 @@
 								$a_alt=($arItem["IPROPERTY_VALUES"]["ELEMENT_PREVIEW_PICTURE_FILE_ALT"] ? $arItem["IPROPERTY_VALUES"]["ELEMENT_PREVIEW_PICTURE_FILE_ALT"] : $arItem["NAME"] );
 								$a_title=($arItem["IPROPERTY_VALUES"]["ELEMENT_PREVIEW_PICTURE_FILE_TITLE"] ? $arItem["IPROPERTY_VALUES"]["ELEMENT_PREVIEW_PICTURE_FILE_TITLE"] : $arItem["NAME"] );
 								?>
-								<?if( !empty($arItem["PREVIEW_PICTURE"]) ):?>
-									<img class="noborder" src="<?=$arItem["PREVIEW_PICTURE"]["SRC"]?>" alt="<?=$a_alt;?>" title="<?=$a_title;?>" />
-								<?elseif( !empty($arItem["DETAIL_PICTURE"])):?>
-									<?$img = CFile::ResizeImageGet($arItem["DETAIL_PICTURE"], array( "width" => 170, "height" => 170 ), BX_RESIZE_IMAGE_PROPORTIONAL,true );?>
-									<img class="noborder" src="<?=$img["src"]?>" alt="<?=$a_alt;?>" title="<?=$a_title;?>" />
+								<?if( !empty($arItem["PREVIEW_PICTURE"]["ID"]) ):?>
+									<img src="<?=addWatermark($arItem["PREVIEW_PICTURE"]["ID"], ['width'=> 500, 'height'=> 500])['src']?>" alt="<?=$a_alt;?>" title="<?=$a_title;?>" />
+								<?elseif( !empty($arItem["DETAIL_PICTURE"]["ID"])):?>
+									<?$img = CFile::ResizeImageGet($arItem["DETAIL_PICTURE"]['ID'], array( "width" => 500, "height" => 500 ), BX_RESIZE_IMAGE_PROPORTIONAL,true );?>
+									<img src="<?=$img["src"]?>" alt="<?=$a_alt;?>" title="<?=$a_title;?>" />
 								<?else:?>
-									<img class="noborder" src="<?=SITE_TEMPLATE_PATH?>/images/no_photo_medium.png" alt="<?=$a_alt;?>" title="<?=$a_title;?>" />
+									<img src="<?=SITE_TEMPLATE_PATH?>/images/no_photo_medium.png" alt="<?=$a_alt;?>" title="<?=$a_title;?>" />
 								<?endif;?>
 								<?if($fast_view_text_tmp = CNext::GetFrontParametrValue('EXPRESSION_FOR_FAST_VIEW'))
 									$fast_view_text = $fast_view_text_tmp;

@@ -10642,6 +10642,7 @@ body .wrapper .catalog_item .item_info .buttons_block {
 	font-size: 16px;
 	display: block;
 	line-height: 1.5;
+	text-decoration: underline;
 }
 
 .brand_wrapper .brands_list .item>div {
