@@ -35,7 +35,6 @@ $arFilterFields = array(
 	"filter_date_document_from",
 	"filter_date_document_to",
 	"filter_hide_doc",
-	"filter_show_zero",
 );
 
 if($lAdmin->IsDefaultFilter())
@@ -311,23 +310,6 @@ if($set_filter == 'Y'){
 		
 		$arProduct["QUANTITY_FINISH"] = $arProduct["QUANTITY_START"] + $arProduct["QUANTITY_IN"] - $arProduct["QUANTITY_OUT"];
 		$arProduct["QUANTITY_AVALIABLE"] = $arProduct["QUANTITY_FINISH"] - $arProduct["QUANTITY_RESERVED"];
-			
-		
-		if(
-			$filter_show_zero != 'Y'
-			&& (
-					(
-						$arProduct["QUANTITY_START"] == 0 
-						&& $arProduct["QUANTITY_IN"] == 0 
-						&& $arProduct["QUANTITY_OUT"] == 0 
-						&& $arProduct["QUANTITY_FINISH"] == 0 
-						&& $arProduct["QUANTITY_RESERVED"] == 0 
-					)
-					|| $arProduct["QUANTITY_AVALIABLE"] <=  0 
-				)
-		){
-			continue;
-		}
 		
 		if($arProduct["QUANTITY_START"] == 0) {
 			$arProduct["QUANTITY_START"] = '';
@@ -615,7 +597,6 @@ $oFilter = new CAdminFilter(
 		'Раздел',
 		'Дата',
 		'Показывать документы',
-		'Показывать нулевые остатки',
 		'Склад',
 	]
 );
@@ -664,15 +645,6 @@ $oFilter->Begin();
 				<input type="checkbox" name="filter_hide_doc" value="Y" >
 				Да
 			</label>				
-		</td>
-	</tr>
-	<tr>
-		<td>Показывать нулевые остатки:</td>
-		<td>
-			<label>
-				<input type="checkbox" name="filter_show_zero" value="Y">
-				Да
-			</label>
 		</td>
 	</tr>
 	<tr>
