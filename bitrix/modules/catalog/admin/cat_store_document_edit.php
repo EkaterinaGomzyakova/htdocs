@@ -76,7 +76,7 @@ while($arStore = $rsStores->GetNext())
 	$arStores[$arStore["ID"]] = $arStore;
 unset($arStore, $rsStores);
 
-if ($_SERVER["REQUEST_METHOD"] == "POST" && strlen($_REQUEST["Update"]) > 0 && !$bReadOnly && check_bitrix_sessid())
+if ($_SERVER["REQUEST_METHOD"] == "POST" && $_REQUEST["Update"] <> '' && !$bReadOnly && check_bitrix_sessid())
 {
 	$adminSidePanelHelper->decodeUriComponent();
 	if (!$_REQUEST["cancellation"] && ($_REQUEST["save_document"] || $_REQUEST["save_and_conduct"]))
@@ -461,7 +461,7 @@ $arHeaders = array(
 		"id" => "NUMBER",
 		"content" => "#",
 		"default" => true
-	),
+	),	
 	array(
 		"id" => "IMAGE",
 		"content" => GetMessage("CAT_DOC_PRODUCT_PICTURE"),
@@ -557,6 +557,7 @@ $isDisable = $bReadOnly ? " disabled" : "";
 $maxId = 0;
 $number = 1;
 $arResult['ELEMENT'] = array_reverse($arResult['ELEMENT']);
+
 if(is_array($arResult["ELEMENT"]))
 {
 	foreach($arResult["ELEMENT"] as $code => $value)
@@ -581,7 +582,7 @@ if(is_array($arResult["ELEMENT"]))
 
 		$row->AddViewField("NUMBER", $number);
 		$number++;
-		
+
 		$row->AddViewField("IMAGE", CFile::ShowImage($value['DETAIL_PICTURE'], 80, 80, "border=0", "", true));
 		if ($value['EDIT_PAGE_URL'])
 		{

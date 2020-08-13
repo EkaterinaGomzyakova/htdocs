@@ -769,22 +769,23 @@ class CAdminList
 						$hasParsableValue = false;
 						$dom = new DOMDocument;
 						$dom->loadHTML($field["view"]['value']);
-						
+
 						foreach ($dom->getElementsByTagName('input') as $node) {
-							if($node->getAttribute('type') == "text") {
-								$val = $node->getAttribute('value');
-								$hasParsableValue = true;
-							}
+						        if($node->getAttribute('type') == "text") {
+						                $val = $node->getAttribute('value');
+						                $hasParsableValue = true;
+						        }
 						}
+						
 						if($hasParsableValue == false) {
-							$val = trim(strip_tags($field["view"]['value'], "<br>"));
+						        $val = trim(strip_tags($field["view"]['value'], "<br>"));
 						}
+						
 						break;
 					default:
 						$val = htmlspecialcharsex($val);
 						break;
 				}
-
 
 				echo '<td';
 				if ($header_props['align'])
@@ -1240,6 +1241,21 @@ class CAdminListRow
 		if($arAttributes!==false)
 		{
 			$this->aFields[$id]["edit"] = array("type"=>"calendar", "attributes"=>$arAttributes, "useTime" => $useTime);
+			$this->pList->bCanBeEdited = true;
+		}
+	}
+
+		/**
+	 * @param string $id
+	 * @param array|boolean $currencies
+	 * @param array|boolean $arAttributes
+	 * @return void
+	 */
+	function AddMoneyField($id, $arAttributes = [])
+	{
+		if($arAttributes!==false)
+		{
+			$this->aFields[$id]["edit"] = Array("type"=>"money", "attributes"=>$arAttributes);
 			$this->pList->bCanBeEdited = true;
 		}
 	}
