@@ -1,6 +1,6 @@
 <noindex>
     <strong>Доставка</strong>
-    <p>Адрес нашего магазина: <?=require($_SERVER['DOCUMENT_ROOT'] . '/include/contacts-site-address.php')?></p>
+    <p>Адрес нашего магазина: <?require($_SERVER['DOCUMENT_ROOT'] . '/include/contacts-site-address.php')?></p>
     <p>Вы можете воспользоваться следующими способами доставки при оформлении заказа: Самвывоз в г. Липецк, Курьерская доставка в г. Липецк, Доставка по России Почтой РФ, BoxBerry, CDEK.</p>
 
     <strong>Оплата</strong>
