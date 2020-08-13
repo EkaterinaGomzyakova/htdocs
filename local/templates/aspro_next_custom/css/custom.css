@@ -94,7 +94,8 @@ body .prices .sale_block .value {
 
 .brands.detail img {
     width: auto;
-    height: 150px;
+    height: auto;
+    max-height: 150px;
 }
 
 @media(max-width: 992px) {

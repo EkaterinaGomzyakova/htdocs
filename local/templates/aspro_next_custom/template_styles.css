@@ -6291,7 +6291,7 @@ body .menu-row .mega-menu table td.wide_menu>.wrap>.dropdown-menu>li>.dropdown-m
 }
 
 .menu-row.middle-block .mega-menu table td .wrap>a {
-	padding: 20px 18px 25px;
+	padding: 20px 8px 25px;
 	height: 60px;
 	line-height: 1.33em;
 }
@@ -6464,7 +6464,7 @@ body .menu-row .mega-menu table td.wide_menu>.wrap>.dropdown-menu>li>.dropdown-m
 
 .menu-row.middle-block .mega-menu table td.dropdown .wrap>a:not(.more-items):after {
 	top: 21px;
-	right: 20px;
+	right: 12px;
 	font-family: FontAwesome;
 	content: "\f107";
 	font-size: 14px;
@@ -6474,7 +6474,7 @@ body .menu-row .mega-menu table td.wide_menu>.wrap>.dropdown-menu>li>.dropdown-m
 }
 
 .menu-row.middle-block .mega-menu table td.dropdown .wrap>a:not(.more-items) {
-	padding-right: 50px;
+	padding-right: 35px;
 }
 
 .menu-row.middle-block .mega-menu table td.icon .wrap>a {
@@ -13550,7 +13550,7 @@ div.item-title a span {
 	height: 54px;
 	background: #DDD;
 	left: 0px;
-	top: 8px;
+	top: 7px;
 	border-radius: 100%;
 }
 
