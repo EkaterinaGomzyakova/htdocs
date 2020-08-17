@@ -3,7 +3,7 @@
 <html>
 
 <head>
-    <meta charset="utf-8">
+    <meta charset="windows-1251">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <title>Snail shop messengers</title>
     <meta name="description" content="">

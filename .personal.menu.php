@@ -1,52 +1,48 @@
-<?
-$aMenuLinks = Array(
-	Array(
+<?php
+$aMenuLinks = array(
+	array(
 		"Мой кабинет",
 		"/personal/",
-		Array(),
-		Array(),
+		array(),
+		array(),
 		""
 	),
-
-
-	Array(
+	array(
 		"Текущие заказы",
 		"/personal/orders/",
-		Array(),
-		Array(),
+		array(),
+		array(),
 		""
 	),
-
-	Array(
+	/*Array(
 		"Личный счет",
 		"/personal/account/",
 		Array(), 
 		Array(),
 		"CBXFeatures::IsFeatureEnabled('SaleAccounts')"
-	),
-
-	Array(
+	),*/
+	array(
 		"Личные данные",
 		"/personal/private/",
-		Array(), 
-		Array(), 
-		"" 
+		array(),
+		array(),
+		""
 	),
-	Array(
+	array(
 		"История заказов",
 		"/personal/orders/?filter_history=Y",
-		Array(),
-		Array(),
+		array(),
+		array(),
 		""
 	),
-	Array(
+	array(
 		"Профили заказов",
 		"/personal/profiles/",
-		Array(),
-		Array(),
+		array(),
+		array(),
 		""
 	),
-	Array(
+	/*Array(
 		"Корзина",
 		"/personal/cart/",
 		Array(),
@@ -66,6 +62,5 @@ $aMenuLinks = Array(
 		Array(),
 		Array(),
 		""
-	),
+	),*/
 );
-?>
