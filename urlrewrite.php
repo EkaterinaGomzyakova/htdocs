@@ -168,7 +168,7 @@ $arUrlRewrite=array (
     'PATH' => '/projects/index.php',
     'SORT' => 100,
   ),
-  29 => 
+  33 => 
   array (
     'CONDITION' => '#^/catalog/#',
     'RULE' => '',
