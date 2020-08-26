@@ -404,8 +404,8 @@ while ($arResult = $dbResult->GetNext())
 			$arDocItem["NAME"] = $arDoc['DATE_DOCUMENT'].", ";
 			
 			if($arDoc['DOC_TYPE'] == 'A'){					
-				$arDocItem["NAME"] .= "приход товара, ";
-				$arDocItem["NAME"] .= " ".$arDoc['COMMENTARY'];
+				$arDocItem["NAME"] .= "<strong>приход товара, ";
+				$arDocItem["NAME"] .= " ".$arDoc['COMMENTARY']."</strong>";
 
 				foreach($arResult['DOCS'][$arDoc['ID']] as $docElemItem){
 					if($docElemItem['ELEMENT_ID'] == $arResult['ID']){
@@ -428,7 +428,7 @@ while ($arResult = $dbResult->GetNext())
 			} elseif($arDoc['DOC_TYPE'] == 'D') {
 				if(isset($arDoc['ACCOUNT_NUMBER'])){ //заказ
 					if($arDoc['STATUS_ID'] == 'F'){
-						$arDocItem["NAME"] .= "списание товара, заказ № ".$arDoc['ID'];	
+						$arDocItem["NAME"] .= "списание товара, <strong>заказ №".$arDoc['ID'].'</strong>';	
 						$arDocItem["QUANTITY_OUT"] = 0;	
 						foreach($arResult['ORDER'][$arDoc['ID']] as $docElemItem){
 							if($docElemItem['PRODUCT_ID'] == $arResult['ID']){
@@ -446,7 +446,7 @@ while ($arResult = $dbResult->GetNext())
 							$row->AddViewField("NAME", "<a href='/bitrix/admin/sale_order_view.php?ID=".$arDoc['ID']."&lang=ru#basket'>".$arDocItem['NAME']." (".$strStore.")</a>");											
 						}
 					} else {
-						$arDocItem["NAME"] .= "резерв товара, заказ № ".$arDoc['ID'];
+						$arDocItem["NAME"] .= "резерв товара, <strong>заказ №".$arDoc['ID'].'</strong>';
 						$arDocItem["QUANTITY_RESERVED"] = 0;
 						foreach($arResult['ORDER'][$arDoc['ID']] as $docElemItem){
 							if($docElemItem['PRODUCT_ID'] == $arResult['ID']){
