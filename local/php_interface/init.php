@@ -36,6 +36,13 @@ if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/offDis
     require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/offDiscountsForNonCatalogProducts.php';
 }
 
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/fixShipmentQuantity.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/fixShipmentQuantity.php';
+}
+
+
+
+
 function dump($data, $allUsers = false, $die = false)
 {
     global $USER;
