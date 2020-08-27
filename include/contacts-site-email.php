@@ -1,1 +1,1 @@
-<a href="mailto:sale@snail-shop.ru">sale@snail-shop.ru</a>
+<a href="mailto:sales@clanbeauty.ru">sales@clanbeauty.ru</a>

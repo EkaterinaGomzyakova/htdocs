@@ -22,9 +22,9 @@ if($bAjaxMode)
 		"SHOW_DESCRIPTION" => "N",
 		"SHOW_LINKS" => "Y",
 		"SORT" => "CREATED",
-		"TITLE" => "@sna_il_shop",
-		"TITLE_LINK" => "https://www.instagram.com/sna_il_shop/",
-		"USER_CODE" => "sna_il_shop",
+		"TITLE" => "@clanbeauty.ru",
+		"TITLE_LINK" => "https://www.instagram.com/clanbeauty.ru/",
+		"USER_CODE" => "clanbeauty.ru",
 		"VIEW_STYLE" => "slice"
 	)
 );?><br>
