@@ -30,9 +30,6 @@ function CalculateDiscountProperty()
         }
 
         $discountList = CCatalogDiscount::GetDiscountByProduct($arElement['ID'], 2, "N", [], "s1");
-        if(!empty($discountList)) {
-            AddMessage2Log($discountList);
-        }
 
         if (!empty($discountList)) {
             if (!in_array(CATALOG_DISCOUNT_ACTION_VALUE_ID, $arProperties['HIT'])) {
