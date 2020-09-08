@@ -1,2 +1,2 @@
-<strong>ClanBeauty.ru</strong>
+<strong>Добро пожаловать в Beauty-семью!</strong>
 <p>Интернет-магазин косметики</p>

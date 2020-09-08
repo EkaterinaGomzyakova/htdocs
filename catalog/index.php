@@ -341,7 +341,7 @@ $APPLICATION->IncludeComponent(
 		"COMPOSITE_FRAME_MODE" => "A",
 		"COMPOSITE_FRAME_TYPE" => "AUTO",
 		"DETAIL_OFFERS_LIMIT" => "0",
-		"DETAIL_EXPANDABLES_TITLE" => "С этим товаром рекомендуют",
+		"DETAIL_EXPANDABLES_TITLE" => "Смотрите также",
 		"DETAIL_ASSOCIATED_TITLE" => "Похожие товары",
 		"DETAIL_PICTURE_MODE" => "MAGNIFIER",
 		"SHOW_UNABLE_SKU_PROPS" => "Y",

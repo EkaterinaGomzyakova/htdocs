@@ -1,8 +1,8 @@
 <?
 $aMenuLinks = Array(
 	Array(
-		"Помощь", 
-		"/help/", 
+		"Бренды", 
+		"/info/brands/", 
 		Array(), 
 		Array(), 
 		"" 
@@ -15,18 +15,11 @@ $aMenuLinks = Array(
 		"" 
 	),
 	Array(
-		"Бренды", 
-		"/info/brands/", 
-		Array(), 
-		Array(), 
-		"" 
-	),
-	Array(
 		"Статьи", 
 		"/articles/", 
 		Array(), 
 		Array(), 
 		"" 
-	),
+	)
 );
 ?>

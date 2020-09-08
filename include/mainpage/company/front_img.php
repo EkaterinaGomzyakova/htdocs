@@ -1,1 +1,1 @@
-<img alt="Корейская косметика в Липецке" src="<?=SITE_TEMPLATE_PATH?>/images/snail-logo.svg" title="Корейская косметика в Липецке">
+<img alt="ClanBeauty: Интернет-магазин косметики в Липецке" src="/upload/square-light-logo.svg" title="ClanBeauty: Интернет-магазин косметики">

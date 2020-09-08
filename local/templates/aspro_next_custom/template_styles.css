@@ -3472,12 +3472,16 @@ body .top-block .info-text .search-block {
 	box-shadow: none;
 }
 
+.header-wrapper .maxwidth-theme {
+    background: #fff7ec;
+}
+
 .logo_and_menu-row .search .search-input {
 	padding: 0 44px 0 17px;
 	height: 40px;
 	font-size: 0.933em;
 	line-height: 0.75em;
-	background: #f5f5f5;
+	background: white;
 	border: 1px solid #eeeeee;
 }
 
@@ -6391,7 +6395,7 @@ body .menu-row .mega-menu table td.wide_menu>.wrap>.dropdown-menu>li>.dropdown-m
 }
 
 .menu-row.middle-block:not(.bglight) .mega-menu table td.active .wrap>a, .menu-row.middle-block:not(.bglight) .mega-menu table td:not(.search-item):hover .wrap>a {
-	color: #fff;
+	color: #285b4d;
 }
 
 .menu-row.middle-block .mega-menu table .dropdown-menu {
@@ -8600,7 +8604,7 @@ body .basket_bottom_block .basket-link.basket.basket-count .prices {
 }
 
 .top_slider_wrapp .flexslider .slides>li, .top_slider_wrapp .flexslider .slides>li, .top_slider_wrapp .flexslider .slides>li td, .top_slider_wrapp .flexslider .slides>li td, .top_slider_wrapp .flexslider, .top_slider_wrapp .flexslider {
-	height: 450px;
+	height: 350px;
 	margin: 0px;
 }
 
