@@ -12,10 +12,6 @@ if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/fillBa
     require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/fillBarcodeProperty.php';
 }
 
-if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/addWatermark.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/addWatermark.php';
-}
-
 if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/orderAdminTweaks.php')) {
     require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/orderAdminTweaks.php';
 }
@@ -41,6 +37,10 @@ if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/fixShi
 }
 
 
+require_once 'autoload.php';
+//Оплата заказа
+//Начисление бонусов
+//\Bitrix\Main\EventManager::getInstance()->addEventHandler('sale', 'OnSaleOrderSaved', '\WL\OrderHandlers::OnSaleOrderPaid');
 
 
 function dump($data, $allUsers = false, $die = false)

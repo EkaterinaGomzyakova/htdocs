@@ -21,7 +21,7 @@
     <div class="main-container">
         <div class="logo"></div>
         <div class="circle"></div>
-        <p class="heading">Instagram<br><a href="/deep-link-to-profile.php">@sna_il_shop</a></p>
+        <p class="heading">Instagram<br><a href="/deep-link-to-profile.php">@<?=\COption::GetOptionString("askaron.settings", "UF_INSTAGRAM_NAME");?></a></p>
         <p class="second-line">Выберите удобный для вас способ связи!</p>
         <div class="icons-list">
             <a href="https://api.whatsapp.com/send?phone=79202488898"><i class="whatsapp-icon social-icon">Whatsapp</i></a>

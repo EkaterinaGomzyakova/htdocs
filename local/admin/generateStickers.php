@@ -38,7 +38,7 @@ if (WL\SnailShop::userIsStaff()) {
                     <div class="eac"><img src="/local/templates/aspro_next_custom/images/eac-icon.svg" /></div>
                 </div>
                 <div class="row seller">
-                    Продавец: snail-shop.ru
+                    Продавец: <?=$_SERVER['HTTP_HOST']?>
                 </div>
             </div>
             <?

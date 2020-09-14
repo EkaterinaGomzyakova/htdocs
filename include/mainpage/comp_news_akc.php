@@ -1,7 +1,7 @@
 <?$APPLICATION->IncludeComponent(
-	"bitrix:news.list", 
-	"front_akc", 
-	array(
+	"bitrix:news.list",
+	"front_akc",
+	Array(
 		"ACTIVE_DATE_FORMAT" => "j F Y",
 		"ADD_SECTIONS_CHAIN" => "N",
 		"AJAX_MODE" => "N",
@@ -15,16 +15,13 @@
 		"CACHE_TIME" => "36000000",
 		"CACHE_TYPE" => "A",
 		"CHECK_DATES" => "Y",
+		"COMPOSITE_FRAME_MODE" => "A",
+		"COMPOSITE_FRAME_TYPE" => "AUTO",
 		"DETAIL_URL" => "",
 		"DISPLAY_BOTTOM_PAGER" => "N",
 		"DISPLAY_DATE" => "Y",
 		"DISPLAY_TOP_PAGER" => "N",
-		"FIELD_CODE" => array(
-			0 => "ID",
-			1 => "NAME",
-			2 => "DETAIL_PICTURE",
-			3 => "",
-		),
+		"FIELD_CODE" => array("ID","NAME",""),
 		"FILTER_NAME" => "arRegionLinkFront",
 		"HIDE_LINK_WHEN_NO_DETAIL" => "N",
 		"IBLOCK_ID" => "21",
@@ -43,11 +40,7 @@
 		"PARENT_SECTION" => "",
 		"PARENT_SECTION_CODE" => "",
 		"PREVIEW_TRUNCATE_LEN" => "1000",
-		"PROPERTY_CODE" => array(
-			0 => "",
-			1 => "PERIOD",
-			2 => "",
-		),
+		"PROPERTY_CODE" => array("","PERIOD",""),
 		"SET_BROWSER_TITLE" => "N",
 		"SET_LAST_MODIFIED" => "N",
 		"SET_META_DESCRIPTION" => "N",
@@ -55,19 +48,18 @@
 		"SET_STATUS_404" => "N",
 		"SET_TITLE" => "N",
 		"SHOW_404" => "N",
+		"SHOW_DATE" => "N",
+		"SHOW_IMAGE" => "N",
 		"SORT_BY1" => "ACTIVE_FROM",
 		"SORT_BY2" => "SORT",
 		"SORT_ORDER1" => "DESC",
 		"SORT_ORDER2" => "ASC",
 		"STRICT_SECTION_CHECK" => "N",
 		"TITLE_BLOCK" => "Статьи",
-		"TITLE_BLOCK_ALL" => "Все статьи",
-		"COMPONENT_TEMPLATE" => "front_akc",
-		"SHOW_DATE" => "N",
-		"SHOW_IMAGE" => "N"
+		"TITLE_BLOCK_ALL" => "Все статьи"
 	),
-	false,
-	array(
-		"ACTIVE_COMPONENT" => "Y"
-	)
+false,
+Array(
+	'ACTIVE_COMPONENT' => 'Y'
+)
 );?>

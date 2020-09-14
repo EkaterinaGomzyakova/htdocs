@@ -1,6 +1,10 @@
 <? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
 <? global $isShowSale, $isShowCatalogSections, $isShowCatalogElements, $isShowMiddleAdvBottomBanner, $isShowBlog; ?>
 <div class="maxwidth-theme">
+	<div class="move-to-catalog visible-xs visible-sm">
+		<a class="btn btn-lg btn-default" href="/catalog/">Перейти в каталог</a>
+	</div>
+
 	<? $APPLICATION->IncludeComponent(
 		"aspro:com.banners.next",
 		"top_big_banners",

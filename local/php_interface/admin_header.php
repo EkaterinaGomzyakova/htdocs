@@ -34,3 +34,11 @@
         );
     </script>
 <?}?>
+<?
+if($APPLICATION->GetCurPage() == '/bitrix/admin/sale_order_view.php'){
+    @require_once 'include/admin_header/sale_order.php';
+    ?>
+
+    <?
+}
+?>

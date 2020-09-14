@@ -1,4 +1,10 @@
-<p style="font-size: 20px;">Получите <strong>бесплатную доставку курьером по Липецку</strong> при заказе от 1 тыс. рублей.</p>
+<strong>Получите бесплатную доставку</strong>
+<ul>
+<li>г. Липецк — курьером ClanBeauty, при заказе <strong>от 1 тыс. руб.</strong></li>
+<li>г. Москва— ПВЗ СДЭК/Почта РФ, при заказе <strong>от 3 тыс. руб.</strong></li>
+<li>по России — ПВЗ СДЭК/Почта РФ, при заказе <strong>от 5 тыс. руб.</strong></li>
+</ul>
+
 <?/*global $arRegion;
 if($arRegion)
 {
@@ -17,83 +23,78 @@ if($arRegion)
 
 
 
+
+
+
 <?$APPLICATION->IncludeComponent(
-	"bitrix:catalog.bigdata.products", 
-	"next_new", 
-	array(
-		"LINE_ELEMENT_COUNT" => "5",
-		"TEMPLATE_THEME" => "blue",
-		"DETAIL_URL" => "",
-		"BASKET_URL" => SITE_DIR."basket/",
+	"bitrix:catalog.bigdata.products",
+	"next_new",
+	Array(
+		"={\"ADDITIONAL_PICT_PROP_\".\$ElementOfferIblockID}" => $arParams["OFFER_ADD_PICT_PROP"],
+		"={\"CART_PROPERTIES_\".\$arParams[\"IBLOCK_ID\"]}" => $arParams["PRODUCT_PROPERTIES"],
+		"={\"OFFER_TREE_PROPS_\".\$ElementOfferIblockID}" => $arParams["OFFER_TREE_PROPS"],
+		"={\"PROPERTY_CODE_\".\$arParams[\"IBLOCK_ID\"]}" => $arParams["LIST_PROPERTY_CODE"],
 		"ACTION_VARIABLE" => "ACTION",
-		"PRODUCT_ID_VARIABLE" => "ID",
-		"PRODUCT_QUANTITY_VARIABLE" => $arParams["PRODUCT_QUANTITY_VARIABLE"],
+		"ADDITIONAL_PICT_PROP_20" => "MORE_PHOTO",
+		"ADDITIONAL_PICT_PROP_23" => "MORE_PHOTO",
 		"ADD_PROPERTIES_TO_BASKET" => "N",
-		"PRODUCT_PROPS_VARIABLE" => $arParams["PRODUCT_PROPS_VARIABLE"],
-		"PARTIAL_PRODUCT_PROPERTIES" => "N",
-		"SHOW_OLD_PRICE" => "Y",
-		"SHOW_DISCOUNT_PERCENT" => "Y",
-		"PRICE_CODE" => $arParams["PRICE_CODE"],
-		"STORES" => $arParams["STORES"],
-		"USE_REGION" => ($arRegion ? "Y" : "N"),
-		"SHOW_PRICE_COUNT" => "1",
-		"PRODUCT_SUBSCRIPTION" => "N",
-		"PRICE_VAT_INCLUDE" => "N",
-		"USE_PRODUCT_QUANTITY" => "N",
-		"SHOW_NAME" => "Y",
-		"SHOW_IMAGE" => "Y",
+		"BASKET_URL" => SITE_DIR."basket/",
+		"CACHE_GROUPS" => "N",
+		"CACHE_TIME" => "86400",
+		"CACHE_TYPE" => "N",
+		"CART_PROPERTIES_20" => array(),
+		"CART_PROPERTIES_23" => array(0=>"undefined",),
+		"COMPONENT_TEMPLATE" => "next_new",
+		"COMPOSITE_FRAME_MODE" => "A",
+		"COMPOSITE_FRAME_TYPE" => "AUTO",
+		"CONVERT_CURRENCY" => "N",
+		"CURRENCY_ID" => $arParams["CURRENCY_ID"],
+		"DEPTH" => "2",
+		"DETAIL_URL" => "",
+		"DISPLAY_COMPARE" => "Y",
+		"HIDE_NOT_AVAILABLE" => "Y",
+		"IBLOCK_ID" => "20",
+		"IBLOCK_TYPE" => "aspro_next_catalog",
+		"ID" => "",
+		"LABEL_PROP_20" => "-",
+		"LINE_ELEMENT_COUNT" => "5",
 		"MESS_BTN_BUY" => "Купить",
 		"MESS_BTN_DETAIL" => "Подробнее",
 		"MESS_BTN_SUBSCRIBE" => "Подписаться",
 		"MESS_NOT_AVAILABLE" => $arParams["MESS_NOT_AVAILABLE"],
-		"STIKERS_PROP" => $arParams["STIKERS_PROP"],
-		"SALE_STIKER" => $arParams["SALE_STIKER"],
+		"OFFER_TREE_PROPS_23" => array(),
 		"PAGE_ELEMENT_COUNT" => "20",
-		"SHOW_FROM_SECTION" => "N",
-		"IBLOCK_TYPE" => "aspro_next_catalog",
-		"IBLOCK_ID" => "20",
-		"DEPTH" => "2",
-		"CACHE_TYPE" => "N",
-		"CACHE_TIME" => "86400",
-		"CACHE_GROUPS" => "N",
-		"HIDE_NOT_AVAILABLE" => "Y",
-		"CONVERT_CURRENCY" => "N",
-		"CURRENCY_ID" => $arParams["CURRENCY_ID"],
-		"SECTION_ID" => $arResult["VARIABLES"]["SECTION_ID"],
+		"PARTIAL_PRODUCT_PROPERTIES" => "N",
+		"PRICE_CODE" => $arParams["PRICE_CODE"],
+		"PRICE_VAT_INCLUDE" => "N",
+		"PRODUCT_ID_VARIABLE" => "ID",
+		"PRODUCT_PROPS_VARIABLE" => $arParams["PRODUCT_PROPS_VARIABLE"],
+		"PRODUCT_QUANTITY_VARIABLE" => $arParams["PRODUCT_QUANTITY_VARIABLE"],
+		"PRODUCT_SUBSCRIPTION" => "N",
+		"PROPERTY_CODE_20" => array(0=>"",1=>"",),
+		"PROPERTY_CODE_23" => array(0=>"",1=>"",),
+		"RCM_TYPE" => (isset($arParams['BIG_DATA_RCM_TYPE'])?$arParams['BIG_DATA_RCM_TYPE']:''),
+		"SALE_STIKER" => $arParams["SALE_STIKER"],
 		"SECTION_CODE" => $arResult["VARIABLES"]["SECTION_CODE"],
-		"SECTION_ELEMENT_ID" => $arResult["VARIABLES"]["SECTION_ID"],
 		"SECTION_ELEMENT_CODE" => $arResult["VARIABLES"]["SECTION_CODE"],
-		"ID" => "",
-		"={\"PROPERTY_CODE_\".\$arParams[\"IBLOCK_ID\"]}" => $arParams["LIST_PROPERTY_CODE"],
-		"={\"CART_PROPERTIES_\".\$arParams[\"IBLOCK_ID\"]}" => $arParams["PRODUCT_PROPERTIES"],
-		"RCM_TYPE" => (isset($arParams['BIG_DATA_RCM_TYPE']) ? $arParams['BIG_DATA_RCM_TYPE'] : ''),
-		"={\"OFFER_TREE_PROPS_\".\$ElementOfferIblockID}" => $arParams["OFFER_TREE_PROPS"],
-		"={\"ADDITIONAL_PICT_PROP_\".\$ElementOfferIblockID}" => $arParams["OFFER_ADD_PICT_PROP"],
-		"COMPONENT_TEMPLATE" => "next_new",
+		"SECTION_ELEMENT_ID" => $arResult["VARIABLES"]["SECTION_ID"],
+		"SECTION_ID" => $arResult["VARIABLES"]["SECTION_ID"],
+		"SHOW_DISCOUNT_PERCENT" => "Y",
+		"SHOW_FROM_SECTION" => "N",
+		"SHOW_IMAGE" => "Y",
+		"SHOW_NAME" => "Y",
+		"SHOW_OLD_PRICE" => "Y",
+		"SHOW_PRICE_COUNT" => "1",
 		"SHOW_PRODUCTS_20" => "Y",
-		"PROPERTY_CODE_20" => array(
-			0 => "",
-			1 => "",
-		),
-		"CART_PROPERTIES_20" => array(
-		),
-		"ADDITIONAL_PICT_PROP_20" => "MORE_PHOTO",
-		"LABEL_PROP_20" => "-",
-		"PROPERTY_CODE_23" => array(
-			0 => "",
-			1 => "",
-		),
-		"CART_PROPERTIES_23" => array(
-			0 => "undefined",
-		),
-		"ADDITIONAL_PICT_PROP_23" => "MORE_PHOTO",
-		"OFFER_TREE_PROPS_23" => array(
-		),
-		"DISPLAY_COMPARE" => "Y",
 		"SHOW_RATING" => "Y",
-		"COMPOSITE_FRAME_MODE" => "A",
-		"COMPOSITE_FRAME_TYPE" => "AUTO"
+		"STIKERS_PROP" => $arParams["STIKERS_PROP"],
+		"STORES" => $arParams["STORES"],
+		"TEMPLATE_THEME" => "blue",
+		"USE_PRODUCT_QUANTITY" => "N",
+		"USE_REGION" => ($arRegion?"Y":"N")
 	),
-	false, array('HIDE_ICONS' => 'Y')
-);
-?>
+false,
+Array(
+	'HIDE_ICONS' => 'Y'
+)
+);?>
