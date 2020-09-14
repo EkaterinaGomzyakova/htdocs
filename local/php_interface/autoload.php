@@ -1,0 +1,6 @@
+<?php
+Bitrix\Main\Loader::registerAutoLoadClasses(null, [
+    'WL\Order' => '/local/php_interface/include/Order.php',
+    'WL\OrderHandlers' => '/local/php_interface/include/OrderHandlers.php',
+    'WL\Agents' => '/local/php_interface/include/Agents.php',
+]);

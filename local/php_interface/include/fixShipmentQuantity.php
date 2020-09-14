@@ -17,8 +17,8 @@ class FixShipmentsClass
         $order = $event->getParameter("ENTITY");
         $isNew = $event->getParameter("IS_NEW");
 
-        if(!$isNew && !self::$isShipmentAlreadyFixed) {
-
+        if(!$isNew && !self::$isShipmentAlreadyFixed)
+        {
             $shipmentCollection = $order->getShipmentCollection();
             $basket = Sale\Basket::loadItemsForOrder($order);
             $basketItems = $basket->getBasketItems();
@@ -30,7 +30,7 @@ class FixShipmentsClass
         
             $shipmentCount = 0;
             foreach($shipmentCollection as $shipment) {
-                if ($shipment->isSystem()) {
+                if ($shipment->isSystem()) { 
                     continue;
                 }
         
@@ -44,37 +44,42 @@ class FixShipmentsClass
                 return;
             }
 
-            
+            $isDeducted = false;
             $firstShipment = false;
-            foreach ($shipmentCollection as $shipment)
-            {
-                if (!$shipment->isSystem() && !$firstShipment)
+            $shipmentItemCollection = false;
+            foreach ($shipmentCollection as $shipment) {
+                if (!$shipment->isSystem())
                 {
                     $firstShipment = $shipment;
+                    $isDeducted = ($firstShipment->getField('DEDUCTED') == "Y");
+                    if($isDeducted) {
+                        $firstShipment->setField('DEDUCTED', 'N');
+                    }
+                    self::$isShipmentAlreadyFixed = true;
+                    $order->save();
+
+                    $shipmentItemCollection = $firstShipment->getShipmentItemCollection();
+                    foreach($shipmentItemCollection as $shipmentItem) {
+                        $shipmentItem->delete();
+                    }
+
+                    $order->save();
                 }
             }
 
-            if($firstShipment) {
-                $isDeducted = $firstShipment->getField('DEDUCTED');
-                if($isDeducted) {
-                    $firstShipment->setField('DEDUCTED', 'N');
-                }
-
-                $shipmentItemCollection = $firstShipment->getShipmentItemCollection();
-           
+            if($shipmentItemCollection) {
                 $orderBasket = $basket->getOrderableItems();
-
                 foreach($orderBasket as $basketItem) {
                     $shipmentItem = $shipmentItemCollection->createItem($basketItem);
                     $shipmentItem->setQuantity($basketItem->getQuantity());
                 }
-
-                if($isDeducted) {
-                    $firstShipment->setField('DEDUCTED', 'Y');
-                }
-                self::$isShipmentAlreadyFixed = true;
-                $order->save();
             }
+            
+            if($firstShipment && $isDeducted) {
+                $firstShipment->setField('DEDUCTED', 'Y');
+            }
+            self::$isShipmentAlreadyFixed = true;
+            $order->save();
         }
     }
 }
