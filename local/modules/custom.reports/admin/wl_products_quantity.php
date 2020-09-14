@@ -308,8 +308,15 @@ if($set_filter == 'Y'){
 			}
 		}
 		
-		$arProduct["QUANTITY_FINISH"] = $arProduct["QUANTITY_START"] + $arProduct["QUANTITY_IN"] - $arProduct["QUANTITY_OUT"];
+		$arProduct["QUANTITY_FINISH"] = $arProduct["QUANTITY_START"] + $arProduct["QUANTITY_IN"] - $arProduct["QUANTITY_OUT"];	
 		$arProduct["QUANTITY_AVALIABLE"] = $arProduct["QUANTITY_FINISH"] - $arProduct["QUANTITY_RESERVED"];
+
+		//Update Quantity Info
+		/*CCatalogProduct::Update($arProduct['ID'], ["QUANTITY" => $arProduct["QUANTITY_AVALIABLE"]]);
+		$rsStore = CCatalogStoreProduct::GetList([], ["PRODUCT_ID" => $arProduct['ID']]);
+		if($arStore = $rsStore->Fetch()) {
+			CCatalogStoreProduct::Update($arStore['ID'], ["STORE_ID"=> 1, "PRODUCT_ID" => $arProduct['ID'], "AMOUNT" => $arProduct["QUANTITY_AVALIABLE"]]);
+		}*/
 		
 		if($arProduct["QUANTITY_START"] == 0) {
 			$arProduct["QUANTITY_START"] = '';

@@ -221,9 +221,9 @@ if($productSlider){
 	foreach($productSlider as $i => $arImage){
 		$productSlider[$i] = array_merge(
 			$arImage, array(
-				"BIG" => addWatermark($arImage["ID"]),
-				"SMALL" => addWatermark($arImage["ID"], array("width" => 400, "height" => 400)),
-				"THUMB" => CFile::ResizeImageGet($arImage["ID"], array("width" => 50, "height" => 50), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
+				"BIG" => CFile::ResizeImageGet($arImage["ID"], array("width" => 1000, "height" => 1000), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
+				"SMALL" => CFile::ResizeImageGet($arImage["ID"], array("width" => 400, "height" => 400),BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
+				"THUMB" => CFile::ResizeImageGet($arImage["ID"], array("width" => 100, "height" => 100), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
 			)
 		);
 	}
@@ -427,7 +427,7 @@ if ($arResult['CATALOG'] && isset($arResult['OFFERS']) && !empty($arResult['OFFE
 			foreach($arOffer['MORE_PHOTO'] as $i => $arImage){
 				if($arImage["ID"]){
 					$arOffer['MORE_PHOTO'][$i]["BIG"]['src'] = CFile::GetPath($arImage["ID"]);
-					$arOffer['MORE_PHOTO'][$i]["SMALL"] = addWatermark($arImage["ID"], array("width" => 400, "height" => 400));
+					$arOffer['MORE_PHOTO'][$i]["SMALL"] = CFile::ResizeImageGet($arImage["ID"], array("width" => 400, "height" => 400), BX_RESIZE_IMAGE_PROPORTIONAL, true, array());
 					$arOffer['MORE_PHOTO'][$i]["THUMB"] = CFile::ResizeImageGet($arImage["ID"], array("width" => 52, "height" => 52), BX_RESIZE_IMAGE_PROPORTIONAL, true, array());
 				}
 			}
@@ -1108,4 +1108,8 @@ if(is_array($arParams["SECTION_TIZER"]) && $arParams["SECTION_TIZER"]){
 		$obCache->EndDataCache($arTizersData);
 	}
 	$arResult["TIZERS_ITEMS"]=$arTizersData;
-}?>
+}
+$arResult['COUNT_EARN_POINTS'] = round($arResult['MIN_PRICE']['DISCOUNT_VALUE'] / 100 * COUNT_BONUS_POINTS);
+$pointsDeclension = new \Bitrix\Main\Grid\Declension('бьюти-балл', 'бьюти-балла', 'бьюти-баллов');
+$arResult['EARN_POINT_TEXT'] = $pointsDeclension->get($arResult['COUNT_EARN_POINTS']);
+?>

@@ -30,5 +30,11 @@ $logoClass = ($arTheme['COLORED_LOGO']['VALUE'] !== 'Y' ? '' : ' colored');
 				<?=CNext::showCabinetLink(true, false, 'big');?>
 			</div>
 		</div>
+        <div class="pull-right hidden-xs">
+            <div class="wrap_icon">
+                <? $APPLICATION->IncludeComponent("bitrix:sale.personal.account", "header", array(), false); ?>
+            </div>
+        </div>
 	</div>
+
 </div>

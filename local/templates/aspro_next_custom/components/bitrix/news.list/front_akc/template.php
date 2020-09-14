@@ -29,7 +29,9 @@
 									$img_source=$arItem["PREVIEW_PICTURE"];
 								}elseif($arItem["DETAIL_PICTURE"]){
 									$img_source=$arItem["DETAIL_PICTURE"];
-								}?>
+								}
+								$img_source = false;
+								?>
 								<?if($img_source){?>
 									<div class="img shine">
 										<?$img = CFile::ResizeImageGet($img_source, array("width" => 400, "height" => 270), BX_RESIZE_IMAGE_PROPORTIONAL_ALT, true, false, false, 75 );?>

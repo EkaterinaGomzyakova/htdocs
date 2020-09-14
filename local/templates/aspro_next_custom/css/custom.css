@@ -75,37 +75,123 @@
 }
 
 .top_big_banners {
-    margin: 0px -30px;
+	margin: 0px -30px;
 }
 
-.info_item .middle_info .prices .sale_block .value,
-body .prices .sale_block .value {
-    position: relative;
-    display: inline-block;
-    background: #ffd02e;
-    padding: 3px 8px 2px;
-    line-height: 16px;
-    -webkit-border-radius: 3px;
-    -moz-border-radius: 3px;
-    border-radius: 3px;
-    margin: 2px 0px 1px 3px;
-    vertical-align: top;
+.info_item .middle_info .prices .sale_block .value, body .prices .sale_block .value {
+	position: relative;
+	display: inline-block;
+	background: #ffd02e;
+	padding: 3px 8px 2px;
+	line-height: 16px;
+	-webkit-border-radius: 3px;
+	-moz-border-radius: 3px;
+	border-radius: 3px;
+	margin: 2px 0px 1px 3px;
+	vertical-align: top;
 }
 
 .brands.detail img {
-    width: auto;
-    height: auto;
-    max-height: 150px;
+	width: auto;
+	height: auto;
+	max-height: 150px;
 }
 
-@media(max-width: 992px) {
-	.top_big_banners {
-		margin: 0px 10px;
-	}
+#bx-soa-paysystem .bx-soa-pp-item-container .bx-soa-pp-company-graf-container {
+	border: none;
+	background: transparent;
+	width: 26px;
+	height: 32px;
 }
+
+#bx-soa-paysystem .bx-soa-pp-item-container .bx-soa-pp-company-image {
+	display: none;
+}
+
+#bx-soa-paysystem .bx-soa-pp-desc-container .bx-soa-pp-company-logo {
+	display: none;
+}
+
+#bx-soa-paysystem .bx-soa-pp-desc-container .bx-soa-pp-inner-ps .bx-soa-pp-company-logo {
+	display: block;
+}
+
+#bx-soa-paysystem .bx-soa-pp-desc-container .bx-soa-pp-inner-ps .bx-soa-pp-company-logo .bx-soa-pp-company-image {
+	margin-left: 40px;
+	background: transparent;
+	border: 0px;
+	margin-top: 0px;
+}
+
+#bx-soa-paysystem .bx-soa-pp-desc-container .bx-soa-pp-inner-ps .bx-soa-pp-company-checkbox {
+	width: 22px;
+	height: 22px;
+	cursor: pointer;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.bx-soa-pp-list-description a {
+	color: #fd3838;
+	margin-top: 10px;
+	display: inline-block;
+	border-bottom: 1px dashed #fd3838;
+}
+.personal-account{
+	display: flex;
+	align-items: center;
+}
+.personal-account .ico {
+	display: block;
+	width: 30px;
+	height: 20px;
+	background: url(/local/templates/aspro_next_custom/images/svg/bonus-icon.svg) no-repeat center;
+	background-size: cover;
+	margin-right: 10px;
+}
+
+.personal-account .value{
+	font-size: 15px;
+	font-weight: bold;
+	line-height: 18px;
+}
+
+.move-to-catalog {
+	text-align: center;
+	padding-bottom: 30px;
+}
+
+.beauity-ico{
+	width: 20px;
+	height: 14px;
+	background: url(/local/templates/aspro_next_custom/images/svg/bonus-icon.svg) no-repeat center;
+	background-size: contain;
+	display: inline-block;
+	margin-bottom: -2px;
+}
+
+.bx-ui-sls-input-block {
+    background: #fff8dd !important;
+}
+
 
 @media(max-width: 1370px) {
 	.wraps>.wrapper_inner {
 		padding: 0px 15px;
+	}
+}
+
+@media(max-width: 992px) {
+	.personal-account{
+		min-height: 63px;
+	}
+
+	.personal-account.personal-page{
+		min-height: auto;
+		margin-bottom: 15px;
+	}
+
+	.top_big_banners {
+		margin: 0px 10px;
 	}
 }

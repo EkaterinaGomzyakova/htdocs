@@ -1999,7 +1999,7 @@ body .breadcrumbs .dropdown {
 }
 
 .item_slider.flex .slides li, .item_slider.flex .slides li img {
-    position: static;
+    position: relative;
     text-align: center;
 }
 

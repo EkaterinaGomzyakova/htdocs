@@ -20,7 +20,7 @@ use Bitrix\Main\Loader,
 <?$isWideBlock = (isset($arParams["DIR_PARAMS"]["HIDE_LEFT_BLOCK"]) ? $arParams["DIR_PARAMS"]["HIDE_LEFT_BLOCK"] : "");?>
 <div class="catalog_detail detail<?=($isWideBlock == "Y" ? " fixed_wrapper" : "");?>" itemscope itemtype="http://schema.org/Product">
 	<?$sViewElementTemplate = ($arParams["ELEMENT_TYPE_VIEW"] == "FROM_MODULE" ? $arTheme["CATALOG_PAGE_DETAIL"]["VALUE"] : $arParams["ELEMENT_TYPE_VIEW"]);?>
-	<?@include_once('page_blocks/'.$sViewElementTemplate.'.php');?>
+    <?@include_once('page_blocks/'.$sViewElementTemplate.'.php');?>
 </div>
 <?CNext::checkBreadcrumbsChain($arParams, $arSection, $arElement);?>
 <div class="clearfix"></div>
@@ -37,7 +37,6 @@ if($arAccessories){
 	$arAllValues["ASSOCIATED"]=$arAccessories;
 }
 ?>
-
 <?if($arAccessories || $arExpValues || (ModuleManager::isModuleInstalled("sale") && (!isset($arParams['USE_BIG_DATA']) || $arParams['USE_BIG_DATA'] != 'N'))){?>
 	<?
 	$arTab=array();
