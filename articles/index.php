@@ -8,7 +8,7 @@ $APPLICATION->SetTitle("Блог");
 	array(
 		"IBLOCK_TYPE" => "aspro_next_content",
 		"IBLOCK_ID" => "21",
-		"NEWS_COUNT" => "6",
+		"NEWS_COUNT" => "18",
 		"USE_SEARCH" => "N",
 		"USE_RSS" => "N",
 		"USE_RATING" => "N",
@@ -138,6 +138,8 @@ $APPLICATION->SetTitle("Блог");
 		"GALLERY_TYPE" => "small",
 		"FILE_404" => "",
 		"SHOW_FILTER_DATE" => "Y",
+		"COMPOSITE_FRAME_MODE" => "A",
+		"COMPOSITE_FRAME_TYPE" => "AUTO",
 		"SEF_URL_TEMPLATES" => array(
 			"news" => "",
 			"section" => "",
