@@ -6,7 +6,7 @@ $APPLICATION->SetTitle("ќформление заказа");
 	"bitrix:sale.order.ajax", 
 	".default", 
 	array(
-		"PAY_FROM_ACCOUNT" => "N",
+		"PAY_FROM_ACCOUNT" => "Y",
 		"ONLY_FULL_PAY_FROM_ACCOUNT" => "N",
 		"COUNT_DELIVERY_TAX" => "Y",
 		"COUNT_DISCOUNT_4_ALL_QUANTITY" => "N",
@@ -37,7 +37,7 @@ $APPLICATION->SetTitle("ќформление заказа");
 		"COMPATIBLE_MODE" => "Y",
 		"BASKET_IMAGES_SCALING" => "adaptive",
 		"ALLOW_USER_PROFILES" => "N",
-		"TEMPLATE_THEME" => "site",
+		"TEMPLATE_THEME" => "blue",
 		"SHOW_TOTAL_ORDER_BUTTON" => "Y",
 		"SHOW_PAY_SYSTEM_LIST_NAMES" => "Y",
 		"SHOW_PAY_SYSTEM_INFO_NAME" => "Y",
@@ -73,7 +73,6 @@ $APPLICATION->SetTitle("ќформление заказа");
 			2 => "NOTES",
 			3 => "DISCOUNT_PRICE_PERCENT_FORMATED",
 			4 => "PRICE_FORMATED",
-			5 => "WEIGHT_FORMATED",
 		),
 		"ADDITIONAL_PICT_PROP_13" => "-",
 		"ADDITIONAL_PICT_PROP_14" => "-",
@@ -85,7 +84,7 @@ $APPLICATION->SetTitle("ќформление заказа");
 		"USE_CUSTOM_ERROR_MESSAGES" => "N",
 		"SHOW_ORDER_BUTTON" => "always",
 		"SKIP_USELESS_BLOCK" => "Y",
-		"SERVICES_IMAGES_SCALING" => "standard",
+		"SERVICES_IMAGES_SCALING" => "adaptive",
 		"COMPOSITE_FRAME_MODE" => "A",
 		"COMPOSITE_FRAME_TYPE" => "AUTO",
 		"ALLOW_APPEND_ORDER" => "Y",
@@ -101,7 +100,10 @@ $APPLICATION->SetTitle("ќформление заказа");
 		"USER_CONSENT_IS_LOADED" => "N",
 		"ACTION_VARIABLE" => "soa-action",
 		"ADDITIONAL_PICT_PROP_2" => "-",
-		"USE_ENHANCED_ECOMMERCE" => "N"
+		"USE_ENHANCED_ECOMMERCE" => "N",
+		"EMPTY_BASKET_HINT_PATH" => "/",
+		"USE_PHONE_NORMALIZATION" => "Y",
+		"ADDITIONAL_PICT_PROP_30" => "-"
 	),
 	false
 );?>

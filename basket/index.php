@@ -94,7 +94,11 @@ $APPLICATION->SetTitle("Корзина");
 		"LABEL_PROP_POSITION" => "top-left",
 		"ADDITIONAL_PICT_PROP_2" => "-",
 		"BASKET_IMAGES_SCALING" => "adaptive",
-		"USE_ENHANCED_ECOMMERCE" => "N"
+		"USE_ENHANCED_ECOMMERCE" => "Y",
+		"EMPTY_BASKET_HINT_PATH" => "/catalog/",
+		"ADDITIONAL_PICT_PROP_30" => "-",
+		"DATA_LAYER_NAME" => "dataLayer",
+		"BRAND_PROPERTY" => "PROPERTY_BRAND"
 	),
 	false
 );?>
@@ -124,4 +128,7 @@ $APPLICATION->SetTitle("Корзина");
 	),
 	false
 );?>
+<script type="text/javascript">
+   var basketJSParams = <?=CUtil::PhpToJSObject($arBasketJSParams);?>
+</script>
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
