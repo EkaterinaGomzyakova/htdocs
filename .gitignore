@@ -5,9 +5,11 @@
 web.config
 dev_log.txt
 *.log
+*.xml
 sitemap*
 .htpasswd
 .idea/
 local/log.txt
-/local/php_interface/include/const.php
 /awstats
+urlrewrite.php
+robots.txt
