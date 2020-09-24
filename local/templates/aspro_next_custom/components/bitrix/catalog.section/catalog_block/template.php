@@ -1,4 +1,5 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();?>
+
 <?$this->setFrameMode(true);?>
 <?if( count( $arResult["ITEMS"] ) >= 1 ){?>
 	<?if(($arParams["AJAX_REQUEST"]=="N") || !isset($arParams["AJAX_REQUEST"])){?>
@@ -122,10 +123,17 @@
 									<div class="like_icons">
 										<?if($arParams["DISPLAY_WISH_BUTTONS"] != "N"):?>
 											<?if(!$arItem["OFFERS"]):?>
-												<div class="wish_item_button" <?=($arAddToBasketData['CAN_BUY'] ? '' : 'style="display:none"');?>>
+                                                <? if ($USER->IsAuthorized()): ?>
+												<div class="wish_item_button">
 													<span title="<?=GetMessage('CATALOG_WISH')?>" class="wish_item to" data-item="<?=$arItem["ID"]?>" data-iblock="<?=$arItem["IBLOCK_ID"]?>"><i></i></span>
 													<span title="<?=GetMessage('CATALOG_WISH_OUT')?>" class="wish_item in added" style="display: none;" data-item="<?=$arItem["ID"]?>" data-iblock="<?=$arItem["IBLOCK_ID"]?>"><i></i></span>
 												</div>
+                                                <?else:?>
+                                                    <div class="wish_item_button">
+                                                        <span class="wish_item to" data-toggle="tooltip" title="<?= GetMessage('TOOLTIP_WISHIST') ?>"><i></i></span>
+
+                                                    </div>
+                                                <?endif;?>
 											<?elseif($arItem["OFFERS"] && !empty($arItem['OFFERS_PROP'])):?>
 												<div class="wish_item_button" style="display: none;">
 													<span title="<?=GetMessage('CATALOG_WISH')?>" class="wish_item to <?=$arParams["TYPE_SKU"];?>" data-item="" data-iblock="<?=$arItem["IBLOCK_ID"]?>" data-offers="Y" data-props="<?=$arOfferProps?>"><i></i></span>
@@ -417,6 +425,20 @@
 		<?}?>
 	</div>
 <?}?>
+
+<div itemscope itemtype="https://schema.org/Product" style="display:none;">
+    <span itemprop="brand">ClanBeauty</span>
+    <span itemprop="name"><?= htmlentities(strip_tags($arResult["NAME"])) ?></span>
+    <span itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+        —редн€€ оценка: <span itemprop="ratingValue">5</span>, на основе
+        <span itemprop="ratingCount">120</span> отзывов
+    </span>
+    <span itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+        от <span itemprop="lowPrice"><?= $arResult["MIN_PRICE"]; ?></span> до
+        <span itemprop="highPrice"><?= $arResult["MAX_PRICE"]; ?></span>
+        <meta itemprop="priceCurrency" content="RUB" />
+    </span>
+</div>
 
 <script>
 	BX.message({

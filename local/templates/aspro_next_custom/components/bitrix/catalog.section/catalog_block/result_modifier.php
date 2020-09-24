@@ -630,5 +630,34 @@ if (!empty($arResult['ITEMS'])){
 		}
 	}
 
+	$idArray = [];
+	$arFilter = Array("IBLOCK_ID" => $arParams["IBLOCK_ID"], "SECTION_ID" => $arResult["ID"], "ACTIVE"=>"Y", "INCLUDE_SUBSECTIONS"=> "Y");
+	$res = CIBlockElement::GetList([], $arFilter, false, false, ["ID"]);
+	while($arFields = $res->GetNext()){
+		$idArray[] = $arFields["ID"];
+	}
+
+	$arResult["MIN_PRICE"] = PHP_FLOAT_MAX;
+	$arResult["MAX_PRICE"] = PHP_FLOAT_MIN;
+
+	$res = CPrice::GetList([], ["PRODUCT_ID" => $idArray, "CATALOG_GROUP_ID" => 1, ">PRICE" => 0]);
+	while ($arFields = $res->GetNext())
+	{
+		if ($arFields["PRICE"] < $arResult["MIN_PRICE"]) {
+			$arResult["MIN_PRICE"] = $arFields["PRICE"];
+		}
+
+		if ($arFields["PRICE"] > $arResult["MAX_PRICE"]) {
+			$arResult["MAX_PRICE"] = $arFields["PRICE"];
+		}
+	}
+
+}
+
+$cp = $this->__component;
+if (is_object($cp))
+{
+	$cp->arResult['ITEMS_ID'] = array_column($arResult['ITEMS'], 'ID');
+	$cp->SetResultCacheKeys(array('ITEMS_ID'));
 }
 ?>

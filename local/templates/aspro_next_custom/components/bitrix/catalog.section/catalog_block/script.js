@@ -1315,8 +1315,8 @@ window.JCCatalogSection.prototype.ChangeInfo = function(type)
 window.JCCatalogSection.prototype.setActualDataBlock = function(th, obj)
 {
 	/*like block start*/
-	this.setLikeBlock(th, '.like_icons .wish_item_button', obj, 'DELAY');
-	this.setLikeBlock(th, '.like_icons .compare_item_button',obj, 'COMPARE');
+	// this.setLikeBlock(th, '.like_icons .wish_item_button', obj, 'DELAY');
+	// this.setLikeBlock(th, '.like_icons .compare_item_button',obj, 'COMPARE');
 	/*like block end*/
 
 	/*buy block start*/
@@ -1329,24 +1329,24 @@ window.JCCatalogSection.prototype.setActualDataBlock = function(th, obj)
 window.JCCatalogSection.prototype.setLikeBlock = function(th, className, obj, type)
 {
 	var block=th;
-	if(type=="DELAY"){
-		if(obj.CAN_BUY){
-			block.find(className).css('display','block');
-		}else{
-			block.find(className).hide();
-		}
-	}
-	block.find(className).attr('data-item', obj.ID);
-	block.find(className).find('span').attr('data-item', obj.ID);
-	if(arBasketAspro[type]){
-		block.find(className).find('.to').removeClass('added').css('display','block');
-		block.find(className).find('.in').hide();
-
-		if(arBasketAspro[type][obj.ID]!==undefined){
-			block.find(className).find('.to').hide();
-			block.find(className).find('.in').css('display','block');
-		}
-	}
+	// if(type=="DELAY"){
+	// 	if(obj.CAN_BUY){
+	// 		block.find(className).css('display','block');
+	// 	}else{
+	// 		block.find(className).hide();
+	// 	}
+	// }
+	// block.find(className).attr('data-item', obj.ID);
+	// block.find(className).find('span').attr('data-item', obj.ID);
+	// if(arBasketAspro[type]){
+	// 	block.find(className).find('.to').removeClass('added').css('display','block');
+	// 	block.find(className).find('.in').hide();
+	//
+	// 	if(arBasketAspro[type][obj.ID]!==undefined){
+	// 		block.find(className).find('.to').hide();
+	// 		block.find(className).find('.in').css('display','block');
+	// 	}
+	// }
 }
 
 /*set buy*/

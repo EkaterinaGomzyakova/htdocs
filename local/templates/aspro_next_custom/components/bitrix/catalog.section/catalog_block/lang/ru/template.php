@@ -36,4 +36,5 @@
 	$MESS["UNTIL_AKC"] = "До конца акции";
 	$MESS["TITLE_QUANTITY_BLOCK"] = "Остаток";
 	$MESS["CATALOG_ECONOMY"] = "Экономия";
+    $MESS['TOOLTIP_WISHIST'] = 'Войдите или зарегистрируйтесь, чтобы добавлять товары в избранное';
 ?>

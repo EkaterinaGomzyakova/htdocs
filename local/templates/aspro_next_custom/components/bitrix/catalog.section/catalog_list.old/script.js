@@ -1304,8 +1304,8 @@ window.JCCatalogSection.prototype.setArticle = function(th, obj)
 window.JCCatalogSection.prototype.setActualDataBlock = function(th, obj)
 {
 	/*like block start*/
-	this.setLikeBlock(th, '.like_icons .wish_item_button', obj, 'DELAY');
-	this.setLikeBlock(th, '.like_icons .compare_item_button',obj, 'COMPARE');
+	// this.setLikeBlock(th, '.like_icons .wish_item_button', obj, 'DELAY');
+	// this.setLikeBlock(th, '.like_icons .compare_item_button',obj, 'COMPARE');
 	/*like block end*/
 
 	/*buy block start*/
