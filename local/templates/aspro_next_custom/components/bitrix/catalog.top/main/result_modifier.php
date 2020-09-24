@@ -231,4 +231,13 @@ if (!empty($arResult['ITEMS'])){
 		$arResult["ITEMS"]=$arTmp;
 		unset($arTmp);
 	}
-}?>
+}
+$cp = $this->__component;
+if (is_object($cp))
+{
+    $cp->arResult['ITEMS_ID'] = array_column($arResult['ITEMS'], 'ID');
+    $cp->SetResultCacheKeys(array('ITEMS_ID'));
+}
+?>
+
+

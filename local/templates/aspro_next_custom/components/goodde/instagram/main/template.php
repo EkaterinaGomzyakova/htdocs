@@ -9,7 +9,7 @@ if (!empty($arResult['PHOTOS'])) {
 	<? } ?>
 	<div class="instagram__holder <?= ($arParams['VIEW_STYLE'] ? 'instagram__holder--' . $arParams['VIEW_STYLE'] : '') ?>">
 		<div class="instagram__wrapper">
-			<?foreach ($arResult['PHOTOS'] as $arPhoto) {
+			<?foreach ($arResult['PHOTOS'] as $key => $arPhoto) {
 				$this->AddEditAction($arPhoto['ID'], $arPhoto['EDIT_LINK'], CIBlock::GetArrayByID($arPhoto["IBLOCK_ID"], "ELEMENT_EDIT"));
 				$elementsPerLine = $arParams["ELEMENTS_PER_LINE"];
 				if ($arParams["FIRST_IS_BIG"] == 'Y' && $elementsPerLine == 6) {
@@ -19,13 +19,13 @@ if (!empty($arResult['PHOTOS'])) {
 				if ($arParams["FIRST_IS_BIG"] == 'Y') {
 					$isSpecial = true;
 				} ?>
-				<div class="instagram__item instagram__item-<?= $elementsPerLine ?> <?= ($isSpecial ? 'instagram__item-' . $elementsPerLine . '--special' : '') ?>" id="<?= $this->GetEditAreaId($arPhoto['ID']); ?>">
+				<div class="instagram__item instagram__item-<?= $elementsPerLine ?> <?= ($isSpecial ? 'instagram__item-' . $elementsPerLine . '--special' : '') ?> instagram__item_key-<?=$key?>" id="<?= $this->GetEditAreaId($arPhoto['ID']); ?>">
 					<? if ($arParams['SHOW_LINKS'] == 'Y') { ?>
 						<a target="_blank" href="<?= $arPhoto['PROPERTY_LINK_VALUE'] ?>" class="instagram__item-link <?= ($arParams['VIEW_STYLE'] == 'boxes' ? 'instagram__item-link--shadow' : '') ?>">
 					<? } else { ?>
 						<div class="instagram__item-container">
 					<? } ?>
-					<div class="instagram__item-img" style="background-image: url('<?= ($arPhoto['DETAIL_PICTURE']['SRC'] ? $arPhoto['DETAIL_PICTURE']['SRC'] : $arPhoto['PROPERTY_IMG_LINK_VALUE']) ?>');"></div>
+					<img class="instagram__item-img" loading="lazy" src="<?= ($arPhoto['DETAIL_PICTURE']['SRC'] ? $arPhoto['DETAIL_PICTURE']['SRC'] : $arPhoto['PROPERTY_IMG_LINK_VALUE']) ?>">
 					
 					<? if ($arParams['SHOW_COUNT_LIKES'] == 'Y' || $arParams['SHOW_COUNT_COMMENTS'] == 'Y') { ?>
 						<div class="instagram__item-info <?= ($arParams['ICONS_POSITION'] ? ' instagram__item-info--' . $arParams['ICONS_POSITION'] : '') ?>">

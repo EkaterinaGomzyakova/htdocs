@@ -79,7 +79,7 @@ $MESS["VIDEO_DESCRIPTION"] = "описание видео";
 $MESS["CATALOG_STOCK_TITLE"] = "Товар участвует в акции:";
 $MESS["OFFER_PRICES"] = "Цены";
 $MESS["SKU_PRODUCT_NAME"] = "Название";
-$MESS["EXPANDABLES_TITLE"] = "Смотрите также";
+$MESS["EXPANDABLES_TITLE"] = "С этим товаров рекомендуют";
 $MESS["ASSOCIATED_TITLE"] = "Похожие товары";
 $MESS["RECOMENDATION_TITLE"] = "Персональные рекомендации";
 $MESS["GROUP_PARTS_TITLE"] = "Состав комплекта";
@@ -94,4 +94,5 @@ $MESS["PRICE_MATRIX_COUNT_TO"] = "до";
 
 $MESS['S_ASK_QUESTION'] = 'Задать вопрос';
 $MESS['S_ORDER_SERVISE'] = 'Заказать услугу';
+$MESS['TOOLTIP_WISHIST'] = 'Войдите или зарегистрируйтесь, чтобы добавлять товары в избранное';
 ?>

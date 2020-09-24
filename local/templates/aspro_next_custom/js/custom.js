@@ -2,34 +2,41 @@ $(function () {
     $('.inline-search-show').click(function () {
         $('#title-search-input').focus()
     });
+
+    $('[data-toggle="tooltip"]').tooltip();
 });
 
 let needChangePassword = false;
 let formValid = false;
 
-$(document).on('input', '#USER_LOGIN_POPUP', function () {
-    let phone = $(this).val().replace(/\D+/g, "");
+$(document).on('input', '#USER_LOGIN_POPUP', checkUser);
 
-    if (phone.length === 11) {
-        let formatPhone = '+' + phone;
-        $.post('/ajax/wl_check_auth_phone.php', {phone: formatPhone}, function (response) {
-            $('#USER_LOGIN_CLEAR').val(response.user_login);
-            $('[name="USER_ID"]').val(response.user_id);
-            if (response.is_new_user === false) {
-                if (response.need_change_password) {
-                    needChangePassword = true;
+function checkUser(){
+    if($('#USER_LOGIN_POPUP').val().length > 0){
+        let phone = $('#USER_LOGIN_POPUP').val().replace(/\D+/g, "");
+        if (phone.length === 11) {
+            let formatPhone = '+' + phone;
+            $.post('/ajax/wl_check_auth_phone.php', {phone: formatPhone}, function (response) {
+                $('#USER_LOGIN_CLEAR').val(response.user_login);
+                $('[name="USER_ID"]').val(response.user_id);
+                if (response.is_new_user === false) {
+                    if (response.need_change_password) {
+                        needChangePassword = true;
+                    }
                 }
-            }
-            if (needChangePassword) {
-                $('.js-password-block').slideUp();
-                $('.js-new-password-block').slideDown();
-            } else {
-                $('.js-new-password-block').slideUp();
-                $('.js-password-block').slideDown();
-            }
-        }, 'json');
+                if (needChangePassword) {
+                    $('.js-password-block').slideUp();
+                    $('.js-new-password-block').slideDown();
+                } else {
+                    $('.js-new-password-block').slideUp();
+                    $('.js-password-block').slideDown();
+                }
+            }, 'json');
+        }
     }
-})
+}
+
+
 
 $(document).on('submit', '#avtorization-form', function () {
     $('#avtorization-form .js-error').fadeOut();

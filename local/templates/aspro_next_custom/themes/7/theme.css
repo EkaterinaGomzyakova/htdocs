@@ -808,15 +808,17 @@ h4:hover .opener_icon,
 }
 
 .btn.btn-info {
-    background-color: #0ca9e3;
-    border-color: #0ca9e3;
+    background-color: #feeed5;
+    border-color: #c7a671;
+    color: #537a6e;
 }
 
 .btn.btn-info:hover,
 .btn.btn-info:active,
 .btn.btn-info:focus {
-    background-color: #39baec;
-    border-color: #39baec;
+    background-color: #c7a671;
+    border-color: #c7a671;
+    color: white;
 }
 
 .btn.btn-warning {
@@ -1096,7 +1098,7 @@ header .wrap_menu {
 .specials_slider_wrapp ul.tabs li.cur span,
 .tab_slider_wrapp ul.tabs li.cur span,
 .popup .popup-intro {
-    border-bottom-color: #fff7ec;
+    border-bottom-color: #285b4d;
 }
 
 .button:hover,
@@ -1104,6 +1106,7 @@ header .wrap_menu {
 .like_icons .wish_item.added:hover,
 .light .stores .all_map:hover {
     background: #fff7ec;
+    opacity: 0.8;
 }
 
 .like_icons .compare_item.added:hover i,
@@ -1510,7 +1513,7 @@ header .menu_top_block.catalogfirst li.full>.dropdown>li:not(.current)>a {
 }
 
 .more_text_ajax:after {
-    background-color: #fff7ec;
+    background-color: #285b4d;
 }
 
 .list_item .description_wrapp .like_icons span.added {
@@ -1660,6 +1663,9 @@ header .menu_top_block.catalogfirst li.full>.dropdown>li:not(.current)>a {
 
 .personal_wrapper .orders_wrapper .sale-order-list-inner-row>div>a:hover {
     background: #fff7ec;
+    border-color: transparent;
+    color: #5F806A !important;
+    border: 1px solid #5F806A;
 }
 
 .personal_wrapper .orders_wrapper .sale-order-list-change-payment {
@@ -1672,6 +1678,9 @@ header .menu_top_block.catalogfirst li.full>.dropdown>li:not(.current)>a {
 
 .personal_wrapper .orders_wrapper .sale-order-list-button:hover {
     background-color: #fff7ec;
+    color: #5F806A;
+    /* font-weight: bold; */
+    border: 1px solid #5F806A;
 }
 
 .bx_my_order_cancel a,
@@ -1699,6 +1708,8 @@ header .menu_top_block.catalogfirst li.full>.dropdown>li:not(.current)>a {
 .personal_wrapper .sale-order-detail-payment-options-methods-button-element-new-window:hover {
     background: #fff7ec;
     border-color: transparent;
+    color: #5F806A !important;
+    border: 1px solid #5F806A;
 }
 
 .reviews.item-views.front .item .image:before {

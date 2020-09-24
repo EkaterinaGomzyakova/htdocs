@@ -28,7 +28,7 @@ $APPLICATION->AddChainItem(Loc::getMessage("SPS_CHAIN_ORDERS"), $arResult['PATH_
 				"CACHE_GROUPS" => $arParams["CACHE_GROUPS"],
 				"RESTRICT_CHANGE_PAYSYSTEM" => $arParams["ORDER_RESTRICT_CHANGE_PAYSYSTEM"],
 			),
-			$component
+			false
 		);
 		?>
 	</div>

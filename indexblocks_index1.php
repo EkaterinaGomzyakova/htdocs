@@ -39,19 +39,7 @@
 		),
 		false
 	); ?>
-	<? $APPLICATION->IncludeComponent(
-		"bitrix:main.include",
-		".default",
-		array(
-			"COMPONENT_TEMPLATE" => ".default",
-			"PATH" => SITE_DIR . "include/mainpage/comp_tizers.php",
-			"AREA_FILE_SHOW" => "file",
-			"AREA_FILE_SUFFIX" => "",
-			"AREA_FILE_RECURSIVE" => "Y",
-			"EDIT_TEMPLATE" => "standard.php"
-		),
-		false
-	); ?>
+	
 </div>
 <hr>
 
@@ -101,6 +89,19 @@
 
 <? if ($isShowSale) : ?>
 	<div class="maxwidth-theme">
+		<? $APPLICATION->IncludeComponent(
+			"bitrix:main.include",
+			".default",
+			array(
+				"COMPONENT_TEMPLATE" => ".default",
+				"PATH" => SITE_DIR . "include/mainpage/comp_tizers.php",
+				"AREA_FILE_SHOW" => "file",
+				"AREA_FILE_SUFFIX" => "",
+				"AREA_FILE_RECURSIVE" => "Y",
+				"EDIT_TEMPLATE" => "standard.php"
+			),
+			false
+		); ?>
 		<? $APPLICATION->IncludeComponent(
 			"bitrix:main.include",
 			".default",

@@ -686,7 +686,6 @@ html[xmlns] .slides {
     margin-bottom: 4px;
     padding: 11px 20px 12px;
     border-radius: 40px;
-    opacity: 0.8;
 }
 
 .flexslider .banner_buttons {
@@ -1874,7 +1873,7 @@ body .breadcrumbs .dropdown {
 }
 
 .catalog_detail .item_main_info .like_icons > div {
-    border-radius: 2px;
+    border-radius: 100%;
     overflow: hidden;
     margin: 0px 0px 5px;
 }
@@ -2874,14 +2873,14 @@ body .left_block .left_menu li.exit a:before {
 }
 
 .filter_opener i {
-    background: url(../images/sort_icons.png) -19px -62px no-repeat;
+    background: url(../images/sort_icons.svg) -19px -62px no-repeat;
     width: 15px;
     height: 13px;
     margin: 0px 7px 0px 0px;
 }
 
 .filter_opener.opened i {
-    background-position: -39px -62px;
+    background-position: -19px -61px;
 }
 
 .filter_opener.opened span {
@@ -2889,7 +2888,7 @@ body .left_block .left_menu li.exit a:before {
 }
 
 .filter_opener:not(.opened) i {
-    background-position: -1px -62px;
+    background-position: -1px -61px;
 }
 
 .filter_opener.active i {

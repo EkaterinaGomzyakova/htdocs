@@ -107,6 +107,10 @@ a:hover, a:focus {
 	color: #555;
 }
 
+.text_before_items a {
+	text-decoration: underline;
+}
+
 .text_before_items hr {
 	margin: 31px 0 38px;
 }
@@ -8631,6 +8635,7 @@ body .basket_bottom_block .basket-link.basket.basket-count .prices {
 .top_slider_wrapp .flexslider .slides>li {
 	background-position: center;
 	background-repeat: no-repeat;
+	background-size: cover;
 }
 
 .top_slider_wrapp .flexslider .slides>li:before {
@@ -10034,8 +10039,8 @@ hr.bottoms {
 	-moz-border-radius: 2px;
 	border-radius: 2px;
 	background: #fff;
-	opacity: 0;
-	visibility: hidden;
+	opacity: 1;
+	visibility: visible;
 	transition: opacity 0.3s ease;
 	margin: 0px 0px 5px;
 	overflow: hidden;
@@ -15486,7 +15491,7 @@ div[id^=smartFilterDropDown] .popup-window-top-row, div[id^=smartFilterDropDown]
 .sort_header .sort_filter a .icon {
 	content: "";
 	display: none;
-	background: url('images/sort_icons.png') -42px 3px no-repeat;
+	background: url('images/sort_icons.svg') -42px 3px no-repeat;
 	width: 15px;
 	height: 13px;
 	vertical-align: top;
@@ -15494,34 +15499,34 @@ div[id^=smartFilterDropDown] .popup-window-top-row, div[id^=smartFilterDropDown]
 }
 
 .sort_header .sort_filter a.SHOWS .icon {
-	background-position: -20px -77px;
+	background-position: -19px -77px;
 }
 
 .sort_header .sort_filter a.SHOWS:hover .icon, .sort_header .sort_filter a.SHOWS.current .icon {
-	background-position: -2px -77px;
+	background-position: -1px -77px;
 }
 
 .sort_header .sort_filter a.NAME .icon {
-	background-position: -20px -95px;
+	background-position: -19px -95px;
 }
 
 .sort_header .sort_filter a.NAME:hover .icon, .sort_header .sort_filter a.NAME.current .icon {
-	background-position: -2px -95px;
+	background-position: -1px -95px;
 }
 
 .sort_header .sort_filter a.PRICE .icon {
-	background-position: -20px -114px;
+	background-position: -20px -113px;
 }
 
-.sort_header .sort_filter a.PRICE:hover .icon, .sort_header .sort_filter a.PRICE.current.icon {
-	background-position: -2px -114px;
+.sort_header .sort_filter a.PRICE:hover .icon, .sort_header .sort_filter a.PRICE.current .icon {
+	background-position: -2px -113px;
 }
 
 .sort_header .sort_filter a.QUANTITY .icon {
 	background-position: -21px -134px;
 }
 
-.sort_header .sort_filter a.QUANTITY:hover .icon, .sort_header .sort_filter a.QUANTITY.current.icon {
+.sort_header .sort_filter a.QUANTITY:hover .icon, .sort_header .sort_filter a.QUANTITY.current .icon {
 	background-position: -2px -134px;
 }
 
@@ -25809,7 +25814,7 @@ body #bx-soa-order .bx-soa-cart-total-line.bx-soa-cart-total-line-highlighted {
 
 .personal_wrapper .row {
 	margin-top: 0px;
-	font-size: 0px;
+	/*font-size: 0px;*/
 }
 
 .personal_wrapper .inner_border {
@@ -25988,7 +25993,7 @@ body .ymaps-2-1-50-listbox__button-icon.ymaps-2-1-50-_icon_layers {
 	display: inline-block;
 	font-size: 12px;
 	vertical-align: top;
-	float: none;
+	margin-top: 10px;
 }
 
 .personal_wrapper .sale-order-list-container, .personal_wrapper div[class*=col-md-] {
@@ -26171,6 +26176,7 @@ body .sale-order-link, body .sale-order-history-link {
 	font-size: 14px;
 	color: #777777;
 	font-weight: 400;
+	display: none;
 }
 
 .personal_wrapper .orders_wrapper .sale-order-list-accomplished-date-number {
@@ -26285,7 +26291,6 @@ body .sale-order-link, body .sale-order-history-link {
 }
 
 .personal_wrapper .orders_wrapper div.sale-order-detail-payment-options-info {
-	padding-top: 18px;
 	padding-bottom: 22px;
 }
 
@@ -26505,6 +26510,8 @@ body .sale-order-link, body .sale-order-history-link {
 
 .sale-order-detail-about-order-inner-container-list-item {
 	color: #888888;
+	display: inline-block;
+	margin-right: 20px !important;
 }
 
 .sale-order-detail-about-order-inner-container-list-item .sale-order-detail-about-order-inner-container-list-item-element {

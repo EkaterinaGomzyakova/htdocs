@@ -28,8 +28,6 @@ try {
             $result['need_change_password'] = false;
         }
     }
-
-
 } catch (Exception $exception) {
     $result['success'] = false;
     $result['error'] = $exception->getMessage();

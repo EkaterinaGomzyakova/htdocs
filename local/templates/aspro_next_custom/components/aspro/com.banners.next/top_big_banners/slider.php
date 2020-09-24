@@ -67,7 +67,7 @@ $bHideOnNarrow = $arTheme['BIGBANNER_HIDEONNARROW']['VALUE'] === 'Y';?>
 									<?$text = ob_get_clean();?>
 								<?endif;?>
 								<?ob_start();?>
-									<td class="img" >
+									<td class="img visible-lg" >
 										<?if($arItem["PREVIEW_PICTURE"]):?>
 											<?if(!empty($arItem["PROPERTIES"]["URL_STRING"]["VALUE"])):?>
 												<a href="<?=$arItem["PROPERTIES"]["URL_STRING"]["VALUE"]?>" <?=(strlen($target) ? 'target="'.$target.'"' : '')?>>

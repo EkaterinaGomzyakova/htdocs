@@ -3087,17 +3087,17 @@ window.JCCatalogElement.prototype.setLikeBlock = function(th, className, obj, ty
 	}
 	block.find(className).attr('data-item', obj.ID);
 
-	if(arBasketAspro[type]){
-		block.find(className).removeClass('added');
-		block.find(className).find('.value').css('display','block');
-		block.find(className).find('.value.added').hide();
-
-		if(arBasketAspro[type][obj.ID]!==undefined){
-			block.find(className).addClass('added');
-			block.find(className).find('.value').hide();
-			block.find(className).find('.value.added').css('display','block');
-		}
-	}
+	// if(arBasketAspro[type]){
+	// 	block.find(className).removeClass('added');
+	// 	block.find(className).find('.value').css('display','block');
+	// 	block.find(className).find('.value.added').hide();
+	//
+	// 	if(arBasketAspro[type][obj.ID]!==undefined){
+	// 		block.find(className).addClass('added');
+	// 		block.find(className).find('.value').hide();
+	// 		block.find(className).find('.value.added').css('display','block');
+	// 	}
+	// }
 }
 
 /*set buy*/

@@ -26,14 +26,14 @@ if($arResult){
 			$strReturn .= '<div class="bx-breadcrumb-item'.($arSubSections ? ' drop' : '').($bLast ? ' cat_last' : '').'" id="bx_breadcrumb_'.$index.'" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">';
 			if($arSubSections){
 				if($index == ($cnt-1)):
-					$strReturn .= '<span class="number" itemprop="item">';
+					$strReturn .= '<a class="number" href="#" itemprop="item">';
 				else:
 					$strReturn .= '<a class="number" href="'.$arItem["LINK"].'" itemprop="item">';
 				endif;
 				$strReturn .=($arSubSections ? '<span itemprop="name">'.$title.'</span><b class="space"></b><span class="separator'.($bLast ? ' cat_last' : '').'"></span>' : '<span>'.$title.'</span>');
 				$strReturn .= '<meta itemprop="position" content="'.($index + 1).'">';
 				if($index == ($cnt-1)):
-					$strReturn .= '</span>';
+					$strReturn .= '</a>';
 				else:
 					$strReturn .= '</a>';
 				endif;

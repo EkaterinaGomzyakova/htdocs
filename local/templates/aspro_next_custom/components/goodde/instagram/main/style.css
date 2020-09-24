@@ -122,12 +122,18 @@
         width: 100%;
         padding-bottom: 100%
     }
+    .instagram__item_key-2, .instagram__item_key-3 {
+        display: none;
+    }
 }
 
 @media (max-width:500px) {
     .instagram__item-4 {
         width: 100%;
         padding-bottom: 100%
+    }
+    .instagram__item_key-1 {
+        display: none;
     }
 }
 
@@ -248,9 +254,8 @@
 .instagram__item-img {
     width: 100%;
     height: 100%;
-    -webkit-background-size: cover;
-    background-size: cover;
-    background-position: 50% 50%
+    object-fit: cover;
+    object-position: center;
 }
 
 .instagram__item-img:hover {

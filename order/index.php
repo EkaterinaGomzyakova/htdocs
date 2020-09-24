@@ -47,7 +47,7 @@ $APPLICATION->SetTitle("ќформление заказа");
 		"BASKET_POSITION" => "after",
 		"SHOW_BASKET_HEADERS" => "Y",
 		"DELIVERY_FADE_EXTRA_SERVICES" => "N",
-		"SHOW_COUPONS_BASKET" => "Y",
+		"SHOW_COUPONS_BASKET" => "N",
 		"SHOW_COUPONS_DELIVERY" => "N",
 		"SHOW_COUPONS_PAY_SYSTEM" => "N",
 		"SHOW_NEAREST_PICKUP" => "Y",
@@ -101,7 +101,7 @@ $APPLICATION->SetTitle("ќформление заказа");
 		"ACTION_VARIABLE" => "soa-action",
 		"ADDITIONAL_PICT_PROP_2" => "-",
 		"USE_ENHANCED_ECOMMERCE" => "N",
-		"EMPTY_BASKET_HINT_PATH" => "/",
+		"EMPTY_BASKET_HINT_PATH" => "/catalog/",
 		"USE_PHONE_NORMALIZATION" => "Y",
 		"ADDITIONAL_PICT_PROP_30" => "-"
 	),

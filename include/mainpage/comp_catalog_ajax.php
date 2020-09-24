@@ -18,7 +18,9 @@ if($bAjaxMode)
 	<?
 	if($bAjaxMode && (is_array($arGlobalFilter) && $arGlobalFilter))
 		$GLOBALS[$arComponentParams["FILTER_NAME"]] = $arGlobalFilter;
+
 	?>
+
 	<?$APPLICATION->IncludeComponent(
 		"bitrix:catalog.section",
 		"catalog_block_front",

@@ -242,4 +242,6 @@ if (!empty($arResult['ITEMS']))
 	$arResult['ITEMS'] = $arNewItemsList;
 	$arResult['SKU_PROPS'] = $skuPropList;
 	$arResult['DEFAULT_PICTURE'] = $arEmptyPreview;
-}?>
+}
+
+?>

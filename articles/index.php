@@ -10,7 +10,7 @@ $APPLICATION->SetTitle("Блог");
 		"IBLOCK_ID" => "21",
 		"NEWS_COUNT" => "18",
 		"USE_SEARCH" => "N",
-		"USE_RSS" => "N",
+		"USE_RSS" => "Y",
 		"USE_RATING" => "N",
 		"USE_CATEGORIES" => "N",
 		"USE_FILTER" => "N",
@@ -117,7 +117,7 @@ $APPLICATION->SetTitle("Блог");
 		"IMAGE_WIDE" => "Y",
 		"NUM_NEWS" => "20",
 		"NUM_DAYS" => "30",
-		"YANDEX" => "N",
+		"YANDEX" => "Y",
 		"T_ALSO_ITEMS" => "",
 		"ALSO_ITEMS_POSITION" => "side",
 		"DETAIL_USE_COMMENTS" => "N",
@@ -144,6 +144,8 @@ $APPLICATION->SetTitle("Блог");
 			"news" => "",
 			"section" => "",
 			"detail" => "#ELEMENT_CODE#/",
+			"rss" => "rss/",
+			"rss_section" => "#SECTION_ID#/rss/",
 		)
 	),
 	false

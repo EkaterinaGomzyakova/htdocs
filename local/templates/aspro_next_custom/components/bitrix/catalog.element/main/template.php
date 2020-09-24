@@ -26,7 +26,7 @@
                                         <input type="radio" name="<? echo $arParams['PRODUCT_PROPS_VARIABLE']; ?>[<? echo $propID; ?>]"
                                                value="<? echo $valueID; ?>" <? echo($valueID == $propInfo['SELECTED'] ? '"checked"' : ''); ?>><? echo $value; ?>
                                     </label>
-                                <?
+                                    <?
                                 }
                             } else {
                                 ?>
@@ -176,11 +176,17 @@ $arViewedData = array(
                         <div class="like_icons iblock">
                             <? if ($arParams["DISPLAY_WISH_BUTTONS"] != "N"): ?>
                                 <? if (!$arResult["OFFERS"]): ?>
-                                    <div class="wish_item text" <?= ($arAddToBasketData['CAN_BUY'] ? '' : 'style="display:none"'); ?> data-item="<?= $arResult["ID"] ?>"
-                                         data-iblock="<?= $arResult["IBLOCK_ID"] ?>">
-                                        <span class="value" title="<?= GetMessage('CT_BCE_CATALOG_IZB') ?>"><i></i></span>
-                                        <span class="value added" title="<?= GetMessage('CT_BCE_CATALOG_IZB_ADDED') ?>"><i></i></span>
-                                    </div>
+                                    <? if ($USER->IsAuthorized()): ?>
+                                        <div class="wish_item text" data-item="<?= $arResult["ID"] ?>"
+                                             data-iblock="<?= $arResult["IBLOCK_ID"] ?>">
+                                            <span class="value" title="<?= GetMessage('CT_BCE_CATALOG_IZB') ?>"><i></i></span>
+                                            <span class="value added" title="<?= GetMessage('CT_BCE_CATALOG_IZB_ADDED') ?>"><i></i></span>
+                                        </div>
+                                    <?else:?>
+                                        <div class="wish_item text" >
+                                            <span class="value" data-toggle="tooltip" title="<?= GetMessage('TOOLTIP_WISHIST') ?>"><i></i></span>
+                                        </div>
+                                    <? endif; ?>
                                 <? elseif ($arResult["OFFERS"] && $arParams["TYPE_SKU"] === 'TYPE_1' && !empty($arResult['OFFERS_PROP'])): ?>
                                     <div class="wish_item text " <?= ($arAddToBasketData['CAN_BUY'] ? '' : 'style="display:none"'); ?> data-item=""
                                          data-iblock="<?= $arResult["IBLOCK_ID"] ?>" <?= (!empty($arResult['OFFERS_PROP']) ? 'data-offers="Y"' : ''); ?>
@@ -242,7 +248,7 @@ $arViewedData = array(
                             <? foreach ($arResult["MORE_PHOTO"] as $i => $arImage) {
                                 if ($i && $bMagnifier):?>
                                     <? continue; ?>
-                                <?endif; ?>
+                                <? endif; ?>
                                 <? $isEmpty = ($arImage["SMALL"]["src"] ? false : true); ?>
                                 <?
                                 $alt = $arImage["ALT"];
@@ -257,17 +263,17 @@ $arViewedData = array(
                                                  alt="<?= $alt; ?>" title="<?= $title; ?>"<?= (!$i ? ' itemprop="image"' : '') ?>/>
                                             <div class="zoom"></div>
                                         </a>
-                                    <?
+                                        <?
                                     } else {
                                         ?>
                                         <img src="<?= $arImage["SRC"] ?>" alt="<?= $alt; ?>" title="<?= $title; ?>"/>
-                                    <?
+                                        <?
                                     } ?>
                                 </li>
-                            <?
+                                <?
                             } ?>
                         </ul>
-                    <?
+                        <?
                     }
                 } ?>
             </div>
@@ -279,7 +285,7 @@ $arViewedData = array(
                          data-plugin-options='{"animation": "slide", "selector": ".slides_block > li", "directionNav": true, "itemMargin":10, "itemWidth": 54, "controlsContainer": ".thumbs_navigation", "controlNav" :false, "animationLoop": true, "slideshow": false}'
                          style="max-width:<?= ceil(((count($arResult['MORE_PHOTO']) <= 4 ? count($arResult['MORE_PHOTO']) : 4) * 64) - 10) ?>px;">
                         <ul class="slides_block" id="thumbs">
-                            <? foreach ($arResult["MORE_PHOTO"] as $i => $arImage):?>
+                            <? foreach ($arResult["MORE_PHOTO"] as $i => $arImage): ?>
                                 <li <?= (!$i ? 'class="current"' : '') ?> data-big_img="<?= $arImage["BIG"]["src"] ?>" data-small_img="<?= $arImage["SMALL"]["src"] ?>">
                                     <span><img class="xzoom-gallery" width="50" xpreview="<?= $arImage["THUMB"]["src"]; ?>" src="<?= $arImage["THUMB"]["src"] ?>"
                                                alt="<?= $arImage["ALT"]; ?>" title="<?= $arImage["TITLE"]; ?>"/></span>
@@ -337,14 +343,14 @@ $arViewedData = array(
                                         <img src="<?= $arImage["SMALL"]["src"] ?>" alt="<?= $alt; ?>" title="<?= $title; ?>"/>
                                         <div class="zoom"></div>
                                     </a>
-                                <?
+                                    <?
                                 } else {
                                     ?>
                                     <img src="<?= $arImage["SRC"]; ?>" alt="<?= $alt; ?>" title="<?= $title; ?>"/>
-                                <?
+                                    <?
                                 } ?>
                             </li>
-                        <?
+                            <?
                         }
                     } ?>
                 </ul>
@@ -487,11 +493,11 @@ $arViewedData = array(
                                         <meta itemprop="priceCurrency" content="<?= $arResult['MIN_PRICE']['CURRENCY'] ?>"/>
                                         <link itemprop="availability" href="http://schema.org/<?= ($arResult['PRICE_MATRIX']['AVAILABLE'] == 'Y' ? 'InStock' : 'OutOfStock') ?>"/>
                                     </div>
-                                <?
+                                    <?
                                 } ?>
-                                <? if ($arResult['ITEM_PRICE_MODE'] == 'Q' && count($arResult['PRICE_MATRIX']['ROWS']) > 1):?>
+                                <? if ($arResult['ITEM_PRICE_MODE'] == 'Q' && count($arResult['PRICE_MATRIX']['ROWS']) > 1): ?>
                                 <?= CNext::showPriceRangeTop($arResult, $arParams, GetMessage("CATALOG_ECONOMY")); ?>
-                            <?endif; ?>
+                            <? endif; ?>
                                 <?= CNext::showPriceMatrix($arResult, $arParams, $strMeasure, $arAddToBasketData); ?>
                                 <?
                             } else {
@@ -516,7 +522,7 @@ $arViewedData = array(
                         <div class="title"><?= GetMessage("UNTIL_AKC"); ?></div>
                         <span class="countdown values"><span class="item"></span><span class="item"></span><span class="item"></span><span class="item"></span></span>
                     </div>
-                    <? if ($arQuantityData["HTML"]):?>
+                    <? if ($arQuantityData["HTML"]): ?>
                         <div class="quantity_block">
                             <div class="title"><?= GetMessage("TITLE_QUANTITY_BLOCK"); ?></div>
                             <div class="values">
@@ -673,7 +679,8 @@ $arViewedData = array(
             </div>
         <? endif; ?>
         <div class="element_detail_text wrap_md">
-            <div class="price_txt">При покупке товара вы получите: <span class="beauity-ico"></span> <?= number_format($arResult['COUNT_EARN_POINTS'], 0, '.', ' ') ?> <?=$arResult['EARN_POINT_TEXT']?></div>
+            <div class="price_txt">При покупке товара вы получите: <span
+                        class="beauity-ico"></span> <?= number_format($arResult['COUNT_EARN_POINTS'], 0, '.', ' ') ?> <?= $arResult['EARN_POINT_TEXT'] ?></div>
             <div class="price_txt">
                 <? $APPLICATION->IncludeFile(SITE_DIR . "include/element_detail_text.php", array(), array("MODE" => "html", "NAME" => GetMessage('CT_BCE_CATALOG_DOP_DESCR'))); ?>
             </div>
@@ -1027,19 +1034,19 @@ $arViewedData = array(
                                         <? if ($arResult["SKU_PROPERTIES"]) {
                                             foreach ($arResult["SKU_PROPERTIES"] as $key => $arProp) {
                                                 ?>
-                                                <? if (!$arProp["IS_EMPTY"]):?>
+                                                <? if (!$arProp["IS_EMPTY"]): ?>
                                                     <td class="property">
                                                         <div class="props_item char_name <? if ($arProp["HINT"] && $arParams["SHOW_HINTS"] == "Y") {
                                                             ?>whint<?
                                                         } ?>">
-                                                            <? if ($arProp["HINT"] && $arParams["SHOW_HINTS"] == "Y"):?>
+                                                            <? if ($arProp["HINT"] && $arParams["SHOW_HINTS"] == "Y"): ?>
                                                                 <div class="hint"><span class="icon"><i>?</i></span>
-                                                                <div class="tooltip"><?= $arProp["HINT"] ?></div></div><?endif; ?>
+                                                                <div class="tooltip"><?= $arProp["HINT"] ?></div></div><? endif; ?>
                                                             <span><?= $arProp["NAME"] ?></span>
                                                         </div>
                                                     </td>
-                                                <?endif; ?>
-                                            <?
+                                                <? endif; ?>
+                                                <?
                                             }
                                         } ?>
                                         <td class="price_th"><?= GetMessage("CATALOG_PRICE") ?></td>
@@ -1072,13 +1079,13 @@ $arViewedData = array(
                                             ?>
                                             <? $collspan = 1; ?>
                                             <tr class="main_item_wrapper" id="<?= $this->GetEditAreaId($arSKU["ID"]); ?>">
-                                                <? if ($useStores):?>
+                                                <? if ($useStores): ?>
                                                     <td class="opener top">
                                                         <? $collspan++; ?>
                                                         <span class="opener_icon"><i></i></span>
                                                     </td>
-                                                <?endif; ?>
-                                                <? if ($showSkUImages):?>
+                                                <? endif; ?>
+                                                <? if ($showSkUImages): ?>
                                                     <? $collspan++; ?>
                                                     <td class="property">
                                                         <?
@@ -1093,24 +1100,24 @@ $arViewedData = array(
                                                             $srcImgDetail = CFile::GetPath($imgDetailID);
                                                         }
                                                         ?>
-                                                        <? if ($srcImgPreview || $srcImgDetail):?>
+                                                        <? if ($srcImgPreview || $srcImgDetail): ?>
                                                             <a href="<?= ($srcImgDetail ? $srcImgDetail : $srcImgPreview) ?>" class="fancy" data-fancybox-group="item_slider"><img
                                                                         src="<?= $srcImgPreview ?>" alt="<?= $arSKU['NAME'] ?>"/></a>
-                                                        <?endif; ?>
+                                                        <? endif; ?>
                                                     </td>
-                                                <?endif; ?>
-                                                <? if ($showSkUName):?>
+                                                <? endif; ?>
+                                                <? if ($showSkUName): ?>
                                                     <? $collspan++; ?>
                                                     <td class="property names"><?= $arSKU['NAME'] ?></td>
-                                                <?endif; ?>
+                                                <? endif; ?>
                                                 <? foreach ($arResult["SKU_PROPERTIES"] as $arProp) {
                                                     ?>
-                                                    <? if (!$arProp["IS_EMPTY"]):?>
+                                                    <? if (!$arProp["IS_EMPTY"]): ?>
                                                         <? $collspan++; ?>
                                                         <td class="property">
                                                             <? if ($arResult["TMP_OFFERS_PROP"][$arProp["CODE"]]) {
                                                                 echo $arResult["TMP_OFFERS_PROP"][$arProp["CODE"]]["VALUES"][$arSKU["TREE"]["PROP_" . $arProp["ID"]]]["NAME"]; ?>
-                                                            <?
+                                                                <?
                                                             } else {
                                                                 if (is_array($arSKU["PROPERTIES"][$arProp["CODE"]]["VALUE"])) {
                                                                     echo implode("/", $arSKU["PROPERTIES"][$arProp["CODE"]]["VALUE"]);
@@ -1139,8 +1146,8 @@ $arViewedData = array(
                                                                 }
                                                             } ?>
                                                         </td>
-                                                    <?endif; ?>
-                                                <?
+                                                    <? endif; ?>
+                                                    <?
                                                 } ?>
                                                 <td class="price">
                                                     <div class="cost prices clearfix">
@@ -1155,22 +1162,22 @@ $arViewedData = array(
                                                         } else {
                                                             ?>
                                                             <? \Aspro\Functions\CAsproItem::showItemPrices($arParams, $arSKU["PRICES"], $arSKU["CATALOG_MEASURE_NAME"], $min_price_id, 'N'); ?>
-                                                        <?
+                                                            <?
                                                         } ?>
                                                     </div>
                                                 </td>
-                                                <? if (strlen($arskuQuantityData["TEXT"])):?>
+                                                <? if (strlen($arskuQuantityData["TEXT"])): ?>
                                                     <? $collspan++; ?>
                                                     <td class="count">
                                                         <?= $arskuQuantityData["HTML"] ?>
                                                     </td>
-                                                <?endif; ?>
+                                                <? endif; ?>
                                                 <!--noindex-->
-                                                <? if ($arParams["DISPLAY_WISH_BUTTONS"] != "N" || $arParams["DISPLAY_COMPARE"] == "Y"):?>
+                                                <? if ($arParams["DISPLAY_WISH_BUTTONS"] != "N" || $arParams["DISPLAY_COMPARE"] == "Y"): ?>
                                                     <td class="like_icons">
                                                         <? $collspan++; ?>
-                                                        <? if ($arParams["DISPLAY_WISH_BUTTONS"] != "N"):?>
-                                                            <? if ($arskuAddToBasketData['CAN_BUY']):?>
+                                                        <? if ($arParams["DISPLAY_WISH_BUTTONS"] != "N"): ?>
+                                                            <? if ($arskuAddToBasketData['CAN_BUY']): ?>
                                                                 <div class="wish_item_button o_<?= $arSKU["ID"]; ?>">
                                                                     <span title="<?= GetMessage('CATALOG_WISH') ?>" class="wish_item text to <?= $arParams["TYPE_SKU"]; ?>"
                                                                           data-item="<?= $arSKU["ID"] ?>" data-iblock="<?= $arResult["IBLOCK_ID"] ?>" data-offers="Y"
@@ -1179,9 +1186,9 @@ $arViewedData = array(
                                                                           class="wish_item text in added <?= $arParams["TYPE_SKU"]; ?>" style="display: none;"
                                                                           data-item="<?= $arSKU["ID"] ?>" data-iblock="<?= $arSKU["IBLOCK_ID"] ?>"><i></i></span>
                                                                 </div>
-                                                            <?endif; ?>
-                                                        <?endif; ?>
-                                                        <? if ($arParams["DISPLAY_COMPARE"] == "Y"):?>
+                                                            <? endif; ?>
+                                                        <? endif; ?>
+                                                        <? if ($arParams["DISPLAY_COMPARE"] == "Y"): ?>
                                                             <div class="compare_item_button o_<?= $arSKU["ID"]; ?>">
                                                                 <span title="<?= GetMessage('CATALOG_COMPARE') ?>" class="compare_item to text <?= $arParams["TYPE_SKU"]; ?>"
                                                                       data-iblock="<?= $arParams["IBLOCK_ID"] ?>" data-item="<?= $arSKU["ID"] ?>"><i></i></span>
@@ -1189,11 +1196,11 @@ $arViewedData = array(
                                                                       class="compare_item in added text <?= $arParams["TYPE_SKU"]; ?>" style="display: none;"
                                                                       data-iblock="<?= $arParams["IBLOCK_ID"] ?>" data-item="<?= $arSKU["ID"] ?>"><i></i></span>
                                                             </div>
-                                                        <?endif; ?>
+                                                        <? endif; ?>
                                                     </td>
-                                                <?endif; ?>
-                                                <? if ($arskuAddToBasketData["ACTION"] == "ADD"):?>
-                                                    <? if ($arskuAddToBasketData["OPTIONS"]["USE_PRODUCT_QUANTITY_DETAIL"] && !count($arSKU["OFFERS"]) && $arskuAddToBasketData["ACTION"] == "ADD" && $arskuAddToBasketData["CAN_BUY"]):?>
+                                                <? endif; ?>
+                                                <? if ($arskuAddToBasketData["ACTION"] == "ADD"): ?>
+                                                    <? if ($arskuAddToBasketData["OPTIONS"]["USE_PRODUCT_QUANTITY_DETAIL"] && !count($arSKU["OFFERS"]) && $arskuAddToBasketData["ACTION"] == "ADD" && $arskuAddToBasketData["CAN_BUY"]): ?>
                                                         <td class="counter_wrapp counter_block_wr">
                                                             <div class="counter_block" data-item="<?= $arSKU["ID"]; ?>">
                                                                 <? $collspan++; ?>
@@ -1202,8 +1209,8 @@ $arViewedData = array(
                                                                 <span class="plus">+</span>
                                                             </div>
                                                         </td>
-                                                    <?endif; ?>
-                                                <?endif; ?>
+                                                    <? endif; ?>
+                                                <? endif; ?>
                                                 <? if (isset($arSKU['PRICE_MATRIX']) && $arSKU['PRICE_MATRIX'] && count($arSKU['PRICE_MATRIX']['ROWS']) > 1) // USE_PRICE_COUNT
                                                 {
                                                     ?>
@@ -1217,19 +1224,19 @@ $arViewedData = array(
                                                     <script type="text/javascript">
                                                         var ob<? echo $this->GetEditAreaId($arSKU["ID"]); ?>el = new JCCatalogOnlyElement(<? echo CUtil::PhpToJSObject($arOnlyItemJSParams, false, true); ?>);
                                                     </script>
-                                                <?
+                                                    <?
                                                 } ?>
                                                 <td class="buy" <?= ($arskuAddToBasketData["ACTION"] !== "ADD" || !$arskuAddToBasketData["CAN_BUY"] || $arParams["SHOW_ONE_CLICK_BUY"] == "N" ? 'colspan="3"' : "") ?>>
-                                                    <? if ($arskuAddToBasketData["ACTION"] !== "ADD" || !$arskuAddToBasketData["CAN_BUY"]):?>
+                                                    <? if ($arskuAddToBasketData["ACTION"] !== "ADD" || !$arskuAddToBasketData["CAN_BUY"]): ?>
                                                         <? $collspan += 3; ?>
-                                                    <? else:?>
+                                                    <? else: ?>
                                                         <? $collspan++; ?>
-                                                    <?endif; ?>
+                                                    <? endif; ?>
                                                     <div class="counter_wrapp">
                                                         <?= $arskuAddToBasketData["HTML"] ?>
                                                     </div>
                                                 </td>
-                                                <? if ($arskuAddToBasketData["ACTION"] == "ADD" && $arskuAddToBasketData["CAN_BUY"] && $arParams["SHOW_ONE_CLICK_BUY"] != "N"):?>
+                                                <? if ($arskuAddToBasketData["ACTION"] == "ADD" && $arskuAddToBasketData["CAN_BUY"] && $arParams["SHOW_ONE_CLICK_BUY"] != "N"): ?>
                                                     <td class="one_click_buy">
                                                         <? $collspan++; ?>
                                                         <span class="btn btn-default white one_click" data-item="<?= $arSKU["ID"] ?>" data-offers="Y"
@@ -1238,16 +1245,16 @@ $arViewedData = array(
 														<span><?= GetMessage('ONE_CLICK_BUY') ?></span>
 													</span>
                                                     </td>
-                                                <?endif; ?>
+                                                <? endif; ?>
                                                 <!--/noindex-->
-                                                <? if ($useStores):?>
+                                                <? if ($useStores): ?>
                                                     <td class="opener bottom">
                                                         <? $collspan++; ?>
                                                         <span class="opener_icon"><i></i></span>
                                                     </td>
-                                                <?endif; ?>
+                                                <? endif; ?>
                                             </tr>
-                                            <? if ($useStores):?>
+                                            <? if ($useStores): ?>
                                                 <? $collspan--; ?>
                                                 <tr class="offer_stores">
                                                     <td colspan="<?= $collspan ?>">
@@ -1272,8 +1279,8 @@ $arViewedData = array(
                                                             $component
                                                         ); ?>
                                                 </tr>
-                                            <?endif; ?>
-                                        <?
+                                            <? endif; ?>
+                                            <?
                                         }
                                     } ?>
                                     </tbody>

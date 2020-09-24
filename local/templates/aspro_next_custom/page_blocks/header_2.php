@@ -1,5 +1,6 @@
 <? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
 <?
+global $USER;
 global $arTheme, $arRegion;
 $arRegions = CNextRegionality::getRegions();
 if ($arRegion)
@@ -64,7 +65,9 @@ $logoClass = ($arTheme['COLORED_LOGO']['VALUE'] !== 'Y' ? '' : ' colored');
             <div class="top-block-item pull-right show-fixed">
                 <div class="personal_wrap">
                     <div class="personal top login twosmallfont">
-                        <? $APPLICATION->IncludeComponent("bitrix:sale.personal.account", "header", array(), false); ?>
+                        <? if ($USER->IsAuthorized()): ?>
+                            <? $APPLICATION->IncludeComponent("bitrix:sale.personal.account", "header", array(), false); ?>
+                        <? endif; ?>
                     </div>
                 </div>
             </div>
@@ -142,6 +145,11 @@ $logoClass = ($arTheme['COLORED_LOGO']['VALUE'] !== 'Y' ? '' : ' colored');
                         </div>
                     <? endif; ?>
                     <div class="pull-right block-link">
+                        <div class="wrap_icon inner-table-block baskets big-padding">
+                            <? if ($USER->IsAuthorized()): ?>
+                                <? $APPLICATION->IncludeComponent('wl:wishlist', '', []) ?>
+                            <? endif; ?>
+                        </div>
                         <?= CNext::ShowBasketWithCompareLink('with_price', 'big', true, 'wrap_icon inner-table-block baskets big-padding'); ?>
                     </div>
                 </div>

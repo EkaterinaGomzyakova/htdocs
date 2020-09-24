@@ -7,6 +7,13 @@ $aMenuLinks = Array(
 		Array(), 
 		"" 
 	),
+	array(
+		"Избранное",
+		"/personal/wishlist/",
+		array(),
+		array(),
+		""
+	),
 	Array(
 		"Текущие заказы", 
 		"/personal/orders/", 

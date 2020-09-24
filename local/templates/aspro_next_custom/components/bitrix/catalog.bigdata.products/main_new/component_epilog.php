@@ -12,8 +12,10 @@ if(\Bitrix\Main\Loader::includeModule("aspro.next"))
 	global $arRegion;
 	$arRegion = CNextRegionality::getCurrentRegion();
 }
-$arItems=CNext::getBasketItems();?>
+//dump($arResult);
+?>
 <script>
+    <?/*
 	touchItemBlock('.catalog_item a');
 	<?if(is_array($arItems["DELAY"]) && !empty($arItems["DELAY"])):?>
 		<?foreach( $arItems["DELAY"] as $key=>$item ){?>
@@ -26,6 +28,7 @@ $arItems=CNext::getBasketItems();?>
 			}
 		<?}?>
 	<?endif;?>
+*/?>
 	<?if(is_array($arItems["COMPARE"]) && !empty($arItems["COMPARE"])):?>
 		<?foreach( $arItems["COMPARE"] as $key=>$item ){?>
 			$('.compare_item.to[data-item=<?=$key?>]').hide();

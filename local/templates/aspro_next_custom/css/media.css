@@ -376,7 +376,7 @@ ul.tabs li.stretch { display: none; }
 	.basket_fly .main-nav .search_middle_block { top: -100%; right: 65px; margin: -16px 0px 0px; width: 50%; }
 	.top_big_banners .item .item_inner{padding-bottom: 65%;height:auto;}
 	.top_big_banners > .row > div .row{margin:0px;}
-	body .top_slider_wrapp .flexslider .slides > li { background-size: 200% auto; }
+	body .top_slider_wrapp .flexslider .slides > li {background-size: 200% auto;}
 	body .wrapper .top_slider_wrapp .flexslider .slides > li, body .wrapper .top_slider_wrapp .flexslider .slides > li td, body .wrapper .top_slider_wrapp .flexslider { height: 300px !important; }
 	body .top_slider_wrapp .flex-direction-nav li {/* top: 120px; */}
 	body .right_side.catalog { display: none; }
@@ -516,7 +516,7 @@ ul.tabs li.stretch { display: none; }
 @media not print{
 	@media (max-width:767px){
 		.top_slider_wrapp .flexslider .slides > li, .top_slider_wrapp .flexslider .slides > li, .top_slider_wrapp .flexslider .slides > li td,
-		.top_slider_wrapp .flexslider .slides > li  td, .top_slider_wrapp .flexslider, .top_slider_wrapp .flexslider{height:200px;}
+		.top_slider_wrapp .flexslider .slides > li  td, .top_slider_wrapp .flexslider, .top_slider_wrapp .flexslider{height: auto;padding: 5px 0px;}
 
 		body .top_slider_wrapp .flexslider .slides  li td.img { display: none; }
 		body .top_slider_wrapp .flexslider .slides  li td.text { 	width: 100%; }
@@ -1474,7 +1474,7 @@ ul.tabs li.stretch { display: none; }
 	.right_info table.buttons_block .buy_buttons_wrapp { display: block;  text-align: center; }
 
 	.top_slider_wrapp .flexslider .slides > li, .top_slider_wrapp .flexslider .slides > li, .top_slider_wrapp .flexslider .slides > li td,
-	.top_slider_wrapp .flexslider .slides > li  td, .top_slider_wrapp .flexslider, .top_slider_wrapp .flexslider{height:150px;}
+	.top_slider_wrapp .flexslider .slides > li  td, .top_slider_wrapp .flexslider, .top_slider_wrapp .flexslider{height: auto;}
 	body .top_slider_wrapp .flexslider .slides > li { background-size: 225% auto; }
 	body .top-h-row  .phone span.phone_text a { font-size: 15px; }
 	body .front_slider .preview_text { display: none; }

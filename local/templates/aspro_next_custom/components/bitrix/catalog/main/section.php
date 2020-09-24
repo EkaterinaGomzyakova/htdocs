@@ -93,6 +93,15 @@ if($arSeoItems)
 	unset($arSeoItems);
 }
 ?>
+
+<?
+if(!empty($arResult['VARIABLES']['SMART_FILTER_PATH'])) {
+    $APPLICATION->SetPageProperty('canonical', "https://" . $_SERVER['HTTP_HOST'] . $APPLICATION->GetCurPage());
+} else {
+    $APPLICATION->SetPageProperty('canonical', "https://". $_SERVER['HTTP_HOST'] ."/catalog/" . $arResult['VARIABLES']['SECTION_CODE_PATH'] . "/");
+}
+?>
+
 <?// section elements?>
 <?@include_once('page_blocks/'.$arParams["SECTION_ELEMENTS_TYPE_VIEW"].'.php');?>
 

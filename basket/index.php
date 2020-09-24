@@ -57,7 +57,7 @@ $APPLICATION->SetTitle("Корзина");
 		"GIFTS_CONVERT_CURRENCY" => "N",
 		"GIFTS_HIDE_NOT_AVAILABLE" => "N",
 		"DEFERRED_REFRESH" => "N",
-		"USE_DYNAMIC_SCROLL" => "Y",
+		"USE_DYNAMIC_SCROLL" => "N",
 		"SHOW_FILTER" => "N",
 		"SHOW_RESTORE" => "Y",
 		"COLUMNS_LIST_EXT" => array(
@@ -128,7 +128,4 @@ $APPLICATION->SetTitle("Корзина");
 	),
 	false
 );?>
-<script type="text/javascript">
-   var basketJSParams = <?=CUtil::PhpToJSObject($arBasketJSParams);?>
-</script>
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
