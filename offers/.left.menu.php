@@ -1,0 +1,25 @@
+<?
+$aMenuLinks = Array(
+	Array(
+		"Хит",
+		"hits/",
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"Новинки",
+		"novelty/",
+		Array(), 
+		Array(), 
+		"" 
+	),
+    Array(
+        "Скидки",
+        "discount/",
+        Array(),
+        Array(),
+        ""
+    ),
+);
+?>
