@@ -232,10 +232,28 @@
 	margin-bottom: 15px;
 	display: inline-block;
 	font-weight: bold;
-	text-decoration: underline;
 }
 
 .best_block.tab_slider_wrapp ul.tabs_content {
 	margin: 18px 0px 0px;
 	padding: 0px;
+}
+
+.basket-coupon-alert-section{
+	width: 100%;
+}
+
+.no_goods.no_wishlist .no_products:after {
+	background: url(../images/fav.svg) 0px 0px no-repeat;
+	top: 25px;
+}
+
+#bx-soa-order-form .bx-soa-location-input-container[data-property-id-row="5"]{
+	display: none;
+}
+
+.basket-coupon-block-field input[type=text] {
+    background-color: #fff7ec;
+    font-weight: bold;
+    color: #285b4d;
 }

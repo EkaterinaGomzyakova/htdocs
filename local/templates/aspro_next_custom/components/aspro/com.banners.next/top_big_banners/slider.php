@@ -33,7 +33,7 @@ $bHideOnNarrow = $arTheme['BIGBANNER_HIDEONNARROW']['VALUE'] === 'Y';?>
 								<?if($arItem["PROPERTIES"]["TEXT_POSITION"]["VALUE_XML_ID"] != "image"):?>
 									<?ob_start();?>
 										<td class="text <?=$arItem["PROPERTIES"]["TEXT_POSITION"]["VALUE_XML_ID"];?>">							
-											<?if($arItem["NAME"]):?>
+											<?if($arItem["NAME"] && $arItem['PROPERTIES']['HIDE_TITLE']['VALUE_XML_ID'] != "Y"):?>
 												<div class="banner_title">
 													<span>
 														<?if($arItem["PROPERTIES"]["URL_STRING"]["VALUE"]):?>

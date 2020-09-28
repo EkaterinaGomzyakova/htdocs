@@ -1,4 +1,5 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
+global $APPLICATION;
 $strReturn = '';
 if($arResult){
 	\Bitrix\Main\Loader::includeModule("iblock");
@@ -49,7 +50,7 @@ if($arResult){
 			$strReturn .= '</div>';
 		}
 		else{
-			$strReturn .= '<span itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><span itemprop="item"><span itemprop="name">'.$title.'</span><meta itemprop="position" content="'.($index + 1).'"></span></span>';
+			$strReturn .= '<span itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="'. $APPLICATION->GetCurPage() . '" itemprop="item"><span itemprop="name">'.$title.'</span><meta itemprop="position" content="'.($index + 1).'"></a></span>';
 		}
 	}
 

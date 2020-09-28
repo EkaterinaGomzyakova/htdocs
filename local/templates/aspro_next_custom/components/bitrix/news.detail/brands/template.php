@@ -178,7 +178,19 @@ $arBrandFilter = [
 		"SET_META_DESCRIPTION" => "N",
 		"PAGER_BASE_LINK_ENABLE" => "N",
 		"COMPATIBLE_MODE" => "Y",
-		"DISABLE_INIT_JS_IN_COMPONENT" => "N"
+		"DISABLE_INIT_JS_IN_COMPONENT" => "N",
+        "SHOW_COUNTER_LIST" => "Y",
+        "SHOW_DISCOUNT_TIME" => 'Y',
+        "SHOW_DISCOUNT_TIME_EACH_SKU" => 'Y',
+        "SHOW_OLD_PRICE" => "Y",
+        "STIKERS_PROP" => "HIT",
+        "SHOW_ADD_FAVORITES" => "Y",
+
+        "SHOW_MEASURE" => "Y",
+        "SHOW_MEASURE_WITH_RATIO" => "N",
+'SHOW_DISCOUNT_PERCENT' => 'Y',
+        "SHOW_RATING" => "N",
+        "TABS_CODE" => "HIT",
 	),
 	$component,
 	array(

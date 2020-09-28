@@ -1,7 +1,12 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
 $APPLICATION->SetTitle("Избранное");
-$GLOBALS['filter'] = ['ID' => \WL\WishList::getListID()];
+$wishlistID = \WL\WishList::getListID();
+if(empty($wishlistID)){
+	$wishlistID = false;
+}
+$GLOBALS['filter'] = ['ID' => $wishlistID];
+$APPLICATION->SetPageProperty('WISHLIST', 'Y');
 ?>
 
 <? $APPLICATION->IncludeComponent(

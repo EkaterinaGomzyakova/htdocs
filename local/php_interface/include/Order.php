@@ -11,10 +11,9 @@ class Order
      * Начисление бонусов за заказ
      * @param $orderID - ID заказа
      */
-    public static function earnPoints($orderID)
+    public static function earnPoints(\Bitrix\Sale\Order $order)
     {
         Loader::includeModule('sale');
-        $order = \Bitrix\Sale\Order::load($orderID);
         if (!$order->isPaid()) {
             return;
         }

@@ -1,6 +1,7 @@
 /cgi-bin
 /bitrix
 /upload
+/dev
 .htaccess
 web.config
 dev_log.txt

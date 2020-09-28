@@ -78,7 +78,7 @@ $APPLICATION->SetTitle("ќформление заказа");
 		"ADDITIONAL_PICT_PROP_14" => "-",
 		"PRODUCT_COLUMNS_HIDDEN" => array(
 		),
-		"USE_YM_GOALS" => "N",
+		"USE_YM_GOALS" => "Y",
 		"USE_CUSTOM_MAIN_MESSAGES" => "N",
 		"USE_CUSTOM_ADDITIONAL_MESSAGES" => "N",
 		"USE_CUSTOM_ERROR_MESSAGES" => "N",
@@ -100,10 +100,27 @@ $APPLICATION->SetTitle("ќформление заказа");
 		"USER_CONSENT_IS_LOADED" => "N",
 		"ACTION_VARIABLE" => "soa-action",
 		"ADDITIONAL_PICT_PROP_2" => "-",
-		"USE_ENHANCED_ECOMMERCE" => "N",
+		"USE_ENHANCED_ECOMMERCE" => "Y",
 		"EMPTY_BASKET_HINT_PATH" => "/catalog/",
 		"USE_PHONE_NORMALIZATION" => "Y",
-		"ADDITIONAL_PICT_PROP_30" => "-"
+		"ADDITIONAL_PICT_PROP_30" => "-",
+		"YM_GOALS_COUNTER" => "48394271",
+		"YM_GOALS_INITIALIZE" => "order-init",
+		"YM_GOALS_EDIT_REGION" => "region-edit",
+		"YM_GOALS_EDIT_DELIVERY" => "delivery-edit",
+		"YM_GOALS_EDIT_PICKUP" => "pickUp-edit",
+		"YM_GOALS_EDIT_PAY_SYSTEM" => "paySystem-edit",
+		"YM_GOALS_EDIT_PROPERTIES" => "properties-edit",
+		"YM_GOALS_EDIT_BASKET" => "basket-edit",
+		"YM_GOALS_NEXT_REGION" => "region-next",
+		"YM_GOALS_NEXT_DELIVERY" => "delivery-next",
+		"YM_GOALS_NEXT_PICKUP" => "pickUp-next",
+		"YM_GOALS_NEXT_PAY_SYSTEM" => "paySystem-next",
+		"YM_GOALS_NEXT_PROPERTIES" => "properties-next",
+		"YM_GOALS_NEXT_BASKET" => "basket-next",
+		"YM_GOALS_SAVE_ORDER" => "order-save",
+		"DATA_LAYER_NAME" => "dataLayer",
+		"BRAND_PROPERTY" => "PROPERTY_BRAND"
 	),
 	false
 );?>

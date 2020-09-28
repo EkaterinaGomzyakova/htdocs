@@ -2,7 +2,7 @@
 $aMenuLinks = Array(
 	Array(
 		"SALE", 
-		"/discount/", 
+		"/offers/discount/", 
 		Array(), 
 		Array(), 
 		"" 

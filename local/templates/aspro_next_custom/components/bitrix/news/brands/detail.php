@@ -38,7 +38,9 @@ $arElement = CNextCache::CIblockElement_GetList(array("CACHE" => array("TAG" => 
 			<style type="text/css">body h1{padding-right:360px;}</style>
 		<?endif;?>
 	<?endif;?>
-	<?//element?>
+	<?//element
+
+    ?>
 	<?$sViewElementTemplate = ($arParams["ELEMENT_TYPE_VIEW"] == "FROM_MODULE" ? $arTheme["NEWS_PAGE_DETAIL"]["VALUE"] : $arParams["ELEMENT_TYPE_VIEW"]);?>
 	<?@include_once('page_blocks/'.$sViewElementTemplate.'.php');?>
 	<?

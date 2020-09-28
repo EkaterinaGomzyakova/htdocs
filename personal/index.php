@@ -4,11 +4,14 @@ $APPLICATION->SetTitle("Личный кабинет");
 ?>
 <?
 global $USER;
-if(!$USER->isAuthorized()){
+if(!$USER->isAuthorized() && empty($_REQUEST['access'])){
 	LocalRedirect(SITE_DIR.'auth/?backurl='.SITE_DIR.'personal/');
 }
 else{
-	$APPLICATION->IncludeComponent("bitrix:sale.personal.account", "personal", array(), false);
+	if($USER->isAuthorized()){
+		$APPLICATION->IncludeComponent("bitrix:sale.personal.account", "personal", array(), false);
+	}
+
 	//LocalRedirect(SITE_DIR.'personal/personal-data');?>
 	<?$APPLICATION->IncludeComponent(
 	"bitrix:sale.personal.section", 

@@ -2,7 +2,7 @@
 $aMenuLinks = Array(
 	Array(
 		"SALE", 
-		"/discount/", 
+		"/offers/discount/", 
 		Array(), 
 		Array("CLASS"=>"icon sale_icon"), 
 		"" 
@@ -11,8 +11,8 @@ $aMenuLinks = Array(
 		"Бренды", 
 		"/info/brands/", 
 		Array(), 
-		[],
+		Array(), 
 		"" 
-	),	
+	)
 );
 ?>

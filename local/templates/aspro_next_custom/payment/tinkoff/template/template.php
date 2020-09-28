@@ -7,7 +7,7 @@ use \Bitrix\Main\Localization\Loc;
 Loc::loadMessages(__FILE__);
 
 if (!$params['error']): ?>
-    <?header('Location: '.$params['request']->PaymentURL);?>
+    <? header('Location: ' . $params['request']->PaymentURL); ?>
     <FORM ACTION="<?php echo $params['request']->PaymentURL; ?>" METHOD="get">
         <INPUT TYPE="SUBMIT" VALUE="<? echo GetMessage("SALE_TINKOFF_PAYBUTTON_NAME") ?>">
     </FORM>

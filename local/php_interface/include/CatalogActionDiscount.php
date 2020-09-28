@@ -51,5 +51,6 @@ function CalculateDiscountProperty()
             }
         }
     }
+    BXClearCache(true, "");
     return true;
 }

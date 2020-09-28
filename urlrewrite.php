@@ -120,7 +120,7 @@ $arUrlRewrite=array (
     'PATH' => '/company/news/index.php',
     'SORT' => 100,
   ),
-  28 => 
+  36 => 
   array (
     'CONDITION' => '#^/info/brands/#',
     'RULE' => '',
