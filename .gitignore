@@ -2,6 +2,7 @@
 /bitrix
 /upload
 /dev
+__bx_log.log
 .htaccess
 web.config
 dev_log.txt
