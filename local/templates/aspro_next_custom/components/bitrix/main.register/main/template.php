@@ -120,7 +120,7 @@
 						}
 						?>
 						<?foreach ($arFields as $FIELD):?>
-							<?if(($FIELD != "LOGIN" && $arTheme["LOGIN_EQUAL_EMAIL"]["VALUE"] == "Y") || $arTheme["LOGIN_EQUAL_EMAIL"]["VALUE"] != "Y"){?>
+							<?if($FIELD != "LOGIN"){?>
 								<div class="form-control bg">
 									<div class="wrap_md">
 										<div class="iblock label_block">
@@ -184,7 +184,7 @@
 											<?break;
 											default:?>
 												<?// hide login?>
-												<input size="30" id="input_<?=$FIELD;?>" <?=(($FIELD == "LOGIN" && $arTheme["LOGIN_EQUAL_EMAIL"]["VALUE"] == "Y") ? 'type="hidden" value="1"' : 'type="text"');?> name="REGISTER[<?=$FIELD?>]" value="<?=$arResult["VALUES"][$FIELD]?>" />
+												<input size="30" id="input_<?=$FIELD;?>" <?=(($FIELD == "LOGIN" && $arTheme["LOGIN_EQUAL_EMAIL"]["VALUE"] == "Y") ? 'type="hidden" value="1"' : 'type="hidden" value="1"');?> name="REGISTER[<?=$FIELD?>]" value="<?=$arResult["VALUES"][$FIELD]?>" />
 												<?if ($FIELD == "PERSONAL_BIRTHDAY"){?>
 													<?$APPLICATION->IncludeComponent(
 														'bitrix:main.calendar',
@@ -207,7 +207,7 @@
 										<?endif;?>
 										</div>
 										<div class="iblock text_block">
-											<?=GetMessage("REGISTER_FIELD_TEXT_".$FIELD);?>
+<!--											--><?//=GetMessage("REGISTER_FIELD_TEXT_".$FIELD);?>
 										</div>
 									</div>
 								</div>
@@ -265,7 +265,7 @@
 						"bitrix:system.auth.form",
 						"popup",
 						array(
-							"TITLE" => "Авторизация",
+							"TITLE" => "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ",
 							"PROFILE_URL" => $arParams["PATH_TO_PERSONAL"],
 							"SHOW_ERRORS" => "Y",
 							"POPUP_AUTH" => "Y"
@@ -276,3 +276,6 @@
 		</div>
 	<?}?>
 </div>
+<script>
+    $('#input_PERSONAL_PHONE').inputmask("+7(999)999-99-99");
+</script>

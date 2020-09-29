@@ -16,18 +16,6 @@
 			<?=$arResult["BX_SESSION_CHECK"]?>
 			<input type="hidden" name="lang" value="<?=LANG?>" />
 			<input type="hidden" name="ID" value=<?=$arResult["ID"]?> />
-			<?if($arTheme["LOGIN_EQUAL_EMAIL"]["VALUE"] == "Y"):?>
-				<input type="hidden" name="LOGIN" maxlength="50" value="<? echo $arResult["arUser"]["LOGIN"]?>" />
-			<?else:?>
-				<div class="form-control">
-					<div class="wrap_md">
-						<div class="iblock label_block">
-							<label><?=GetMessage("PERSONAL_LOGIN")?><span class="star">*</span></label>
-							<input required type="text" name="LOGIN" required value="<?=$arResult["arUser"]["LOGIN"]?>" />
-						</div>
-					</div>
-				</div>
-			<?endif?>
 			<?if($arTheme["PERSONAL_ONEFIO"]["VALUE"] == "Y"):?>
 				<div class="form-control">
 					<div class="wrap_md">

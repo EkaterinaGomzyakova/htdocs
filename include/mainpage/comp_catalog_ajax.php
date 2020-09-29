@@ -3,10 +3,10 @@ if($bAjaxMode)
 {
 	require_once($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
 	global $APPLICATION;
-	if(\Bitrix\Main\Loader::includeModule("aspro.next"))
+	/*if(\Bitrix\Main\Loader::includeModule("aspro.next"))
 	{
 		$arRegion = CNextRegionality::getCurrentRegion();
-	}
+	}*/
 }?>
 <?if((isset($arParams["IBLOCK_ID"]) && $arParams["IBLOCK_ID"]) || $bAjaxMode):?>
 	<?

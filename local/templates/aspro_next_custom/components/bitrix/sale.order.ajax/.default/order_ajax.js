@@ -4191,7 +4191,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 				addedHtml += '<strong>' + BX.util.htmlspecialchars(locationProperty.NAME) + ':</strong> ' + locationString + '<br>';
 
 			if (zipProperty && zipValue.length)
-				addedHtml += '<strong>' + BX.util.htmlspecialchars(zipProperty.NAME) + ':</strong> ' + zipValue;
+				addedHtml += '<span class="hidden"><strong>' + BX.util.htmlspecialchars(zipProperty.NAME) + ':</strong> ' + zipValue+"</span>";
 
 			node.innerHTML += addedHtml;
 
@@ -4423,7 +4423,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			{
 				this.regionBlockNotEmpty = true;
 
-				propsItemNode = BX.create('DIV', {props: {className: "form-group bx-soa-location-input-container"}});
+				propsItemNode = BX.create('DIV', {props: {className: "form-group bx-soa-location-input-container hidden"}});
 				propsItemNode.setAttribute('data-property-id-row', zipProperty.ID);
 
 				labelTextHtml = zipProperty.REQUIRED == 'Y' ? '<span class="bx-authform-starrequired">*</span> ' : '';
@@ -6938,8 +6938,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 					textNode.setAttribute('autocomplete', 'email');
 				if (settings.IS_PAYER == 'Y')
 					textNode.setAttribute('autocomplete', 'name');
-				if (settings.IS_PHONE == 'Y')
-					textNode.setAttribute('autocomplete', 'tel');
+
 
 				if (settings.PATTERN && settings.PATTERN.length)
 				{

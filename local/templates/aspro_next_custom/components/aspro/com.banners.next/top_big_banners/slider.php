@@ -92,7 +92,9 @@ $bHideOnNarrow = $arTheme['BIGBANNER_HIDEONNARROW']['VALUE'] === 'Y';?>
 									}
 									elseif($arItem["PROPERTIES"]["TEXT_POSITION"]["VALUE_XML_ID"] == "image"){
 										echo $image;
-									}
+									}else{
+                                        echo $text;
+                                    }
 								}
 								else{
 									echo $text.$image;

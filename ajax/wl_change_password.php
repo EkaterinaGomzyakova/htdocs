@@ -14,7 +14,7 @@ switch ($_REQUEST['type']) {
             $sms4b = new Csms4b();
             $message = 'Ваш код подтверждения: ' . $_SESSION['SMS_CODE'];
             $to = $phone;
-            $sender = 'snailshop';
+            $sender = 'clanbeauty';
             $sms4b->sendSingleSms($message, $to, $sender);
             $result['success'] = true;
 

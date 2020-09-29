@@ -9,10 +9,34 @@ if(!$USER->isAuthorized() && empty($_REQUEST['access'])){
 }
 else{
 	if($USER->isAuthorized()){
-		$APPLICATION->IncludeComponent("bitrix:sale.personal.account", "personal", array(), false);
-	}
+		$arUserDiscount = CCatalogDiscountSave::GetDiscount(["USER_ID" => $USER->GetId(), "USER_GROUPS" => [8], "SITE_ID" => "s1"])[0];
+		if($arUserDiscount['ID'] > 0) {
+			$dbSaveDiscountRanges = CCatalogDiscountSave::GetRangeByDiscount($arUserDiscount['ID']);
+			$arRanges = [];
+			$sumToNextLevel = 0;
 
-	//LocalRedirect(SITE_DIR.'personal/personal-data');?>
+			while($arRange = $dbSaveDiscountRanges->Fetch()) {
+				$arRanges[] = $arRange;
+				if($arUserDiscount['SUMM'] < $arRange['RANGE_FROM'] && $sumToNextLevel == 0) {
+					$sumToNextLevel = $arRange['RANGE_FROM'] - $arUserDiscount['SUMM'];
+				}
+			}
+		}
+		if(!empty($arRanges) && !empty($arUserDiscount)) { ?>
+			<h3>Скидка по накопительной программе</h3>
+			<p>Накапливайте скидку за каждый выполненный заказ.</p>
+			<table style="width: auto;" class="table table-striped">
+				<?foreach($arRanges as $arRange) {?>
+					<tr><td>От <strong><?= CurrencyFormat($arRange['RANGE_FROM'], "RUB")?></strong> — скидка <strong><?=$arRange['VALUE']?>%</strong>.</td></tr>
+				<? } ?>
+			</table>
+
+			<p>Сумма выполненных заказов: <strong><?= CurrencyFormat($arUserDiscount['SUMM'], "RUB")?></strong> До следующего уровня скидки нужно заказов на сумму <strong><?=CurrencyFormat($sumToNextLevel, "RUB")?></strong></p>
+			<p>Ваша персональная скидка: <strong class="discount-highlight"><?= $arUserDiscount['VALUE']?>%</strong></p>
+		<? } ?>
+		<?$APPLICATION->IncludeComponent("bitrix:sale.personal.account", "personal", array(), false);?>
+	<?} ?>
+
 	<?$APPLICATION->IncludeComponent(
 	"bitrix:sale.personal.section", 
 	"main", 

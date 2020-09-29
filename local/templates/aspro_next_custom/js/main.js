@@ -2851,7 +2851,7 @@ $(document).ready(function(){
 				}
 			});
 
-			$(document).swiperight(function(e) {
+			/*$(document).swiperight(function(e) {
 				if(!$(e.target).closest('.flexslider').length && !$(e.target).closest('.swipeignore').length){
 					OpenMobileMenu()
 				}
@@ -2861,7 +2861,7 @@ $(document).ready(function(){
 				if(!$(e.target).closest('.flexslider').length && !$(e.target).closest('.swipeignore').length){
 					CloseMobileMenu()
 				}
-			});
+			});*/
 		}
 		else{
 			$('#mobileheader').click(function(e){
@@ -4199,17 +4199,26 @@ $(document).ready(function(){
 			}
 			else
 			{
-				var item = $(this).attr('data-item'),
-					iblockid = $(this).attr('data-iblockid');
-				$(this).hide();
-				$(this).parent().find('.in-subscribe').show();
-				$.get(arNextOptions['SITE_DIR'] + 'ajax/item.php?item=' + item + '&subscribe_item=Y',
-					$.proxy(function(data){
-						// $('.wish_item[data-item=' + item + ']').removeClass('added');
-						getActualBasket(iblockid);
-					})
-				);
-				th.removeClass('clicked');
+				let $this = $(this);
+				$.get('/ajax/user.php', {action: 'check_email'}, function (response) {
+					if(response['success'] == true){
+						var item = $this.attr('data-item'),
+							iblockid = $this.attr('data-iblockid');
+						$this.hide();
+						$this.parent().find('.in-subscribe').show();
+						$.get(arNextOptions['SITE_DIR'] + 'ajax/item.php?item=' + item + '&subscribe_item=Y',
+							$.proxy(function(data){
+								// $('.wish_item[data-item=' + item + ']').removeClass('added');
+								getActualBasket(iblockid);
+							})
+						);
+						th.removeClass('clicked');
+					}else {
+						$this.jqmEx();
+						$this.trigger('click');
+					}
+				}, 'json');
+
 			}
 		}
 	})

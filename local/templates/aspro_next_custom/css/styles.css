@@ -650,6 +650,13 @@ html[xmlns] .slides {
     text-align: left;
 }
 
+.flexslider .top-left {
+    vertical-align: top;
+    padding-top: 20px;
+    padding-left: 20px;
+}
+
+
 .flexslider .right {
     text-align: left;
 }

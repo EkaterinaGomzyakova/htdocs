@@ -6,6 +6,9 @@ use Bitrix\Main\Localization\Loc;
 // $APPLICATION->AddChainItem(Loc::getMessage("SPS_CHAIN_MAIN"), $arResult['SEF_FOLDER']);
 $APPLICATION->AddChainItem(Loc::getMessage("SPS_CHAIN_PRIVATE"));
 $APPLICATION->SetTitle(Loc::getMessage("SPS_TITLE_PRIVATE"));
+if(isset($_REQUEST['PERSONAL_PHONE'])){
+    $_REQUEST['LOGIN'] = '+'.preg_replace("/[^0-9]/", '', $_REQUEST['PERSONAL_PHONE']);
+}
 ?>
 <div class="personal_wrapper">
 	<?$APPLICATION->IncludeComponent(

@@ -1,4 +1,5 @@
-<?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");?>
+<?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
+?>
 <a href="#" class="close jqmClose"><i></i></a>
 <?$itemID = (int)$_GET['id'];?>
 <form class="form subform">
@@ -37,51 +38,53 @@
 						$(form).find('button[type="submit"]').attr("disabled", "disabled");
 					}, 300);
 
-					BX.ajax.submitAjax($('form.subform')[0], {
-						method : 'POST',
-						url: '/bitrix/components/bitrix/catalog.product.subscribe/ajax.php',
-						processData : true,
-						onsuccess: function(response){
-							resultForm = BX.parseJSON(response, {});
-							if(resultForm.success)
-							{
-								var email = $('form.subform input.email').val();
-								$('form.subform .form_body').html('<div class="success">'+resultForm.message+'</div>');
-								$('form.subform .form_footer').html('');
+					$.post('/ajax/user.php', {action: 'update_email', email: $('form.subform input.email').val()}, function () {
+                        BX.ajax.submitAjax($('form.subform')[0], {
+                            method : 'POST',
+                            url: '/bitrix/components/bitrix/catalog.product.subscribe/ajax.php',
+                            processData : true,
+                            onsuccess: function(response){
+                                resultForm = BX.parseJSON(response, {});
+                                if(resultForm.success)
+                                {
+                                    var email = $('form.subform input.email').val();
+                                    $('form.subform .form_body').html('<div class="success">'+resultForm.message+'</div>');
+                                    $('form.subform .form_footer').html('');
 
-								getActualBasket();
-								$.ajax({
-									url: arNextOptions['SITE_DIR'] + 'ajax/subscribe_sync.php',
-									dataType: "json",
-									type: "POST",
-									data: BX.ajax.prepareData({
-										sessid: BX.bitrix_sessid(),
-										subscribe: 'Y',
-										itemId: '<?=$itemID;?>',
-										itemEmail: email,
-										siteId: arNextOptions['SITE_ID']
-									}),
-									success: function(id){
-										
-									},
-								})
+                                    getActualBasket();
+                                    $.ajax({
+                                        url: arNextOptions['SITE_DIR'] + 'ajax/subscribe_sync.php',
+                                        dataType: "json",
+                                        type: "POST",
+                                        data: BX.ajax.prepareData({
+                                            sessid: BX.bitrix_sessid(),
+                                            subscribe: 'Y',
+                                            itemId: '<?=$itemID;?>',
+                                            itemEmail: email,
+                                            siteId: arNextOptions['SITE_ID']
+                                        }),
+                                        success: function(id){
 
-								$('.to-subscribe[data-item=<?=$itemID;?>]').hide();
-								$('.in-subscribe[data-item=<?=$itemID;?>]').show();
-								
-							}
-							else if(resultForm.error)
-							{
-								var errorMessage = resultForm.message;
-								if(resultForm.hasOwnProperty('typeName'))
-								{
-									errorMessage = resultForm.message.replace('USER_CONTACT',
-										resultForm.typeName);
-								}
-								$('form.subform .form_body .mess').text(errorMessage);
-							}
-						}
-					});
+                                        },
+                                    })
+
+                                    $('.to-subscribe[data-item=<?=$itemID;?>]').hide();
+                                    $('.in-subscribe[data-item=<?=$itemID;?>]').show();
+
+                                }
+                                else if(resultForm.error)
+                                {
+                                    var errorMessage = resultForm.message;
+                                    if(resultForm.hasOwnProperty('typeName'))
+                                    {
+                                        errorMessage = resultForm.message.replace('USER_CONTACT',
+                                            resultForm.typeName);
+                                    }
+                                    $('form.subform .form_body .mess').text(errorMessage);
+                                }
+                            }
+                        });
+                    })
 				}
 			},
 			errorPlacement: function( error, element ){

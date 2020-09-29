@@ -5,11 +5,12 @@ if($bAjaxMode)
 	$APPLICATION->SetTitle("");
 	global $APPLICATION;
 	\Bitrix\Main\Loader::includeModule("aspro.next");
-}?><?$APPLICATION->IncludeComponent(
+}?>
+<?$APPLICATION->IncludeComponent(
 	"goodde:instagram",
 	"main",
 	Array(
-		"ACCESS_TOKEN" => "IGQVJXQ29wUlVXOTVwbjMxWS04dHFSOFpmeC1wMzh1cXdsQXFsb0FHSmJYNHBMTFBPYmRUaTBUeDJTU01ua3gtb0sxUFFRdW1CLUNoQVBBR0g4RThaYlk0TGNrOXZA5cGdCaHR6b1B5YmZAyQnhWVE5DYwZDZD",
+		"ACCESS_TOKEN" => "IGQVJXOXJzaXU4amdPbzBvd1VXd2FRTE1JczY0UDdQMk9RSXY3MDhPaEw0cFhRSWhvQ3VDSm9wVjh6QTh0SU5VOHdja2d3UzlNS2V1SDBacVRlM3pXZAXhmVHpheTBpTzN0VmdIZA2xQVGhjMzVnZAUl6bwZDZD",
 		"CACHE_TIME" => "7200",
 		"CACHE_TYPE" => "A",
 		"COMPOSITE_FRAME_MODE" => "A",
@@ -26,9 +27,9 @@ if($bAjaxMode)
 		"SHOW_DESCRIPTION" => "N",
 		"SHOW_LINKS" => "Y",
 		"SORT" => "CREATED",
-		"TITLE" => "@clanbeauty.ru",
-		"TITLE_LINK" => "https://www.instagram.com/clanbeauty.ru/",
-		"USER_CODE" => "clanbeauty.ru",
+		"TITLE" => "@" . \COption::GetOptionString( "askaron.settings", "UF_INSTAGRAM_NAME"),
+		"TITLE_LINK" => "https://www.instagram.com/". \COption::GetOptionString( "askaron.settings", "UF_INSTAGRAM_NAME") ."/",
+		"USER_CODE" => \COption::GetOptionString( "askaron.settings", "UF_INSTAGRAM_NAME"),
 		"VIEW_STYLE" => "slice"
 	)
 );?><br>

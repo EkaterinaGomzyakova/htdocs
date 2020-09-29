@@ -28,7 +28,7 @@
 		"ELEMENT_SORT_ORDER" => "asc",
 		"ELEMENT_SORT_ORDER2" => "desc",
 		"FILTER_NAME" => "arrFilterProp",
-		"HIDE_NOT_AVAILABLE" => "L",
+		"HIDE_NOT_AVAILABLE" => "Y",
 		"IBLOCK_ID" => "2",
 		"IBLOCK_TYPE" => "catalog",
 		"INCLUDE_SUBSECTIONS" => "Y",
@@ -69,7 +69,7 @@
 		"SET_TITLE" => "N",
 		"SHOW_ADD_FAVORITES" => "Y",
 		"SHOW_ALL_WO_SECTION" => "Y",
-		"SHOW_DISCOUNT_PERCENT" => "N",
+		"SHOW_DISCOUNT_PERCENT" => "Y",
 		"SHOW_DISCOUNT_TIME" => "Y",
 		"SHOW_MEASURE" => "Y",
 		"SHOW_MEASURE_WITH_RATIO" => "N",
@@ -80,6 +80,6 @@
 		"STORES" => array("2",""),
 		"TABS_CODE" => "HIT",
 		"USE_PRICE_COUNT" => "Y",
-		"USE_PRODUCT_QUANTITY" => "N"
+		"USE_PRODUCT_QUANTITY" => "Y"
 	)
 );?>

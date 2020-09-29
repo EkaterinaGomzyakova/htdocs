@@ -372,6 +372,9 @@
                                 <!--noindex-->
                                 <?= $arAddToBasketData["HTML"] ?>
                                 <!--/noindex-->
+                                <?if(!$arAddToBasketData["CAN_BUY"]):?>
+                                    <div class="email-subscribe-description">Уведомление придет на ваш E-Mail</div>
+                                <?endif;?>
                             </div>
                         </div>
                     <?

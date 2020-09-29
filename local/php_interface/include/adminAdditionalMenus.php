@@ -11,7 +11,7 @@ function MyOnAdminListDisplay(&$oAdminList)
             $arActions = $oAdminList->arActions;
             $arActions['printSticker'] = [
                 "action" => "generateStickerUrl()",
-                "name" => "[Snail] Печать этикеток",
+                "name" => "[ClanBeauty] Печать этикеток",
                 "value" => "printSticker",
             ];
             $oAdminList->AddGroupActionTable($arActions);

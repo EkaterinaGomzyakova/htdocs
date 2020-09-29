@@ -359,10 +359,10 @@ else
 										<?=Loc::getMessage('SPOL_TPL_LOAD')?>
 										<?
 										$shipmentSubTitle = Loc::getMessage('SPOL_TPL_NUMBER_SIGN').htmlspecialcharsbx($shipment['ACCOUNT_NUMBER']);
-										if ($shipment['DATE_DEDUCTED'])
+										/*if ($shipment['DATE_DEDUCTED'])
 										{
 											$shipmentSubTitle .= " ".Loc::getMessage('SPOL_TPL_FROM_DATE')." ".$shipment['DATE_DEDUCTED_FORMATED'];
-										}
+										}*/
 
 										if ($shipment['FORMATED_DELIVERY_PRICE'])
 										{
@@ -371,7 +371,7 @@ else
 										echo $shipmentSubTitle;
 										?>
 									</span>
-										<?
+										<?/*
 										if ($shipment['DEDUCTED'] == 'Y')
 										{
 											?>
@@ -383,15 +383,15 @@ else
 											?>
 											<span class="sale-order-list-status-alert"><?=Loc::getMessage('SPOL_TPL_NOTLOADED');?></span>
 											<?
-										}
+										}*/
 										?>
 									</div>
 
-									<div class="sale-order-list-shipment-status">
+									<?/*<div class="sale-order-list-shipment-status">
 										<span class="sale-order-list-shipment-status-item"><?=Loc::getMessage('SPOL_ORDER_SHIPMENT_STATUS');?>:</span>
 										<span class="sale-order-list-shipment-status-block"><?=htmlspecialcharsbx($shipment['DELIVERY_STATUS_NAME'])?></span>
 									</div>
-
+									*/?>
 									<?
 									if (!empty($shipment['DELIVERY_ID']))
 									{
