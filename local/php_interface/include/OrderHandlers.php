@@ -8,11 +8,6 @@ class OrderHandlers
 {
     private static $hasChanged = false;
 
-    public static function onBeforeAddCheck(\Bitrix\Main\Event $event){
-//        $check = $event->getParameter("ENTITY");
-        AddMessage2Log($event);
-    }
-
     public static function OnSaleOrderPaid(\Bitrix\Main\Event $event)
     {
         $order = $event->getParameter("ENTITY");
@@ -34,6 +29,7 @@ class OrderHandlers
                 if ($order->getField('STATUS_ID') == "F") {
                     foreach ($shipmentCollection as $shipment) {
                         $shipment->setField('DEDUCTED', 'Y');
+                        $shipment->setField('ALLOW_DELIVERY', 'Y');
                     }
 
                     foreach ($paymentCollection as $payment) {
@@ -45,15 +41,20 @@ class OrderHandlers
 
                 if ($order->getField('STATUS_ID') == "N") {
                     $order->setField('RESPONSIBLE_ID', 1);
-                    if (in_array($USER->GetId(), [1, 10])) {
-                        foreach ($shipmentCollection as $shipment) {
-                            $shipment->setField('DEDUCTED', 'Y');
-                        }
+                    foreach ($shipmentCollection as $shipment) {
+                        //$shipment->setField('DEDUCTED', 'Y');
+                        $shipment->setField('ALLOW_DELIVERY', 'Y');
                     }
-
                     $isChange = true;
                 }
+            }
 
+            if($order->getField('CANCELED') == "Y") {
+                if(!in_array($order->getField('STATUS_ID'), ["CE", "CA"])) { //If Status not Cancelled nor AutoCancelled
+                    
+                    $order->setField('STATUS_ID', "CA"); //Set status Cancelled
+                    $isChange = true;
+                }
             }
 
             if (($order->getField('RESPONSIBLE_ID') == 1 || empty($order->getField('RESPONSIBLE_ID'))) && SnailShop::userIsStaff()) {

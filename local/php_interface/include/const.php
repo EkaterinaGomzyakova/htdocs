@@ -10,5 +10,5 @@ define("GIFT_CERTIFICATE_PRODUCT_ID", 1217);
 
 define('DELIVERY_PICKUP_ID', 3);
 
-define('COUNT_BONUS_POINTS', 0.1);
+define('COUNT_BONUS_POINTS', 0.5);
 

@@ -160,7 +160,7 @@ $arUrlRewrite=array (
     'PATH' => '/articles/index.php',
     'SORT' => 100,
   ),
-  35 => 
+  37 => 
   array (
     'CONDITION' => '#^/personal/#',
     'RULE' => '',

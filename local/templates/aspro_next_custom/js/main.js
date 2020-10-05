@@ -938,6 +938,7 @@ if(!funcDefined('onHidejqm')){
 
 if(!funcDefined("oneClickBuy")) {
 	var oneClickBuy = function (elementID, iblockID, that) {
+		console.log('X');
 		var name = 'one_click_buy';
 		var elementQuantity = 1;
 		var offerProps = false;

@@ -1109,7 +1109,7 @@ if(is_array($arParams["SECTION_TIZER"]) && $arParams["SECTION_TIZER"]){
 	}
 	$arResult["TIZERS_ITEMS"]=$arTizersData;
 }
-$arResult['COUNT_EARN_POINTS'] = round($arResult['MIN_PRICE']['DISCOUNT_VALUE'] / 100 * COUNT_BONUS_POINTS);
+$arResult['COUNT_EARN_POINTS'] = ceil($arResult['MIN_PRICE']['DISCOUNT_VALUE'] / 100 * COUNT_BONUS_POINTS);
 $pointsDeclension = new \Bitrix\Main\Grid\Declension('бьюти-балл', 'бьюти-балла', 'бьюти-баллов');
 $arResult['EARN_POINT_TEXT'] = $pointsDeclension->get($arResult['COUNT_EARN_POINTS']);
 ?>

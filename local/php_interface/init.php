@@ -38,37 +38,14 @@ if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/fixShi
 
 
 require_once 'autoload.php';
-//Оплата заказа
-//Начисление бонусов
+
 //События заказов
 \Bitrix\Main\EventManager::getInstance()->addEventHandler('sale', 'OnSaleOrderSaved', '\WL\OrderHandlers::OnSaleOrderPaid');
 \Bitrix\Main\EventManager::getInstance()->addEventHandler('sale', 'OnSaleOrderSaved', '\WL\OrderHandlers::setPayedAndShipped');
-\Bitrix\Main\EventManager::getInstance()->addEventHandler('sale', '\Bitrix\Sale\Cashbox\Internals\CashboxCheck::OnBeforeAdd', '\WL\OrderHandlers::onBeforeAddCheck');
+
 //События пользователей
 \Bitrix\Main\EventManager::getInstance()->addEventHandler('main', 'OnBeforeUserRegister', '\WL\UserHandlers::OnBeforeUserRegister');
 \Bitrix\Main\EventManager::getInstance()->addEventHandler('main', 'OnAfterUserRegister', '\WL\UserHandlers::OnAfterUserRegister');
-
-//AddEventHandler("sale", "OnSaleCheckPrepareData", "CheckProductPrint");
-//AddEventHandler("sale", "OnCheckCollateDocuments", "OnCheckCollateDocuments");
-//
-function CheckProductPrint($a, $type)
-{
-    $a['DELIVERY'] = [];
-//    AddMessage2Log($a);
-//    AddMessage2Log($type);
-//    unset($a);
-//    return new \Bitrix\Main\EventResult(
-//        \Bitrix\Main\EventResult::ERROR,
-//        []
-//    );
-    return $a;
-}
-//
-function OnCheckCollateDocuments($entities){
-    AddMessage2Log($entities);
-    return false;
-}
-
 
 function dump($data, $allUsers = false, $die = false)
 {

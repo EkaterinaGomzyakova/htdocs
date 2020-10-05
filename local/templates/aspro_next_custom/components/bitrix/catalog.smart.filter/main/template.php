@@ -13,7 +13,7 @@ if($arResult["ITEMS"]){?>
 				<input type="hidden" name="<?echo $arItem["CONTROL_NAME"]?>" id="<?echo $arItem["CONTROL_ID"]?>" value="<?echo $arItem["HTML_VALUE"]?>" />
 				<?endforeach;
 				$isFilter=false;
-				$numVisiblePropValues = 5;
+				$numVisiblePropValues = 50;
 				//prices
 				foreach($arResult["ITEMS"] as $key=>$arItem)
 				{

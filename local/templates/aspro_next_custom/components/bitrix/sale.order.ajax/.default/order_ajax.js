@@ -6362,6 +6362,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 
 		editActivePropsBlock: function(activeNodeMode)
 		{
+
 			var node = activeNodeMode ? this.propsBlockNode : this.propsHiddenBlockNode,
 				propsContent, propsNode, selectedDelivery, showPropMap = false, i, validationErrors;
 
@@ -6437,6 +6438,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			this.propsBlockNode.appendChild(newContent);
 
 			this.editFadePropsContent(newContent);
+
 		},
 
 		editFadePropsContent: function(node)
@@ -6488,6 +6490,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 
 			BX.bind(node.querySelector('.alert.alert-danger'), 'click', BX.proxy(this.showByClick, this));
 			BX.bind(node.querySelector('.alert.alert-warning'), 'click', BX.proxy(this.showByClick, this));
+			$('#soa-property-3').inputmask("+7(999)999-99-99");
 		},
 
 		editPropsItems: function(propsNode)
@@ -6518,6 +6521,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			}
 
 			propsNode.appendChild(propsItemsContainer);
+
 		},
 
 		getPropertyRowNode: function(property, propsItemsContainer, disabled)
@@ -6548,6 +6552,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 					props: {className: 'bx-soa-custom-label'},
 					html: textHtml
 				});
+
 				propsItemNode.setAttribute('data-property-id-row', property.getId());
 				propsItemNode.appendChild(label);
 			}
@@ -6577,6 +6582,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			}
 
 			propsItemsContainer.appendChild(propsItemNode);
+
 		},
 
 		insertLocationProperty: function(property, propsItemNode, disabled)
@@ -7199,7 +7205,6 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 					propsErrors = propsErrors.concat(this.isValidProperty(data, true));
 				}
 			}
-
 			return propsErrors;
 		},
 

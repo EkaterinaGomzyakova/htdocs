@@ -427,12 +427,6 @@ abstract class Check
 	 */
 	public function save()
 	{
-        if(!isset($this->fields['PAYMENT_ID'])){
-            $result = new \Bitrix\Main\Entity\AddResult();
-            $result->isSuccess();
-            return $result;
-        }
-
 		if ((int)$this->fields['ID'] > 0)
 		{
 			return CashboxCheckTable::update($this->fields['ID'], $this->fields);

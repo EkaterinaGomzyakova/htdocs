@@ -187,7 +187,7 @@
 		".default",
 		array(
 			"COMPONENT_TEMPLATE" => ".default",
-			"PATH" => SITE_DIR . "include/mainpage/comp_instagramm.php",
+			"PATH" => SITE_DIR . "include/mainpage/comp_instagram.php",
 			"AREA_FILE_SHOW" => "file",
 			"AREA_FILE_SUFFIX" => "",
 			"AREA_FILE_RECURSIVE" => "Y",

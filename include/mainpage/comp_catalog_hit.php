@@ -80,6 +80,7 @@
 		"STORES" => array("2",""),
 		"TABS_CODE" => "HIT",
 		"USE_PRICE_COUNT" => "Y",
-		"USE_PRODUCT_QUANTITY" => "Y"
+		"USE_PRODUCT_QUANTITY" => "Y",
+        "DEFAULT_COUNT" => 1
 	)
 );?>

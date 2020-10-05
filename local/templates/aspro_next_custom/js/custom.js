@@ -22,6 +22,8 @@ function checkUser(){
                 if (response.is_new_user === false) {
                     if (response.need_change_password) {
                         needChangePassword = true;
+                    }else {
+                        needChangePassword = false;
                     }
                 }
                 if (needChangePassword) {

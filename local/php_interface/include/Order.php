@@ -27,7 +27,7 @@ class Order
                     if (empty($bonusEarned)) {
                         $basket = $order->getBasket();
                         $sum = $basket->getBasePrice();
-                        $points = round($sum / 100 * COUNT_BONUS_POINTS);
+                        $points = ceil($sum / 100 * COUNT_BONUS_POINTS);
                         $prop->setValue($points);
                         \CSaleUserAccount::UpdateAccount($order->getField('USER_ID'), $points, 'RUB', 'Бонусы за заказ №' . $order->getId(), $order->getId(), '');
                         self::$odrerChanged = true;

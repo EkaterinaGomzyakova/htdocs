@@ -184,13 +184,57 @@
                         <? } ?>
                     </div>
                     <div class="footer_button">
-                        <div class="counter_wrapp">
-                            <div class="button_block">
-                                <!--noindex-->
-                                <a href="<?= $arItem["DETAIL_PAGE_URL"] ?>" class="btn btn-default basket read_more"><?= GetMessage("CATALOG_READ_MORE"); ?></a>
-                                <!--/noindex-->
+                        <?if($arItem["OFFERS"]){?>
+                            <?if(!empty($arItem['OFFERS_PROP'])){?>
+                                <div class="sku_props">
+                                    <div class="bx_catalog_item_scu wrapper_sku" id="<? echo $arItemIDs["ALL_ITEM_IDS"]['PROP_DIV']; ?>">
+                                        <?$arSkuTemplate = array();?>
+                                        <?$arSkuTemplate=CNext::GetSKUPropsArray($arItem['OFFERS_PROPS_JS'], $arResult["SKU_IBLOCK_ID"], $arParams["DISPLAY_TYPE"], $arParams["OFFER_HIDE_NAME_PROPS"]);?>
+                                        <?foreach ($arSkuTemplate as $code => $strTemplate){
+                                            if (!isset($arItem['OFFERS_PROP'][$code]))
+                                                continue;
+                                            echo '<div>', str_replace('#ITEM#_prop_', $arItemIDs["ALL_ITEM_IDS"]['PROP'], $strTemplate), '</div>';
+                                        }?>
+                                    </div>
+                                    <?$arItemJSParams=CNext::GetSKUJSParams($arResult, $arParams, $arItem);?>
+
+                                    <script type="text/javascript">
+                                        var <? echo $arItemIDs["strObName"]; ?> = new JCCatalogSection(<? echo CUtil::PhpToJSObject($arItemJSParams, false, true); ?>);
+                                    </script>
+                                </div>
+                            <?}?>
+                        <?}?>
+                        <?if(!$arItem["OFFERS"] || ($arItem["OFFERS"] && !$arItem['OFFERS_PROP'])):?>
+                            <div class="counter_wrapp <?=($arItem["OFFERS"] && $arParams["TYPE_SKU"] == "TYPE_1" ? 'woffers' : '')?>">
+                                <?if(($arAddToBasketData["OPTIONS"]["USE_PRODUCT_QUANTITY_LIST"] && $arAddToBasketData["ACTION"] == "ADD") && $arAddToBasketData["CAN_BUY"]):?>
+                                    <div class="counter_block" data-offers="<?=($arItem["OFFERS"] ? "Y" : "N");?>" data-item="<?=$arItem["ID"];?>">
+                                        <span class="minus" id="<? echo $arItemIDs["ALL_ITEM_IDS"]['QUANTITY_DOWN']; ?>">-</span>
+                                        <input type="text" class="text" id="<? echo $arItemIDs["ALL_ITEM_IDS"]['QUANTITY']; ?>" name="<? echo $arParams["PRODUCT_QUANTITY_VARIABLE"]; ?>" value="<?=$arAddToBasketData["MIN_QUANTITY_BUY"]?>" />
+                                        <span class="plus" id="<? echo $arItemIDs["ALL_ITEM_IDS"]['QUANTITY_UP']; ?>" <?=($arAddToBasketData["MAX_QUANTITY_BUY"] ? "data-max='".$arAddToBasketData["MAX_QUANTITY_BUY"]."'" : "")?>>+</span>
+                                    </div>
+                                <?endif;?>
+                                <div id="<?=$arItemIDs["ALL_ITEM_IDS"]['BASKET_ACTIONS']; ?>" class="button_block <?=(($arAddToBasketData["ACTION"] == "ORDER"/*&& !$arItem["CAN_BUY"]*/)  || !$arAddToBasketData["CAN_BUY"] || !$arAddToBasketData["OPTIONS"]["USE_PRODUCT_QUANTITY_LIST"] || $arAddToBasketData["ACTION"] == "SUBSCRIBE" ? "wide" : "");?>">
+                                    <!--noindex-->
+                                    <?=$arAddToBasketData["HTML"]?>
+                                    <!--/noindex-->
+                                </div>
                             </div>
-                        </div>
+                        <?elseif($arItem["OFFERS"]):?>
+                            <?if(empty($arItem['OFFERS_PROP'])){?>
+                                <div class="offer_buy_block buys_wrapp woffers">
+                                    <?
+                                    $arItem["OFFERS_MORE"] = "Y";
+                                    $arAddToBasketData = CNext::GetAddToBasketArray($arItem, $totalCount, $arParams["DEFAULT_COUNT"], $arParams["BASKET_URL"], false, $arItemIDs["ALL_ITEM_IDS"], 'small read_more1', $arParams);?>
+                                    <!--noindex-->
+                                    <?=$arAddToBasketData["HTML"]?>
+                                    <!--/noindex-->
+                                </div>
+                            <?}else{?>
+                                <div class="offer_buy_block buys_wrapp woffers" style="display:none;">
+                                    <div class="counter_wrapp"></div>
+                                </div>
+                            <?}?>
+                        <?endif;?>
                     </div>
                 </div>
             </div>

@@ -6,9 +6,12 @@
     display: none;
 }
 
-.adm-shipment-block-short-info .delivery-status,
+.adm-shipment-block-short-info .delivery-status{
+    display: block!important;
+}
+
 .adm-shipment-block-short-info .shipment-status
- {
+{
     display: none;
 }
 
