@@ -32,6 +32,10 @@ Disallow: /*?bxajaxid=
 Disallow: /*&bxajaxid=
 Disallow: /*?view_result=
 Disallow: /*&view_result=
+Disallow: /*?*
+Disallow: /tag/
+Disallow: *&sort=
+Disallow: */?sort=
 Allow: /bitrix/components/
 Allow: /bitrix/cache/
 Allow: /bitrix/js/

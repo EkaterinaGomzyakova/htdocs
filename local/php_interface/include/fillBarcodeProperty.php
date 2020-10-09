@@ -1,7 +1,7 @@
 <?
 CModule::IncludeModule("catalog");
 
-//регистрация событий: добвление, изменения, удаление штрих кода...
+//регистрация событий: добавление, изменения, удаление штрихкода...
 AddEventHandler("catalog", "OnCatalogStoreBarCodeAdd", array("BarcodeProcess", "updateBarcode"));
 AddEventHandler("catalog", "OnCatalogStoreBarCodeUpdate", array("BarcodeProcess", "updateBarcode"));
 AddEventHandler("catalog", "OnBeforeCatalogStoreBarCodeDelete", array("BarcodeProcess", "DeleteBarCode"));

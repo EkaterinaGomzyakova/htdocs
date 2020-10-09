@@ -25841,7 +25841,8 @@ body .ymaps-2-1-50-listbox__button-icon.ymaps-2-1-50-_icon_layers {
 
 .personal_wrapper .orders_wrapper .row.col-md-12.col-sm-12>a {
     font-weight: bold;
-    font-size: 13px
+    font-size: 14px;
+    text-decoration: underline;
 }
 
 .personal_wrapper .orders_wrapper .row.col-md-12.col-sm-12>a:hover {

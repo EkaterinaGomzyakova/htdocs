@@ -42,7 +42,6 @@ class OrderHandlers
                 if ($order->getField('STATUS_ID') == "N") {
                     $order->setField('RESPONSIBLE_ID', 1);
                     foreach ($shipmentCollection as $shipment) {
-                        //$shipment->setField('DEDUCTED', 'Y');
                         $shipment->setField('ALLOW_DELIVERY', 'Y');
                     }
                     $isChange = true;

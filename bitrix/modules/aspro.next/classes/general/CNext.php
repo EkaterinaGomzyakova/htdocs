@@ -3037,7 +3037,6 @@ class CNext{
 			else
 				$totalCount = ($arItem['~CATALOG_QUANTITY'] != $arItem['CATALOG_QUANTITY'] ? $arItem['~CATALOG_QUANTITY'] : $arItem['CATALOG_QUANTITY']);
 		}
-		\Bitrix\Main\Diag\Debug::writeToFile($totalCount);
 
 		foreach(GetModuleEvents(ASPRO_NEXT_MODULE_ID, 'OnAsproGetTotalQuantity', true) as $arEvent) // event for manipulation total quantity
 			ExecuteModuleEventEx($arEvent, array($arItem, $arParams, &$totalCount));

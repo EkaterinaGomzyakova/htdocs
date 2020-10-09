@@ -7,7 +7,7 @@ use Bitrix\Main\Loader;
 class Order
 {
 
-    private static $odrerChanged = false;
+    private static $orderChanged = false;
     /**
      * Начисление бонусов за заказ
      * @param $orderID - ID заказа
@@ -18,7 +18,7 @@ class Order
         if (!$order->isPaid()) {
             return;
         }
-        if (!self::$odrerChanged) {
+        if (!self::$orderChanged) {
             $propertyCollection = $order->getPropertyCollection();
 
             foreach ($propertyCollection as $prop) {
@@ -30,7 +30,7 @@ class Order
                         $points = ceil($sum / 100 * COUNT_BONUS_POINTS);
                         $prop->setValue($points);
                         \CSaleUserAccount::UpdateAccount($order->getField('USER_ID'), $points, 'RUB', 'Бонусы за заказ №' . $order->getId(), $order->getId(), '');
-                        self::$odrerChanged = true;
+                        self::$orderChanged = true;
                         $order->save();
                     }
                 }

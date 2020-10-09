@@ -103,8 +103,8 @@ else
 	if (!count($arResult['ORDERS']))
 	{
 		?>
-		<div class="row col-md-12 col-sm-12">
-			<a href="<?=htmlspecialcharsbx($arParams['PATH_TO_CATALOG'])?>" class="sale-order-history-link">
+		<div class="row col-xs-12">
+			<a href="<?=htmlspecialcharsbx($arParams['PATH_TO_CATALOG'])?>" class="btn btn-lg btn-default">
 				<?=Loc::getMessage('SPOL_TPL_LINK_TO_CATALOG')?>
 			</a>
 		</div>
