@@ -18,3 +18,7 @@
 .adm-container-draggable[data-id="shipmentStatus"] {
     display: none;
 }
+
+#fav_cont_fav, #fav_cont_item {
+    display: none !important;
+}

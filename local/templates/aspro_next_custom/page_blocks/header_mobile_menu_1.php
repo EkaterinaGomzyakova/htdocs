@@ -29,6 +29,9 @@
 
 		// show basket item
 		CNext::ShowMobileMenuBasket();
+        ?>
+        <?$APPLICATION->IncludeComponent('wl:wishlist', 'menu_mobile', [])?>
+        <?
 
 		// use module options for change contacts
 		CNext::ShowMobileMenuContacts();

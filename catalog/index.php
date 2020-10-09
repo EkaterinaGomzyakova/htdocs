@@ -161,7 +161,7 @@ $APPLICATION->IncludeComponent(
 			2 => "VOLUME",
 			3 => "CONTENTS",
 			4 => "TIP_KOJI",
-			5 => "",
+			5 => "BRAND",
 		),
 		"DETAIL_META_KEYWORDS" => "-",
 		"DETAIL_META_DESCRIPTION" => "-",

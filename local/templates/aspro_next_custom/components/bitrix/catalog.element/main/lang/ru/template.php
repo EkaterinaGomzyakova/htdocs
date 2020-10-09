@@ -95,4 +95,6 @@ $MESS["PRICE_MATRIX_COUNT_TO"] = "до";
 $MESS['S_ASK_QUESTION'] = 'Задать вопрос';
 $MESS['S_ORDER_SERVISE'] = 'Заказать услугу';
 $MESS['TOOLTIP_WISHIST'] = 'Войдите или зарегистрируйтесь, чтобы добавлять товары в избранное';
+
+$MESS['ALL_BRAND_PRODUCTS_TEXT'] = "(все товары бренда)";
 ?>

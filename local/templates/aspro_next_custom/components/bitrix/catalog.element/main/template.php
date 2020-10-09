@@ -405,27 +405,11 @@ $arViewedData = array(
                                 </div>
                             </div>
                         <? endif; ?>
-
-                        <? if ($arResult["BRAND_ITEM"]) { ?>
-                            <div class="item_block col-<?= $col; ?>">
-                                <div class="brand">
-                                    <? if (!$arResult["BRAND_ITEM"]["IMAGE"]): ?>
-                                        <b class="block_title"><?= GetMessage("BRAND"); ?>:</b>
-                                        <a href="<?= $arResult["BRAND_ITEM"]["DETAIL_PAGE_URL"] ?>"><?= $arResult["BRAND_ITEM"]["NAME"] ?></a>
-                                    <? else: ?>
-                                        <a class="brand_picture" href="<?= $arResult["BRAND_ITEM"]["DETAIL_PAGE_URL"] ?>">
-                                            <img src="<?= $arResult["BRAND_ITEM"]["IMAGE"]["src"] ?>" alt="<?= $arResult["BRAND_ITEM"]["NAME"] ?>"
-                                                 title="<?= $arResult["BRAND_ITEM"]["NAME"] ?>"/>
-                                        </a>
-                                    <? endif; ?>
-                                </div>
-                            </div>
-                        <? } ?>
                     </div>
                     <div class="char_block">
                         <div class="props_list">
                             <? foreach ($arResult["DISPLAY_PROPERTIES"] as $arProp): ?>
-                                <? if (!in_array($arProp["CODE"], array("CONTENTS", "SERVICES", "BRAND", "HIT", "RECOMMEND", "NEW", "STOCK", "VIDEO", "VIDEO_YOUTUBE", "CML2_ARTICLE"))): ?>
+                                <? if (!in_array($arProp["CODE"], array("CONTENTS", "SERVICES", "HIT", "RECOMMEND", "NEW", "STOCK", "VIDEO", "VIDEO_YOUTUBE", "CML2_ARTICLE"))): ?>
                                     <? if ((!is_array($arProp["DISPLAY_VALUE"]) && strlen($arProp["DISPLAY_VALUE"])) || (is_array($arProp["DISPLAY_VALUE"]) && implode('', $arProp["DISPLAY_VALUE"]))): ?>
                                         <div class="property property-<?= $arProp["CODE"] ?>" itemprop="additionalProperty" itemscope itemtype="http://schema.org/PropertyValue">
                                             <div class="char_name">
@@ -1508,7 +1492,7 @@ $arViewedData = array(
                                 <? else: ?>
                                     <table class="props_list">
                                         <? foreach ($arResult["DISPLAY_PROPERTIES"] as $arProp): ?>
-                                            <? if (!in_array($arProp["CODE"], array("SERVICES", "BRAND", "HIT", "RECOMMEND", "NEW", "STOCK", "VIDEO", "VIDEO_YOUTUBE", "CML2_ARTICLE"))): ?>
+                                            <? if (!in_array($arProp["CODE"], array("SERVICES", "HIT", "RECOMMEND", "NEW", "STOCK", "VIDEO", "VIDEO_YOUTUBE", "CML2_ARTICLE"))): ?>
                                                 <? if ((!is_array($arProp["DISPLAY_VALUE"]) && strlen($arProp["DISPLAY_VALUE"])) || (is_array($arProp["DISPLAY_VALUE"]) && implode('', $arProp["DISPLAY_VALUE"]))): ?>
                                                     <tr itemprop="additionalProperty" itemscope itemtype="http://schema.org/PropertyValue">
                                                         <td class="char_name">

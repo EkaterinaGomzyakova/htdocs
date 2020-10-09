@@ -1,7 +1,7 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
 $APPLICATION->SetTitle("");?><?$APPLICATION->IncludeComponent(
 	"bitrix:rss.out",
-	"",
+	"main",
 	Array(
 		"CACHE_FILTER" => "N",
 		"CACHE_GROUPS" => "Y",

@@ -1,5 +1,8 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Оформление заказа");
+
+//Формат телефона
+$_REQUEST['ORDER_PROP_3'] =  '+' . preg_replace("/[^0-9]/", '', $_REQUEST['ORDER_PROP_3']);
 ?>
 
 <?$APPLICATION->IncludeComponent(

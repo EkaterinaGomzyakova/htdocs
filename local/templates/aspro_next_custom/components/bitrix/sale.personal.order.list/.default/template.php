@@ -536,6 +536,17 @@ else
 						</div>
 					</div>
 				</div>
+				<?$APPLICATION->IncludeComponent("bitrix:sale.personal.order.detail", "product-list", array(
+					"SEF_MODE" => "N",
+					"ID" => $order['ORDER']['ID'],
+					"ORDERS_PER_PAGE" => "10",
+					"SET_TITLE" => "Y",
+					"SAVE_IN_SESSION" => "N",
+					"NAV_TEMPLATE" => "arrows",
+					"SHOW_ACCOUNT_NUMBER" => "Y"
+					),
+					false
+				);?>
 				<div class="row">
 					<div class="col-md-12 sale-order-list-inner-accomplished">
 						<div class="row sale-order-list-inner-row">
