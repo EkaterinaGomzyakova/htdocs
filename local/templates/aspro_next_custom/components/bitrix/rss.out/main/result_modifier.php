@@ -4,4 +4,3 @@ foreach($arResult["ITEMS"] as $key=>$arItem){
 	$year = explode('.', $arTmpYear[0]);
 	$arResult["ITEMS"][$key]["link"] = str_replace('#YEAR#', $year[2], $arItem["link"]);
 }
-?>
