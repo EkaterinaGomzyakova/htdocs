@@ -1,5 +1,13 @@
 {
  "name": "ClanBeauty.ru",
+ "short_name": "ClanBeauty",
+ "description": "Интернет-магазин косметики",
+ "lang": "ru-Ru",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "theme_color": "#285b4d",
+ "background_color": "#ffffff",
  "icons": [
   {
    "src": "\/favicons\/android-icon-36x36.png",

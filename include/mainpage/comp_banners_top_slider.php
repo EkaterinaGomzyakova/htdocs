@@ -27,7 +27,7 @@
 		"CHECK_DATES" => "Y",
 		"CACHE_GROUPS" => "N",
 		"CACHE_TYPE" => "A",
-		"CACHE_TIME" => "36000000",
+		"CACHE_TIME" => "604800", //week
 		"BANNER_TYPE_THEME" => "TOP"
 	),
 	false

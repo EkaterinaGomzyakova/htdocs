@@ -43,37 +43,43 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 	}
 
 	BX.Sale.OrderAjaxComponent = {
-		BXFormPosting: false,
-		regionBlockNotEmpty: false,
-		locationsInitialized: false,
-		locations: {},
-		cleanLocations: {},
-		locationsTemplate: '',
-		pickUpMapFocused: false,
-		basketColumns: [],
-		options: {},
-		activeSectionId: '',
-		firstLoad: true,
-		initialized: {},
-		mapsReady: false,
-		lastSelectedDelivery: 0,
-		deliveryLocationInfo: {},
-		deliveryPagination: {},
-		deliveryCachedInfo: [],
-		paySystemPagination: {},
-		validation: {},
-		hasErrorSection: {},
-		pickUpPagination: {},
-		timeOut: {},
-		isMobile: BX.browser.IsMobile(),
-		isHttps: window.location.protocol === "https:",
-		orderSaveAllowed: false,
+
+		initializePrimaryFields: function()
+		{
+			this.BXFormPosting = false;
+			this.regionBlockNotEmpty = false;
+			this.locationsInitialized = false;
+			this.locations = {};
+			this.cleanLocations = {};
+			this.locationsTemplate = '';
+			this.pickUpMapFocused = false;
+			this.options = {};
+			this.activeSectionId = '';
+			this.firstLoad = true;
+			this.initialized = {};
+			this.mapsReady = false;
+			this.lastSelectedDelivery = 0;
+			this.deliveryLocationInfo = {};
+			this.deliveryPagination = {};
+			this.deliveryCachedInfo = [];
+			this.paySystemPagination = {};
+			this.validation = {};
+			this.hasErrorSection = {};
+			this.pickUpPagination = {};
+			this.timeOut = {};
+			this.isMobile = BX.browser.IsMobile();
+			this.isHttps = window.location.protocol === "https:";
+			this.orderSaveAllowed = false;
+			this.socServiceHiddenNode = false;
+		},
 
 		/**
 		 * Initialization of sale.order.ajax component js
 		 */
 		init: function(parameters)
 		{
+			this.initializePrimaryFields();
+
 			this.result = parameters.result || {};
 			this.prepareLocations(parameters.locations);
 			this.params = parameters.params || {};
@@ -112,7 +118,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			{
 				this.authBlockNode.style.display = '';
 				BX.addClass(this.authBlockNode, 'bx-active');
-				this.authGenerateUser = this.result.AUTH.new_user_registration_email_confirmation != 'Y';
+				this.authGenerateUser = this.result.AUTH.new_user_registration_email_confirmation !== 'Y' && this.result.AUTH.new_user_phone_required !== 'Y';
 			}
 
 			if (this.totalBlockNode)
@@ -177,7 +183,23 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 					form.querySelector('input[type=hidden][name=sessid]').value = BX.bitrix_sessid();
 				}
 
-				BX.ajax.submit(BX('bx-soa-order-form'), BX.proxy(this.saveOrder, this));
+				BX.ajax.submitAjax(
+					BX('bx-soa-order-form'),
+					{
+						url: this.ajaxUrl,
+						method: 'POST',
+						dataType: 'json',
+						data: {
+							via_ajax: 'Y',
+							action: 'saveOrderAjax',
+							sessid: BX.bitrix_sessid(),
+							SITE_ID: this.siteId,
+							signedParamsString: this.signedParamsString
+						},
+						onsuccess: BX.proxy(this.saveOrderWithJson, this),
+						onfailure: BX.proxy(this.handleNotRedirected, this)
+					}
+				);
 			}
 			else
 			{
@@ -196,6 +218,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 							case 'refreshOrderAjax':
 								this.refreshOrder(result);
 								break;
+							case 'confirmSmsCode':
 							case 'showAuthForm':
 								this.firstLoad = true;
 								this.refreshOrder(result);
@@ -282,7 +305,20 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			}
 			else if (result.order.SHOW_AUTH)
 			{
-				var animation = this.result.OK_MESSAGE && this.result.OK_MESSAGE.length ? 'bx-step-good' : 'bx-step-bad';
+				var animation;
+
+				if (
+					(result.order.OK_MESSAGE && result.order.OK_MESSAGE.length)
+					|| (result.order.SMS_AUTH && result.order.SMS_AUTH.TYPE === 'OK')
+				)
+				{
+					animation = 'bx-step-good';
+				}
+				else
+				{
+					animation = 'bx-step-bad';
+				}
+
 				this.addAnimationEffect(this.authBlockNode, animation);
 				BX.merge(this.result, result.order);
 				this.editAuthBlock();
@@ -303,7 +339,9 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 				this.maxWaitTimeExpired = false;
 				this.pickUpMapFocused = false;
 				this.deliveryLocationInfo = {};
+
 				this.initialized = {};
+				this.clearHiddenBlocks();
 
 				this.initOptions();
 				this.editOrder();
@@ -314,46 +352,52 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			return true;
 		},
 
-		saveOrder: function(result)
+		saveOrderWithJson: function(result)
 		{
-			// safari mobile fix
-			result = result.replace(/<a href="\S*">(\S*)<\/a>/g, '$1');
-			
-			var res = BX.parseJSON(result), redirected = false;
-			if (res && res.order)
-			{
-				result = res.order;
-				this.result.SHOW_AUTH = result.SHOW_AUTH;
-				this.result.AUTH = result.AUTH;
+			var redirected = false;
 
-				if (this.result.SHOW_AUTH)
+			if (result && result.order)
+			{
+				result = result.order;
+
+				if (result.REDIRECT_URL)
 				{
+					if (this.params.USE_ENHANCED_ECOMMERCE === 'Y')
+					{
+						this.setAnalyticsDataLayer('purchase', result.ID);
+					}
+
+					(window.b24order=window.b24order||[]).push({id: result.ID, sum: this.result.TOTAL.ORDER_PRICE});
+
+					redirected = true;
+					location.href = result.REDIRECT_URL;
+				}
+				else if (result.SHOW_AUTH)
+				{
+					this.result.SHOW_AUTH = result.SHOW_AUTH;
+					this.result.AUTH = result.AUTH;
+					this.result.SMS_AUTH = result.SMS_AUTH;
+
 					this.editAuthBlock();
 					this.showAuthBlock();
 					this.animateScrollTo(this.authBlockNode);
 				}
 				else
 				{
-					if (result.REDIRECT_URL && result.REDIRECT_URL.length)
-					{
-						if (this.params.USE_ENHANCED_ECOMMERCE === 'Y')
-						{
-							this.setAnalyticsDataLayer('purchase', result.ID);
-						}
-
-						redirected = true;
-						document.location.href = result.REDIRECT_URL;
-					}
-
 					this.showErrors(result.ERROR, true, true);
 				}
 			}
 
 			if (!redirected)
 			{
-				this.endLoader();
-				this.disallowOrderSave();
+				this.handleNotRedirected();
 			}
+		},
+
+		handleNotRedirected: function()
+		{
+			this.endLoader();
+			this.disallowOrderSave();
 		},
 
 		/**
@@ -1654,7 +1698,13 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			}
 
 			if (this.firstLoad && this.result.IS_AUTHORIZED && typeof this.result.LAST_ORDER_DATA.FAIL === 'undefined')
+			{
 				this.showActualBlock();
+			}
+			else if (!this.result.SHOW_AUTH)
+			{
+				this.changeVisibleContent();
+			}
 
 			this.checkNotifications();
 
@@ -1761,7 +1811,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 
 			this.fade(actionSection);
 			this.show(section.next);
-			this.animateScrollTo(section.next, 500);
+			this.animateScrollTo(section.next, 800);
 			return BX.PreventDefault(event);
 		},
 
@@ -2023,7 +2073,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			}
 
 			new BX.easing({
-				duration: nextSection ? 1000 : 600,
+				duration: nextSection ? 800 : 600,
 				start: {height: objHeightOrig, scrollTop: windowScrollTop},
 				finish: {height: objHeight, scrollTop: scrollTo},
 				transition: BX.easing.makeEaseOut(BX.easing.transitions.quad),
@@ -2299,7 +2349,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 		 */
 		changeVisibleContent: function()
 		{
-			var sections = this.orderBlockNode.querySelectorAll('.bx-soa-section[data-visited]'),
+			var sections = this.orderBlockNode.querySelectorAll('.bx-soa-section.bx-active'),
 				i, state;
 
 			var orderDataLoaded = !!this.result.IS_AUTHORIZED && this.params.USE_PRELOAD === 'Y' && this.result.LAST_ORDER_DATA.FAIL !== true,
@@ -2364,6 +2414,17 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 				BX.unbindAll(titleNode);
 		},
 
+		clearHiddenBlocks: function()
+		{
+			BX.remove(BX.lastChild(this.authHiddenBlockNode));
+			BX.remove(BX.lastChild(this.basketHiddenBlockNode));
+			BX.remove(BX.lastChild(this.regionHiddenBlockNode));
+			BX.remove(BX.lastChild(this.paySystemHiddenBlockNode));
+			BX.remove(BX.lastChild(this.deliveryHiddenBlockNode));
+			BX.remove(BX.lastChild(this.pickUpHiddenBlockNode));
+			BX.remove(BX.lastChild(this.propsHiddenBlockNode));
+		},
+
 		/**
 		 * Edit order block nodes with this.result/this.params data
 		 */
@@ -2399,11 +2460,6 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 
 			this.editTotalBlock();
 			this.totalBlockFixFont();
-
-			if (!this.result.SHOW_AUTH)
-			{
-				this.changeVisibleContent();
-			}
 
 			this.showErrors(this.result.ERROR, false);
 			this.showWarnings();
@@ -2639,252 +2695,363 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			});
 		},
 
+		activatePhoneAuth: function()
+		{
+			if (!this.result.SMS_AUTH)
+				return;
+
+			new BX.PhoneAuth({
+				containerId: 'bx_register_resend',
+				errorContainerId: 'bx_register_error',
+				interval: 60,
+				data: {
+					signedData: this.result.SMS_AUTH.SIGNED_DATA
+				},
+				onError: function(response)
+				{
+					var errorDiv = BX('bx_register_error');
+					var errorNode = BX.findChildByClassName(errorDiv, 'errortext');
+					errorNode.innerHTML = '';
+
+					for (var i = 0; i < response.errors.length; i++)
+					{
+						errorNode.innerHTML = errorNode.innerHTML + BX.util.htmlspecialchars(response.errors[i].message) + '<br>';
+					}
+
+					errorDiv.style.display = '';
+				}
+			});
+		},
+
 		editRegistrationForm: function(authContent)
 		{
 			if (!this.result.AUTH)
 				return;
 
 			var authFormNodes = [];
+			var showSmsConfirm = this.result.SMS_AUTH && this.result.SMS_AUTH.TYPE === 'OK';
 
-			authFormNodes.push(BX.create('H3', {
-				props: {className: 'bx-title'},
-				text: BX.message('STOF_REG_REQUEST')
-			}));
-			authFormNodes.push(this.createAuthFormInputContainer(
-				BX.message('STOF_NAME'),
-				BX.create('INPUT', {
-					attrs: {'data-next': 'NEW_LAST_NAME'},
-					props: {
-						name: 'NEW_NAME',
-						type: 'text',
-						size: 40,
-						value: this.result.AUTH.NEW_NAME || ''
-					},
-					events: {keypress: BX.proxy(this.checkKeyPress, this)}
-				}),
-				true
-			));
-			authFormNodes.push(this.createAuthFormInputContainer(
-				BX.message('STOF_LASTNAME'),
-				BX.create('INPUT', {
-					attrs: {'data-next': 'NEW_EMAIL'},
-					props: {
-						name: 'NEW_LAST_NAME',
-						type: 'text',
-						size: 40,
-						value: this.result.AUTH.NEW_LAST_NAME || ''
-					},
-					events: {keypress: BX.proxy(this.checkKeyPress, this)}
-				}),
-				true
-			));
-			authFormNodes.push(this.createAuthFormInputContainer(
-				BX.message('STOF_EMAIL'),
-				BX.create('INPUT', {
-					attrs: {'data-next': 'captcha_word'},
-					props: {
-						name: 'NEW_EMAIL',
-						type: 'text',
-						size: 40,
-						value: this.result.AUTH.NEW_EMAIL || ''
-					},
-					events: {keypress: BX.proxy(this.checkKeyPress, this)}
-				}),
-				this.result.AUTH.new_user_email_required == 'Y'
-			));
-
-			if (this.result.AUTH.new_user_registration_email_confirmation != 'Y')
+			if (showSmsConfirm)
 			{
-				authFormNodes.push(
-					BX.create('LABEL', {
-						props: {for: 'NEW_GENERATE_N'},
-						children: [
-							BX.create('INPUT', {
-								attrs: {checked: !this.authGenerateUser},
-								props: {
-									id: 'NEW_GENERATE_N',
-									type: 'radio',
-									name: 'NEW_GENERATE',
-									value: 'N'
-								}
-							}),
-							BX.message('STOF_MY_PASSWORD')
-						],
-						events: {
-							change: BX.delegate(function(){
-								var generated = this.authBlockNode.querySelector('.generated');
-								generated.style.display = '';
-								this.authGenerateUser = false;
-							}, this)
-						}
-					})
-				);
-				authFormNodes.push(BX.create('BR'));
-				authFormNodes.push(
-					BX.create('LABEL', {
-						props: {for: 'NEW_GENERATE_Y'},
-						children: [
-							BX.create('INPUT', {
-								attrs: {checked: this.authGenerateUser},
-								props: {
-									id: 'NEW_GENERATE_Y',
-									type: 'radio',
-									name: 'NEW_GENERATE',
-									value: 'Y'
-								}
-							}),
-							BX.message('STOF_SYS_PASSWORD')
-						],
-						events: {
-							change: BX.delegate(function(){
-								var generated = this.authBlockNode.querySelector('.generated');
-								generated.style.display = 'none';
-								this.authGenerateUser = true;
-							}, this)
-						}
-					})
-				);
-			}
-
-			authFormNodes.push(
-				BX.create('DIV', {
-					props: {className: 'generated'},
-					style: {display: this.authGenerateUser ? 'none' : ''},
+				authFormNodes.push(BX.create('DIV', {
+					props: {className: 'alert alert-success'},
+					text: BX.message('STOF_REG_SMS_REQUEST')
+				}));
+				authFormNodes.push(BX.create('INPUT', {
+					props: {
+						type: 'hidden',
+						name: 'SIGNED_DATA',
+						value: this.result.SMS_AUTH.SIGNED_DATA || ''
+					}
+				}));
+				authFormNodes.push(this.createAuthFormInputContainer(
+					BX.message('STOF_SMS_CODE'),
+					BX.create('INPUT', {
+						attrs: {'data-send': true},
+						props: {
+							name: 'SMS_CODE',
+							type: 'text',
+							size: 40,
+							value: ''
+						},
+						events: {keypress: BX.proxy(this.checkKeyPress, this)}
+					}),
+					true
+				));
+				authFormNodes.push(BX.create('DIV', {
+					props: {className: 'bx-authform-formgroup-container'},
 					children: [
-						this.createAuthFormInputContainer(
-							BX.message('STOF_LOGIN'),
-							BX.create('INPUT', {
-								props: {
-									name: 'NEW_LOGIN',
-									type: 'text',
-									size: 30,
-									value: this.result.AUTH.NEW_LOGIN || ''
-								},
-								events: {
-									keypress: BX.proxy(this.checkKeyPress, this)
-								}
-							}),
-							true
-						),
-						this.createAuthFormInputContainer(
-							BX.message('STOF_PASSWORD'),
-							BX.create('INPUT', {
-								props: {
-									name: 'NEW_PASSWORD',
-									type: 'password',
-									size: 30
-								},
-								events: {
-									keypress: BX.proxy(this.checkKeyPress, this)
-								}
-							}),
-							true
-						),
-						this.createAuthFormInputContainer(
-							BX.message('STOF_RE_PASSWORD'),
-							BX.create('INPUT', {
-								props: {
-									name: 'NEW_PASSWORD_CONFIRM',
-									type: 'password',
-									size: 30
-								},
-								events: {
-									keypress: BX.proxy(this.checkKeyPress, this)
-								}
-							}),
-							true
-						)
+						BX.create('INPUT', {
+							props: {
+								name: 'code_submit_button',
+								type: 'submit',
+								className: 'btn btn-lg btn-default',
+								value: BX.message('STOF_SEND')
+							},
+							events: {
+								click: BX.delegate(function(e)
+								{
+									this.sendRequest('confirmSmsCode');
+									return BX.PreventDefault(e);
+								}, this)
+							}
+						})
 					]
-				})
-			);
-			if (this.result.AUTH.captcha_registration == 'Y')
-			{
+				}));
 				authFormNodes.push(BX.create('DIV', {
 					props: {className: 'bx-authform-formgroup-container'},
 					children: [
 						BX.create('DIV', {
-							props: {className: 'bx-authform-label-container'},
-							children: [
-								BX.create('SPAN', {props: {className: 'bx-authform-starrequired'}, text: '*'}),
-								BX.message('CAPTCHA_REGF_PROMT'),
-								BX.create('DIV', {
-									props: {className: 'bx-captcha'},
-									children: [
-										BX.create('INPUT', {
-											props: {
-												name: 'captcha_sid',
-												type: 'hidden',
-												value: this.result.AUTH.capCode || ''
-											}
-										}),
-										BX.create('IMG', {
-											props: {
-												src: '/bitrix/tools/captcha.php?captcha_sid=' + this.result.AUTH.capCode,
-												alt: ''
-											}
-										})
-									]
-								})
-							]
+							props: {id: 'bx_register_error'},
+							style: {display: 'none'}
 						}),
 						BX.create('DIV', {
-							props: {className: 'bx-authform-input-container'},
-							children: [
-								BX.create('INPUT', {
-									attrs: {'data-send': true},
-									props: {
-										name: 'captcha_word',
-										type: 'text',
-										size: '30',
-										maxlength: '50',
-										value: ''
-									},
-									events: {keypress: BX.proxy(this.checkKeyPress, this)}
-								})
-							]
+							props: {id: 'bx_register_resend'}
 						})
 					]
 				}));
 			}
-			authFormNodes.push(
-				BX.create('DIV', {
-					props: {className: 'bx-authform-formgroup-container'},
-					children: [
+			else
+			{
+				authFormNodes.push(BX.create('H3', {
+					props: {className: 'bx-title'},
+					text: BX.message('STOF_REG_REQUEST')
+				}));
+				authFormNodes.push(this.createAuthFormInputContainer(
+					BX.message('STOF_NAME'),
+					BX.create('INPUT', {
+						attrs: {'data-next': 'NEW_LAST_NAME'},
+						props: {
+							name: 'NEW_NAME',
+							type: 'text',
+							size: 40,
+							value: this.result.AUTH.NEW_NAME || ''
+						},
+						events: {keypress: BX.proxy(this.checkKeyPress, this)}
+					}),
+					true
+				));
+				authFormNodes.push(this.createAuthFormInputContainer(
+					BX.message('STOF_LASTNAME'),
+					BX.create('INPUT', {
+						attrs: {'data-next': 'NEW_EMAIL'},
+						props: {
+							name: 'NEW_LAST_NAME',
+							type: 'text',
+							size: 40,
+							value: this.result.AUTH.NEW_LAST_NAME || ''
+						},
+						events: {keypress: BX.proxy(this.checkKeyPress, this)}
+					}),
+					true
+				));
+				authFormNodes.push(this.createAuthFormInputContainer(
+					BX.message('STOF_EMAIL'),
+					BX.create('INPUT', {
+						attrs: {'data-next': 'PHONE_NUMBER'},
+						props: {
+							name: 'NEW_EMAIL',
+							type: 'text',
+							size: 40,
+							value: this.result.AUTH.NEW_EMAIL || ''
+						},
+						events: {keypress: BX.proxy(this.checkKeyPress, this)}
+					}),
+					this.result.AUTH.new_user_email_required == 'Y'
+				));
+
+				if (this.result.AUTH.new_user_phone_auth === 'Y')
+				{
+					authFormNodes.push(this.createAuthFormInputContainer(
+						BX.message('STOF_PHONE'),
 						BX.create('INPUT', {
+							attrs: {'data-next': 'captcha_word'},
 							props: {
-								id: 'do_register',
-								name: 'do_register',
-								type: 'hidden',
-								value: 'N'
-							}
-						}),
-						BX.create('INPUT', {
-							props: {
-								type: 'submit',
-								className: 'btn btn-lg btn-default',
-								value: BX.message('STOF_REGISTER')
+								name: 'PHONE_NUMBER',
+								type: 'text',
+								size: 40,
+								value: this.result.AUTH.PHONE_NUMBER || ''
 							},
-							events: {
-								click: BX.delegate(function(e){
-									BX('do_register').value = 'Y';
-									this.sendRequest('showAuthForm');
-									return BX.PreventDefault(e);
-								}, this)
-							}
+							events: {keypress: BX.proxy(this.checkKeyPress, this)}
 						}),
-						BX.create('A', {
-							props: {className: 'btn btn-link', href: ''},
-							text: BX.message('STOF_DO_AUTHORIZE'),
+						this.result.AUTH.new_user_phone_required === 'Y'
+					));
+				}
+
+				if (this.authGenerateUser)
+				{
+					authFormNodes.push(
+						BX.create('LABEL', {
+							props: {for: 'NEW_GENERATE_N'},
+							children: [
+								BX.create('INPUT', {
+									attrs: {checked: !this.authGenerateUser},
+									props: {
+										id: 'NEW_GENERATE_N',
+										type: 'radio',
+										name: 'NEW_GENERATE',
+										value: 'N'
+									}
+								}),
+								BX.message('STOF_MY_PASSWORD')
+							],
 							events: {
-								click: BX.delegate(function(e){
-									this.toggleAuthForm(e);
-									return BX.PreventDefault(e);
+								change: BX.delegate(function(){
+									var generated = this.authBlockNode.querySelector('.generated');
+									generated.style.display = '';
+									this.authGenerateUser = false;
 								}, this)
 							}
 						})
-					]
-				})
-			);
+					);
+					authFormNodes.push(BX.create('BR'));
+					authFormNodes.push(
+						BX.create('LABEL', {
+							props: {for: 'NEW_GENERATE_Y'},
+							children: [
+								BX.create('INPUT', {
+									attrs: {checked: this.authGenerateUser},
+									props: {
+										id: 'NEW_GENERATE_Y',
+										type: 'radio',
+										name: 'NEW_GENERATE',
+										value: 'Y'
+									}
+								}),
+								BX.message('STOF_SYS_PASSWORD')
+							],
+							events: {
+								change: BX.delegate(function(){
+									var generated = this.authBlockNode.querySelector('.generated');
+									generated.style.display = 'none';
+									this.authGenerateUser = true;
+								}, this)
+							}
+						})
+					);
+				}
+
+				authFormNodes.push(
+					BX.create('DIV', {
+						props: {className: 'generated'},
+						style: {display: this.authGenerateUser ? 'none' : ''},
+						children: [
+							this.createAuthFormInputContainer(
+								BX.message('STOF_LOGIN'),
+								BX.create('INPUT', {
+									props: {
+										name: 'NEW_LOGIN',
+										type: 'text',
+										size: 30,
+										value: this.result.AUTH.NEW_LOGIN || ''
+									},
+									events: {
+										keypress: BX.proxy(this.checkKeyPress, this)
+									}
+								}),
+								true
+							),
+							this.createAuthFormInputContainer(
+								BX.message('STOF_PASSWORD'),
+								BX.create('INPUT', {
+									props: {
+										name: 'NEW_PASSWORD',
+										type: 'password',
+										size: 30
+									},
+									events: {
+										keypress: BX.proxy(this.checkKeyPress, this)
+									}
+								}),
+								true
+							),
+							this.createAuthFormInputContainer(
+								BX.message('STOF_RE_PASSWORD'),
+								BX.create('INPUT', {
+									props: {
+										name: 'NEW_PASSWORD_CONFIRM',
+										type: 'password',
+										size: 30
+									},
+									events: {
+										keypress: BX.proxy(this.checkKeyPress, this)
+									}
+								}),
+								true
+							)
+						]
+					})
+				);
+
+				if (this.result.AUTH.captcha_registration == 'Y')
+				{
+					authFormNodes.push(BX.create('DIV', {
+						props: {className: 'bx-authform-formgroup-container'},
+						children: [
+							BX.create('DIV', {
+								props: {className: 'bx-authform-label-container'},
+								children: [
+									BX.create('SPAN', {props: {className: 'bx-authform-starrequired'}, text: '*'}),
+									BX.message('CAPTCHA_REGF_PROMT'),
+									BX.create('DIV', {
+										props: {className: 'bx-captcha'},
+										children: [
+											BX.create('INPUT', {
+												props: {
+													name: 'captcha_sid',
+													type: 'hidden',
+													value: this.result.AUTH.capCode || ''
+												}
+											}),
+											BX.create('IMG', {
+												props: {
+													src: '/bitrix/tools/captcha.php?captcha_sid=' + this.result.AUTH.capCode,
+													alt: ''
+												}
+											})
+										]
+									})
+								]
+							}),
+							BX.create('DIV', {
+								props: {className: 'bx-authform-input-container'},
+								children: [
+									BX.create('INPUT', {
+										attrs: {'data-send': true},
+										props: {
+											name: 'captcha_word',
+											type: 'text',
+											size: '30',
+											maxlength: '50',
+											value: ''
+										},
+										events: {keypress: BX.proxy(this.checkKeyPress, this)}
+									})
+								]
+							})
+						]
+					}));
+				}
+				authFormNodes.push(
+					BX.create('DIV', {
+						props: {className: 'bx-authform-formgroup-container'},
+						children: [
+							BX.create('INPUT', {
+								props: {
+									id: 'do_register',
+									name: 'do_register',
+									type: 'hidden',
+									value: 'N'
+								}
+							}),
+							BX.create('INPUT', {
+								props: {
+									type: 'submit',
+									className: 'btn btn-lg btn-default',
+									value: BX.message('STOF_REGISTER')
+								},
+								events: {
+									click: BX.delegate(function(e){
+										BX('do_register').value = 'Y';
+										this.sendRequest('showAuthForm');
+										return BX.PreventDefault(e);
+									}, this)
+								}
+							}),
+							BX.create('A', {
+								props: {className: 'btn btn-link', href: ''},
+								text: BX.message('STOF_DO_AUTHORIZE'),
+								events: {
+									click: BX.delegate(function(e){
+										this.toggleAuthForm(e);
+										return BX.PreventDefault(e);
+									}, this)
+								}
+							})
+						]
+					})
+				);
+			}
 
 			authContent.appendChild(
 				BX.create('DIV', {
@@ -2892,6 +3059,11 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 					children: [BX.create('DIV', {props: {className: 'bx-authform'}, children: authFormNodes})]
 				})
 			);
+
+			if (showSmsConfirm)
+			{
+				this.activatePhoneAuth();
+			}
 		},
 
 		editSocialContent: function(authContent)
@@ -2899,19 +3071,25 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			if (!BX('bx-soa-soc-auth-services'))
 				return;
 
-			var nodes = [],
-				socServiceHiddenNode = BX('bx-soa-soc-auth-services').querySelector('.bx-authform-social');
+			var nodes = [];
 
-			if (socServiceHiddenNode)
+			if (this.socServiceHiddenNode === false)
+			{
+				var socServiceHiddenNode = BX('bx-soa-soc-auth-services').querySelector('.bx-authform-social');
+
+				if (BX.type.isDomNode(socServiceHiddenNode))
+				{
+					this.socServiceHiddenNode = socServiceHiddenNode.innerHTML;
+					BX.remove(socServiceHiddenNode);
+				}
+			}
+
+			if (this.socServiceHiddenNode)
 			{
 				nodes.push(BX.create('DIV', {
-						props: {className: 'bx-authform-social'},
-						children: [
-							BX.create('H3', {props: {className: 'bx-title'}, text: BX.message('SOA_DO_SOC_SERV')}),
-							socServiceHiddenNode.cloneNode(true)
-						]
-					})
-				);
+					props: {className: 'bx-authform-social'},
+					html: '<h3 class="bx-title">' + BX.message('SOA_DO_SOC_SERV') + '</h3>' + this.socServiceHiddenNode
+				}));
 				nodes.push(BX.create('hr', {props: {className: 'bxe-light'}}));
 			}
 
@@ -3442,11 +3620,13 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 				logoNode.setAttribute('style', 'background-image: url(' + logotype + ');');
 			}
 
-			if (data.DETAIL_PAGE_URL && data.DETAIL_PAGE_URL.length)
+			if (this.params.HIDE_DETAIL_PAGE_URL !== 'Y' && data.DETAIL_PAGE_URL && data.DETAIL_PAGE_URL.length)
+			{
 				logoNode = BX.create('A', {
 					props: {href: data.DETAIL_PAGE_URL},
 					children: [logoNode]
 				});
+			}
 
 			return BX.create('DIV', {
 				props: {className: 'bx-soa-item-img-block'},
@@ -3461,8 +3641,10 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 				props = data.PROPS || [],
 				propsNodes = [];
 
-			if (data.DETAIL_PAGE_URL && data.DETAIL_PAGE_URL.length)
+			if (this.params.HIDE_DETAIL_PAGE_URL !== 'Y' && data.DETAIL_PAGE_URL && data.DETAIL_PAGE_URL.length)
+			{
 				titleHtml = '<a href="' + data.DETAIL_PAGE_URL + '">' + titleHtml + '</a>';
+			}
 
 			if (this.options.showPropsInBasket && props.length)
 			{
@@ -3868,16 +4050,16 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 							children: [
 								BX.create('INPUT', {
 									props: {
-										id: 'coupon',
 										className: 'form-control bx-ios-fix',
 										type: 'text'
 									},
 									events: {
-										change: BX.delegate(function(){
-											var newCoupon = BX('coupon');
+										change: BX.delegate(function(event){
+											var newCoupon = BX.getEventTarget(event);
 											if (newCoupon && newCoupon.value)
 											{
 												this.sendRequest('enterCoupon', newCoupon.value);
+												newCoupon.value = '';
 											}
 										}, this)
 									}
@@ -4008,25 +4190,22 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			return BX.create('DIV', {
 				props: {className: 'bx-soa-coupon-label'},
 				children: active
-					? [BX.create('LABEL', {attr: {'for': 'coupon'}, html: this.params.MESS_USE_COUPON + ':'})]
+					? [BX.create('LABEL', {html: this.params.MESS_USE_COUPON + ':'})]
 					: [this.params.MESS_COUPON + ':']
 			});
 		},
 
 		addCoupon: function(coupon)
 		{
-			var couponListNodes = this.orderBlockNode.querySelectorAll('.bx-soa-coupon:not(.bx-soa-coupon-item-fixed) .bx-soa-coupon-item'),
-				couponInput = BX('coupon'), i;
+			var couponListNodes = this.orderBlockNode.querySelectorAll('.bx-soa-coupon:not(.bx-soa-coupon-item-fixed) .bx-soa-coupon-item');
 
-			for (i = 0; i < couponListNodes.length; i++)
+			for (var i = 0; i < couponListNodes.length; i++)
 			{
-				if (couponListNodes[i].querySelector('[data-coupon="' + BX.util.htmlspecialchars(coupon) + '"'))
+				if (couponListNodes[i].querySelector('[data-coupon="' + BX.util.htmlspecialchars(coupon) + '"]'))
 					break;
 
 				couponListNodes[i].appendChild(this.getCouponNode({text: coupon}, true, 'bx-soa-coupon-item-danger'));
 			}
-
-			couponInput && (couponInput.value = '');
 		},
 
 		removeCoupon: function(coupon)
@@ -4188,10 +4367,12 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 
 			locationString = this.getLocationString(this.regionHiddenBlockNode);
 			if (locationProperty && locationString.length)
-				addedHtml += '<strong>' + BX.util.htmlspecialchars(locationProperty.NAME) + ':</strong> ' + locationString + '<br>';
+				addedHtml += '<strong>' + BX.util.htmlspecialchars(locationProperty.NAME) + ':</strong> '
+					+ BX.util.htmlspecialchars(locationString) + '<br>';
 
 			if (zipProperty && zipValue.length)
-				addedHtml += '<span class="hidden"><strong>' + BX.util.htmlspecialchars(zipProperty.NAME) + ':</strong> ' + zipValue+"</span>";
+				addedHtml += '<strong>' + BX.util.htmlspecialchars(zipProperty.NAME) + ':</strong> '
+					+ BX.util.htmlspecialchars(zipValue);
 
 			node.innerHTML += addedHtml;
 
@@ -4278,7 +4459,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			{
 				this.regionBlockNotEmpty = true;
 
-				labelHtml = '<label class="bx-soa-custom-label" for="soa-property-' + locationId + '">'
+				labelHtml = '<label class="bx-soa-custom-label" for="soa-property-' + parseInt(locationId) + '">'
 					+ (currentProperty.REQUIRED == 'Y' ? '<span class="bx-authform-starrequired">*</span> ' : '')
 					+ BX.util.htmlspecialchars(currentProperty.NAME)
 					+ (currentProperty.DESCRIPTION.length ? ' <small>(' + BX.util.htmlspecialchars(currentProperty.DESCRIPTION) + ')</small>' : '')
@@ -4423,7 +4604,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			{
 				this.regionBlockNotEmpty = true;
 
-				propsItemNode = BX.create('DIV', {props: {className: "form-group bx-soa-location-input-container hidden"}});
+				propsItemNode = BX.create('DIV', {props: {className: "form-group bx-soa-location-input-container"}});
 				propsItemNode.setAttribute('data-property-id-row', zipProperty.ID);
 
 				labelTextHtml = zipProperty.REQUIRED == 'Y' ? '<span class="bx-authform-starrequired">*</span> ' : '';
@@ -4431,7 +4612,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 
 				label = BX.create('LABEL', {
 					attrs: {'for': 'zipProperty'},
-					props: {className: 'bx-soa-custom-label'},
+					props: {className: 'bx-soa-custom-label hidden'},
 					html: labelTextHtml
 				});
 				input = BX.create('INPUT', {
@@ -4440,7 +4621,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 						type: 'text',
 						placeholder: zipProperty.DESCRIPTION,
 						autocomplete: 'zip',
-						className: 'form-control bx-soa-customer-input bx-ios-fix',
+						className: 'form-control bx-soa-customer-input bx-ios-fix hidden',
 						name: 'ORDER_PROP_' + zipProperty.ID,
 						value: zipProperty.VALUE
 					}
@@ -4590,12 +4771,15 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 				i, label, options = [],
 				profileChangeInput, input;
 
-			if (profilesLength && this.params.ALLOW_USER_PROFILES === 'Y')
+			if (profilesLength)
 			{
-				this.regionBlockNotEmpty = true;
-
-				if (profilesLength > 1 || this.params.ALLOW_NEW_PROFILE === 'Y')
+				if (
+					this.params.ALLOW_USER_PROFILES === 'Y'
+					&& (profilesLength > 1 || this.params.ALLOW_NEW_PROFILE === 'Y')
+				)
 				{
+					this.regionBlockNotEmpty = true;
+
 					label = BX.create('LABEL', {props: {className: 'bx-soa-custom-label'}, html: this.params.MESS_SELECT_PROFILE});
 
 					for (i in this.result.USER_PROFILES)
@@ -4640,7 +4824,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 
 					node.appendChild(
 						BX.create('DIV', {
-							props: {className: "form-group bx-soa-location-input-container"},
+							props: {className: 'form-group bx-soa-location-input-container'},
 							children: [label, profileChangeInput, input]
 						})
 					);
@@ -4658,7 +4842,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 								BX.create('INPUT', {
 									props: {
 										name: 'PROFILE_ID',
-										type: "hidden",
+										type: 'hidden',
 										value: this.result.USER_PROFILES[i].ID}
 								})
 							);
@@ -5942,10 +6126,13 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			{
 				currentProperty = this.locations[locationId][0].coordinates;
 
-				if (parseFloat(currentProperty.LONGITUDE) != 0 && parseFloat(currentProperty.LATITUDE) != 0)
+				var long = parseFloat(currentProperty.LONGITUDE),
+					lat = parseFloat(currentProperty.LATITUDE);
+
+				if (!isNaN(long) && !isNaN(lat) && long != 0 && lat != 0)
 				{
-					data.lat = parseFloat(currentProperty.LATITUDE);
-					data.lon = parseFloat(currentProperty.LONGITUDE);
+					data.lon = long;
+					data.lat = lat;
 				}
 			}
 
@@ -6362,7 +6549,6 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 
 		editActivePropsBlock: function(activeNodeMode)
 		{
-
 			var node = activeNodeMode ? this.propsBlockNode : this.propsHiddenBlockNode,
 				propsContent, propsNode, selectedDelivery, showPropMap = false, i, validationErrors;
 
@@ -6405,7 +6591,12 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 
 				this.editPropsItems(propsNode);
 				showPropMap && this.editPropsMap(propsNode);
-				this.editPropsComment(propsNode);
+
+				if (this.params.HIDE_ORDER_DESCRIPTION !== 'Y')
+				{
+					this.editPropsComment(propsNode);
+				}
+
 				propsContent.appendChild(propsNode);
 				this.getBlockFooter(propsContent);
 
@@ -6438,7 +6629,6 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			this.propsBlockNode.appendChild(newContent);
 
 			this.editFadePropsContent(newContent);
-
 		},
 
 		editFadePropsContent: function(node)
@@ -6490,7 +6680,6 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 
 			BX.bind(node.querySelector('.alert.alert-danger'), 'click', BX.proxy(this.showByClick, this));
 			BX.bind(node.querySelector('.alert.alert-warning'), 'click', BX.proxy(this.showByClick, this));
-			$('#soa-property-3').inputmask("+7(999)999-99-99");
 		},
 
 		editPropsItems: function(propsNode)
@@ -6521,7 +6710,6 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			}
 
 			propsNode.appendChild(propsItemsContainer);
-
 		},
 
 		getPropertyRowNode: function(property, propsItemsContainer, disabled)
@@ -6552,7 +6740,6 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 					props: {className: 'bx-soa-custom-label'},
 					html: textHtml
 				});
-
 				propsItemNode.setAttribute('data-property-id-row', property.getId());
 				propsItemNode.appendChild(label);
 			}
@@ -6582,7 +6769,6 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			}
 
 			propsItemsContainer.appendChild(propsItemNode);
-
 		},
 
 		insertLocationProperty: function(property, propsItemNode, disabled)
@@ -6600,7 +6786,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 						for (i = 0; i < propNodes.length; i++)
 						{
 							locationString = this.getLocationString(propNodes[i]);
-							values.push(locationString.length ? locationString : BX.message('SOA_NOT_SELECTED'));
+							values.push(locationString.length ? BX.util.htmlspecialchars(locationString) : BX.message('SOA_NOT_SELECTED'));
 						}
 					}
 					propsItemNode.innerHTML += values.join('<br>');
@@ -6914,7 +7100,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 		{
 			var str = values.join(', ');
 
-			return str.length ? str : BX.message('SOA_NOT_SELECTED');
+			return str.length ? BX.util.htmlspecialchars(str) : BX.message('SOA_NOT_SELECTED');
 		},
 
 		alterProperty: function(settings, propContainer)
@@ -6944,7 +7130,8 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 					textNode.setAttribute('autocomplete', 'email');
 				if (settings.IS_PAYER == 'Y')
 					textNode.setAttribute('autocomplete', 'name');
-
+				if (settings.IS_PHONE == 'Y')
+					textNode.setAttribute('autocomplete', 'tel');
 
 				if (settings.PATTERN && settings.PATTERN.length)
 				{
@@ -7205,6 +7392,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 					propsErrors = propsErrors.concat(this.isValidProperty(data, true));
 				}
 			}
+
 			return propsErrors;
 		},
 
@@ -7640,8 +7828,13 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 			if (arProperty.MULTIPLE == 'Y')
 				return errors;
 
-			if (arProperty.REQUIRED == 'Y' && files.length == 0 && defaultValue == '' && !arProperty.DEFAULT_VALUE.length)
+			if (
+				arProperty.REQUIRED == 'Y' && files.length == 0 && defaultValue == ''
+				&& (!arProperty.DEFAULT_VALUE || !arProperty.DEFAULT_VALUE.length)
+			)
+			{
 				errors.push(field + ' ' + BX.message('SOA_REQUIRED'));
+			}
 			else
 			{
 				for (i = 0; i < files.length; i++)
@@ -8074,7 +8267,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 					}
 
 					products.push({
-						'id': item.data.ID,
+						'id': item.data.PRODUCT_ID,
 						'name': item.data.NAME,
 						'price': item.data.PRICE,
 						'brand': (item.data[this.params.BRAND_PROPERTY + '_VALUE'] || '').split(', ').join('/'),

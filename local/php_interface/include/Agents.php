@@ -7,7 +7,7 @@ use Bitrix\Main\Loader;
 class Agents
 {
     /**
-     * ÐÐ²Ñ‚Ð¾Ð¾Ñ‚Ð¼ÐµÐ½Ð° Ð·Ð°ÐºÐ°Ð·Ð¾Ð² ÑÑ‚Ð°Ñ€ÑˆÐµ 1 Ñ‡Ð°ÑÐ°
+     * Àâòîîòìåíà çàêàçîâ ñòàðøå 1 ÷àñà
      * @return string
      */
     public static function autoCancelOrders($hour = 1)
@@ -36,12 +36,43 @@ class Agents
     }
 
     /**
-     * ÐŸÐµÑ€ÐµÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ°
+     * Ïåðåñ÷åò ôëàãà HIT - Ñêèäêà â òîâàðàõ
      * @return string
      */
     public static function RecalculateDiscounts()
     {
         CalculateDiscountProperty();
         return "\WL\Agents::RecalculateDiscounts();";
+    }
+
+    public static function RecalculateNoveltyFlag() {
+        $arFilter = [
+            "IBLOCK_ID" => GOODS_IBLOCK_ID,
+            "<DATE_CREATE" => date('d.m.Y H:i:s', strtotime('-3 weeks')),
+            "PROPERTY_HIT_VALUE" => "Íîâèíêà",
+        ];
+        $arSelect = ["ID", "IBLOCK_ID", "DATE_CREATE"];
+        $dbElements = \CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
+        while($arElement = $dbElements->Fetch()) {
+            $dbProperties = \CIBlockElement::GetProperty(GOODS_IBLOCK_ID, $arElement['ID'], [], ['CODE' => "HIT"]);
+            $arProperties = [];
+            while ($arProperty = $dbProperties->Fetch()) {
+                if (!empty($arProperty['VALUE'])) {
+                    $arProperties['HIT'][] = $arProperty['VALUE'];
+                }
+            }
+
+            if (in_array(CATALOG_NOVELTY_ACTION_VALUE_ID, $arProperties['HIT'])) {
+                if (($key = array_search(CATALOG_NOVELTY_ACTION_VALUE_ID, $arProperties['HIT'])) !== false) {
+                    unset($arProperties['HIT'][$key]);
+                    if (empty($arProperties['HIT'])) {
+                        $arProperties['HIT'] = false;
+                    }
+                    \CIBlockElement::SetPropertyValuesEx($arElement['ID'], GOODS_IBLOCK_ID, $arProperties);
+                    \Bitrix\Iblock\PropertyIndex\Manager::updateElementIndex(GOODS_IBLOCK_ID, $arElement['ID']);
+                }
+            }
+        }
+        return "\WL\Agents::RecalculateNoveltyFlag();";
     }
 }

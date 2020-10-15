@@ -13360,7 +13360,7 @@ div.item-title a span {
 }
 
 .loadings {
-    background: url(images/loaders/preloader.gif.pagespeed.ce.rlh3UIjyM1.gif) no-repeat scroll center center rgba(0,0,0,0)!important;
+    background: url(images/loaders/preloader.gif) no-repeat scroll center center rgba(0,0,0,0)!important;
     border-color: rgba(0,0,0,0)!important;
     color: rgba(0,0,0,0)!important;
     cursor: default!important
@@ -17918,7 +17918,7 @@ blockquote.bx-quote {
 .forum-quote tbody tr td {
     border: 1px solid #ddd;
     padding: 8px 13px 0;
-    background: url(images/font_quote.gif.pagespeed.ce.7c-Ojp_5nL.gif) no-repeat scroll -1px -1px
+    background: url(images/font_quote.gif) no-repeat scroll -1px -1px
 }
 
 .forum-quote tbody tr td a,.reviews-header-title a {

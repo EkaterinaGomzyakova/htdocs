@@ -199,7 +199,6 @@ ul.tabs li.stretch { display: none; }
 	#bx-soa-order #bx-soa-basket .bx-soa-item-td-title{padding-bottom:0;}
 	#bx-soa-order .bx-soa-coupon{margin-left:-29px;}
 	#bx-soa-order .bx-soa-more{margin-left:-29px;}
-	#bx-soa-order .alert-danger{margin-left:-29px;}
 	#bx-soa-order .bx-soa-cart-total .bx-soa-cart-total-line-total .bx-soa-cart-d{white-space:normal;}
 	.bx-soa-item-tr.bx-soa-item-info-container, .bx-soa-item-tr .bx-soa-item-td{height:auto;}
 
@@ -1615,8 +1614,12 @@ ul.tabs li.stretch { display: none; }
 	.bx_ordercart .bx_ordercart_order_sum{max-width:295px;}
 
 	/*ORDER*/
-	#bx-soa-order .bx-soa-pp-item-container .bx-soa-pp-company-graf-container{display:block;margin: 0px 0px 10px;height: auto;}
-	#bx-soa-order .bx-soa-pp-item-container .bx-soa-pp-company-smalltitle{display:block;padding: 0px;}
+	#bx-soa-order .bx-soa-pp-item-container .bx-soa-pp-company-graf-container{display:inline-block;margin: 0px;height: auto;}
+	#bx-soa-order .bx-soa-pp-item-container .bx-soa-pp-company-smalltitle{
+		display: inline-block;
+		padding: 0px;
+		margin-left: 12px;
+	}
 	#bx-soa-pickup .bx-soa-section-content .bx-soa-pickup-preview-img{float:none;float: none;display: block;margin: 0px 0px 10px;}
 	.bx-soa-pp-company-graf-container .bx-soa-pp-delivery-cost{position:static;}
 

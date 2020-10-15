@@ -12,10 +12,6 @@ if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/fillBa
     require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/fillBarcodeProperty.php';
 }
 
-//if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/orderAdminTweaks.php')) {
-//    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/orderAdminTweaks.php';
-//}
-
 if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/paymentRestrictions.php')) {
     require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/paymentRestrictions.php';
 }
@@ -36,14 +32,16 @@ if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/fixShi
     require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/fixShipmentQuantity.php';
 }
 
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/catalogElementsHandlers.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/catalogElementsHandlers.php';
+}
 
 require_once 'autoload.php';
 
-//События заказов
 \Bitrix\Main\EventManager::getInstance()->addEventHandler('sale', 'OnSaleOrderSaved', '\WL\OrderHandlers::OnSaleOrderPaid');
 \Bitrix\Main\EventManager::getInstance()->addEventHandler('sale', 'OnSaleOrderSaved', '\WL\OrderHandlers::setPayedAndShipped');
+\Bitrix\Main\EventManager::getInstance()->addEventHandler('sale', 'OnSaleOrderBeforeSaved', '\WL\OrderHandlers::setAllowDelivery');
 
-//События пользователей
 \Bitrix\Main\EventManager::getInstance()->addEventHandler('main', 'OnBeforeUserRegister', '\WL\UserHandlers::OnBeforeUserRegister');
 \Bitrix\Main\EventManager::getInstance()->addEventHandler('main', 'OnAfterUserRegister', '\WL\UserHandlers::OnAfterUserRegister');
 

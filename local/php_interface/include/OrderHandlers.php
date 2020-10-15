@@ -14,6 +14,15 @@ class OrderHandlers
         Order::earnPoints($order);
     }
 
+    public static function setAllowDelivery(\Bitrix\Main\Event $event) {
+        $order = $event->getParameter("ENTITY");
+        $shipmentCollection = $order->getShipmentCollection();
+        foreach ($shipmentCollection as $shipment) {
+            if (!$shipment->isSystem())
+                $shipment->allowDelivery();
+        }
+    }
+
     public static function setPayedAndShipped(\Bitrix\Main\Event $event)
     {
         Loader::includeModule('wl.snailshop');
@@ -23,13 +32,12 @@ class OrderHandlers
         if (!self::$hasChanged) {
             $isChange = false;
             if ($isNew) {
-                $shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
                 $paymentCollection = $order->getPaymentCollection();
+                $shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
 
                 if ($order->getField('STATUS_ID') == "F") {
                     foreach ($shipmentCollection as $shipment) {
                         $shipment->setField('DEDUCTED', 'Y');
-                        $shipment->setField('ALLOW_DELIVERY', 'Y');
                     }
 
                     foreach ($paymentCollection as $payment) {
@@ -41,9 +49,7 @@ class OrderHandlers
 
                 if ($order->getField('STATUS_ID') == "N") {
                     $order->setField('RESPONSIBLE_ID', 1);
-                    foreach ($shipmentCollection as $shipment) {
-                        $shipment->setField('ALLOW_DELIVERY', 'Y');
-                    }
+
                     $isChange = true;
                 }
             }

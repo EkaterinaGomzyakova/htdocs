@@ -4,6 +4,7 @@ $(function () {
     });
 
     $('[data-toggle="tooltip"]').tooltip();
+    FastClick.attach(document.body);
 });
 
 let needChangePassword = false;

@@ -20,7 +20,7 @@ $APPLICATION->IncludeComponent(
 		"AJAX_OPTION_STYLE" => "N",
 		"AJAX_OPTION_HISTORY" => "N",
 		"CACHE_TYPE" => "A",
-		"CACHE_TIME" => "36000",
+		"CACHE_TIME" => "3600",
 		"CACHE_FILTER" => "Y",
 		"CACHE_GROUPS" => "Y",
 		"SET_TITLE" => "Y",
