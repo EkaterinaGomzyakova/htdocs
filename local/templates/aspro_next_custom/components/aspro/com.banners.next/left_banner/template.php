@@ -13,7 +13,7 @@
 					<?if(strlen($arItem["PROPERTIES"]["URL_STRING"]["VALUE"])):?>
 						<a href="<?=$arItem["PROPERTIES"]["URL_STRING"]["VALUE"]?>" <?=($arItem["PROPERTIES"]["TARGETS"]["VALUE_XML_ID"] ? "target='".$arItem["PROPERTIES"]["TARGETS"]["VALUE_XML_ID"]."'" : "");?>>
 					<?endif;?>
-						<img src="<?=$img["src"]?>" alt="<?=$arItem["NAME"]?>" title="<?=$arItem["NAME"]?>" />
+						<img loading="lazy" src="<?=$img["src"]?>" alt="<?=$arItem["NAME"]?>" title="<?=$arItem["NAME"]?>" />
 					<?if(strlen($arItem["PROPERTIES"]["URL_STRING"]["VALUE"])):?>
 						</a>
 					<?endif;?>

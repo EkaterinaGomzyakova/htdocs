@@ -91,12 +91,12 @@
                                 $a_title = ($arItem["IPROPERTY_VALUES"]["ELEMENT_PREVIEW_PICTURE_FILE_TITLE"] ? $arItem["IPROPERTY_VALUES"]["ELEMENT_PREVIEW_PICTURE_FILE_TITLE"] : $arItem["NAME"]);
                                 ?>
                                 <? if (!empty($arItem["PREVIEW_PICTURE"]["ID"])): ?>
-                                    <img src="<?= $arItem["PREVIEW_PICTURE"]["SRC"] ?>"/>
+                                    <img loading="lazy"  src="<?= $arItem["PREVIEW_PICTURE"]["SRC"] ?>"/>
                                 <? elseif (!empty($arItem["DETAIL_PICTURE"]["ID"])): ?>
                                     <? $img = CFile::ResizeImageGet($arItem["DETAIL_PICTURE"]['ID'], array("width" => 500, "height" => 500), BX_RESIZE_IMAGE_PROPORTIONAL, true); ?>
-                                    <img src="<?= $img["src"] ?>" alt="<?= $a_alt; ?>" title="<?= $a_title; ?>"/>
+                                    <img loading="lazy"  src="<?= $img["src"] ?>" alt="<?= $a_alt; ?>" title="<?= $a_title; ?>"/>
                                 <? else: ?>
-                                    <img src="<?= SITE_TEMPLATE_PATH ?>/images/no_photo_medium.png" alt="<?= $a_alt; ?>" title="<?= $a_title; ?>"/>
+                                    <img loading="lazy"  src="<?= SITE_TEMPLATE_PATH ?>/images/no_photo_medium.png" alt="<?= $a_alt; ?>" title="<?= $a_title; ?>"/>
                                 <? endif; ?>
                                 <? if ($fast_view_text_tmp = CNext::GetFrontParametrValue('EXPRESSION_FOR_FAST_VIEW'))
                                     $fast_view_text = $fast_view_text_tmp;

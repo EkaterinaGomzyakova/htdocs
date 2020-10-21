@@ -1,6 +1,11 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Каталог");
-$APPLICATION->IncludeComponent(
+$APPLICATION->SetTitle("Каталог");?>
+
+<?
+$_REQUEST['q'] = preg_replace('/(\w+)/', '"\\1"', $_REQUEST['q']);
+?>
+
+<?$APPLICATION->IncludeComponent(
 	"bitrix:catalog", 
 	"main", 
 	array(

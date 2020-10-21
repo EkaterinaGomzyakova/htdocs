@@ -20,6 +20,13 @@ $aMenuLinks = Array(
 		Array(), 
 		Array("NOT_VISIBLE"=>"Y", "CLASS"=>"catalog wide_menu"), 
 		"" 
-	)
+	),
+	Array(
+		"Вопросы и ответы", 
+		"/info/faq/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
 );
 ?>

@@ -1809,3 +1809,42 @@ $arViewedData = array(
         SITE_ID: '<? echo SITE_ID; ?>'
     })
 </script>
+<script data-skip-moving="true" type="application/ld+json">
+{
+	"@context": "https://schema.org/",
+	"@type": "Product",
+	"name": "<?=$arResult['NAME']?>",
+	"image": [ "<?='https://' . $_SERVER['HTTP_HOST'] . $arResult['DETAIL_PICTURE']['SAFE_SRC']?>"],
+	"description": "&#11088;&#11088;&#11088;&#11088;&#11088; Купить<?=$arResult['NAME']?> в Воронеже, Липецке, Тамбове &#128666; Доставка по всей России! Товары в наличии по актуальным ценам в ClanBeauty!",
+	"sku": "<?=$arResult['ID']?>",
+	"brand": {
+		"@type": "Thing",
+		"name": "<?=$arResult['BRAND_ITEM']['NAME']?>"
+	},
+		"aggregateRating": {
+		"@type": "AggregateRating",
+		"ratingValue": "<?=RATING_VALUE?>",
+		"reviewCount": "<?=RATING_COUNT?>"
+	},
+	"offers": {
+		"@type": "Offer",
+		"url": "<?= $APPLICATION->GetCurPage()?>",
+		"priceCurrency": "RUB",
+		"price": "<?=$arItemPrices['VALUE']?>",
+		"itemCondition": "https://schema.org/NewCondition",
+		"availability": "https://schema.org/InStoreOnly",
+		"seller": {
+			"@type": "Organization",
+			"name": "ClanBeauty"
+		}
+	}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ImageObject",
+  "contentUrl": "<?='https://' . $_SERVER['HTTP_HOST'] . $arResult['DETAIL_PICTURE']['SAFE_SRC']?>",
+  "name": "<?=$arResult['NAME']?>"
+}
+</script>

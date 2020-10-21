@@ -18205,6 +18205,10 @@ div.reviews-code-box ol li {
     overflow: hidden
 }
 
+.item-views .item .previewtext a {
+    text-decoration: underline;
+}
+
 .item-views .item .previewtext p {
     margin-bottom: 0;
     color: #555
@@ -20325,7 +20329,7 @@ tr.drop td {
 
 .accordion-head {
     cursor: pointer;
-    padding: 40px 80px 30px 45px;
+    padding: 20px 80px 10px 45px;
     position: relative;
     font-size: 1.067em;
     font-weight: bold;
@@ -20391,7 +20395,7 @@ tr.drop td {
     border-radius: 30px;
     color: #222;
     position: absolute;
-    top: 38px;
+    top: 20px;
     font-size: 24px;
     line-height: 26px;
     width: 26px;

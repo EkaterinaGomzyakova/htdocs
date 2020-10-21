@@ -14,15 +14,6 @@ class OrderHandlers
         Order::earnPoints($order);
     }
 
-    public static function setAllowDelivery(\Bitrix\Main\Event $event) {
-        $order = $event->getParameter("ENTITY");
-        $shipmentCollection = $order->getShipmentCollection();
-        foreach ($shipmentCollection as $shipment) {
-            if (!$shipment->isSystem())
-                $shipment->allowDelivery();
-        }
-    }
-
     public static function setPayedAndShipped(\Bitrix\Main\Event $event)
     {
         Loader::includeModule('wl.snailshop');

@@ -28,9 +28,9 @@
 											$a_title=($arItem["IPROPERTY_VALUES"]["ELEMENT_PREVIEW_PICTURE_FILE_TITLE"] ? $arItem["IPROPERTY_VALUES"]["ELEMENT_PREVIEW_PICTURE_FILE_TITLE"] : $arItem["NAME"] );
 											?>
 											<?if(isset($arItem["IMG"]) && $arItem["IMG"]):?>
-												<img src="<?=$arItem["IMG"]["src"]?>" alt="<?=$a_alt;?>" title="<?=$a_title;?>" />
+												<img loading="lazy" src="<?=$arItem["IMG"]["src"]?>" alt="<?=$a_alt;?>" title="<?=$a_title;?>" />
 											<?else:?>
-												<img src="<?=SITE_TEMPLATE_PATH?>/images/no_photo_medium.png" alt="<?=$a_alt;?>" title="<?=$a_title;?>" />
+												<img loading="lazy" src="<?=SITE_TEMPLATE_PATH?>/images/no_photo_medium.png" alt="<?=$a_alt;?>" title="<?=$a_title;?>" />
 											<?endif;?>
 										</a>
 									</div>

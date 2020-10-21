@@ -168,7 +168,15 @@ $arUrlRewrite=array (
     'PATH' => '/personal/index.php',
     'SORT' => 100,
   ),
-  33 => 
+  39 => 
+  array (
+    'CONDITION' => '#^/info/faq/#',
+    'RULE' => '',
+    'ID' => 'bitrix:news',
+    'PATH' => '/info/faq/index.php',
+    'SORT' => 100,
+  ),
+  38 => 
   array (
     'CONDITION' => '#^/catalog/#',
     'RULE' => '',

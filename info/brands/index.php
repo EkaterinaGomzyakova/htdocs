@@ -27,7 +27,7 @@ $APPLICATION->SetTitle("Бренды");
 		"DETAIL_DISPLAY_TOP_PAGER" => "N",
 		"DETAIL_FIELD_CODE" => array(
 			0 => "NAME",
-			1 => "PREVIEW_TEXT",
+			1 => "",
 			2 => "PREVIEW_PICTURE",
 			3 => "DETAIL_TEXT",
 			4 => "DETAIL_PICTURE",

@@ -1,6 +1,13 @@
 <?
 $aMenuLinks = Array(
 	Array(
+		"Вопросы и ответы", 
+		"/info/faq/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
 		"Доставка и оплата", 
 		"/delivery-and-payment/", 
 		Array(), 

@@ -1,5 +1,8 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
-$APPLICATION->SetTitle("");?><?$APPLICATION->IncludeComponent(
+$APPLICATION->SetTitle("");
+?>
+
+<?$APPLICATION->IncludeComponent(
 	"bitrix:rss.out",
 	"main",
 	Array(
@@ -24,3 +27,6 @@ $APPLICATION->SetTitle("");?><?$APPLICATION->IncludeComponent(
 		"YANDEX" => "N"
 	)
 );?>
+
+<?
+header('Content-type: application/rss+xml; charset=utf-8');

@@ -40,7 +40,6 @@ require_once 'autoload.php';
 
 \Bitrix\Main\EventManager::getInstance()->addEventHandler('sale', 'OnSaleOrderSaved', '\WL\OrderHandlers::OnSaleOrderPaid');
 \Bitrix\Main\EventManager::getInstance()->addEventHandler('sale', 'OnSaleOrderSaved', '\WL\OrderHandlers::setPayedAndShipped');
-\Bitrix\Main\EventManager::getInstance()->addEventHandler('sale', 'OnSaleOrderBeforeSaved', '\WL\OrderHandlers::setAllowDelivery');
 
 \Bitrix\Main\EventManager::getInstance()->addEventHandler('main', 'OnBeforeUserRegister', '\WL\UserHandlers::OnBeforeUserRegister');
 \Bitrix\Main\EventManager::getInstance()->addEventHandler('main', 'OnAfterUserRegister', '\WL\UserHandlers::OnAfterUserRegister');
