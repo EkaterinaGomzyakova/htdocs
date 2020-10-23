@@ -981,6 +981,8 @@ ul.tabs li.stretch { display: none; }
 }
 
 @media all and (max-width: 600px){
+	.registraion-page .iblock.label_block { width: 100%;}
+	.registraion-page .top p {line-height: 1.5em;}
 	.stores_block_wrap .stores_block .stores_text_wrapp.image_block .imgs { display: none; }
 	.stores_block_wrap .stores_block .stores_text_wrapp.image_block .main_info { margin: 0px; }
 	.tizers_block .item:nth-child(n+5) { text-align: center; }
@@ -1063,7 +1065,6 @@ ul.tabs li.stretch { display: none; }
 	body .news_detail_wrapp .detail_picture_block	{ margin: 20px auto; text-align: center; float: none; }
 
 	.registraion-page .form-block { padding: 0px 20px; }
-	.registraion-page .main_info { padding-bottom: 0px; }
 	.registraion-page .social_block { padding-top: 5px; }
 	body .top_slider_wrapp .flex-control-paging	{display: none;}
 	body .top_slider_wrapp .flex-direction-nav li 	{ display: none; }
@@ -1138,7 +1139,7 @@ ul.tabs li.stretch { display: none; }
 
 	.wrapper.basket_fly:not(.has_menu) .top-h-row .form_mobile_block .search_middle_block, .wrapper.has_menu .top-h-row .form_mobile_block .search_middle_block { display: none; }
 	.wrapper_inner .wrap_md .news_wrap, .wrapper_inner .wrap_md .subscribe_wrap { width: 100%; margin: 0px; }
-	.wrapper_inner .registraion-page .main_info { width: 100%; border-right-width: 0px; padding-right: 0px; padding-top: 0px; }
+	.wrapper_inner .registraion-page .main_info { width: 100%; border-right-width: 0px;}
 	.wrapper_inner .registraion-page .social_block { width: 100%; padding: 0px; }
 	.wrapper_inner .soc-avt .row input[type="text"] { width: 90%; }
 
@@ -1226,9 +1227,6 @@ ul.tabs li.stretch { display: none; }
 	.wrapp_scrollbar .wr_scrollbar { margin-left: 0px; margin-right: 0px; }
 	.bx_compare .tabs-head li { font-size: 13px; }
 	.wrapper_inner .bx_sort_container .wrap_remove_button { left: 0px; top: 70px; right: initial; z-index: 3; }
-
-	.registraion-page .top p { font-size: 10px; padding: 0px; }
-	.registraion-page .top p:before, .registraion-page .top p:after { display: none; }
 
 	.footer_bottom .all_menu_block .submenu_block { display: none; }
 	.footer_bottom .submenu_top .menu_item { width: 100%; }

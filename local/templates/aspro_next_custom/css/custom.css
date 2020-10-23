@@ -273,6 +273,20 @@
     pointer-events: none;
 }
 
+.basket-item-price-difference {
+    background: #ffd02e;
+    color: black;
+    border-radius: 3px;
+}
+
+.basket-coupon-block-total-price-difference {
+    background: #ffd02e;
+    color: black;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 3px;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding:0 15px

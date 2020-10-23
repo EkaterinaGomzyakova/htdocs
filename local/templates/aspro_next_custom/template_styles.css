@@ -13020,18 +13020,24 @@ body .title-v4.wrapper1 header .header-wrapper>.wrapper_inner {
 }
 
 .registraion-page .form-block {
-    padding: 0 44px
+    padding: 0 44px;
+    margin-bottom: 20px;
 }
 
 .registraion-page .main_info {
-    width: 73%;
-    padding: 38px 61px 25px 0;
-    border-right: 1px solid #f2f2f2
+    padding: 20px 0px;
+    width: 100%;
+}
+
+.registraion-page .border_block .text_block {
+    display: none;
 }
 
 .registraion-page .top p {
     position: relative;
-    padding: 0 0 17px 42px
+    padding: 0 0 0px 42px;
+    margin: 0;
+    line-height: 32px;
 }
 
 .registraion-page .top p:before {

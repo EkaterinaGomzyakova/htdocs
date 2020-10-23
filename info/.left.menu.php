@@ -13,6 +13,12 @@ $aMenuLinks = Array(
 		Array(), 
 		Array(), 
 		"" 
+	),Array(
+		"Пользовательское соглашение", 
+		"/include/licenses_detail.php", 
+		Array(), 
+		Array(), 
+		"" 
 	),
 );
 ?>
