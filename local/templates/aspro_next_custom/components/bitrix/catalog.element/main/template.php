@@ -1815,16 +1815,11 @@ $arViewedData = array(
 	"@type": "Product",
 	"name": "<?=$arResult['NAME']?>",
 	"image": [ "<?='https://' . $_SERVER['HTTP_HOST'] . $arResult['DETAIL_PICTURE']['SAFE_SRC']?>"],
-	"description": "&#11088;&#11088;&#11088;&#11088;&#11088; Купить<?=$arResult['NAME']?> в Воронеже, Липецке, Тамбове &#128666; Доставка по всей России! Товары в наличии по актуальным ценам в ClanBeauty!",
+	"description": "<?=$arResult['SEO_PROPERTIES']['SECTION_META_DESCRIPTION']?>",
 	"sku": "<?=$arResult['ID']?>",
 	"brand": {
 		"@type": "Thing",
 		"name": "<?=$arResult['BRAND_ITEM']['NAME']?>"
-	},
-		"aggregateRating": {
-		"@type": "AggregateRating",
-		"ratingValue": "<?=RATING_VALUE?>",
-		"reviewCount": "<?=RATING_COUNT?>"
 	},
 	"offers": {
 		"@type": "Offer",
@@ -1832,7 +1827,7 @@ $arViewedData = array(
 		"priceCurrency": "RUB",
 		"price": "<?=$arItemPrices['VALUE']?>",
 		"itemCondition": "https://schema.org/NewCondition",
-		"availability": "https://schema.org/InStoreOnly",
+		"availability": "https://schema.org/InStock",
 		"seller": {
 			"@type": "Organization",
 			"name": "ClanBeauty"

@@ -200,6 +200,14 @@ $arUrlRewrite=array (
     'PATH' => '/bitrix/templates/aspro_next/components/bitrix/news.detail/partners/template.php',
     'SORT' => 100,
   ),
+  40 => 
+  array (
+    'CONDITION' => '#^/promo/#',
+    'RULE' => '',
+    'ID' => 'bitrix:news',
+    'PATH' => '/promo/index.php',
+    'SORT' => 100,
+  ),
   22 => 
   array (
     'CONDITION' => '#^/auth/#',

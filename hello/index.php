@@ -1,17 +1,25 @@
 <? include($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_before.php"); ?>
+<?
+CModule::IncludeModule("iblock");
+$rsElement = CIBlockElement::GetList([], ["ACTIVE" => "Y", "IBLOCK_ID" => 27], false, false, ["CODE", "NAME"]);
+$arSkinTypes = [];
+while($arSkinType = $rsElement->fetch()) {
+    $arSkinTypes[] = $arSkinType;
+}
+?>
 <!doctype html>
 <html>
 
 <head>
     <meta charset="windows-1251">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>Snail shop messengers</title>
+    <title>Добро пожаловать в Бьюти-семью! Clanbeauty.ru</title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link rel="stylesheet" href="css/normalize.css?<?=rand();?>">
+    <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/main.css?<?=rand();?>">
-    <script src="js/jquery-3.4.1.min.js?<?=rand();?>"></script>
+    <script src="js/jquery-3.4.1.min.js"></script>
     <script src="js/main.js?<?=rand();?>"></script>
 
     <? $APPLICATION->IncludeFile(SITE_DIR . "include/facebook_pixel.php"); ?>
@@ -19,17 +27,33 @@
 
 <body>
     <div class="main-container">
-        <div class="logo"></div>
+        <a href="/" class="logo"></a>
         <div class="circle"></div>
+        <a href="/" class="btn btn-primary">Перейти в интернет-магазин</a>
+        
+        <a href="/offers/discount/" class="btn btn-secondary">Распродажа</a>
+        <a href="/promo/" class="btn btn-secondary">Узнать об акциях</a>
+        <a href="/offers/novelty/" class="btn btn-secondary">Новинки</a>
+        <a href="/delivery-and-payment/" class="btn btn-secondary">О доставке</a>
+        
+        <p style="margin-top: 40px;font-size: 17px;">Косметика для лица по типу кожи</p>
+
+        <? foreach($arSkinTypes as $arSkinType) {?>
+            <a href="/catalog/dlya_litsa/filter/tip_koji-is-<?=$arSkinType['CODE']?>/apply/" class="btn btn-secondary"><?=$arSkinType['NAME']?></a>
+        <?} ?>
+
         <p class="heading">Instagram<br><a href="/deep-link-to-profile.php">@<?=\COption::GetOptionString("askaron.settings", "UF_INSTAGRAM_NAME");?></a></p>
         <p class="second-line">Выберите удобный для вас способ связи!</p>
         <div class="icons-list">
             <a href="https://api.whatsapp.com/send?phone=79202488898"><i class="whatsapp-icon social-icon">Whatsapp</i></a>
             <!--a href="https://t.me/sna_il_shop"><i class="telegram-icon social-icon">Telegram</i></a-->
-            <a href="https://vk.com/sna_il_shop"><i class="vk-icon social-icon">Vkontakte</i></a>
+            <a href="https://vk.com/clanbeauty"><i class="vk-icon social-icon">Vkontakte</i></a>
             <a href="https://www.youtube.com/channel/UCwndUKFcc1AvHld6IgCILQA"><i class="youtube-icon social-icon">YouTube</i></a>
         </div>
         <!--p class="bottom-line">или <a href="/">перейти на сайт</a></p-->
+        <div class="map">
+            <script data-skip-moving="true" type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A42ba4edcc5139e5805c2abed5942a059c56981538349bc3ca44e0d3831eb7b77&amp;width=100%25&amp;height=400&amp;lang=ru_RU&amp;scroll=false&amp;controls=[]"></script>
+        </div>
     </div>
     <div class="container">
         <div class="accordion">
@@ -50,7 +74,6 @@
             </div>
         </div>
         <a class="main-button" href="https://cosmetology-info.ru/test/Opredelenie-tipa-kozhi/" target="_blank">Тест «Тип вашей кожи»</a>
-        <a class="main-button" href="https://www.youtube.com/channel/UCwndUKFcc1AvHld6IgCILQA" target="_blank">Наш канал на YouTube</a>
     </div>
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
@@ -84,7 +107,7 @@
     </noscript>
     <!-- /Yandex.Metrika counter -->
     <!-- VK Retargeting -->
-    <script type="text/javascript">!function(){var t=document.createElement("script");t.type="text/javascript",t.async=!0,t.src="https://vk.com/js/api/openapi.js?162",t.onload=function(){VK.Retargeting.Init("VK-RTRG-438992-dSBIT"),VK.Retargeting.Hit()},document.head.appendChild(t)}();</script><noscript><img src="https://vk.com/rtrg?p=VK-RTRG-438992-dSBIT" style="position:fixed; left:-999px;" alt=""/></noscript>
+    <script type="text/javascript">!function(){var t=document.createElement("script");t.async=!0,t.src="https://vk.com/js/api/openapi.js?162",t.onload=function(){VK.Retargeting.Init("VK-RTRG-438992-dSBIT"),VK.Retargeting.Hit()},document.head.appendChild(t)}();</script><noscript><img src="https://vk.com/rtrg?p=VK-RTRG-438992-dSBIT" style="position:fixed; left:-999px;" alt=""/></noscript>
     <!-- /VK Retargeting -->
 </body>
 
