@@ -23,6 +23,14 @@ class OrderHandlers
         if (!self::$hasChanged) {
             $isChange = false;
             if ($isNew) {
+                if(SITE_ID == "s1") {
+                    $propertyCollection = $order->getPropertyCollection();
+                    foreach($propertyCollection as $property) {
+                        if($property->getField('CODE') == "ORDER_CREATED_BY_BUYER") {
+                            $property->setValue('Y');
+                        }
+                    }
+                }
                 $paymentCollection = $order->getPaymentCollection();
                 $shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
 

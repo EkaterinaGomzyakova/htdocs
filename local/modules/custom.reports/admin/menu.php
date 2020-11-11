@@ -60,9 +60,16 @@ if($USER->isAdmin())
 				'module_id'	  => 'custom.reports',
 				'more_url'    => Array("wl_payments.php"),
 			),
+            5 => Array(
+                'sort'        => 100,
+                'text'        => "Инвентаризация",
+                'title'       => "Инвентаризация",
+                'url'         => 'wl_inventorisation.php',
+                'module_id'	  => 'custom.reports',
+                'more_url'    => Array("wl_inventorisation.php"),
+            ),
 		)
 	);
 }
 
 return !empty($aMenu) ? $aMenu : false;
-?>
