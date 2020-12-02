@@ -27,6 +27,3 @@ $APPLICATION->SetTitle("");
 		"YANDEX" => "N"
 	)
 );?>
-
-<?
-header('Content-type: application/rss+xml; charset=utf-8');

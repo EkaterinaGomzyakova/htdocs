@@ -107,7 +107,8 @@
                                  data-param-id="<?= $arItem["ID"]; ?>" data-param-item_href="<?= urlencode($arItem["DETAIL_PAGE_URL"]); ?>"
                                  data-name="fast_view"><?= $fast_view_text; ?></div>
                         </div>
-                        <div class="item_info">
+                        <div class="item_info">   
+                            <div class="brand-title"><?=current($arItem['DISPLAY_PROPERTIES']['BRAND']['LINK_ELEMENT_VALUE'])['NAME']?></div>
                             <div class="item-title">
                                 <a href="<?= $arItem["DETAIL_PAGE_URL"] ?>" class="dark_link"><span><?= $elementName; ?></span></a>
                             </div>

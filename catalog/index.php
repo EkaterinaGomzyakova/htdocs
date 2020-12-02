@@ -2,7 +2,8 @@
 $APPLICATION->SetTitle("Каталог");?>
 
 <?
-$_REQUEST['q'] = preg_replace('/(\w+)/', '"\\1"', $_REQUEST['q']);
+if(isset($_REQUEST['q']))
+	$_REQUEST['q'] = preg_replace('/(\w+)/', '"\\1"', $_REQUEST['q']);
 ?>
 
 <?$APPLICATION->IncludeComponent(
@@ -123,9 +124,9 @@ $_REQUEST['q'] = preg_replace('/(\w+)/', '"\\1"', $_REQUEST['q']);
 		"ELEMENT_SORT_ORDER2" => "asc",
 		"LIST_PROPERTY_CODE" => array(
 			0 => "CML2_ARTICLE",
-			1 => "BRAND",
-			2 => "COUNT_IN_PACKAGE",
-			3 => "VOLUME",
+			1 => "COUNT_IN_PACKAGE",
+			2 => "VOLUME",
+			3 => "BRAND",
 			4 => "TYPE",
 			5 => "CML2_LINK",
 			6 => "",
@@ -167,6 +168,7 @@ $_REQUEST['q'] = preg_replace('/(\w+)/', '"\\1"', $_REQUEST['q']);
 			3 => "CONTENTS",
 			4 => "TIP_KOJI",
 			5 => "BRAND",
+			6 => "",
 		),
 		"DETAIL_META_KEYWORDS" => "-",
 		"DETAIL_META_DESCRIPTION" => "-",

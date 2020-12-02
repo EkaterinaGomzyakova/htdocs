@@ -7,6 +7,22 @@ $(function () {
     FastClick.attach(document.body);
 });
 
+//Ban Yandex Sovetink
+(function (open) {
+    XMLHttpRequest.prototype.open = function (method, url, async, user, pass) {
+
+        this.addEventListener("readystatechange", function () {
+            var parser = document.createElement('a')
+            parser.href = url;
+            if (parser.hostname == 'sovetnik.market.yandex.ru') {
+                this.abort();
+            }
+
+        }, false);
+        open.call(this, method, url, async, user, pass);
+    };
+})(XMLHttpRequest.prototype.open);
+
 let needChangePassword = false;
 let formValid = false;
 

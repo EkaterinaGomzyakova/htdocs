@@ -176,7 +176,7 @@ $arUrlRewrite=array (
     'PATH' => '/info/faq/index.php',
     'SORT' => 100,
   ),
-  38 => 
+  41 => 
   array (
     'CONDITION' => '#^/catalog/#',
     'RULE' => '',

@@ -1066,7 +1066,10 @@ ul.tabs li.stretch { display: none; }
 
 	.registraion-page .form-block { padding: 0px 20px; }
 	.registraion-page .social_block { padding-top: 5px; }
-	body .top_slider_wrapp .flex-control-paging	{display: none;}
+	.top_big_banners .top_slider_wrapp {
+		max-width: 420px;
+    	margin: 0 auto;
+	}
 	body .top_slider_wrapp .flex-direction-nav li 	{ display: none; }
 
 	body .wrapper.head_type_1:not(.front_page) #header	{ margin-bottom: 70px; }

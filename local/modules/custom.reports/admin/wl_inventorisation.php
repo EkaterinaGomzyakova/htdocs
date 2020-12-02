@@ -22,13 +22,11 @@ require($DOCUMENT_ROOT."/bitrix/modules/main/include/prolog_admin_after.php");
 $APPLICATION->SetTitle("Инвентаризация");
 $arReportData = [];
 
-$dbSections = CIBlockSection::GetList(["NAME"=>"ASC"], ["IBLOCK_ID" => GOODS_IBLOCK_ID], false, ["ID"]); //???????? ?????? ????????
-//??? ??????? ??????? ???????? ?????? ??? ?????????
+$dbSections = CIBlockSection::GetList(["NAME"=>"ASC"], ["IBLOCK_ID" => GOODS_IBLOCK_ID], false, ["ID"]);
 
 while ($section = $dbSections->Fetch()) {
     $dbSectionElements = CIBlockElement::GetList(["name" => "ASC"], ["ACTIVE" => "Y", "SECTION_ID" => $section["ID"]], false, false, ["IBLOCK_ID", "ID", "NAME"]);
-    //if ($dbSectionElements["ELEMENTS_CNT"] == 0) continue;
-    //dump($dbSectionElements);
+
     $sectionData = [
         "NAME" => $section["NAME"],
         "GOODS" => [],
@@ -36,7 +34,6 @@ while ($section = $dbSections->Fetch()) {
 
     while ($dbElement = $dbSectionElements->Fetch()) {
         $arProduct = CCatalogProduct::GetByID($dbElement["ID"]);
-        //dump($arProduct);
         $product = [
             "PRODUCT_NAME" => $dbElement["NAME"],
             "QUANTITY" => $arProduct["QUANTITY"],
@@ -49,20 +46,32 @@ while ($section = $dbSections->Fetch()) {
     $arReportData[] = $sectionData;
 }
 ?>
+<style>
+    .main-table {
+        background-color: white;
+        border-collapse: collapse;
+        width: 100%;
+    }
+    .main-table td, .main-table th{
+        border: 1px solid gray;
+        padding: 4px 8px;
+    }
+</style>
 
-<table border="1">
+
+<table class="main-table">
     <tr>
         <th>
             Раздел/Товар
         </th>
-        <th>
-            Остаток
+        <th style="width: 50px;">
+            Склад
         </th>
-        <th>
+        <th style="width: 50px;">
             Резерв
         </th>
-        <th>
-            Кол-во без резерва
+        <th style="width: 50px;">
+            Доступный остаток
         </th>
     </tr>
     <?php foreach ($arReportData as $section) { ?>

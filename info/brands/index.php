@@ -60,7 +60,7 @@ $APPLICATION->SetTitle("Бренды");
 		"LIST_PROPERTY_CODE" => array(
 			0 => "SITE",
 			1 => "PHONE",
-			2 => "",
+			2 => "BRAND",
 		),
 		"MESSAGE_404" => "",
 		"META_DESCRIPTION" => "-",

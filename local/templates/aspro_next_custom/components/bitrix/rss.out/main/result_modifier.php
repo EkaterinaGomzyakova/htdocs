@@ -6,8 +6,8 @@ foreach($arResult["ITEMS"] as $key=>$arItem){
 }
 
 //convert to UTF
-array_walk_recursive($arResult, function(&$item, $key){
-	if(!mb_detect_encoding($item, 'utf-8', true)){
-		$item = \Bitrix\Main\Text\Encoding::convertEncoding($item, "windows-1251", "utf-8");
-	}
-});
+// array_walk_recursive($arResult, function(&$item, $key){
+// 	if(!mb_detect_encoding($item, 'utf-8', true)){
+// 		$item = \Bitrix\Main\Text\Encoding::convertEncoding($item, "windows-1251", "utf-8");
+// 	}
+// });

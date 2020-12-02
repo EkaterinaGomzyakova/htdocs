@@ -2,7 +2,8 @@
 $APPLICATION->SetTitle("Доставка и оплата");?><h1><?= $APPLICATION->ShowTitle(); ?></h1>
 <h2>Доставка</h2>
 <p>Адрес нашего магазина:
-    <?require($_SERVER['DOCUMENT_ROOT'] . '/include/contacts-site-address.php')?><br>(скоро открытие: г. Липецк, пр. Победы, 61Б)</p>
+    <?require($_SERVER['DOCUMENT_ROOT'] . '/include/contacts-site-address.php')?>
+</p>
 
 <p>Вы можете воспользоваться следующими способами доставки при оформлении заказа:</p>
 <h3>Самовывоз в г. Липецк</h3>

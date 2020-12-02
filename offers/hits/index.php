@@ -37,6 +37,7 @@ if (isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQU
         "PRICE_CODE" => array(
             0 => "BASE",
         ),
+        "PROPERTY_CODE" => ["BRAND"],
         "USE_PRICE_COUNT" => "N",
         "SHOW_PRICE_COUNT" => "1",
         "PRICE_VAT_INCLUDE" => "N",

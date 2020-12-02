@@ -56,7 +56,7 @@
 		"PRODUCT_PROPERTIES" => array(),
 		"PRODUCT_PROPS_VARIABLE" => "prop",
 		"PRODUCT_QUANTITY_VARIABLE" => "quantity",
-		"PROPERTY_CODE" => array("",""),
+		"PROPERTY_CODE" => array("BRAND",""),
 		"SALE_STIKER" => "SALE_TEXT",
 		"SECTION_CODE" => "",
 		"SECTION_ID" => "",

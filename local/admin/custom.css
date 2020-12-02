@@ -19,3 +19,14 @@
 #fav_cont_fav, #fav_cont_item {
     display: none !important;
 }
+
+@media print {
+    .adm-header-wrap,
+    .adm-navchain,
+    .adm-left-side-wrap,
+    .adm-footer-wrap,
+    .adm-info-message-wrap
+    {
+        display: none;
+    }
+}

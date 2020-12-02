@@ -287,6 +287,11 @@
     border-radius: 3px;
 }
 
+.brand-title {
+    color: #666;
+    font-size: 12px;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding:0 15px
