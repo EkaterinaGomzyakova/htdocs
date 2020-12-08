@@ -28,7 +28,7 @@ final class CheckManager
 	const EVENT_ON_CHECK_PRINT_ERROR = 'OnCheckPrintError';
 	const MIN_TIME_FOR_SWITCH_CASHBOX = 5;
 
-	/** This is time re-sending a check print in minutes */
+	/** This is time re-sending a check print in seconds */
 	const CHECK_RESENDING_TIME = 5;
 	const CHECK_LIMIT_RECORDS = 5;
 

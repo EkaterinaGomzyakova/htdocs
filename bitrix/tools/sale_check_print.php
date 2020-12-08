@@ -8,6 +8,9 @@ use Bitrix\Sale\Cashbox\ReportManager;
 define('NOT_CHECK_PERMISSIONS', true);
 define("STOP_STATISTICS", true);
 define('NO_AGENT_CHECK', true);
+define('BX_SECURITY_SESSION_READONLY', true);
+define('BX_SECURITY_SESSION_VIRTUAL', true);
+
 
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
 
@@ -19,7 +22,7 @@ $startExecTime = time();
 $timeLimit = 60;
 $maxExecTime = intval(intval(ini_get("max_execution_time")) * 0.75);
 //$maxExecTime = ($maxExecTime === 0 || $maxExecTime > $timeLimit) ? $timeLimit : $maxExecTime;
-$maxExecTime = 10;
+$maxExecTime = 1;
 
 $request = Main\Application::getInstance()->getContext()->getRequest();
 $accessDenied = true;
@@ -67,6 +70,7 @@ if (isset($data['kkm']) && count($data['kkm']) > 0)
 	}
 
 	$processedCheckIds = $cashboxHandler::applyPrintResult($data);
+
 	if ($processedCheckIds)
 	{
 		$result->ack = $processedCheckIds;
@@ -79,9 +83,6 @@ if (isset($data['kkm']) && count($data['kkm']) > 0)
 		{
 			$cashboxList[$key]['PRESENTLY_ENABLED'] = "Y";
 			$cashboxList[$key]['ENABLED'] = "Y";
-			$item['PRESENTLY_ENABLED'] = "Y";
-			$item['ENABLED'] = "Y";
-			$cashboxHandler::saveCashbox($item);
 		}
 
 		$enabledCashbox = array();
@@ -98,7 +99,6 @@ if (isset($data['kkm']) && count($data['kkm']) > 0)
 		if ($enabledCashbox)
 		{
 			$cashboxIds = array_keys($enabledCashbox);
-
 			$reports = array();
 			foreach ($cashboxIds as $id)
 			{
@@ -115,26 +115,18 @@ if (isset($data['kkm']) && count($data['kkm']) > 0)
 				$result->reports = $reports;
 
 			$buildResult = Cashbox\Manager::buildChecksQuery($cashboxIds);
+			AddMessage2Log([$data, $buildResult]);
 			$printed = !empty($buildResult) || !empty($reports);
 
 			while (!$printed)
 			{
+
 				$ready = false;
 				foreach ($cashboxIds as $id)
 				{
-					if ($CACHE_MANAGER->GetImmediate(CACHED_b_sale_order, "sale_checks_".$id))
-					{
-						$ready = true;
-						break;
-					}
-				}
-
-				if ($ready)
-				{
-					foreach ($cashboxIds as $id)
-						$CACHE_MANAGER->Clean("sale_checks_".$id);
-
+					$CACHE_MANAGER->Clean("sale_checks_".$id);
 					$buildResult = Cashbox\Manager::buildChecksQuery($cashboxIds);
+					AddMessage2Log([$data, $buildResult]);
 					$printed = !empty($buildResult);
 				}
 
@@ -145,6 +137,7 @@ if (isset($data['kkm']) && count($data['kkm']) > 0)
 
 			if ($buildResult)
 			{
+				AddMessage2Log([$data, $buildResult]);
 				$buildResult = Main\Text\Encoding::convertEncoding($buildResult, LANG_CHARSET, 'UTF-8');
 				$result->print = $buildResult;
 			}
@@ -166,7 +159,7 @@ if ($error)
 {
 	while (true)
 	{
-		sleep(5);
+		sleep(1);
 		if (time() - $startExecTime > $maxExecTime)
 			break;
 	}
