@@ -32,7 +32,7 @@ $this->setFrameMode(false);
 <?foreach($arResult["ITEMS"] as $arItem):?>
 <item>
 	<title><?=$arItem["title"]?></title>
-	<link><?=$arItem["link"]?>/<?=rand().rand()?></link>
+	<link><?=$arItem["link"]?>/<?=$arItem["ID"]?></link>
 	<description><?=$arItem["description"]?></description>
 	<?if(is_array($arItem["enclosure"])):?>
 		<enclosure url="<?=$arItem["enclosure"]["url"]?>" length="<?=$arItem["enclosure"]["length"]?>" type="<?=$arItem["enclosure"]["type"]?>"/>
