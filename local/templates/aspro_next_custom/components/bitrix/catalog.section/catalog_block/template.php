@@ -460,14 +460,14 @@
 
 <div itemscope itemtype="https://schema.org/Product" style="display:none;">
     <span itemprop="brand">ClanBeauty</span>
-    <span itemprop="name"><?= htmlentities(strip_tags($arResult["NAME"])) ?></span>
+    <span itemprop="name"><?= $arResult['NAME'] ? htmlentities(strip_tags($arResult["NAME"])) : $APPLICATION->GetTitle()?></span>
     <span itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
         —редн€€ оценка: <span itemprop="ratingValue">5</span>, на основе
         <span itemprop="ratingCount">120</span> отзывов
     </span>
     <span itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
-        от <span itemprop="lowPrice"><?= $arResult["MIN_PRICE"]; ?></span> до
-        <span itemprop="highPrice"><?= $arResult["MAX_PRICE"]; ?></span>
+        от <span itemprop="lowPrice"><?= $arResult["MIN_PRICE"] ? $arResult["MIN_PRICE"] : 0 ?></span> до
+        <span itemprop="highPrice"><?= $arResult["MAX_PRICE"] ? $arResult["MAX_PRICE"] : 0 ?></span>
         <meta itemprop="priceCurrency" content="RUB"/>
     </span>
 </div>

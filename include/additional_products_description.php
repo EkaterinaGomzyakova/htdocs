@@ -1,7 +1,6 @@
 <noindex>
     <strong>Доставка</strong>
-    <p>Адрес нашего магазина:
-        <?require($_SERVER['DOCUMENT_ROOT'] . '/include/contacts-site-address.php')?><br>(скоро открытие: г. Липецк, пр. Победы, 61Б)</p>
+    <p>Адрес нашего магазина: <?require($_SERVER['DOCUMENT_ROOT'] . '/include/contacts-site-address.php')?></p>
 
     <p>Вы можете воспользоваться следующими способами доставки при оформлении заказа:</p>
     <strong>Самовывоз в г. Липецк</strong>

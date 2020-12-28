@@ -6455,7 +6455,7 @@ body .menu-row .mega-menu table td.wide_menu>.wrap>.dropdown-menu>li>.dropdown-m
 
 .menu-row.middle-block .mega-menu table td.dropdown .wrap>a:not(.more-items):after {
     top: 21px;
-    right: 12px;
+    right: 3px;
     font-family: FontAwesome;
     content: "\f107";
     font-size: 14px;
@@ -6465,7 +6465,7 @@ body .menu-row .mega-menu table td.wide_menu>.wrap>.dropdown-menu>li>.dropdown-m
 }
 
 .menu-row.middle-block .mega-menu table td.dropdown .wrap>a:not(.more-items) {
-    padding-right: 35px
+    padding-right: 20px
 }
 
 .menu-row.middle-block .mega-menu table td.icon .wrap>a {
