@@ -115,7 +115,6 @@ if (isset($data['kkm']) && count($data['kkm']) > 0)
 				$result->reports = $reports;
 
 			$buildResult = Cashbox\Manager::buildChecksQuery($cashboxIds);
-			AddMessage2Log([$data, $buildResult]);
 			$printed = !empty($buildResult) || !empty($reports);
 
 			while (!$printed)
@@ -126,7 +125,6 @@ if (isset($data['kkm']) && count($data['kkm']) > 0)
 				{
 					$CACHE_MANAGER->Clean("sale_checks_".$id);
 					$buildResult = Cashbox\Manager::buildChecksQuery($cashboxIds);
-					AddMessage2Log([$data, $buildResult]);
 					$printed = !empty($buildResult);
 				}
 
@@ -137,7 +135,6 @@ if (isset($data['kkm']) && count($data['kkm']) > 0)
 
 			if ($buildResult)
 			{
-				AddMessage2Log([$data, $buildResult]);
 				$buildResult = Main\Text\Encoding::convertEncoding($buildResult, LANG_CHARSET, 'UTF-8');
 				$result->print = $buildResult;
 			}
