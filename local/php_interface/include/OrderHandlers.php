@@ -2,6 +2,7 @@
 
 namespace WL;
 
+use Bitrix\Main\Diag\Debug;
 use Bitrix\Main\Loader;
 
 class OrderHandlers
@@ -23,10 +24,10 @@ class OrderHandlers
         if (!self::$hasChanged) {
             $isChange = false;
             if ($isNew) {
-                if(SITE_ID == "s1") {
+                if (SITE_ID == "s1") {
                     $propertyCollection = $order->getPropertyCollection();
-                    foreach($propertyCollection as $property) {
-                        if($property->getField('CODE') == "ORDER_CREATED_BY_BUYER") {
+                    foreach ($propertyCollection as $property) {
+                        if ($property->getField('CODE') == "ORDER_CREATED_BY_BUYER") {
                             $property->setValue('Y');
                         }
                     }
@@ -53,9 +54,9 @@ class OrderHandlers
                 }
             }
 
-            if($order->getField('CANCELED') == "Y") {
-                if(!in_array($order->getField('STATUS_ID'), ["CE", "CA"])) { //If Status not Cancelled nor AutoCancelled
-                    
+            if ($order->getField('CANCELED') == "Y") {
+                if (!in_array($order->getField('STATUS_ID'), ["CE", "CA"])) { //If Status not Cancelled nor AutoCancelled
+
                     $order->setField('STATUS_ID', "CA"); //Set status Cancelled
                     $isChange = true;
                 }

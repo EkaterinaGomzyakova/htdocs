@@ -1,5 +1,7 @@
 BX.namespace('BX.Sale.OrderAjaxComponent');
 
+
+
 (function () {
     'use strict';
 
@@ -4434,21 +4436,6 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
                     this.editCoupons(paySystemContent);
 
                 this.getBlockFooter(paySystemContent);
-
-                console.log('Y');
-
-                //$('.bx-soa-pp').append('<div>SSS</div>');
-            }
-            console.log(this.result);
-
-            if (!$('#pay_points')[0]) {
-                $('#bx-soa-paysystem .bx-soa-section-content > .bx-soa-pp').append(
-                    `<div class="form-group bx-soa-customer-field" id="pay_points">
-						<label for="soa-property-14" class="bx-soa-custom-label">Оплата</label>
-						<div class="soa-property-container">
-							<input type="number" max="`+this.result.TOTAL.ORDER_PRICE+`" name="ORDER_PROP_14" autocomplete="name" placeholder="" class="form-control bx-soa-customer-input bx-ios-fix">
-						</div>
-					</div>`);
             }
         },
 
@@ -4555,8 +4542,10 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 
             BX.cleanNode(paySystemInfoContainer);
 
-            if (this.result.PAY_FROM_ACCOUNT == 'Y')
+            if (this.result.PAY_FROM_ACCOUNT == 'Y') {
                 innerPs = this.getInnerPaySystem(paySystemInfoContainer);
+            }
+
 
             currentPaySystem = this.getSelectedPaySystem();
             if (currentPaySystem) {
@@ -4630,6 +4619,31 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
                 })
             );
             paySystemNode.appendChild(paySystemInfoContainer);
+            if (this.result.PAY_FROM_ACCOUNT == 'Y') {
+                $('.bx-soa-pp-inner-ps .bx-soa-pp-company-desc').after('<div class="bx-soa-pp-company-desc ">Вы можете оплатить до <strong>30% (' + this.result.MAX_PAY_POINTS + ' руб.)</strong> суммы заказа бьюти-баллами.<br></div>');
+            }
+            if (this.result.PAY_FROM_ACCOUNT == 'Y' && this.result.PAY_CURRENT_ACCOUNT == 'Y') {
+                $('.bx-soa-pp-inner-ps').append(`
+
+					<div class="form-group bx-soa-customer-field pay-points-block">					
+					
+						<div class="soa-property-container">
+							<input 
+								type="text"							
+								value="` + this.result.CURRENT_PAY_POINTS + `"
+								name="PAY_FROM_ACCOUNT_POINTS" 
+								id="PAY_FROM_ACCOUNT_POINTS"
+								max="` + this.result.MAX_PAY_POINTS + `"
+								min="0"
+								step="1"
+								class="form-control bx-soa-customer-input bx-ios-fix"
+							>
+							<a href="#" onclick="return false;" class="btn btn-default btn-md">Применить</a>
+						</div>
+					</div>
+				`)
+                BX.bind(document.getElementById('PAY_FROM_ACCOUNT_POINTS'), 'change', BX.proxy(this.selectPaySystem, this));
+            }
         },
 
         getInnerPaySystem: function () {
@@ -4643,45 +4657,51 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 
             if (this.params.SHOW_PAY_SYSTEM_INFO_NAME == 'Y') {
                 subTitle = BX.create('DIV', {
-                    props: {className: 'bx-soa-pp-company-subTitle'},
-                    text: paySystem.NAME
-                });
+                    props: {className: 'bx-soa-pp-company-subTitle-block'},
+                    children: [
+
+                        BX.create('INPUT', {
+                            attrs:{
+                              id: 'PAY_CURRENT_ACCOUNT'
+                            },
+                            props: {
+                                type: 'checkbox',
+                                className: 'bx-soa-pp-company-checkbox',
+                                name: 'PAY_CURRENT_ACCOUNT',
+                                value: 'Y',
+                                checked: isSelected
+                            },
+                            events: {
+                                click: BX.proxy(this.selectPaySystem, this)
+                            }
+                        }),
+                        BX.create('label', {
+                            attrs: {
+                                for: 'PAY_CURRENT_ACCOUNT'
+                            },
+                            props: {className: 'bx-soa-pp-company-subTitle', },
+                            // text: paySystem.NAME
+                            text: 'Оплатить часть заказа бьюти-баллами',
+                            children:[
+                                BX.create('span', {
+                                    text: 'Оплатить часть заказа бьюти-баллами',
+                                }),
+                                BX.create('span', {
+                                    props: {
+                                        className: 'pay-points-logo'
+                                    }
+                                })
+                            ]
+                        }),
+                    ]
+                })
+
+
             }
 
-            logoNode = BX.create('DIV', {props: {className: 'bx-soa-pp-company-image'}});
-            logotype = this.getImageSources(paySystem, 'LOGOTIP');
-            if (logotype && logotype.src_2x) {
-                logoNode.setAttribute('style',
-                    'background-image: url(' + logotype.src_1x + ');' +
-                    'background-image: -webkit-image-set(url(' + logotype.src_1x + ') 1x, url(' + logotype.src_2x + ') 2x)'
-                );
-            } else {
-                logotype = logotype && logotype.src_1x || this.defaultPaySystemLogo;
-                logoNode.setAttribute('style', 'background-image: url(' + logotype + ');');
-            }
 
             label = BX.create('DIV', {
-                props: {className: 'bx-soa-pp-company-logo'},
-                children: [
-                    BX.create('DIV', {
-                        props: {className: 'bx-soa-pp-company-graf-container'},
-                        children: [
-                            BX.create('INPUT', {
-                                props: {
-                                    type: 'checkbox',
-                                    className: 'bx-soa-pp-company-checkbox',
-                                    name: 'PAY_CURRENT_ACCOUNT',
-                                    value: 'Y',
-                                    checked: isSelected
-                                }
-                            }),
-                            logoNode
-                        ],
-                        events: {
-                            click: BX.proxy(this.selectPaySystem, this)
-                        }
-                    })
-                ]
+
             });
 
             if (paySystem.DESCRIPTION && paySystem.DESCRIPTION.length) {

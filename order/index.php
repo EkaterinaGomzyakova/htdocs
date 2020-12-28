@@ -6,8 +6,8 @@ $_REQUEST['ORDER_PROP_3'] =  '+' . preg_replace("/[^0-9]/", '', $_REQUEST['ORDER
 ?>
 
 <?$APPLICATION->IncludeComponent(
-	"bitrix:sale.order.ajax", 
-	".default", 
+	"wl:sale.order.ajax",
+	"",
 	array(
 		"PAY_FROM_ACCOUNT" => "Y",
 		"ONLY_FULL_PAY_FROM_ACCOUNT" => "N",

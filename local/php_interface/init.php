@@ -38,11 +38,29 @@ if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/catalo
 
 require_once 'autoload.php';
 
-\Bitrix\Main\EventManager::getInstance()->addEventHandler('sale', 'OnSaleOrderSaved', '\WL\OrderHandlers::OnSaleOrderPaid');
-\Bitrix\Main\EventManager::getInstance()->addEventHandler('sale', 'OnSaleOrderSaved', '\WL\OrderHandlers::setPayedAndShipped');
+\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+    'sale',
+    'OnSaleOrderSaved',
+    '\WL\OrderHandlers::OnSaleOrderPaid'
+);
 
-\Bitrix\Main\EventManager::getInstance()->addEventHandler('main', 'OnBeforeUserRegister', '\WL\UserHandlers::OnBeforeUserRegister');
-\Bitrix\Main\EventManager::getInstance()->addEventHandler('main', 'OnAfterUserRegister', '\WL\UserHandlers::OnAfterUserRegister');
+\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+    'sale',
+    'OnSaleOrderSaved',
+    '\WL\OrderHandlers::setPayedAndShipped'
+);
+
+\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+    'main',
+    'OnBeforeUserRegister',
+    '\WL\UserHandlers::OnBeforeUserRegister'
+);
+
+\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+    'main',
+    'OnAfterUserRegister',
+    '\WL\UserHandlers::OnAfterUserRegister'
+);
 
 function dump($data, $allUsers = false, $die = false)
 {

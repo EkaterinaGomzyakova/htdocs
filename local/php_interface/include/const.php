@@ -13,3 +13,4 @@ define('DELIVERY_PICKUP_ID', 3);
 
 define('COUNT_BONUS_POINTS', 0.5);
 
+define('MAX_PERCENT_POINTS_PAY', 30);

@@ -1,3 +1,21 @@
+$('#bx-soa-order-form').on('input', '#PAY_FROM_ACCOUNT_POINTS', function () {
+	let value = $(this).val();
+	value = value.replace(/[^\d,]/g, '');
+
+	console.log(value);
+	console.log($(this).attr('max'));
+	if(value > 0){
+		value = parseInt(value);
+		if(value > parseInt($(this).attr('max'))){
+			value = parseInt($(this).attr('max'));
+		}
+	}
+
+
+	$(this).val(value);
+});
+
+
 BX.saleOrderAjax = { // bad solution, actually, a singleton at the page
 
 	BXCallAllowed: false,
