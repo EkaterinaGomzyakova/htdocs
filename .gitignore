@@ -8,10 +8,10 @@ web.config
 dev_log.txt
 *.log
 *.xml
-sitemap*
+/sitemap*
 .htpasswd
 .idea/
-local/log.txt
+/local/log.txt
 /awstats
 urlrewrite.php
-robots.txt
+/robots.txt
