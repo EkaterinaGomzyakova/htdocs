@@ -8,7 +8,7 @@ class PersonalDiscount extends CBitrixComponent
         global $APPLICATION;
         global $USER;
         if($USER->isAuthorized()) {
-            $this->arResult['USER_DISCOUNT'] = CCatalogDiscountSave::GetDiscount(["USER_ID" => $USER->GetId(), "USER_GROUPS" => [8], "SITE_ID" => "s1"])[0];
+            $this->arResult['USER_DISCOUNT'] = CCatalogDiscountSave::GetDiscount(["USER_ID" => $USER->GetId(), "USER_GROUPS" => $USER->GetUserGroupArray(), "SITE_ID" => "s1"])[0];
             $dbSaveDiscountRanges = CCatalogDiscountSave::GetRangeByDiscount($this->arResult['USER_DISCOUNT']['ID']);
             if(empty($this->arResult['USER_DISCOUNT'])){
                 $this->arResult['USER_DISCOUNT']['SUMM'] = 0;
