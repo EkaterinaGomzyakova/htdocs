@@ -27,7 +27,8 @@ if (!isset($_REQUEST['AJAX_MODE']))
 	{
 		require($_SERVER['DOCUMENT_ROOT'].'/bitrix/modules/main/include/prolog_admin_after.php');
 		ShowError($ex->GetString());
-		require($_SERVER['DOCUMENT_ROOT'].'/bitrix/modules/main/include/epilog_admin.php');
+		require($_SERVER['DOCUMENT_ROOT'].'/bitrix/modul
+		es/main/include/epilog_admin.php');
 		die();
 	}
 }
@@ -545,6 +546,14 @@ if(isset($requiredFields["BAR_CODE"]))
 	$visibleHeaderIds[] = "BARCODE";
 }
 
+if($docType == 'A'){
+    $arHeaders[] = array(
+        "id" => "RETAIL_PRICE",
+        "content" => 'Розничная цена',
+    );
+    $visibleHeaderIds[] = "RETAIL_PRICE";
+}
+
 $lAdmin->AddHeaders($arHeaders);
 if (!empty($visibleHeaderIds))
 {
@@ -560,6 +569,20 @@ $arResult['ELEMENT'] = array_reverse($arResult['ELEMENT']);
 
 if(is_array($arResult["ELEMENT"]))
 {
+    if($docType == 'A'){
+        $pricesRows = \Bitrix\Catalog\PriceTable::getList([
+            'filter' => [
+                'PRODUCT_ID' => array_column($arResult["ELEMENT"], 'ELEMENT_ID'),
+                'CATALOG_GROUP_ID' => 1
+            ],
+            'select' => ['PRODUCT_ID', 'PRICE', 'ID']
+        ]);
+        $arResult['PRICES'] = [];
+        while ($item = $pricesRows->fetch()) {
+            $arResult['PRICES'][$item['PRODUCT_ID']] = $item;
+        }
+    }
+
 	foreach($arResult["ELEMENT"] as $code => $value)
 	{
 		$storesTo = $storesFrom = '';
@@ -653,6 +676,23 @@ if(is_array($arResult["ELEMENT"]))
 			}
 			$row->AddViewField("BARCODE", '<div id="CAT_BARCODE_DIV_BIND_'.$arRes['ID'].'" align="center">'.$inputBarcode.'</div>');
 		}
+
+		if($docType == 'A'){
+            $value['RETAIL_PRICE'] = $arResult['PRICES'][$value['ELEMENT_ID']]['PRICE'];
+            $html = '<div>';
+            $name = 'PRODUCT[' . $arRes['ID'] . '][RETAIL_PRICE]';
+            $id = 'CAT_DOC_RETAIL_PRICE_' . $arRes['ID'];
+            $html.='<div class="change-retail-price">';
+            $html .= '<input name="' . $name . '" id="' . $id . '" value="' . $value['RETAIL_PRICE'] . '" type="text" size="10"' . $isDisable . '>';
+            $html .= '<button ' . $isDisable . ' data-price="'.$arResult['PRICES'][$value['PRODUCT_ID']]['ID'].'" class="adm-btn adm-btn-save js-recalc-price">Применить</button';
+            $html .= '</div>';
+            $html .= '</div>';
+            $row->AddViewField(
+                "RETAIL_PRICE",
+                $html
+            );
+        }
+
 		$arActions = array();
 		if (!$bReadOnly)
 		{
@@ -747,6 +787,20 @@ CAdminMessage::ShowMessage($errorMessage);
 $actionUrl = $APPLICATION->GetCurPage()."?lang=".LANGUAGE_ID."&DOCUMENT_TYPE=".htmlspecialcharsbx($docType);
 $actionUrl = $adminSidePanelHelper->setDefaultQueryParams($actionUrl);
 ?>
+    <style>
+        .change-retail-price{
+            display: flex;
+            align-items: center;
+        }
+
+        .change-retail-price .adm-btn{
+            margin-left: 10px;
+        }
+
+        .adm-btn{
+            box-sizing: content-box;
+        }
+    </style>
 <form enctype="multipart/form-data" method="POST" action="<?=$actionUrl?>" id="form_b_catalog_store_docs" name="form_b_catalog_store_docs" onsubmit="return checkBarcodeSearch();">
 	<?echo GetFilterHiddens("filter_");?>
 	<input type="hidden" name="Update" value="Y">
@@ -1427,6 +1481,21 @@ if (!empty($readyFunc))
 unset($readyFunc);
 ?>
 </script>
+    <script>
+        $(document).on('click', '.js-recalc-price', function () {
+
+            if(confirm('Вы действительно хотите изменить розничную цену?')){
+                let val = $(this).parent().find('input').first().val();
+                let priceID = $(this).data('price');
+                if(val > 0){
+                    $.post('/local/ajax/change-price.php', {action: 'changePrice', price_id: priceID, value: val}, function (response) {
+
+                    }, 'json');
+                }
+            }
+            return false;
+        })
+    </script>
 <?
 
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/epilog_admin.php");
