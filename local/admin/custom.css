@@ -30,3 +30,36 @@
         display: none;
     }
 }
+
+.confirm-personal-data{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.confirm-personal-data .adm-btn{
+    min-width: 200px;
+    margin-bottom: 15px;
+    padding: 6px 15px 5px;
+    text-align: center;
+    height: 29px;
+    min-height: 29px;
+    box-sizing: border-box;
+    text-decoration: none !important;
+    color: black !important;
+}
+
+.confirm-personal-data .adm-btn-save{
+    color: white !important;
+}
+
+.cb_marketing_tools{
+    background: url("img/cb_marketing_tools.svg") no-repeat center;
+    background-size: 16px;
+}
+
+.cb_audience_facebook{
+    background: url("img/cb_menu_facebook.svg") no-repeat center;
+    background-size: 16px;
+}
+

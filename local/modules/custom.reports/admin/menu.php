@@ -70,6 +70,28 @@ if($USER->isAdmin())
             ),
 		)
 	);
+
+    $aMenu[] = [
+        'parent_menu' => 'global_menu_marketing',
+        'sort'        => 600,
+        'text'        => "Маркетинговые инструменты",
+        'title'       => "Маркетинговые инструменты",
+        'icon'        => 'cb_marketing_tools',
+        'page_icon'   => 'cb_marketing_tools',
+        'items_id'    => 'cb_marketing_tools',
+        'module_id'	  => 'wl.snailshop',
+        'items'       => array(
+            0 => Array(
+                'sort'        => 100,
+                'text'        => "Пользовательская аудитория Facebook",
+                'title'       => "Пользовательская аудитория Facebook",
+                'url'         => 'cb_audience_facebook.php',
+                'module_id'	  => 'wl.snailshop',
+                'icon'        => 'cb_audience_facebook',
+            ),
+        )
+    ];
+
 }
 
 return !empty($aMenu) ? $aMenu : false;

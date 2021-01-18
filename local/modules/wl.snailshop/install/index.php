@@ -34,11 +34,13 @@ Class wl_snailshop extends CModule {
     function DoInstall() {
         global $APPLICATION;
         RegisterModule($this->MODULE_ID);
+        return true;
     }
 
     function DoUninstall() {
         global $APPLICATION;
         UnRegisterModule($this->MODULE_ID);
+        return true;
     }
 
 }
