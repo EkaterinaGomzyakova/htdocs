@@ -3,6 +3,7 @@ Bitrix\Main\Loader::registerAutoLoadClasses(null, [
     'WL\Order' => '/local/php_interface/include/Order.php',
     'WL\OrderHandlers' => '/local/php_interface/include/OrderHandlers.php',
     'WL\UserHandlers' => '/local/php_interface/include/UserHandlers.php',
+    'WL\MainHandlers' => '/local/php_interface/include/MainHandlers.php',
     'WL\Agents' => '/local/php_interface/include/Agents.php',
     'WL\WishList' => '/local/php_interface/classes/WishList.php',
 ]);

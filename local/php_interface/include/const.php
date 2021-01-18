@@ -13,4 +13,11 @@ define('DELIVERY_PICKUP_ID', 3);
 
 define('COUNT_BONUS_POINTS', 0.5);
 
-define('MAX_PERCENT_POINTS_PAY', 30);
+define('MAX_PERCENT_POINTS_PAY', 10);
+
+/*
+ * login: d.pantushin@weblipka.ru
+ * password: gh3kvgu46x
+ * */
+define('DADATA_API_KEY', 'b55ec42d93f76c6a1edde93adcb1d26a4fd9b2cf');
+define('DADATA_SECRET_KEY', '669e406a1eab5baacdad9648776a7eb8ffd193fd');

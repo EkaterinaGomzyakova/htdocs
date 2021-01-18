@@ -16,8 +16,8 @@ if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/paymen
     require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/paymentRestrictions.php';
 }
 
-if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/courierAdminMessage.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/courierAdminMessage.php';
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/CatalogDiscountPerHour.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/CatalogDiscountPerHour.php';
 }
 
 if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/adminAdditionalMenus.php')) {
@@ -34,6 +34,10 @@ if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/fixShi
 
 if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/catalogElementsHandlers.php')) {
     require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/catalogElementsHandlers.php';
+}
+
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/vendor/autoload.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/vendor/autoload.php';
 }
 
 require_once 'autoload.php';
@@ -60,6 +64,12 @@ require_once 'autoload.php';
     'main',
     'OnAfterUserRegister',
     '\WL\UserHandlers::OnAfterUserRegister'
+);
+
+\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+    'main',
+    'OnAdminContextMenuShow',
+    '\WL\MainHandlers::OnAdminContextMenuShow'
 );
 
 function dump($data, $allUsers = false, $die = false)

@@ -23,8 +23,11 @@ class OrderHandlers
         global $USER;
         if (!self::$hasChanged) {
             $isChange = false;
+            $paymentCollection = $order->getPaymentCollection();
             if ($isNew) {
                 if (SITE_ID == "s1") {
+                    $cuser = new \CUser();
+                    $cuser->Update($USER->GetID(), ['UF_CONSENT_PROCESSING' => 1]);
                     $propertyCollection = $order->getPropertyCollection();
                     foreach ($propertyCollection as $property) {
                         if ($property->getField('CODE') == "ORDER_CREATED_BY_BUYER") {
@@ -32,7 +35,7 @@ class OrderHandlers
                         }
                     }
                 }
-                $paymentCollection = $order->getPaymentCollection();
+
                 $shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
 
                 if ($order->getField('STATUS_ID') == "F") {
@@ -66,6 +69,12 @@ class OrderHandlers
                 if ($USER->getId() > 0) {
                     $order->setField('RESPONSIBLE_ID', $USER->getId());
                 }
+                $isChange = true;
+            }
+
+            $paidSum = $paymentCollection->getPaidSum();
+            if($paidSum > 0){
+                $order->setFieldNoDemand('SUM_PAID', $paidSum);
                 $isChange = true;
             }
 
