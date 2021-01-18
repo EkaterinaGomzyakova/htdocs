@@ -22,6 +22,13 @@ $aMenuLinks = Array(
 		"" 
 	),
 	Array(
+		"Поиск", 
+		"/catalog/?q=", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
 		"Вопросы и ответы", 
 		"/info/faq/", 
 		Array(), 

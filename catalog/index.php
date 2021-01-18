@@ -4,6 +4,7 @@ $APPLICATION->SetTitle("Каталог");?>
 <?
 if(isset($_REQUEST['q']))
 	$_REQUEST['q'] = preg_replace('/(\w+)/', '"\\1"', $_REQUEST['q']);
+	$_REQUEST['q'] = str_replace('""', '"', $_REQUEST['q']); //replace double quotes
 ?>
 
 <?$APPLICATION->IncludeComponent(
@@ -425,7 +426,7 @@ if(isset($_REQUEST['q']))
 		"MESS_COMMENTS_TAB" => "Комментарии",
 		"LAZY_LOAD" => "N",
 		"LOAD_ON_SCROLL" => "N",
-		"USE_ENHANCED_ECOMMERCE" => "N",
+		"USE_ENHANCED_ECOMMERCE" => "Y",
 		"DETAIL_DOCS_PROP" => "INSTRUCTIONS",
 		"STIKERS_PROP" => "HIT",
 		"USE_SHARE" => "N",

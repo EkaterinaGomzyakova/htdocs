@@ -5,9 +5,18 @@
  "lang": "ru-Ru",
  "start_url": "/",
  "scope": "/",
- "display": "standalone",
+ "display": "minimal-ui",
  "theme_color": "#285b4d",
  "background_color": "#ffffff",
+ "categories": ["shopping", "health"],
+ "orientation": "any",
+ "screenshots" : [
+    {
+      "src": "\/favicons\/android-icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
  "icons": [
   {
    "src": "\/favicons\/android-icon-36x36.png",
@@ -44,6 +53,11 @@
    "sizes": "192x192",
    "type": "image\/png",
    "density": "4.0"
+  },
+  {
+    "src": "\/favicons\/android-icon-512x512.png",
+    "sizes": "512x512",
+    "type": "image/png"
   }
  ]
 }

@@ -40,7 +40,7 @@ $logoClass = ($arTheme['COLORED_LOGO']['VALUE'] !== 'Y' ? '' : ' colored');
             </div>
             <div class="top-block-item pull-right show-fixed top-ctrl">
                 <div class="personal_wrap">
-                    <div class="personal top login twosmallfont">
+                    <div class="personal top login twosmallfont <?if(!$USER->isAuthorized()){?>unauthorized<?}?>">
                         <?= CNext::ShowCabinetLink(true, true); ?>
                     </div>
                 </div>

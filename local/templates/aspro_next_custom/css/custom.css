@@ -162,6 +162,13 @@
     text-align: center;
     padding-bottom: 30px
 }
+.mobile-search {
+    padding-bottom: 30px;
+}
+
+.mobile-search .close-block {
+    display: none;
+}
 
 .beauity-ico {
     width: 20px;
@@ -290,6 +297,12 @@
 .brand-title {
     color: #666;
     font-size: 12px;
+}
+
+/* fix ipad checkbox hover bug */
+.bx_filter_vertical .bx_filter_block label span,
+.filter label>span {
+    pointer-events: none;
 }
 
 @media (max-width: 1370px) {

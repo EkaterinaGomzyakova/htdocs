@@ -15,7 +15,7 @@
 				"",
 				array(
 					"NAME" => "q",
-					"VALUE" => $arResult["REQUEST"]["~QUERY"],
+					"VALUE" => str_replace('"', '', $arResult["REQUEST"]["~QUERY"]),
 					"INPUT_SIZE" => 40,
 					"DROPDOWN_SIZE" => 10,
 					"FILTER_MD5" => $arResult["FILTER_MD5"],
@@ -23,7 +23,7 @@
 				$component, array("HIDE_ICONS" => "Y")
 			);?>
 		<?else:?>
-			<input type="text" name="q" value="<?=$arResult["REQUEST"]["QUERY"]?>" size="40" />
+			<input type="text" name="q" value="<?= str_replace(['"', "\"", "&quot;"], '', $arResult["REQUEST"]["QUERY"])?>" size="40" />
 		<?endif;?>
 	</div>
 	<input type="submit" class="btn btn-default" value="<?=GetMessage("SEARCH_GO")?>" />

@@ -1,6 +1,19 @@
 <? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
 <? global $isShowSale, $isShowCatalogSections, $isShowCatalogElements, $isShowMiddleAdvBottomBanner, $isShowBlog; ?>
 <div class="maxwidth-theme">
+
+	<div class="visible-xs mobile-search">
+		<? $APPLICATION->IncludeComponent(
+			"bitrix:main.include",
+			"",
+			array(
+				"AREA_FILE_SHOW" => "file",
+				"PATH" => SITE_DIR . "include/top_page/search.title.catalog.php",
+				"EDIT_TEMPLATE" => "include_area.php"
+			)
+		); ?>
+	</div>
+
 	<div class="move-to-catalog visible-xs visible-sm">
 		<a class="btn btn-lg btn-default" href="/catalog/">Перейти в каталог</a>
 	</div>

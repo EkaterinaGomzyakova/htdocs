@@ -14,7 +14,7 @@ global $USER;
         </div>
     </div>
     <div class="right-icons pull-right">
-        <div class="pull-right">
+        <div class="pull-right <? if ($USER->IsAuthorized()) {?>hidden-xs<?}?>">
             <div class="wrap_icon">
                 <button class="top-btn inline-search-show twosmallfont">
                     <?= CNext::showIconSvg("search big", SITE_TEMPLATE_PATH . "/images/svg/Search_big_black.svg"); ?>
@@ -32,7 +32,7 @@ global $USER;
             </div>
         </div>
         <? if ($USER->IsAuthorized()): ?>
-            <div class="pull-right hidden-xs">
+            <div class="pull-right">
                 <div class="wrap_icon">
                     <? $APPLICATION->IncludeComponent("bitrix:sale.personal.account", "header", array(), false); ?>
                 </div>
