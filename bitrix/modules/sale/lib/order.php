@@ -1437,7 +1437,7 @@ class Order extends OrderBase implements \IShipmentOrder, \IPaymentOrder, IBusin
 			/*if (!$payment || $payment->isPaid())
 			{
 				Internals\UserBudgetPool::addPoolItem($this, $finalSumPaid - $this->getPrice(), Internals\UserBudgetPool::BUDGET_TYPE_EXCESS_SUM_PAID, $payment);
-			}*/W
+			}*/
 
 			$finalSumPaid = $this->getPrice();
 		}
