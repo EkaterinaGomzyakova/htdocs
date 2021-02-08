@@ -28,8 +28,8 @@ final class CheckManager
 	const EVENT_ON_CHECK_PRINT_ERROR = 'OnCheckPrintError';
 	const MIN_TIME_FOR_SWITCH_CASHBOX = 5;
 
-	/** This is time re-sending a check print in minutes */
-	const CHECK_RESENDING_TIME = 4;
+	/** This is time re-sending a check print in seconds */
+	const CHECK_RESENDING_TIME = 2;
 	const CHECK_LIMIT_RECORDS = 5;
 
 	/**
@@ -1139,7 +1139,7 @@ final class CheckManager
 				'runtime' => array(
 					new Main\Entity\ExpressionField(
 						'MAX_DT_REPEAT_CHECK',
-						'DATE_ADD(DATE_PRINT_START, INTERVAL '.static::CHECK_RESENDING_TIME.' MINUTE)',
+						'DATE_ADD(DATE_PRINT_START, INTERVAL '.static::CHECK_RESENDING_TIME.' SECOND)',
 						null,
 						array(
 							'data_type' => 'datetime'
