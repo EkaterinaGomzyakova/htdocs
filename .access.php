@@ -1,7 +1,7 @@
 <?
+$PERM["video"]["*"]="R";
 $PERM["dev"]["G1"]="X";
 $PERM["dev"]["G2"]="D";
-$PERM["video"]["*"]="R";
 $PERM["desktop_app"]["*"]="D";
 $PERM["online"]["*"]="R";
 $PERM["personal"]["8"]="W";
