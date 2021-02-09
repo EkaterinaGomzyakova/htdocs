@@ -17330,7 +17330,8 @@ a .zoom {
     background: url(images/dott.png) no-repeat;
     background-position: 0 14px;
     background-repeat: repeat-x;
-    flex: 1
+    flex: 1;
+    min-width: 170px;
 }
 
 .catalog_detail .props_list .char_value {

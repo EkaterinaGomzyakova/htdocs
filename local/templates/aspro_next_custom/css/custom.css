@@ -348,6 +348,9 @@
     .top_big_banners {
         margin: 0 10px
     }
+    .catalog_detail .props_list .char_name {
+        min-width: unset;
+    }
 }
 
 @media (max-width: 600px) {
