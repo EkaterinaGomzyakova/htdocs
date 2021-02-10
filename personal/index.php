@@ -8,7 +8,7 @@ if(!$USER->isAuthorized() && empty($_REQUEST['access'])){
 	LocalRedirect(SITE_DIR.'auth/?backurl='.SITE_DIR.'personal/');
 }
 else{
-	if($USER->isAuthorized()){?>
+	if($USER->isAuthorized() && $APPLICATION->GetCurDir() == "/personal/"){?>
 		<?$APPLICATION->IncludeComponent('wl:personal.discount', '', [], false)?>
 		<?$APPLICATION->IncludeComponent("bitrix:sale.personal.account", "personal", array(), false);?>
 	<?} ?>
