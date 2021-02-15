@@ -56,6 +56,6 @@
     </div>
     <div class="ui-btn-primary">
         <a class="ui-btn-main" style="color: white" download="most_sale_products.xls"
-           href="?export_csv=Y">Выгрузить</a>
+           href="?export_csv=Y&cb_facebook_audience=page-all">Выгрузить</a>
     </div>
 </div>

@@ -7,9 +7,17 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 $gridID = 'cb_facebook_audience';
 require_once 'tpl_filter.php';
 $grid_options = new Bitrix\Main\Grid\Options($gridID);
+$nav_params = $grid_options->GetNavParams();
+$nav = new Bitrix\Main\UI\PageNavigation($gridID);
+
 $currentOptions = $grid_options->getCurrentOptions();
 $sort = $grid_options->getSorting();
 $maxCount = (empty($currentOptions['page_size'])) ? 20 : $currentOptions['page_size'];
+
+$nav->allowAllRecords(true)
+    ->setPageSize($nav_params['nPageSize'])
+    ->initFromUri();
+
 $filterOption = new Bitrix\Main\UI\Filter\Options('fb_filter');
 
 $filterData = $filterOption->getFilter([]);
@@ -23,11 +31,15 @@ if (!empty($filterData['DATE_to'])) {
 }
 
 //Статистика продаж
-$arBuyerStatistic = \Bitrix\Sale\Internals\BuyerStatisticTable::getList([
+$rsBuyerStatistic = \Bitrix\Sale\Internals\BuyerStatisticTable::getList([
     'select' => ['USER_ID', 'LAST_ORDER_DATE', 'SUM_PAID'],
-    'filter' => $filter
-])->fetchAll();
-
+    'count_total' => true,
+    'filter' => $filter,
+    'limit' => $nav->getLimit(),
+    'offset' => $nav->getOffset()
+]);
+$nav->setRecordCount($rsBuyerStatistic->getCount());
+$arBuyerStatistic = $rsBuyerStatistic->fetchAll();
 $usersID = array_column($arBuyerStatistic, 'USER_ID');
 
 //Свойства заказов
@@ -276,14 +288,15 @@ $APPLICATION->IncludeComponent('bitrix:main.ui.grid', '', [
     'ROWS' => $list,
     'SHOW_ROW_CHECKBOXES' => false,
     'ALLOW_COLUMNS_SORT' => true,
-    'ALLOW_SORT' => false,
+    'ALLOW_SORT' => true,
     'SHOW_SELECTED_COUNTER' => false,
     'SHOW_TOTAL_COUNTER' => false,
+    'NAV_OBJECT' => $nav,
     'ALLOW_PIN_HEADER' => true,
     "SHOW_GRID_SETTINGS_MENU" => true,
-    "SHOW_NAVIGATION_PANEL" => false,
-    "SHOW_PAGESIZE" => false,
-    "SHOW_PAGINATION" => false,
+    "SHOW_NAVIGATION_PANEL" => true,
+    "SHOW_PAGESIZE" => true,
+    "SHOW_PAGINATION" => true,
     'AJAX_MODE' => 'Y',
     'AJAX_ID' => \CAjax::getComponentID('bitrix:main.ui.grid', '.default', ''),
     'PAGE_SIZES' => [
@@ -292,7 +305,6 @@ $APPLICATION->IncludeComponent('bitrix:main.ui.grid', '', [
         ['NAME' => '50', 'VALUE' => '50'],
         ['NAME' => '100', 'VALUE' => '100'],
         ['NAME' => '200', 'VALUE' => '200'],
-        ['NAME' => 'Все', 'VALUE' => '99999999'],
     ],
 ]);
 //dump($list);
