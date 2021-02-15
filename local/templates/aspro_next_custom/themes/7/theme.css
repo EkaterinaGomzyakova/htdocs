@@ -758,7 +758,7 @@ h4:hover .opener_icon,
 .btn.btn-default:focus {
     background-color: #fff7ec;
     border-color: #285b4d;
-    color: #285b4d;
+    color: #285b4d !important;
 }
 
 .btn.btn-default.white:not(.grey) {

@@ -10854,10 +10854,19 @@ body .wrapper .catalog_item .item_info .buttons_block {
 }
 
 .news_akc_block .items .item_block {
-    margin: 0 30px 20px 0;
+    margin: 0;
     text-align: left;
     float: left;
     width: 1px
+}
+
+.news_akc_block .items {
+    padding-bottom: 0px !important;
+}
+
+.news_wrapp .flex-direction-nav {
+    position: static !important;
+    display: block !important;
 }
 
 .news_akc_block .items>li {
@@ -10905,11 +10914,21 @@ body .wrapper .catalog_item .item_info .buttons_block {
 
 .news_akc_block .item {
     box-shadow: 0 0 1px #ccc inset;
-    background-color: #fbfbfb;
     -webkit-transition: box-shadow ease-out .2s , border ease-out .2s;
     -moz-transition: box-shadow ease-out .2s , border ease-out .2s;
     -o-transition: box-shadow ease-out .2s , border ease-out .2s;
     transition: box-shadow ease-out .2s , border ease-out .2s
+}
+
+.news_akc_block .item .previewtext {
+    margin-top: 15px;
+    margin-bottom: 20px;
+    -webkit-line-clamp: 10;
+    line-clamp: 10;
+    -webkit-box-orient: vertical;
+    overflow:hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
 }
 
 .news_akc_block .item:hover {
@@ -21193,7 +21212,9 @@ body .contacts_right blockquote {
 
 .table-type-block.item-views.items-list3 .row,.table-type-block.item-views.table-elements .row {
     margin-left: -15px;
-    margin-right: -15px
+    margin-right: -15px;
+    display: flex;
+    flex-wrap: wrap;
 }
 
 .table-type-block.item-views h3+.row {
@@ -21215,7 +21236,9 @@ body .table-type-block.item-views .row>div .item {
 .table-type-block.item-views.items-list3 .row>div,.table-type-block.item-views.table-elements .row>div {
     padding-left: 15px;
     padding-right: 15px;
-    padding-bottom: 30px
+    padding-bottom: 30px;
+    flex: 0 0 auto;
+    max-width: 100%;
 }
 
 .table-type-block.item-views.items-list3 .item {

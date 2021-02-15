@@ -16,7 +16,7 @@
 		if($arParams["LINE_ELEMENT_COUNT"]>=3 && $arParams["LINE_ELEMENT_COUNT"]<4)
 			$col=3;?>
 		<div class="news_wrapp">
-			<div class="flexslider loading_state shadow border custom_flex top_right" data-lg_count="5" data-plugin-options='{"animation": "slide", "directionNav": true, "itemMargin":30, "controlNav" :false, "animationLoop": true, "slideshow": false, "counts": [4,3,3,2,1]}'>
+			<div class="flexslider loading_state shadow border custom_flex top_right" data-lg_count="3" data-plugin-options='{"animation": "slide", "directionNav": true, "itemMargin":30, "controlNav" :false, "animationLoop": true, "slideshow": false, "counts": [3,2,2,1,1]}'>
 				<ul class="items slides">
 					<?foreach($arResult["ITEMS"] as $arItem){
 						$this->AddEditAction($arItem['ID'], $arItem['EDIT_LINK'], CIBlock::GetArrayByID($arItem["IBLOCK_ID"], "ELEMENT_EDIT"));
@@ -48,7 +48,18 @@
 											<div class="date"><?=$arItem["DISPLAY_ACTIVE_FROM"]?></div>
 										<?}?>
 									<?}?>
+
 									<a class="name dark_link" href="<?=$arItem["DETAIL_PAGE_URL"]?>"><?=$arItem["NAME"]?></a>
+									<?if(strlen($arItem['PREVIEW_TEXT'])):?>
+										<div class="previewtext">
+											<?if($arItem['PREVIEW_TEXT_TYPE'] == 'text'):?>
+												<p><?=$arItem['PREVIEW_TEXT']?></p>
+											<?else:?>
+												<?=$arItem['PREVIEW_TEXT']?>
+											<?endif;?>
+										</div>
+										<a href="<?=$arItem['DETAIL_PAGE_URL']?>" alt="<?=$arItem['NAME']?>" class="btn btn-info"><?= GetMessage("TO_ALL");?></a>
+									<?endif;?>
 								</div>
 							</div>
 						</li>

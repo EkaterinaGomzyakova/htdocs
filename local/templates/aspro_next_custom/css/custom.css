@@ -305,6 +305,10 @@
     pointer-events: none;
 }
 
+.move-to-catalog a {
+    margin-bottom: 10px;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding:0 15px

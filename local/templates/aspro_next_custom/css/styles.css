@@ -2857,6 +2857,7 @@ body .left_block .left_menu li.exit a:before {
     padding: 10px 14px 2px;
     margin: -1px 25px 0px 0px;
     border-radius: 2px;
+    border: 1px solid #ffc438;
 }
 
 .filter_opener span, .filter_opener i {
