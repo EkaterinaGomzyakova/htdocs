@@ -1,6 +1,8 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Блог");
+global $isMenu;
+$isMenu = true;
 ?>
 <?$APPLICATION->IncludeComponent(
 	"bitrix:news", 
@@ -56,7 +58,7 @@ $APPLICATION->SetTitle("Блог");
 		"DETAIL_ACTIVE_DATE_FORMAT" => "j F Y G:i",
 		"DETAIL_FIELD_CODE" => array(
 			0 => "TAGS",
-			1 => "PREVIEW_TEXT",
+			1 => "",
 			2 => "DETAIL_TEXT",
 			3 => "DETAIL_PICTURE",
 			4 => "DATE_ACTIVE_FROM",

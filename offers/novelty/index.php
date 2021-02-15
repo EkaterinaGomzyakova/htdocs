@@ -1,6 +1,6 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
-$APPLICATION->SetTitle("Наши предложения");
+$APPLICATION->SetTitle("Новинки косметики " . date('Y'));
 $GLOBALS['arFilter'] = ['PROPERTY_HIT' => 100];
 $isAjax = "N";
 if (isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == "xmlhttprequest" && isset($_GET["ajax_get"]) && $_GET["ajax_get"] == "Y" || (isset($_GET["ajax_basket"]) && $_GET["ajax_basket"] == "Y")) {
@@ -32,7 +32,7 @@ if (isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQU
         "CACHE_TIME" => "36000",
         "CACHE_FILTER" => "Y",
         "CACHE_GROUPS" => "Y",
-        "SET_TITLE" => "Y",
+        "SET_TITLE" => "N",
         "SET_STATUS_404" => "Y",
         "PRICE_CODE" => array(
             0 => "BASE",

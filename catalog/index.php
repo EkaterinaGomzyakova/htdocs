@@ -1,9 +1,23 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Каталог");?><?
-if(isset($_REQUEST['q']))
+$APPLICATION->SetTitle("Каталог");?>
+<?
+if(isset($_REQUEST['q'])) {
 	$_REQUEST['q'] = preg_replace('/(\w+)/', '"\\1"', $_REQUEST['q']);
 	$_REQUEST['q'] = str_replace('""', '"', $_REQUEST['q']); //replace double quotes
+}
 ?>
+<div class="visible-xs mobile-search">
+	<? $APPLICATION->IncludeComponent(
+		"bitrix:main.include",
+		"",
+		array(
+			"AREA_FILE_SHOW" => "file",
+			"PATH" => SITE_DIR . "include/top_page/search.title.catalog.php",
+			"EDIT_TEMPLATE" => "include_area.php"
+		)
+	); ?>
+</div>
+
 <?$APPLICATION->IncludeComponent(
 	"bitrix:catalog", 
 	"main", 
@@ -312,8 +326,7 @@ if(isset($_REQUEST['q']))
 		"PRICE_VAT_SHOW_VALUE" => "N",
 		"PRODUCT_DISPLAY_MODE" => "Y",
 		"PRODUCT_ID_VARIABLE" => "id",
-		"PRODUCT_PROPERTIES" => array(
-		),
+		"PRODUCT_PROPERTIES" => "",
 		"PRODUCT_PROPS_VARIABLE" => "prop",
 		"PRODUCT_QUANTITY_VARIABLE" => "quantity",
 		"PRODUCT_SUBSCRIPTION" => "Y",

@@ -18,7 +18,7 @@ if($arRegion)
 	"products_slider", 
 	array(
 		"IBLOCK_TYPE" => "aspro_next_catalog",
-		"IBLOCK_ID" => "20",
+		"IBLOCK_ID" => "2",
 		"ELEMENT_SORT_FIELD" => "sort",
 		"ELEMENT_SORT_ORDER" => "asc",
 		"ELEMENT_COUNT" => "20",

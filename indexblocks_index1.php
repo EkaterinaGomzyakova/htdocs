@@ -16,6 +16,7 @@
 
 	<div class="move-to-catalog visible-xs visible-sm">
 		<a class="btn btn-lg btn-default" href="/catalog/">Перейти в каталог</a>
+		<a class="btn btn-lg btn-default" href="/info/brands/">Бренды</a>
 	</div>
 
 	<? $APPLICATION->IncludeComponent(
@@ -198,7 +199,7 @@
 		false
 	); ?>
 
-	<? $APPLICATION->IncludeComponent(
+	<?/* $APPLICATION->IncludeComponent(
 		"bitrix:main.include",
 		".default",
 		array(
@@ -210,5 +211,5 @@
 			"EDIT_TEMPLATE" => "standard.php"
 		),
 		false
-	); ?>
+	); */?>
 </div>
