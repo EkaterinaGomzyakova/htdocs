@@ -2,7 +2,6 @@
 
 namespace WL;
 
-use Bitrix\Main\Diag\Debug;
 use Bitrix\Main\Loader;
 
 class OrderHandlers

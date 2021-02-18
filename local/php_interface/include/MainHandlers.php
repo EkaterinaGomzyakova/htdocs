@@ -2,7 +2,6 @@
 
 namespace WL;
 
-use Bitrix\Main\Diag\Debug;
 use Bitrix\Main\Loader;
 use Bitrix\Main\Page\Asset;
 use Bitrix\Main\UserTable;
@@ -50,7 +49,6 @@ class MainHandlers
                     "LINK_PARAM" =>  'style="color: #bf4444;"'
                 );
             }
-            //Debug::writeToFile($user);
         }
     }
 }

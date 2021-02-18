@@ -3,9 +3,6 @@
 
 namespace WL;
 
-
-use Bitrix\Main\Diag\Debug;
-
 class UserHandlers
 {
     public static function OnBeforeUserRegister(&$arFields)

@@ -256,7 +256,7 @@ if (isset($_REQUEST['export_csv'])) {
     Header("Content-Type: application/force-download");
     Header("Content-Type: application/octet-stream");
     Header("Content-Type: application/download");
-    Header("Content-Disposition: attachment;filename=users.csv");
+    Header("Content-Disposition: attachment;filename=fb_analytic.csv");
     Header("Content-Transfer-Encoding: binary");
     ob_start();
     $df = fopen("php://output", 'w');
