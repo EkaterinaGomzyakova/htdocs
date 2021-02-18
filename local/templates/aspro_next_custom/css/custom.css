@@ -309,6 +309,15 @@
     margin-bottom: 10px;
 }
 
+.sections_wrapper .single-section {
+    display: block;
+}
+
+.sections_wrapper .row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding:0 15px
