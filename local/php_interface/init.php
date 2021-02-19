@@ -43,6 +43,12 @@ if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/vendor/autoload.php')) {
 require_once 'autoload.php';
 
 \Bitrix\Main\EventManager::getInstance()->addEventHandler(
+    'iblock',
+    'OnIBlockPropertyBuildList',
+    ['Clanbeauty\Properties\BasketRule', 'GetUserTypeDescription']
+);
+
+\Bitrix\Main\EventManager::getInstance()->addEventHandler(
     'sale',
     'OnSaleOrderSaved',
     '\WL\OrderHandlers::OnSaleOrderPaid'

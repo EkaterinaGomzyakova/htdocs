@@ -37,4 +37,86 @@ class Order
             }
         }
     }
+
+    public static function sendCoupon(\Bitrix\Sale\Order $order){
+        if($order->isPaid()){
+            $basket = $order->getBasket();
+            $basketItems = $basket->getBasketItems();
+            //Список продуктов
+            $products = [];
+            $productsIDs = [];
+            foreach ($basket as $basketItem) {
+                $productsIDs[] = $basketItem->getProductId();
+            }
+            $rows = \CIBlockElement::GetList([], ['ID' => $productsIDs], false, false, ['ID', 'PROPERTY_GIFT_CERTIFICATE']);
+            while ($row = $rows->fetch()) {
+                $products[$row['ID']] = $row;
+            }
+
+            foreach ($basket as $basketItem) {
+                $product = $products[$basketItem->getProductId()];
+                if ($product['PROPERTY_GIFT_CERTIFICATE_VALUE'] > 0) {
+                    $basketPropertyCollection = $basketItem->getPropertyCollection();
+                    $props = $basketPropertyCollection->getPropertyValues();
+                    if (!isset($props['COUPON'])) {
+                        $coupon = \Bitrix\Sale\Internals\DiscountCouponTable::generateCoupon(true);
+                        $addDb = \Bitrix\Sale\Internals\DiscountCouponTable::add(array(
+                            'DISCOUNT_ID' => $product['PROPERTY_GIFT_CERTIFICATE_VALUE'],
+                            'COUPON' => $coupon,
+                            'TYPE' => \Bitrix\Sale\Internals\DiscountCouponTable::TYPE_ONE_ORDER,
+                            'ACTIVE_FROM' => '',
+                            'ACTIVE_TO' => '',
+                            'MAX_USE' => 1,
+                            'USER_ID' => '',
+                            'DESCRIPTION' => ''
+                        ));
+                        if ($addDb->isSuccess()) {
+                            $basketPropertyCollection->setProperty(array(
+                                array(
+                                    'NAME' => 'Купон',
+                                    'CODE' => 'COUPON',
+                                    'VALUE' => $coupon,
+                                    'SORT' => 100,
+                                ),
+                            ));
+                            $basketPropertyCollection->save();
+                        }
+
+                        $user = \Bitrix\Main\UserTable::getList([
+                            'filter' => ['ID' => $order->getUserId()],
+                            'select' => ['ID', 'EMAIL', 'PERSONAL_PHONE']
+                        ])->fetch();
+                        $couponSum = \CCurrencyLang::CurrencyFormat($basketItem->getBasePrice(), $basketItem->getField('CURRENCY'), true);
+
+                        \Bitrix\Main\Mail\Event::send([
+                            "EVENT_NAME" => "CLAN_SEND_COUPON",
+                            "LID" => "s1",
+                            "C_FIELDS" => array(
+                                "USER_ID" => $user['ID'],
+                                "EMAIL" => $user['EMAIL'],
+                                "COUPON" => $coupon,
+                                "COUPONSUM" => $couponSum
+                            ),
+                        ]);
+
+                        if(!empty($user['PERSONAL_PHONE']) && file_exists($_SERVER['DOCUMENT_ROOT'].'/include/sms_templates/certificate.php')){
+                            $template = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/include/sms_templates/certificate.php');
+                            $template = str_replace('#COUPON#', $coupon, $template);
+                            $template = str_replace('#COUPONSUM#', $couponSum, $template);
+                            try {
+                                $sms4b = new Csms4b();
+                                $message = $template;
+                                $to = $user['PERSONAL_PHONE'];
+                                $sender = 'clanbeauty';
+                                $sms4b->sendSingleSms($message, $to, $sender);
+                            } catch (\Rarus\Sms4b\Exceptions\Sms4bException $e) {
+                                //обработка ошибки
+                                AddMessage2Log($e->getMessage());
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

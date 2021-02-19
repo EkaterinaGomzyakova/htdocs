@@ -5,6 +5,7 @@ AddEventHandler('catalog', 'OnGetDiscount', ['DisableCumulativeDiscounts', 'OnGe
 
 class DisableCumulativeDiscounts {
     static private $iblockID = false;
+    static private $productID = false;
 
     function OnGetDiscountResultHandler(&$arResult) {
         if(self::$iblockID == ADDITIONAL_CATALOG_IBLOCK_ID) {
@@ -14,10 +15,26 @@ class DisableCumulativeDiscounts {
                 }
             }
         }
+
+        if(self::$productID > 0){
+            $product = \CIBlockElement::GetList(
+                [],
+                ['ID' => self::$productID, 'IBLOCK_ID' => self::$iblockID],
+                false,
+                false,
+                ['ID', 'PROPERTY_GIFT_CERTIFICATE']
+            )->fetch();
+            if ($product['PROPERTY_GIFT_CERTIFICATE_VALUE'] > 0) {
+                foreach($arResult as $key => $arDiscount) {
+                    unset($arResult[$key]);
+                }
+            }
+        }
     }
 
     function OnGetDiscountHandler($intProductID, $intIBlockID, $arCatalogGroups, $arUserGroups, $strRenewal, $siteID, $arDiscountCoupons, $boolSKU, $boolGetIDS) {
         self::$iblockID = $intIBlockID;
+        self::$productID = $intProductID;
         return true;
     }
 }

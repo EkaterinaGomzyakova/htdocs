@@ -11,7 +11,13 @@ class OrderHandlers
     public static function OnSaleOrderPaid(\Bitrix\Main\Event $event)
     {
         $order = $event->getParameter("ENTITY");
+
+        \Bitrix\Main\Loader::includeModule('sale');
+
         Order::earnPoints($order);
+
+        //Отправка купона при покупке сертификата
+        Order::sendCoupon($order);
     }
 
     public static function setPayedAndShipped(\Bitrix\Main\Event $event)
