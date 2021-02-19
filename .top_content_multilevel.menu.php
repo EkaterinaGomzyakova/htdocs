@@ -22,6 +22,13 @@ $aMenuLinks = Array(
 		"" 
 	),
 	Array(
+		"Подарочные сертификаты", 
+		"/catalog/gift-certificates/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
 		"Поиск", 
 		"/catalog/?q=", 
 		Array(), 

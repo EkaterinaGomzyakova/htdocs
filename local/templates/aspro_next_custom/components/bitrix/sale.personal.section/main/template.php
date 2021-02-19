@@ -1,13 +1,13 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();
 
 use Bitrix\Main\Localization\Loc;
+$availablePages = [];
 
-/*$APPLICATION->SetTitle(Loc::getMessage("SPS_TITLE_MAIN"));
-$APPLICATION->AddChainItem(Loc::getMessage("SPS_CHAIN_MAIN"), $arResult['SEF_FOLDER']);
-
-$theme = Bitrix\Main\Config\Option::get("main", "wizard_eshop_bootstrap_theme_id", "blue", SITE_ID);*/
-
-$availablePages = array();
+$availablePages[] = array(
+	"path" => "/personal/whishlist",
+	"name" => Loc::getMessage("SPS_WISHLIST"),
+	"icon" => '<i class="whishlist"></i>'
+);
 
 if ($arParams['SHOW_ORDER_PAGE'] === 'Y')
 {
