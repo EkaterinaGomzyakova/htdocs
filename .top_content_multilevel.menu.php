@@ -15,17 +15,17 @@ $aMenuLinks = Array(
 		"" 
 	),
 	Array(
-		"Каталог товаров", 
-		"/catalog/", 
-		Array(), 
-		Array("NOT_VISIBLE"=>"Y", "CLASS"=>"catalog wide_menu"), 
-		"" 
-	),
-	Array(
 		"Подарочные сертификаты", 
 		"/catalog/gift-certificates/", 
 		Array(), 
 		Array(), 
+		"" 
+	),
+	Array(
+		"Каталог товаров", 
+		"/catalog/", 
+		Array(), 
+		Array("NOT_VISIBLE"=>"Y", "CLASS"=>"catalog wide_menu"), 
 		"" 
 	),
 	Array(
