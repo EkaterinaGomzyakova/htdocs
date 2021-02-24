@@ -2,6 +2,7 @@
 
 namespace WL;
 
+use Bitrix\Main\Diag\Debug;
 use Bitrix\Main\Loader;
 
 class Order
@@ -53,7 +54,7 @@ class Order
                 $products[$row['ID']] = $row;
             }
 
-            foreach ($basket as $basketItem) {
+            foreach ($basketItems as $basketItem) {
                 $product = $products[$basketItem->getProductId()];
                 if ($product['PROPERTY_GIFT_CERTIFICATE_VALUE'] > 0) {
                     $basketPropertyCollection = $basketItem->getPropertyCollection();
@@ -103,8 +104,9 @@ class Order
                             $template = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/include/sms_templates/certificate.php');
                             $template = str_replace('#COUPON#', $coupon, $template);
                             $template = str_replace('#COUPONSUM#', $couponSum, $template);
+                            Loader::includeModule('rarus.sms4b');
                             try {
-                                $sms4b = new Csms4b();
+                                $sms4b = new \Csms4b();
                                 $message = $template;
                                 $to = $user['PERSONAL_PHONE'];
                                 $sender = 'clanbeauty';
