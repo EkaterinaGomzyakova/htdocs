@@ -1,33 +1,3 @@
-<strong>Получите бесплатную доставку</strong>
-<ul>
-<li>г. Липецк — курьером ClanBeauty, при заказе <strong>от 1 500 руб.</strong></li>
-<li>г. Москва, МО и Санкт-Петербург — ПВЗ СДЭК/Почта РФ, при заказе <strong>от 3 500 тыс. руб.</strong></li>
-<li>по России — ПВЗ СДЭК/Почта РФ, при заказе <strong>от 5 тыс. руб.</strong></li>
-</ul>
-
-<?/*global $arRegion;
-if($arRegion)
-{
-	if($arRegion['LIST_PRICES'])
-	{
-		if(reset($arRegion['LIST_PRICES']) != 'component')
-			$arParams['PRICE_CODE'] = array_keys($arRegion['LIST_PRICES']);
-	}
-	if($arRegion['LIST_STORES'])
-	{
-		if(reset($arRegion['LIST_STORES']) != 'component')
-			$arParams['STORES'] = $arRegion['LIST_STORES'];
-	}
-}
-*/?>
-
-
-
-
-
-
-
-
 <?$APPLICATION->IncludeComponent(
 	"bitrix:catalog.bigdata.products",
 	"next_new",

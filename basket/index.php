@@ -103,6 +103,16 @@ $APPLICATION->SetTitle("Корзина");
 	false
 );?>
 
+<? $APPLICATION->IncludeComponent(
+	"bitrix:main.include",
+	"",
+	array(
+		"AREA_FILE_SHOW" => "file",
+		"PATH" => SITE_DIR . "include/basket_bottom_description.php",
+		"EDIT_TEMPLATE" => "include_area.php"
+	)
+); ?>
+
 <?$APPLICATION->IncludeComponent(
 	"bitrix:main.include", 
 	"basket", 
