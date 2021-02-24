@@ -108,6 +108,7 @@ class WLSaleOrderAjax extends \SaleOrderAjax
 
             $arResult['JS_DATA']['CURRENT_PAY_POINTS'] = $sumToSpend;
             $arResult['JS_DATA']['MAX_PAY_POINTS'] = $maxPayPoints;
+            $arResult['JS_DATA']['MAX_PERCENT_POINTS_PAY'] = MAX_PERCENT_POINTS_PAY;
             $arResult['PAY_FROM_ACCOUNT'] = 'Y';
             $arResult['CURRENT_BUDGET_FORMATED'] = SaleFormatCurrency($arResult['USER_ACCOUNT']['CURRENT_BUDGET'], $order->getCurrency());
         } else {

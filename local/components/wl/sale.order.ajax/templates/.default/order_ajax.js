@@ -4620,7 +4620,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
             );
             paySystemNode.appendChild(paySystemInfoContainer);
             if (this.result.PAY_FROM_ACCOUNT == 'Y') {
-                $('.bx-soa-pp-inner-ps .bx-soa-pp-company-desc').after('<div class="bx-soa-pp-company-desc ">Вы можете оплатить до <strong>30% (' + this.result.MAX_PAY_POINTS + ' руб.)</strong> суммы заказа бьюти-баллами.<br></div>');
+                $('.bx-soa-pp-inner-ps .bx-soa-pp-company-desc').after('<div class="bx-soa-pp-company-desc ">Вы можете оплатить до <strong>' + this.result.MAX_PERCENT_POINTS_PAY + '% (' + this.result.MAX_PAY_POINTS + ' руб.)</strong> суммы заказа бьюти-баллами.<br></div>');
             }
             if (this.result.PAY_FROM_ACCOUNT == 'Y' && this.result.PAY_CURRENT_ACCOUNT == 'Y') {
                 $('.bx-soa-pp-inner-ps').append(`
