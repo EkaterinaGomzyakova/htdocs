@@ -9,4 +9,6 @@ Bitrix\Main\Loader::registerAutoLoadClasses(null, [
     'Clanbeauty\Tools' => '/local/php_interface/classes/Tools.php',
     'Clanbeauty\Properties\BasketRule' => '/local/php_interface/custom_properties/BasketRule.php',
 
+    'Clanbeauty\IblockHandlers' => '/local/php_interface/classes/IblockHandlers.php',
+    'Clanbeauty\CatalogHelpers' => '/local/php_interface/classes/CatalogHelpers.php',
 ]);

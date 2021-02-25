@@ -68,6 +68,14 @@ if($USER->isAdmin())
                 'module_id'	  => 'custom.reports',
                 'more_url'    => Array("wl_inventorisation.php"),
             ),
+            6 => Array(
+                'sort'        => 100,
+                'text'        => "Отчет по предельному количеству товара",
+                'title'       => "Отчет по предельному количеству товара",
+                'url'         => 'wl_maximum_quantity_goods.php',
+                'module_id'	  => 'custom.reports',
+                'more_url'    => Array("wl_maximum_quantity_goods.php"),
+            ),
 		)
 	);
 

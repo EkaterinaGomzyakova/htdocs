@@ -78,6 +78,18 @@ require_once 'autoload.php';
     '\WL\MainHandlers::OnAdminContextMenuShow'
 );
 
+\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+    'iblock',
+    'OnAfterIBlockElementUpdate',
+    ['Clanbeauty\IblockHandlers', 'OnAfterIBlockElementUpdate']
+);
+
+\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+    'iblock',
+    'OnAfterIBlockElementAdd',
+    ['Clanbeauty\IblockHandlers', 'OnAfterIBlockElementAdd']
+);
+
 function dump($data, $allUsers = false, $die = false)
 {
     global $USER;

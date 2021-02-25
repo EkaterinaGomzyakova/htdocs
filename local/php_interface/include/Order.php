@@ -49,8 +49,12 @@ class Order
             foreach ($basket as $basketItem) {
                 $productsIDs[] = $basketItem->getProductId();
             }
-            $rows = \CIBlockElement::GetList([], ['ID' => $productsIDs], false, false, ['ID', 'PROPERTY_GIFT_CERTIFICATE']);
+            $filter = ['ID' => $productsIDs];
+            $select = ['ID', 'PROPERTY_GIFT_CERTIFICATE', 'DETAIL_PICTURE'];
+            $rows = \CIBlockElement::GetList([], $filter, false, false, $select);
             while ($row = $rows->fetch()) {
+                $img = \CFile::GetFileArray($row['DETAIL_PICTURE']);
+                $row['DETAIL_PICTURE_SRC'] = $img['SRC'];
                 $products[$row['ID']] = $row;
             }
 
@@ -87,7 +91,7 @@ class Order
                             'filter' => ['ID' => $order->getUserId()],
                             'select' => ['ID', 'EMAIL', 'PERSONAL_PHONE']
                         ])->fetch();
-                        $couponSum = \CCurrencyLang::CurrencyFormat($basketItem->getBasePrice(), $basketItem->getField('CURRENCY'), true);
+                        $couponSum = number_format($basketItem->getBasePrice(), 0, '.', ' ');
 
                         \Bitrix\Main\Mail\Event::send([
                             "EVENT_NAME" => "CLAN_SEND_COUPON",
@@ -96,7 +100,8 @@ class Order
                                 "USER_ID" => $user['ID'],
                                 "EMAIL" => $user['EMAIL'],
                                 "COUPON" => $coupon,
-                                "COUPONSUM" => $couponSum
+                                "COUPONSUM" => $couponSum,
+                                "COUPON_IMG" => $product['DETAIL_PICTURE_SRC'],
                             ),
                         ]);
 

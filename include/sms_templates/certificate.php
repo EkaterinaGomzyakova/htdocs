@@ -1,2 +1,3 @@
-Ваш сертификат на #COUPONSUM#
-Код сертификата: #COUPON#
+Clanbeauty.ru
+Сертификат на #COUPONSUM# руб.
+Номер: #COUPON#
