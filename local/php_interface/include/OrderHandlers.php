@@ -80,6 +80,10 @@ class OrderHandlers
             $paidSum = $paymentCollection->getPaidSum();
             if($paidSum > 0){
                 $order->setFieldNoDemand('SUM_PAID', $paidSum);
+
+                if($paidSum == $paymentCollection->getSum()) {
+                    $order->setFieldNoDemand('PAYED', 'Y');
+                }
                 $isChange = true;
             }
 
