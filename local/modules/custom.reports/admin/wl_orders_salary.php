@@ -99,14 +99,33 @@ $arFilter['CANCELED'] = "N";
 $arFilter['STATUS_ID'] = "F";
 $arFilter['PAYED'] = "Y";
 
+$giftCertificateIds = [
+	GIFT_CERTIFICATE_PRODUCT_ID
+];
+
+$dbCertificateProducts = CIBLockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, "!PROPERTY_GIFT_CERTIFICATE" => false], false, false, ['ID', 'PROPERTY_GIFT_CERTIFICATE']);
+while($arCertificateProduct = $dbCertificateProducts->Fetch()) {
+	$giftCertificateIds[] = $arCertificateProduct['ID'];
+}
+
 
 $arSelectedFields = Array("ID", "RESPONSIBLE_ID", "STATUS_ID", "DATE_STATUS");
 $dbOrder = CSaleOrder::GetList(Array("ID" => "DESC"), $arFilter, false, false, $arSelectedFields);
 
 while($arOrder = $dbOrder->Fetch())
 {
-	$totalSum = 0.00;
+	$totalSumByRetail = 0.00;
+	$totalSumByEshop = 0.00;
 	$order = Bitrix\Sale\Order::load($arOrder['ID']);
+
+	$isOrderCreatedByBuyer = false;
+	$propertyCollection = $order->getPropertyCollection();
+	foreach($propertyCollection as $property) {
+		if($property->getField('CODE') == "ORDER_CREATED_BY_BUYER") {
+			$isOrderCreatedByBuyer = ($property->getValue() == "Y") ? true : false;
+		}
+	}
+	
 
 	$shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
 	foreach ($shipmentCollection as $shipment)
@@ -117,14 +136,23 @@ while($arOrder = $dbOrder->Fetch())
 		foreach ($itemCollection as $shipmentItem)
 		{
 			$basketItem = $shipmentItem->getBasketItem();
-			if($basketItem->getProductId() == GIFT_CERTIFICATE_PRODUCT_ID) {
+			if(in_array($basketItem->getProductId(), $giftCertificateIds)) {
 				continue;
 			}
-			$totalSum += $basketItem->getQuantity() * $basketItem->getPrice();
+			
+			if($isOrderCreatedByBuyer) {
+				$totalSumByEshop += $basketItem->getQuantity() * $basketItem->getPrice();
+			} else {
+				$totalSumByRetail += $basketItem->getQuantity() * $basketItem->getPrice();
+			}
 		}
 	}
 
-	$arResult[$arOrder['RESPONSIBLE_ID']]['SUM'] += $totalSum;
+	if($isOrderCreatedByBuyer) {
+		$arResult[$arOrder['RESPONSIBLE_ID']]['SUM_ESHOP'] += $totalSumByEshop;
+	} else {
+		$arResult[$arOrder['RESPONSIBLE_ID']]['SUM_RETAIL'] += $totalSumByRetail;
+	}
 }
 
 $arResponsibles = [];
@@ -137,13 +165,17 @@ foreach($arResponsiblesKeys as $person) {
 foreach($arResult as $key => $sum) {
 	$arResult['ITEMS'][] = [
 		"RESPONSIBLE_ID" => $key,
-		"SUM" => $sum['SUM']
+		"SUM_ESHOP" => $sum['SUM_ESHOP'],
+		"SUM_RETAIL" => $sum['SUM_RETAIL'],
+		"SUM_TOTAL" => $sum['SUM_ESHOP'] + $sum['SUM_RETAIL'],
 	];
 }
 
 $arHeaders = array(
 	array("id"=>"RESPONSIBLE_ID", "content"=>"Îòâåòñòâåííûé", "sort"=>"RESPONSIBLE_ID", "default"=>true),
-	array("id"=>"SUM", "content"=>"Ñóììà ïğîäàæ (áåç ñåğòèôèêàòîâ)",  "sort"=>"SUM", "default"=>true, "align" => "left"),
+	array("id"=>"SUM_RETAIL", "content"=>"Ñóììà ïğîäàæ â ğîçíèöó",  "sort"=>"SUM_RETAIL", "default"=>true, "align" => "left"),
+	array("id"=>"SUM_ESHOP", "content"=>"Ñóììà ïğîäàæ íà ñàéòå",  "sort"=>"SUM_ESHOP", "default"=>true, "align" => "left"),
+	array("id"=>"SUM_TOTAL", "content"=>"Èòîãî",  "sort"=>"SUM_TOTAL", "default"=>true, "align" => "left"),
 );
 
 $lAdmin->AddHeaders($arHeaders);
@@ -166,8 +198,10 @@ while ($arResult = $dbResult->GetNext())
 	if(!empty($dbResult->arResult))
 	{
 		$row->AddViewField("RESPONSIBLE_ID", $arResponsibles[$arResult['RESPONSIBLE_ID']]);
-		$row->AddViewField("SUM", CurrencyFormat($arResult['SUM'], "RUB"));
-		$priceOnPage += $arResult["SUM"];
+		$row->AddViewField("SUM_RETAIL", CurrencyFormat($arResult['SUM_RETAIL'], "RUB"));
+		$row->AddViewField("SUM_ESHOP", CurrencyFormat($arResult['SUM_ESHOP'], "RUB"));
+		$row->AddViewField("SUM_TOTAL", CurrencyFormat($arResult['SUM_TOTAL'], "RUB"));
+		$priceOnPage += $arResult["SUM_RETAIL"] + $arResult['SUM_ESHOP'];
 	}
 	$key++;
 }
@@ -187,7 +221,7 @@ $lAdmin->CheckListMode();
 /****************************************************************************/
 /***********  MAIN PAGE  ****************************************************/
 /****************************************************************************/
-$APPLICATION->SetTitle("Ïğîäàæè ñîòğóäíèêîâ çà ïåğèîä");
+$APPLICATION->SetTitle("Ïğîäàæè ñîòğóäíèêîâ çà ïåğèîä (áåç ñåğòèôèêàòîâ)");
 
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_admin_after.php");
 ?>
@@ -245,7 +279,6 @@ $oFilter->End();
 </form>
 
 <?
-
 $lAdmin->DisplayList();
 CAdminMessage::ShowNote("Ñóììà çàêàçîâ â âûáîğêå: ".CurrencyFormat($priceOnPage, "RUB"));
 ?>
