@@ -41,9 +41,15 @@ class Agents
      */
     public static function RecalculateDiscounts()
     {
-        CalculateDiscountProperty();
+        try
+        {
+            CalculateDiscountProperty();
+        } catch(Exception $e) {
+            AddMessage2Log($exception->getMessage());
+        }
         return "\WL\Agents::RecalculateDiscounts();";
     }
+
 
     public static function RecalculateNoveltyFlag() {
         $arFilter = [
