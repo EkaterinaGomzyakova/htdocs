@@ -7,15 +7,17 @@ if(isset($_REQUEST['q'])) {
 }
 ?>
 <div class="visible-xs mobile-search">
-	<? $APPLICATION->IncludeComponent(
-		"bitrix:main.include",
-		"",
-		array(
-			"AREA_FILE_SHOW" => "file",
-			"PATH" => SITE_DIR . "include/top_page/search.title.catalog.php",
-			"EDIT_TEMPLATE" => "include_area.php"
-		)
-	); ?>
+	<?if(!isset($_REQUEST['q'])) {?>
+		<? $APPLICATION->IncludeComponent(
+			"bitrix:main.include",
+			"",
+			array(
+				"AREA_FILE_SHOW" => "file",
+				"PATH" => SITE_DIR . "include/top_page/search.title.catalog.php",
+				"EDIT_TEMPLATE" => "include_area.php"
+			)
+		); ?>
+	<? } ?>
 </div>
 
 <?$APPLICATION->IncludeComponent(
