@@ -4,9 +4,9 @@
 	"",
 	Array(
 		"API_KEY" => "4839edff-c2df-45e6-9e9a-ef52c8822aa0",
-		"CONTROLS" => array(),
+		"CONTROLS" => array("SMALLZOOM","SCALELINE"),
 		"INIT_MAP_TYPE" => "MAP",
-		"MAP_DATA" => "a:4:{s:10:\"yandex_lat\";d:52.61404814884292;s:10:\"yandex_lon\";d:39.59679874030898;s:12:\"yandex_scale\";i:16;s:10:\"PLACEMARKS\";a:1:{i:0;a:3:{s:3:\"LON\";d:39.596798740309;s:3:\"LAT\";d:52.614048148845;s:4:\"TEXT\";s:11:\"Офис продаж\";}}}",
+		"MAP_DATA" => "a:4:{s:10:\"yandex_lat\";d:52.59336486771198;s:10:\"yandex_lon\";d:39.562567449073995;s:12:\"yandex_scale\";i:17;s:10:\"PLACEMARKS\";a:1:{i:0;a:3:{s:3:\"LON\";d:39.562567449074;s:3:\"LAT\";d:52.593364867715;s:4:\"TEXT\";s:27:\"Clanbeauty, пр. Победы, 61Б\";}}}",
 		"MAP_HEIGHT" => "500",
 		"MAP_ID" => "",
 		"MAP_WIDTH" => "100%",

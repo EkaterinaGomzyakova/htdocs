@@ -1,6 +1,6 @@
 <noindex>
     <strong>Доставка</strong>
-    <p>Адрес нашего магазина: <?require($_SERVER['DOCUMENT_ROOT'] . '/include/contacts-site-address.php')?></p>
+    <p>Адрес нашего магазина: <?require($_SERVER['DOCUMENT_ROOT'] . '/include/contacts-site-address.php')?>. Доставляем заказы по всей России.</p>
 
     <p>Вы можете воспользоваться следующими способами доставки при оформлении заказа:</p>
     <strong>Самовывоз в г. Липецк</strong>

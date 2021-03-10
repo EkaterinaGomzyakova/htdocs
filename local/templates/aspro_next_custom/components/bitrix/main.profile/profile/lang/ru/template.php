@@ -18,9 +18,9 @@
 	$MESS ["MAIN_ADD_TITLE"] = "Добавить";
 	$MESS ["MAIN_SAVE_TITLE"] = "Сохранить изменения";
 	
-	$MESS ['PERSONAL_EMAIL_DESCRIPTION'] = "Является логином для входа на сайт. Также на него будут приходить уведомления о статусах заказа";
-	$MESS ["PERSONAL_NAME_DESCRIPTION"] = "Ваше имя необходимо для того, чтобы мы знали с кем имеем дело))";
-	$MESS ["PERSONAL_PHONE_DESCRIPTION"] = "Контактный телефон нужен для уточнения деталей заказа";
+	$MESS ['PERSONAL_EMAIL_DESCRIPTION'] = "Укажите чтобы получать письма о статусах заказов и чеки в электронном виде.";
+	$MESS ["PERSONAL_NAME_DESCRIPTION"] = "Ваше имя.";
+	$MESS ["PERSONAL_PHONE_DESCRIPTION"] = "Является логином для входа на сайт.";
 
 
 	$MESS ["PROFILE_DATA_SAVED"] = "Изменения сохранены";

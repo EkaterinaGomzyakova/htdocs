@@ -475,7 +475,7 @@ if(isset($_REQUEST['q'])) {
 		"USE_PRODUCT_QUANTITY" => "Y",
 		"USE_RATING" => "N",
 		"USE_RATIO_IN_RANGES" => "Y",
-		"USE_REVIEW" => "N",
+		"USE_REVIEW" => "Y",
 		"USE_SALE_BESTSELLERS" => "Y",
 		"USE_SHARE" => "N",
 		"USE_STORE" => "N",

@@ -1,1 +1,1 @@
-Я согласен с <a href="/include/licenses_detail.php" target="_blank">положением о персональных данных и пользовательским соглашением</a>.
+Я согласен(-на) с <a href="/include/licenses_detail.php" target="_blank">положением о персональных данных и пользовательским соглашением</a>.

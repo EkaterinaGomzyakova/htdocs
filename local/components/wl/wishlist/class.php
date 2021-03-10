@@ -56,8 +56,12 @@ class WishList extends CBitrixComponent
 
     function getCountItems(){
         global $USER;
-        $rows = CIBlockElement::GetList([], ['IBLOCK_ID' => FAVORITES_IBLOCK_ID, 'PROPERTY_USER_ID' => $USER->GetID()], false, false, ['ID']);
-        return $rows->result->num_rows;
+        if(!$USER->isAuthorized()) {
+            return 0;
+        } else {
+            $rows = CIBlockElement::GetList([], ['IBLOCK_ID' => FAVORITES_IBLOCK_ID, 'PROPERTY_USER_ID' => $USER->GetID()], false, false, ['ID']);
+            return $rows->result->num_rows;
+        }
     }
 
     /**

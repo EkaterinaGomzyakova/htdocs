@@ -3592,8 +3592,7 @@ $(document).ready(function(){
 
 	$('.title-tab-heading').on('click', function(){
 		var container = $(this).parent(),
-			slide_block = $(this).next(),
-			bReviewTab = container.hasClass('media_review');
+			slide_block = $(this).next();
 
 		clicked_tab = container.index()+1;
 
@@ -3602,44 +3601,28 @@ $(document).ready(function(){
 
 		if(container.hasClass('active'))
 		{
-			if(bReviewTab)
-			{
-				$('#reviews_content').slideUp(200, function(){
-					container.removeClass('active');
-				});
-			}
-			else
-			{
 				slide_block.slideUp(200, function(){
 					container.removeClass('active');
 				});
-			}
 		}
 		else
 		{
 			container.addClass('active');
-			if(bReviewTab)
-			{
-				$('#reviews_content').slideDown();
-			}
-			else
-			{
-				slide_block.slideDown();
-				if(typeof container.attr('id') !== 'undefined' && container.attr('id') == 'descr'){
-					var $gallery = $('.galerys-block');
-					if($gallery.length){
-						var bTypeBig = $gallery.find('.big_slider').length;
-						var $slider = bTypeBig ? $gallery.find('.big_slider') : $gallery.find('.small_slider');
-						InitFlexSlider();
-						var interval = setInterval(function(){
-							if($slider.find('.slides .item').attr('style').indexOf('height') === -1){
-								$(window).resize();
-							}
-							else{
-								clearInterval(interval);
-							}
-						}, 100);
-					}
+			slide_block.slideDown();
+			if(typeof container.attr('id') !== 'undefined' && container.attr('id') == 'descr'){
+				var $gallery = $('.galerys-block');
+				if($gallery.length){
+					var bTypeBig = $gallery.find('.big_slider').length;
+					var $slider = bTypeBig ? $gallery.find('.big_slider') : $gallery.find('.small_slider');
+					InitFlexSlider();
+					var interval = setInterval(function(){
+						if($slider.find('.slides .item').attr('style').indexOf('height') === -1){
+							$(window).resize();
+						}
+						else{
+							clearInterval(interval);
+						}
+					}, 100);
 				}
 			}
 		}
@@ -4737,14 +4720,8 @@ $(document).ready(function(){
 			$(".tabs_section .tabs-head li").removeClass("current");
 			$(this).addClass("current");
 			$(".tabs_section ul.tabs_content li").removeClass("current");
-			if($(this).attr("id") == "product_reviews_tab"){
-				$(".shadow.common").hide(); $("#reviews_content").show();
-			}
-			else{
-				$(".shadow.common").show();
-				$("#reviews_content").hide();
-				$(".tabs_section ul.tabs_content > li:eq("+$(this).index()+")").addClass("current");
-			}
+			$(".shadow.common").show();
+			$(".tabs_section ul.tabs_content > li:eq("+$(this).index()+")").addClass("current");
 		}
 	});
 
