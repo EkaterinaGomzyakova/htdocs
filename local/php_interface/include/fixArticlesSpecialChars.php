@@ -1,0 +1,29 @@
+<?php
+
+AddEventHandler("iblock", "OnBeforeIBlockElementUpdate", ["ArticlesReplace", "replaceArticleWrongCharacters"]);
+AddEventHandler("iblock", "OnBeforeIBlockElementAdd", ["ArticlesReplace", "replaceArticleWrongCharacters"]);
+
+class ArticlesReplace
+{
+    function replaceArticleWrongCharacters(&$arFields)
+    {
+        if ($arFields['IBLOCK_ID'] == ARTICLES_IBLOCK_ID) {
+            if(!empty($arFields['PREVIEW_TEXT'])) {
+                $arFields['PREVIEW_TEXT'] = self::replaceWrongChar($arFields['PREVIEW_TEXT']);
+            }
+            
+            if(!empty($arFields['DETAIL_TEXT'])) {
+                $arFields['DETAIL_TEXT'] = self::replaceWrongChar($arFields['DETAIL_TEXT']);
+            }
+        }
+    }
+
+    function replaceWrongChar($string) {
+        static $replaceTable = [
+            'è&#774;' => "é",
+            'å&#776;' => "¸",
+            '&#10240;' => ""
+        ];
+        return str_replace(array_keys($replaceTable), array_values($replaceTable), $string);
+    }
+}
