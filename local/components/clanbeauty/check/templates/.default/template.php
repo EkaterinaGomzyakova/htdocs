@@ -1,0 +1,36 @@
+<? if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die(); ?>
+
+<ul class="check-wrapper">
+    <? foreach ($arResult as $arCheck) {?>
+        <li>
+            <?
+                $checkClass = "";
+                if(!empty($arCheck["VALUE"]["isSuccess"])) {
+                    $checkClass = "check-success";
+                } else {
+                    $checkClass = "check-error";
+                }
+            ?>
+            <div class="<?= $checkClass?>">
+                <div class="check-heading">
+                    <i class="icon"></i>
+                    <span class="check-title"><?=$arCheck['NAME']?></span>
+                </div>
+                <?if($arCheck["VALUE"]["items"]) {?>
+                    <div class="check-errors">
+                        <?$i = 0;?>
+                            <?foreach ($arCheck['VALUE']["items"] as $error) {?>
+                                <?
+                                    $i++;
+                                    if($i > COUNT_PROBLEMS) break;
+                                ?>
+                                <a href="<?= $error['url']?>" target="_blank"><?= $error['name']?></a><br>
+                            <? } ?>
+                        <div class="show-items">показаны первые 10 проблем</div>
+                    </div>
+                <? } ?>
+            </div>
+        </li>
+    <? } ?>
+</ul>
+

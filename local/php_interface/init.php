@@ -36,6 +36,11 @@ if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/catalo
     require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/catalogElementsHandlers.php';
 }
 
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/fixArticlesSpecialChars.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/fixArticlesSpecialChars.php';
+}
+
+
 if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/vendor/autoload.php')) {
     require_once $_SERVER['DOCUMENT_ROOT'] . '/local/vendor/autoload.php';
 }

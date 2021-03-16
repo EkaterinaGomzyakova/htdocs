@@ -2,29 +2,40 @@
 
 
 namespace Clanbeauty;
-
-//gadget
-$arResult = [];
-$arResult = [
-    'checkGoodsWithoutPrice' => Check::checkGoodsWithoutBarcode()
-];
-
-
+use Bitrix\Main\Application;
+use Bitrix\Main\Loader;
+use Bitrix\Main\Web\Json;
+use CIBlockElement;
+use CModule;
+use CCatalogProduct;
+use CSite;
+use CSaleOrder;
+use CIBlockSection;
 
 class Check
 {
+    /**
+     * Активные Товары без розничных цен
+     * @return array
+     */
     public static function checkGoodsWithoutPrice(){
-        $result = [
-            'name' => 'Список товар',
-            'isSuccess' => false,
-            'items' => [
-                [
-                    'name' => 'Имя товара без розничных цен',
-                    'url' => 'ссылка на этот товар'
+        CModule::IncludeModule("catalog");
+        CModule::IncludeModule("iblock");
 
-                ]
-            ]
+        $dbProducts = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID], false, false, []);
+        while($arProduct = $dbProducts->Fetch()) {
+
+            $arPrice = CCatalogProduct::GetOptimalPrice($arProduct['ID']);
+            if($arPrice['PRICE']['PRICE'] == 0.0 || empty($arPrice)) {
+                $arItems[] = ['name' => $arProduct['NAME'], 'url' => $arProduct['DETAIL_PAGE_URL']];
+            }
+
+        }
+        $result = [
+            'isSuccess' => empty($arItems),
+            'items' => $arItems
         ];
+        dump($result);
         return $result;
     }
 
@@ -204,7 +215,7 @@ class Check
      */
     public static function checkOrdersCompletedUnpaid(){
         $arItems = [];
-        $arSelect = ["ID", ];
+        $arSelect = ["ID"];
         $arFilter = array("PAYED" => N, "STATUS_ID" => F);
         $db_sales = CSaleOrder::GetList([], $arFilter, false, false, $arSelect);
         while($ob = $db_sales->Fetch()){
@@ -224,14 +235,97 @@ class Check
      * Не отгруженные выполненные заказы
      * @return array
      */
-    public static function checkOrdersCompletedUnloaded(){
+    public static function checkOrdersCompletedUnloaded() {
         $arItems = [];
-        $arSelect = ["ID", ];
+        $arSelect = ["ID"];
         $arFilter = array("DEDUCTED" => N, "STATUS_ID" => F);
         $db_sales = CSaleOrder::GetList([], $arFilter, false, false, $arSelect);
         while($ob = $db_sales->Fetch()){
             dump($ob);
             $arItems[] = ['name' => $ob['ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID='. $ob['ID']];
+        }
+        $result = [
+            'isSuccess' => empty($arItems),
+            'items' => $arItems
+        ];
+        dump($result);
+        return $result;
+    }
+
+    /**
+     * Заказы с неверными суммами оплат и отсутствующим флагом оплачено
+     * @return array
+     */
+    public static function checkOrdersIncorrectSum() {
+        $arItems = [];
+        $arSelect = ["ID"];
+        $arFilter = array("PAYED" => N, ">SUM_PAID" => 0);
+        $db_sales = CSaleOrder::GetList([], $arFilter, false, false, $arSelect);
+        while($ob = $db_sales->Fetch()){
+            $arItems[] = ['name' => $ob['ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID='. $ob['ID']];
+        }
+        $result = [
+            'isSuccess' => empty($arItems),
+            'items' => $arItems
+        ];
+        dump($result);
+        return $result;
+    }
+
+    /**
+     * У всех активных разделов первого и второго уровня есть описания
+     * @return array
+     */
+    public static function checkSectionsWithoutDescription() {
+        $arItems = [];
+        $arSelect = [];
+        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => Y,"<=DEPTH_LEVEL" => 2, "DESCRIPTION" => false];
+        $res_section = CIBlockSection::GetList([], $arFilter, false, false, $arSelect);
+        while($ob = $res_section->GetNextElement()) {
+            $arFields = $ob->GetFields();
+            //dump($arFields);
+            if(empty($arFields['DESCRIPTION']) == true) {
+                $arItems[] = ['name' => $arFields['NAME'], 'url' => '/bitrix/admin/iblock_section_edit.php?IBLOCK_ID=2&type=catalog&lang=ru&ID='. $arFields['ID']];
+            }
+
+        }
+        $result = [
+            'isSuccess' => empty($arItems),
+            'items' => $arItems
+        ];
+        dump($result);
+        return $result;
+    }
+
+
+    /**
+     * Заказы без чеков
+     * @return array
+     */
+    public static function checkOrdersWithoutReceipts() {
+        $arItems = [];
+        $arPayments = [];
+        $dbPayments = \Bitrix\Sale\PaymentCollection::getList(['select' => ['ORDER_ID'], 'filter' => ['PAID' => 'Y', 'PAY_SYSTEM_ID' => [16, 18, 19], //16 - internet acquiring, 18 - cash, 19 - bank card
+        ]]);
+        while ($arPayment = $dbPayments->fetch())
+        {
+            $arPayments[] = $arPayment;
+        }
+
+        $totalOrdersWithoutChecks = 0;
+        foreach($arPayments as $payment) {
+            $dbChecks = Bitrix\Sale\Cashbox\Internals\CashboxCheckTable::getList(['select' => ['ID'], 'filter' => ['ORDER_ID' => $payment['ORDER_ID'],]]);
+            $checkCount = 0;
+            while ($arCheck = $dbChecks->fetch()) {
+                $checkCount++;
+            }
+            if(!$checkCount) {
+                //error here
+                //dump("Order without checks: " . $payment['ORDER_ID']);
+                $arItems[] = ['name' => $payment['ORDER_ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID='. $payment['ORDER_ID']];
+                $totalOrdersWithoutChecks++;
+            }
+
         }
         $result = [
             'isSuccess' => empty($arItems),

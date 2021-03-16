@@ -4,7 +4,7 @@ define("GOODS_IBLOCK_ID", 2);
 define('ADDITIONAL_CATALOG_IBLOCK_ID', 30);
 define('FAVORITES_IBLOCK_ID', 31);
 define('BRANDS_IBLOCK_ID', 15); //Справочники -> Бренды
-define('REVIEWS_IBLOCK_ID', 32); //Справочники -> Бренды
+define('ARTICLES_IBLOCK_ID', 21); // инфоблок "Статьи"
 
 define("CATALOG_DISCOUNT_ACTION_VALUE_ID", 101);  //ID значения свойства Наши предложения->Скидка каталога
 define("CATALOG_NOVELTY_ACTION_VALUE_ID", 100);  //ID значения свойства Наши предложения->Новинка каталога
@@ -18,6 +18,8 @@ define('DELIVERY_PICKUP_ID', 3);
 define('COUNT_BONUS_POINTS', 0.5);
 
 define('MAX_PERCENT_POINTS_PAY', 10);
+
+define('COUNT_PROBLEMS', 10); // количество проблем в гаджете проверки
 
 /*
  * login: d.pantushin@weblipka.ru
