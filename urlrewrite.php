@@ -168,7 +168,7 @@ $arUrlRewrite=array (
     'PATH' => '/landings/index.php',
     'SORT' => 100,
   ),
-  44 => 
+  46 => 
   array (
     'CONDITION' => '#^/articles/#',
     'RULE' => '',

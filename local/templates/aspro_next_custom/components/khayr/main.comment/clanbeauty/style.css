@@ -29,7 +29,6 @@
 	text-decoration: underline;
 
 }
-
 .khayr_main_comment .comments .stock .userText {
     clear: both;
     margin: 0 0 15px 5px;
@@ -37,12 +36,9 @@
     border-left: 1px solid #e8e8e8;
     padding-left: 15px;
 }
-
 .khayr_main_comment .comments .stock .userText p {
 	margin-bottom: 10px;
 }
-
-
 .khayr_main_comment .comments .stock .userText img:not([alt=CAPTCHA]) {
 	float: left;
 	max-width: 50px;
@@ -69,7 +65,6 @@
 	display: block;
 	width: 136px;
 }
-
 .khayr_main_comment form textarea {
 	margin: 0 0 20px;
 	max-height: 90px;
@@ -114,14 +109,6 @@
 .khayr_main_comment a.button:hover {
 	color: #000;
 }
-/*.khayr_main_comment .close {
-	float: right;
-	margin-right: 10px;
-	margin-top: 9px;
-	background:url('img/delete.gif') no-repeat 0 0;
-	width:16px;
-	height:16px;
-}*/
 .khayr_main_comment .form_for {
 	display:none;
 }

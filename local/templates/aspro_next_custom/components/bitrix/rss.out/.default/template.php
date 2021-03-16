@@ -55,7 +55,15 @@ $this->setFrameMode(false);
 <item turbo="true">
 	<title><?=$arItem["title"]?></title>
 	<link><?=$arItem["link"]?></link>
-	<description><?=$arItem["description"]?></description>
+	<description>
+		<?=$arItem["description"]?>
+		<?= htmlspecialchars("<br>");?>
+
+		<?=$arItem["full-text"]?>
+		
+		<?= htmlspecialchars("<br>");?>
+		<?= htmlspecialchars('<a href="' . CHTTP::URN2URI("", $arResult["SERVER_NAME"]). '">' . CHTTP::URN2URI("", $arResult["SERVER_NAME"]) . '</a>');?>
+	</description>
 	<?if(is_array($arItem["enclosure"])):?>
 		<enclosure url="<?=$arItem["enclosure"]["url"]?>" length="<?=$arItem["enclosure"]["length"]?>" type="<?=$arItem["enclosure"]["type"]?>"/>
 	<?endif?>
@@ -64,7 +72,11 @@ $this->setFrameMode(false);
 	<?endif?>
 	<?if($arParams["YANDEX"]):?>
 	<turbo:content>
-		<yandex:full-text><?=$arItem["full-text"]?></yandex:full-text>
+		<yandex:full-text>
+			<?=$arItem["description"]?>
+			<?= htmlspecialchars("<br>");?>
+			<?=$arItem["full-text"]?>
+		</yandex:full-text>
 	</turbo:content>
 	<?endif?>
 	<pubDate><?=$arItem["pubDate"]?></pubDate>
