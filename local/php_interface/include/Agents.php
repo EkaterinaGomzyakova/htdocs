@@ -51,7 +51,7 @@ class Agents
     }
 
 
-    public static function RecalculateNoveltyFlag() {
+    /*public static function RecalculateNoveltyFlag() {
         $arFilter = [
             "IBLOCK_ID" => GOODS_IBLOCK_ID,
             "<DATE_CREATE" => date('d.m.Y H:i:s', strtotime('-3 weeks')),
@@ -80,5 +80,5 @@ class Agents
             }
         }
         return "\WL\Agents::RecalculateNoveltyFlag();";
-    }
+    }*/
 }
