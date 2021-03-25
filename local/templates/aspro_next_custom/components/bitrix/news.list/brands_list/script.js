@@ -1,5 +1,7 @@
 $(document).ready(function () {
-    $('.js-brands-first-char').on('click', function () {
+    $('.js-brands-first-char').on('click', function (e) {
+        e.preventDefault();
+
         $('.js-brands-first-char').removeClass('active');
         $(this).addClass('active');
         let symb = $(this).data('symb');

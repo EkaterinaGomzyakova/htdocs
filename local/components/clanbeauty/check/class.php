@@ -27,7 +27,7 @@ class Check extends CBitrixComponent
         // $this->arResult["GOODSWITHOUTBARCODE"]["NAME"] = "Активные товары без штрихкода";
         // $this->arResult["GOODSWITHOUTBARCODE"]["VALUE"] = $this->checkGoodsWithoutBarcode();
 
-        $this->arResult["GOODSWITHOUTVOLUME"]["NAME"] = "Активные товары без объема";
+        $this->arResult["GOODSWITHOUTVOLUME"]["NAME"] = "Активные товары без объема<br><small>Для всех разделов кроме: Сертификаты, Аксессуары</small>";
         $this->arResult["GOODSWITHOUTVOLUME"]["VALUE"] = $this->checkGoodsWithoutVolume();
 
         $this->arResult["GOODSWITHOUTMINREMAINS"]["NAME"] = "Активные товары без минимального остатка";
@@ -36,7 +36,7 @@ class Check extends CBitrixComponent
         $this->arResult["GOODSWITHOUTSIMILAR"]["NAME"] = "Активные товары без списка (с этим товаров рекомендуют) и (похожие товары)";
         $this->arResult["GOODSWITHOUTSIMILAR"]["VALUE"] = $this->checkGoodsWithoutSimilar();
 
-        $this->arResult["GOODSWITHOUTSKINTYPESSCOPEOFFAPPLICATION"]["NAME"] = "Активные товары, где не заполнен тип кожи и область применения для всех разделов кроме: Патчи, Архив, Подарочные сертификаты, Аксессуары, Для волос, Для тела";
+        $this->arResult["GOODSWITHOUTSKINTYPESSCOPEOFFAPPLICATION"]["NAME"] = "Активные товары, где не заполнен тип кожи и область применения<br><small>Для всех разделов кроме: Патчи, Архив, Подарочные сертификаты, Аксессуары, Для волос, Для тела</small>";
         $this->arResult["GOODSWITHOUTSKINTYPESSCOPEOFFAPPLICATION"]["VALUE"] = $this->checkGoodsWithoutSkinTypesScopeOffApplication();
 
         $this->arResult["ARTICLESLONG"]["NAME"] = "Статьи не публиковались больше недели";
@@ -169,6 +169,14 @@ class Check extends CBitrixComponent
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
         while($ob = $res->GetNextElement()){
             $arFields = $ob->GetFields();
+
+            $dbSections = CIBlockElement::GetElementGroups($arFields['ID']);
+            while($arSection = $dbSections->Fetch()) {
+                if(in_array($arSection['ID'], [110, 154] )) {
+                    continue 2;
+                }
+            }
+
             $arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
         }
         $result = [
