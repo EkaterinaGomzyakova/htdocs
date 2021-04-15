@@ -1,6 +1,5 @@
 <?if(!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();?>
 <?global $arTheme, $isShowCatalogSections;?>
-<?if($isShowCatalogSections):?>
 	<?$APPLICATION->IncludeComponent(
 	"aspro:catalog.section.list.next", 
 	"front_sections_theme", 
@@ -13,7 +12,7 @@
 		"CACHE_GROUPS" => "N",
 		"COUNT_ELEMENTS" => "N",
 		"FILTER_NAME" => "arrPopularSections",
-		"TOP_DEPTH" => "",
+		"TOP_DEPTH" => "4",
 		"SECTION_URL" => "",
 		"VIEW_MODE" => "",
 		"SHOW_PARENT_NAME" => "N",
@@ -23,7 +22,7 @@
 		"SECTIONS_LIST_PREVIEW_PROPERTY" => "N",
 		"SECTIONS_LIST_PREVIEW_DESCRIPTION" => "N",
 		"SHOW_SECTION_LIST_PICTURES" => "N",
-		"TEMPLATE" => $arTheme["FRONT_PAGE_SECTIONS"]["VALUE"],
+		"TEMPLATE" => "front_sections_only",
 		"DISPLAY_PANEL" => "N",
 		"COMPONENT_TEMPLATE" => "front_sections_theme",
 		"SECTION_ID" => $_REQUEST["SECTION_ID"],
@@ -42,4 +41,3 @@
 	),
 	false
 );?>
-<?endif;?>

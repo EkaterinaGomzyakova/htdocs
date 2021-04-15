@@ -51,4 +51,6 @@ function CalculateDiscountProperty()
             }
         }
     }
+    BXClearCache(true);
+    Bitrix\Main\Data\Cache::clearCache(true);
 }

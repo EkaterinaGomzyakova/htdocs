@@ -26,7 +26,7 @@
                                 ?>
                                 <a href="<?= $error['url']?>" target="_blank"><?= $error['name']?></a><br>
                             <? } ?>
-                        <div class="show-items">показаны первые 10 проблем</div>
+                        <div class="show-items">показаны первые 10 проблем. Всего <?= count($arCheck['VALUE']["items"]);?> шт.</div>
                     </div>
                 <? } ?>
             </div>

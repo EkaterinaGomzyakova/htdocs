@@ -67,19 +67,6 @@
 			".default",
 			array(
 				"COMPONENT_TEMPLATE" => ".default",
-				"PATH" => SITE_DIR . "include/mainpage/comp_catalog_sections.php",
-				"AREA_FILE_SHOW" => "file",
-				"AREA_FILE_SUFFIX" => "",
-				"AREA_FILE_RECURSIVE" => "Y",
-				"EDIT_TEMPLATE" => "standard.php"
-			),
-			false
-		); ?>
-		<? $APPLICATION->IncludeComponent(
-			"bitrix:main.include",
-			".default",
-			array(
-				"COMPONENT_TEMPLATE" => ".default",
 				"PATH" => SITE_DIR . "include/mainpage/comp_catalog_hit.php",
 				"AREA_FILE_SHOW" => "file",
 				"AREA_FILE_SUFFIX" => "",
@@ -119,6 +106,21 @@
 			),
 			false
 		); ?>
+
+        <? $APPLICATION->IncludeComponent(
+            "bitrix:main.include",
+            ".default",
+            array(
+                "COMPONENT_TEMPLATE" => ".default",
+                "PATH" => SITE_DIR . "include/mainpage/comp_catalog_sections.php",
+                "AREA_FILE_SHOW" => "file",
+                "AREA_FILE_SUFFIX" => "",
+                "AREA_FILE_RECURSIVE" => "Y",
+                "EDIT_TEMPLATE" => "standard.php"
+            ),
+            false
+        ); ?>
+
 		<? $APPLICATION->IncludeComponent(
 			"bitrix:main.include",
 			".default",

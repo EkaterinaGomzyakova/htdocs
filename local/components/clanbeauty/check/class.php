@@ -76,7 +76,7 @@ class Check extends CBitrixComponent
         CModule::IncludeModule("catalog");
         CModule::IncludeModule("iblock");
 
-        $dbProducts = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, "ACTIVE" => "Y"], false, false, ['ID', 'IBLOCK_ID']);
+        $dbProducts = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, "ACTIVE" => "Y"], false, false, ['ID', 'IBLOCK_ID', 'NAME']);
         while($arProduct = $dbProducts->Fetch()) {
 
             $arPrice = CCatalogProduct::GetOptimalPrice($arProduct['ID']);
@@ -260,15 +260,15 @@ class Check extends CBitrixComponent
      */
     public static function checkArticlesLong() {
         $dateLong = 7;
-        $arSelect = ["ID", "IBLOCK_ID", "NAME", "DETAIL_PAGE_URL", "TIMESTAMP_X" ];
-        $arFilter = ["IBLOCK_ID" => 21, "ACTIVE" => "Y", "<=TIMESTAMP_X" => date($GLOBALS['DB']->DateFormatToPHP(CSite::GetDateFormat("FULL")), mktime(0, 0, 0, date('m'), date('d') - $dateLong, date('Y')))];
+        $arSelect = ["ID", "IBLOCK_ID", "NAME", "DETAIL_PAGE_URL", "DATE_CREATE" ];
+        $arFilter = ["IBLOCK_ID" => 21, "ACTIVE" => "Y", ">=DATE_CREATE" => date($GLOBALS['DB']->DateFormatToPHP(CSite::GetDateFormat("FULL")), mktime(0, 0, 0, date('m'), date('d') - $dateLong, date('Y')))];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
 
         while($ob = $res->GetNextElement()){
             $arFields = $ob->GetFields();
         }
         $result = [
-            'isSuccess' => empty($arFields)
+            'isSuccess' => !empty($arFields)
         ];
         return $result;
     }

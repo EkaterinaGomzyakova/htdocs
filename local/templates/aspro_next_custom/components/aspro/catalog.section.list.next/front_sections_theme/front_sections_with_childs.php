@@ -48,7 +48,7 @@ $iVisibleItemsMenu = ($arTheme['MAX_VISIBLE_ITEMS_MENU']['VALUE'] ? $arTheme['MA
 						<div class="section_info toggle">
 							<ul>
 								<li class="name">
-									<a href="<?=$arSection['SECTION_PAGE_URL']?>" class="dark_link"><span><?=$arSection['NAME']?></span></a> 
+									<a href="<?=$arSection['SECTION_PAGE_URL']?>" class="dark_link"><span><?=$arSection['NAME']?></span></a>
 								</li>
 								<?if($arSection['ITEMS']):
 									$iCountChilds = count($arSection['ITEMS']);
