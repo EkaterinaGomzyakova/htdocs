@@ -386,6 +386,8 @@ $params = array(
 	'runtime' => $runtimeFields
 );
 
+$arPaymentSumParams = $params;
+
 $usePageNavigation = true;
 $navyParams = array();
 
@@ -442,6 +444,12 @@ if ($usePageNavigation)
 }
 
 $dbResultList = new CAdminResult(PaymentTable::getList($params), $tableId);
+$paymentSum = 0;
+
+$Result = PaymentTable::getList($arPaymentSumParams);
+while($ob = $Result->Fetch()){
+    $paymentSum += $ob['SUM'];
+}
 
 if ($usePageNavigation)
 {
@@ -463,7 +471,6 @@ $visibleHeaders = $lAdmin->GetVisibleHeaderColumns();
 
 while ($payment = $dbResultList->Fetch())
 {
-
 	if ($payment['ORDER_USER_NAME'] || $payment['ORDER_USER_LAST_NAME'])
 		$userName = htmlspecialcharsbx($payment['ORDER_USER_NAME'])." ".htmlspecialcharsbx($payment['ORDER_USER_LAST_NAME']);
 	else
@@ -515,9 +522,16 @@ $lAdmin->AddFooter(
 		),
 	)
 );
-
+?>
+    <script>
+        if (document.getElementById('order_sum')) {
+            setTimeout(function() {
+                document.getElementById('order_sum').innerHTML = '<?= CurrencyFormat($paymentSum, "RUB")?>';
+            }, 10);
+        }
+    </script>
+<?php
 $lAdmin->CheckListMode();
-
 $APPLICATION->SetTitle(GetMessage("PAYMENT_TITLE"));
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_admin_after.php");
 ?>
@@ -717,21 +731,26 @@ $oFilter->Begin();
 		<input type="text" name="filter_user_email" value="<?echo htmlspecialcharsbx($filter_user_email)?>" size="40">
 	</td>
 </tr>
-
 <?
-
 $oFilter->Buttons(
 	array(
 		"table_id" => $tableId,
 		"url" => $curPage,
 		"form" => "find_form"
 	)
-);
-
+);?>
+    <?
 $oFilter->End();
 ?>
 </form>
 <?
 $lAdmin->DisplayList();
 
+echo BeginNote();
+?>
+    <div></div>
+<span id="order_sum"><?= CurrencyFormat($paymentSum, "RUB");?></span>
+<?echo EndNote();?>
+
+<?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/epilog_admin.php");
