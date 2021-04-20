@@ -36,7 +36,7 @@ class Check extends CBitrixComponent
         $this->arResult["GOODSWITHOUTSIMILAR"]["NAME"] = "Активные товары без списка (с этим товаров рекомендуют) и (похожие товары)";
         $this->arResult["GOODSWITHOUTSIMILAR"]["VALUE"] = $this->checkGoodsWithoutSimilar();
 
-        $this->arResult["GOODSWITHOUTSKINTYPESSCOPEOFFAPPLICATION"]["NAME"] = "Активные товары, где не заполнен тип кожи и область применения<br><small>Для всех разделов кроме: Патчи, Архив, Подарочные сертификаты, Аксессуары, Для волос, Для тела</small>";
+        $this->arResult["GOODSWITHOUTSKINTYPESSCOPEOFFAPPLICATION"]["NAME"] = "Активные товары, где не заполнен тип кожи и область применения<br><small>Исключая разделы, к которым это свойство не применимо</small>";
         $this->arResult["GOODSWITHOUTSKINTYPESSCOPEOFFAPPLICATION"]["VALUE"] = $this->checkGoodsWithoutSkinTypesScopeOffApplication();
 
         $this->arResult["ARTICLESLONG"]["NAME"] = "Статьи не публиковались больше недели";
@@ -240,7 +240,7 @@ class Check extends CBitrixComponent
             $arFields = $ob->GetFields();
             $dbSections = CIBlockElement::GetElementGroups($arFields['ID']);
             while($arSection = $dbSections->Fetch()) {
-                if(in_array($arSection['ID'], [106, 152, 154, 110, 108, 107] )) {
+                if(in_array($arSection['ID'], [106, 107, 108, 110, 136, 137, 138, 141, 142, 145, 146, 147, 148, 149, 150, 151, 152, 154] )) {
                     continue 2;
                 }
             }

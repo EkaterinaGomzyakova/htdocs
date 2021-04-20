@@ -36,7 +36,6 @@ Disallow: /*?*
 Disallow: /tag/
 Disallow: *&sort=
 Disallow: */?sort=
-Disallow: */apply/
 Allow: /bitrix/components/
 Allow: /bitrix/cache/
 Allow: /bitrix/js/

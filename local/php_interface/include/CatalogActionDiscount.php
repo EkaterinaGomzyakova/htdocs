@@ -31,7 +31,15 @@ function CalculateDiscountProperty()
 
         $discountList = CCatalogDiscount::GetDiscountByProduct($arElement['ID'], [2], "N", [], "s1");
 
+        foreach($discountList as $key => $discount) {
+            if($discount['XML_ID'] == "CUMULATIVE_DISCOUNT") {
+                unset($discount[$key]);
+            }
+        }
+
         if (!empty($discountList)) {
+            AddMessage2Log([$discountList, $arElement['ID']]);
+            
             if (!in_array(CATALOG_DISCOUNT_ACTION_VALUE_ID, $arProperties['HIT'])) {
                 $arProperties['HIT'][] = CATALOG_DISCOUNT_ACTION_VALUE_ID;
                 CIBlockElement::SetPropertyValuesEx($arElement['ID'], GOODS_IBLOCK_ID, $arProperties);

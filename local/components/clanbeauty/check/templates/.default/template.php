@@ -16,21 +16,20 @@
                     <i class="icon"></i>
                     <span class="check-title"><?=$arCheck['NAME']?></span>
                 </div>
-                <?if($arCheck["VALUE"]["items"]) {?>
+                <? if($arCheck["VALUE"]["items"]) {?>
                     <div class="check-errors">
-                        <?$i = 0;?>
-                            <?foreach ($arCheck['VALUE']["items"] as $error) {?>
-                                <?
-                                    $i++;
-                                    if($i > COUNT_PROBLEMS) break;
-                                ?>
-                                <a href="<?= $error['url']?>" target="_blank"><?= $error['name']?></a><br>
-                            <? } ?>
-                        <div class="show-items">показаны первые 10 проблем. Всего <?= count($arCheck['VALUE']["items"]);?> шт.</div>
+                        <? $i = 0;?>
+                        <? foreach ($arCheck['VALUE']["items"] as $error) { ?>
+                            <?
+                                $i++;
+                                if($i > COUNT_PROBLEMS) break;
+                            ?>
+                            <a href="<?= $error['url']?>" target="_blank"><?= $error['name']?></a><br>
+                        <? } ?>
+                        <div class="show-items">показаны первые <?= (count($arCheck['VALUE']["items"]) < COUNT_PROBLEMS) ? count($arCheck['VALUE']["items"]) : COUNT_PROBLEMS ?> проблем. Всего <?= count($arCheck['VALUE']["items"]);?> шт.</div>
                     </div>
                 <? } ?>
             </div>
         </li>
     <? } ?>
 </ul>
-
