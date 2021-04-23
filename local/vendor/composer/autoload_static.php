@@ -16,8 +16,13 @@ class ComposerStaticInitf9451dba1ec1ec222f88fb157376d9ee
     public static $prefixLengthsPsr4 = array (
         'P' => 
         array (
+            'Psr\\Log\\' => 8,
             'Psr\\Http\\Message\\' => 17,
             'Psr\\Http\\Client\\' => 16,
+        ),
+        'L' => 
+        array (
+            'Longman\\TelegramBot\\' => 20,
         ),
         'G' => 
         array (
@@ -25,13 +30,13 @@ class ComposerStaticInitf9451dba1ec1ec222f88fb157376d9ee
             'GuzzleHttp\\Promise\\' => 19,
             'GuzzleHttp\\' => 11,
         ),
-        'D' => 
-        array (
-            'Dadata\\' => 7,
-        ),
     );
 
     public static $prefixDirsPsr4 = array (
+        'Psr\\Log\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/psr/log/Psr/Log',
+        ),
         'Psr\\Http\\Message\\' => 
         array (
             0 => __DIR__ . '/..' . '/psr/http-message/src',
@@ -39,6 +44,10 @@ class ComposerStaticInitf9451dba1ec1ec222f88fb157376d9ee
         'Psr\\Http\\Client\\' => 
         array (
             0 => __DIR__ . '/..' . '/psr/http-client/src',
+        ),
+        'Longman\\TelegramBot\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/longman/telegram-bot/src',
         ),
         'GuzzleHttp\\Psr7\\' => 
         array (
@@ -51,10 +60,6 @@ class ComposerStaticInitf9451dba1ec1ec222f88fb157376d9ee
         'GuzzleHttp\\' => 
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/guzzle/src',
-        ),
-        'Dadata\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/hflabs/dadata/src',
         ),
     );
 
