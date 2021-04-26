@@ -200,6 +200,10 @@ if (!empty($arResult['ITEMS'])) {
         $arItem = array_merge($arItem, CNext::formatPriceMatrix($arItem));
 
         $arItem['LAST_ELEMENT'] = 'N';
+
+        $arItem['PREVIEW_PICTURE'] = CFile::ResizeImageGet(CFile::GetFileArray($arItem['PREVIEW_PICTURE']['ID']), array('width'=>340, 'height'=>340), BX_RESIZE_IMAGE_PROPORTIONAL_ALT);
+        $arItem['PREVIEW_PICTURE'] = array_change_key_case($arItem['PREVIEW_PICTURE'], CASE_UPPER);
+
         $arNewItemsList[$key] = $arItem;
     }
 
