@@ -48,7 +48,7 @@ if (isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQU
         "OFFERS_CART_PROPERTIES" => "",
         "SECTIONS_LIST_PREVIEW_PROPERTY" => "DESCRIPTION",
         "SHOW_SECTION_LIST_PICTURES" => "N",
-        "PAGE_ELEMENT_COUNT" => "40",
+        "PAGE_ELEMENT_COUNT" => "80",
         "LINE_ELEMENT_COUNT" => "4",
         "ELEMENT_SORT_FIELD" => "shows",
         "ELEMENT_SORT_ORDER" => "desc",

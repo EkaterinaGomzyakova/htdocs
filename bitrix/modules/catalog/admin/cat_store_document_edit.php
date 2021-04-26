@@ -684,7 +684,7 @@ if(is_array($arResult["ELEMENT"]))
             $id = 'CAT_DOC_RETAIL_PRICE_' . $arRes['ID'];
             $html.='<div class="change-retail-price">';
             $html .= '<input name="' . $name . '" id="' . $id . '" value="' . $value['RETAIL_PRICE'] . '" type="text" size="10"' . $isDisable . '>';
-            $html .= '<button ' . $isDisable . ' data-price="'.$arResult['PRICES'][$value['PRODUCT_ID']]['ID'].'" class="adm-btn adm-btn-save js-recalc-price">Применить</button';
+            $html .= '<button ' . $isDisable . 'data-product-id="'.$value['ELEMENT_ID'].'" data-price="'.$arResult['PRICES'][$value['ELEMENT_ID']]['ID'].'" class="adm-btn adm-btn-save js-recalc-price">Применить</button> <a target="_blank" class="adm-btn adm-btn-copy" href="/local/admin/generateStickers.php?ID%5B%5D=' . $value['ELEMENT_ID'] .'">Этикетка</a>';
             $html .= '</div>';
             $html .= '</div>';
             $row->AddViewField(
@@ -796,6 +796,10 @@ $actionUrl = $adminSidePanelHelper->setDefaultQueryParams($actionUrl);
         .change-retail-price .adm-btn{
             margin-left: 10px;
         }
+
+		.change-retail-price .adm-btn-copy {
+			min-width: 80px;
+		}
 
         .adm-btn{
             box-sizing: content-box;
@@ -1487,8 +1491,9 @@ unset($readyFunc);
             if(confirm('Вы действительно хотите изменить розничную цену?')){
                 let val = $(this).parent().find('input').first().val();
                 let priceID = $(this).data('price');
+				let productID = $(this).data('product-id');
                 if(val > 0){
-                    $.post('/local/ajax/change-price.php', {action: 'changePrice', price_id: priceID, value: val}, function (response) {
+                    $.post('/local/ajax/change-price.php', {action: 'changePrice', price_id: priceID, product_id: productID, value: val}, function (response) {
 
                     }, 'json');
                 }

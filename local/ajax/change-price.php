@@ -1,7 +1,7 @@
 <?php
 require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php');
-
-if(!$USER->IsAdmin()){
+CModule::IncludeModule("wl.snailshop");
+if (!\WL\SnailShop::userIsStaff()) {
     throw new Exception('Доступ запрещен');
 }
 
@@ -12,11 +12,11 @@ $price = \Bitrix\Catalog\PriceTable::getList([
     ],
     'select' => ['PRODUCT_ID', 'PRICE', 'ID']
 ])->fetch();
-if(empty($price)){
-    throw new Exception('Цена не найдена');
+
+if (empty($price)) {
+    \Bitrix\Catalog\PriceTable::add(["PRODUCT_ID" => $_REQUEST['product_id'], "CATALOG_GROUP_ID" => 1, "PRICE" => $_REQUEST['value'], "CURRENCY" => "RUB", "PRICE_SCALE" => $_REQUEST['value']]);
+} else {
+    \Bitrix\Catalog\PriceTable::update($_REQUEST['price_id'], ['PRICE' => $_REQUEST['value']]);
 }
 
-\Bitrix\Catalog\PriceTable::update($_REQUEST['price_id'], ['PRICE' => $_REQUEST['value']]);
-
 echo \Bitrix\Main\Web\Json::encode(['success' => true]);
-
