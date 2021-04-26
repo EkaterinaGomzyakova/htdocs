@@ -50,6 +50,26 @@ class Agents
         return "\WL\Agents::RecalculateDiscounts();";
     }
 
+    public static function TelegramMessengerBot()
+    {
+        try
+        {
+            Loader::includeModule("wl.telegrambotmessenger");
+            $arSelect = ["ID", "IBLOCK_ID", "NAME", 'DETAIL_TEXT', 'PREVIEW_TEXT', 'DETAIL_PAGE_URL'];
+            $arFilter = ["IBLOCK_ID" => ARTICLES_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_IS_PUBLISHED_IN_TELEGRAM_VALUE" => false];
+            $res = \CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
+            if ($ob = $res->GetNextElement()) {
+                $arFields = $ob->GetFields();
+                $articleText = strip_tags("**" . $arFields['NAME'] . "**\n\n" . $arFields['PREVIEW_TEXT'] . "\n\n" . "Подробнее читайте в нашей статье: " . "https://" . $_SERVER['HTTP_HOST'] . $arFields['DETAIL_PAGE_URL']);
+                \WL\Telegrambotmessenger\TelegramBot::articleForTelegramBot($articleText);
+                \CIBlockElement::SetPropertyValuesEx($arFields['ID'], ARTICLES_IBLOCK_ID, ["IS_PUBLISHED_IN_TELEGRAM" => 119]); //119 = "Y"
+            }
+        } catch(Exception $e) {
+            AddMessage2Log($exception->getMessage());
+        }
+        return "\WL\Agents::TelegramMessengerBot();";
+    }
+
 
     /*public static function RecalculateNoveltyFlag() {
         $arFilter = [
