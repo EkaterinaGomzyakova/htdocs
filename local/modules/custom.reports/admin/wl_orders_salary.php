@@ -136,7 +136,7 @@ while($arOrder = $dbOrder->Fetch())
 		foreach ($itemCollection as $shipmentItem)
 		{
 			$basketItem = $shipmentItem->getBasketItem();
-			if(in_array($basketItem->getProductId(), $giftCertificateIds)) {
+			if(in_array($basketItem->getProductId(), $giftCertificateIds) || CIBlockElement::GetIBlockByID($basketItem->getProductId()) == ADDITIONAL_CATALOG_IBLOCK_ID) {
 				continue;
 			}
 			
