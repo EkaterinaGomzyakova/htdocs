@@ -15,47 +15,50 @@ use CIBlock;
 class Check extends CBitrixComponent
 {
     public function executeComponent(){
-        $this->arResult["GOODSWITHOUTPRICE"]["NAME"] = "Активные товары без розничных цен";
-        $this->arResult["GOODSWITHOUTPRICE"]["VALUE"] = $this->checkGoodsWithoutPrice();
+        $this->arResult["GOODS_WITHOUT_PRICE"]["NAME"] = "Активные товары без розничных цен";
+        $this->arResult["GOODS_WITHOUT_PRICE"]["VALUE"] = $this->checkGoodsWithoutPrice();
 
-        $this->arResult["GOODSWITHOUTDESCRIPTION"]["NAME"] = "Активные товары без детального описания";
-        $this->arResult["GOODSWITHOUTDESCRIPTION"]["VALUE"] = $this->checkGoodsWithoutDescription();
+        $this->arResult["GOODS_WITHOUT_DESCRIPTION"]["NAME"] = "Активные товары без детального описания";
+        $this->arResult["GOODS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkGoodsWithoutDescription();
 
-        $this->arResult["GOODSWITHOUTPICTURE"]["NAME"] = "Активные товары без картинок";
-        $this->arResult["GOODSWITHOUTPICTURE"]["VALUE"] = $this->checkGoodsWithoutPicture();
+        $this->arResult["GOODS_WITHOUT_PICTURE"]["NAME"] = "Активные товары без картинок";
+        $this->arResult["GOODS_WITHOUT_PICTURE"]["VALUE"] = $this->checkGoodsWithoutPicture();
 
         // $this->arResult["GOODSWITHOUTBARCODE"]["NAME"] = "Активные товары без штрихкода";
         // $this->arResult["GOODSWITHOUTBARCODE"]["VALUE"] = $this->checkGoodsWithoutBarcode();
 
-        $this->arResult["GOODSWITHOUTVOLUME"]["NAME"] = "Активные товары без объема<br><small>Для всех разделов кроме: Сертификаты, Аксессуары</small>";
-        $this->arResult["GOODSWITHOUTVOLUME"]["VALUE"] = $this->checkGoodsWithoutVolume();
+        $this->arResult["GOODS_WITHOUT_VOLUME"]["NAME"] = "Активные товары без объема<br><small>Для всех разделов кроме: Сертификаты, Аксессуары</small>";
+        $this->arResult["GOODS_WITHOUT_VOLUME"]["VALUE"] = $this->checkGoodsWithoutVolume();
 
-        $this->arResult["GOODSWITHOUTMINREMAINS"]["NAME"] = "Активные товары без минимального остатка";
-        $this->arResult["GOODSWITHOUTMINREMAINS"]["VALUE"] = $this->checkGoodsWithoutMinRemains();
+        /*$this->arResult["GOODS_WITHOUT_MIN_REMAINS"]["NAME"] = "Активные товары без минимального остатка";
+        $this->arResult["GOODS_WITHOUT_MIN_REMAINS"]["VALUE"] = $this->checkGoodsWithoutMinRemains();*/
 
-        $this->arResult["GOODSWITHOUTSIMILAR"]["NAME"] = "Активные товары без списка (с этим товаров рекомендуют) и (похожие товары)";
-        $this->arResult["GOODSWITHOUTSIMILAR"]["VALUE"] = $this->checkGoodsWithoutSimilar();
+        $this->arResult["GOODS_WITHOUT_SIMILAR"]["NAME"] = "Активные товары без списка (с этим товаров рекомендуют) и (похожие товары)";
+        $this->arResult["GOODS_WITHOUT_SIMILAR"]["VALUE"] = $this->checkGoodsWithoutSimilar();
 
-        $this->arResult["GOODSWITHOUTSKINTYPESSCOPEOFFAPPLICATION"]["NAME"] = "Активные товары, где не заполнен тип кожи и область применения<br><small>Исключая разделы, к которым это свойство не применимо</small>";
-        $this->arResult["GOODSWITHOUTSKINTYPESSCOPEOFFAPPLICATION"]["VALUE"] = $this->checkGoodsWithoutSkinTypesScopeOffApplication();
+        $this->arResult["GOODS_IN_STOCK_IN_ARCHIVE_SECTION"]["NAME"] = "Товары в архиве с положительным остатком";
+        $this->arResult["GOODS_IN_STOCK_IN_ARCHIVE_SECTION"]["VALUE"] = $this->checkGoodsInStockInArchiveSection();
 
-        $this->arResult["ARTICLESLONG"]["NAME"] = "Статьи не публиковались больше недели";
-        $this->arResult["ARTICLESLONG"]["VALUE"] = $this->checkArticlesLong();
+        $this->arResult["GOODS_WITHOUT_SKIN_TYPES_SCOPE_OF_APPLICATION"]["NAME"] = "Активные товары, где не заполнен тип кожи и область применения<br><small>Исключая разделы, к которым это свойство не применимо</small>";
+        $this->arResult["GOODS_WITHOUT_SKIN_TYPES_SCOPE_OF_APPLICATION"]["VALUE"] = $this->checkGoodsWithoutSkinTypesScopeOffApplication();
 
-        $this->arResult["ORDERSCOMPLETEDUNPAID"]["NAME"] = "Не оплаченные выполненные заказы";
-        $this->arResult["ORDERSCOMPLETEDUNPAID"]["VALUE"] = $this->checkOrdersCompletedUnpaid();
+        $this->arResult["ARTICLES_LATE_PUBLISHING"]["NAME"] = "Статьи не публиковались больше недели";
+        $this->arResult["ARTICLES_LATE_PUBLISHING"]["VALUE"] = $this->checkArticlesLong();
 
-        $this->arResult["ORDERSCOMPLETEDUNLOADED"]["NAME"] = "Не отгруженные выполненные заказы";
-        $this->arResult["ORDERSCOMPLETEDUNLOADED"]["VALUE"] = $this->checkOrdersCompletedUnloaded();
+        $this->arResult["ORDERS_COMPLETED_UNPAID"]["NAME"] = "Не оплаченные выполненные заказы";
+        $this->arResult["ORDERS_COMPLETED_UNPAID"]["VALUE"] = $this->checkOrdersCompletedUnpaid();
 
-        $this->arResult["ORDERSINCORRECTSUM"]["NAME"] = "Заказы с неверными суммами оплат и отсутствующим флагом оплачено";
-        $this->arResult["ORDERSINCORRECTSUM"]["VALUE"] = $this->checkOrdersIncorrectSum();
+        $this->arResult["ORDERS_COMPLETED_UNSHIPPED"]["NAME"] = "Не отгруженные выполненные заказы";
+        $this->arResult["ORDERS_COMPLETED_UNSHIPPED"]["VALUE"] = $this->checkOrdersCompletedUnloaded();
 
-        $this->arResult["SECTIONSWITHOUTDESCRIPTION"]["NAME"] = "У всех активных разделов первого и второго уровня есть описания";
-        $this->arResult["SECTIONSWITHOUTDESCRIPTION"]["VALUE"] = $this->checkSectionsWithoutDescription();
+        $this->arResult["ORDERS_INCORRECT_SUM"]["NAME"] = "Заказы с неверными суммами оплат и отсутствующим флагом оплачено";
+        $this->arResult["ORDERS_INCORRECT_SUM"]["VALUE"] = $this->checkOrdersIncorrectSum();
 
-        $this->arResult["ORDERSWITHOUTRECEIPTS"]["NAME"] = "Заказы без чеков";
-        $this->arResult["ORDERSWITHOUTRECEIPTS"]["VALUE"] = $this->checkOrdersWithoutReceipts();
+        $this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["NAME"] = "У всех активных разделов первого и второго уровня есть описания";
+        $this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkSectionsWithoutDescription();
+
+        $this->arResult["ORDERS_WITHOUT_RECEIPTS"]["NAME"] = "Заказы без чеков";
+        $this->arResult["ORDERS_WITHOUT_RECEIPTS"]["VALUE"] = $this->checkOrdersWithoutReceipts();
 
         usort($this->arResult, function($a, $b) {
             if ($a["VALUE"]['isSuccess'] == $b["VALUE"]['isSuccess']) {
@@ -84,6 +87,25 @@ class Check extends CBitrixComponent
                 $arItems[] = ['name' => $arProduct['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
             }
 
+        }
+        $result = [
+            'isSuccess' => empty($arItems),
+            'items' => $arItems
+        ];
+        return $result;
+    }
+
+    /**
+     * Товары с положительным остатком в разделе Архив
+     * @return array
+     */
+    public static function checkGoodsInStockInArchiveSection() {
+        CModule::IncludeModule("catalog");
+        CModule::IncludeModule("iblock");
+
+        $dbProducts = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, "SECTION_ID" => [152], ">QUANTITY" => 0], false, false, ['ID', 'IBLOCK_ID', 'NAME']);
+        while($arProduct = $dbProducts->Fetch()) {
+            $arItems[] = ['name' => $arProduct['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
         }
         $result = [
             'isSuccess' => empty($arItems),

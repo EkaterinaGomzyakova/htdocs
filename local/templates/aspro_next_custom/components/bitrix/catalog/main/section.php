@@ -105,9 +105,5 @@ if(!empty($arResult['VARIABLES']['SMART_FILTER_PATH'])) {
 <?// section elements?>
 <?@include_once('page_blocks/'.$arParams["SECTION_ELEMENTS_TYPE_VIEW"].'.php');?>
 
-<? if(strpos($APPLICATION->GetCurPage(), "/apply/") > 0) {
-	$APPLICATION->AddHeadString('<meta name="robots" content ="noindex,follow" />', true);
-} ?>
-
 <?CNext::checkBreadcrumbsChain($arParams, $arSection);?>
 <?$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.history.js');?>
