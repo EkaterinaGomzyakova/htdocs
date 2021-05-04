@@ -30,6 +30,9 @@ class Check extends CBitrixComponent
         $this->arResult["GOODS_WITHOUT_VOLUME"]["NAME"] = "Активные товары без объема<br><small>Для всех разделов кроме: Сертификаты, Аксессуары</small>";
         $this->arResult["GOODS_WITHOUT_VOLUME"]["VALUE"] = $this->checkGoodsWithoutVolume();
 
+        $this->arResult["BRANDS_WITHOUT_DESCRIPTION"]["NAME"] = "Бренды с пустым описанием";
+        $this->arResult["BRANDS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkBrandsWithEmptyDescription();
+
         /*$this->arResult["GOODS_WITHOUT_MIN_REMAINS"]["NAME"] = "Активные товары без минимального остатка";
         $this->arResult["GOODS_WITHOUT_MIN_REMAINS"]["VALUE"] = $this->checkGoodsWithoutMinRemains();*/
 
@@ -87,6 +90,23 @@ class Check extends CBitrixComponent
                 $arItems[] = ['name' => $arProduct['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
             }
 
+        }
+        $result = [
+            'isSuccess' => empty($arItems),
+            'items' => $arItems
+        ];
+        return $result;
+    }
+
+    /**
+     * Бренды с пустым описанием
+     * @return array
+     */
+    public static function checkBrandsWithEmptyDescription() {
+        
+        $dbBrands = CIBlockElement::GetList([], ['IBLOCK_ID' => BRANDS_IBLOCK_ID, "ACTIVE" => "Y", "DETAIL_TEXT" => false], false, false, ['ID', 'IBLOCK_ID', 'NAME', 'DETAIL_TEXT']);
+        while($arBrand = $dbBrands->Fetch()) {
+            $arItems[] = ['name' => $arBrand['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arBrand['IBLOCK_ID'], $arBrand['ID'])];
         }
         $result = [
             'isSuccess' => empty($arItems),
