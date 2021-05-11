@@ -1,4 +1,9 @@
 <?if('Y' == $arParams['USE_FILTER']):?>
+	<?
+	if(isset($arResult['VARIABLES']['SMART_FILTER_PATH'])) {
+		$GLOBALS['IS_FILTER_APPLIED'] = true;
+	}
+	?>
 	<?$APPLICATION->IncludeComponent(
 		"bitrix:catalog.smart.filter",
 		($arParams["AJAX_FILTER_CATALOG"]=="Y" ? "main_ajax" : "main"),

@@ -10,3 +10,7 @@ foreach($arResult["ITEMS"] as $key => $arItem)
 			$arResult["ITEMS"][$key]["VALUES"][0]["VALUE"]=$arItem["NAME"];
 	}
 }
+
+if(($arResult['SEF_SET_FILTER_URL'] === $arResult['SEF_DEL_FILTER_URL']) && ($_REQUEST['ajax'] == false) && $GLOBALS['IS_FILTER_APPLIED']) {
+	CHTTP::SetStatus("404 Not Found"); 
+}
