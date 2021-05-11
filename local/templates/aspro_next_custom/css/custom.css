@@ -322,6 +322,15 @@
     background-color: transparent;
 }
 
+.basket-coupon-block-field .form-group {
+    display: flex;
+}
+
+.basket-coupon-block-field #submit-coupon {
+    flex: 0 0 auto;
+    margin-left: 10px;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding:0 15px
