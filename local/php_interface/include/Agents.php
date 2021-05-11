@@ -60,7 +60,7 @@ class Agents
             $res = \CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
             if ($ob = $res->GetNextElement()) {
                 $arFields = $ob->GetFields();
-                $articleText = strip_tags("**" . $arFields['NAME'] . "**\n\n" . $arFields['PREVIEW_TEXT'] . "\n\n" . "Подробнее читайте в нашей статье: " . "https://" . $_SERVER['HTTP_HOST'] . $arFields['DETAIL_PAGE_URL']);
+                $articleText = strip_tags("**" . $arFields['NAME'] . "**\n\n" . $arFields['PREVIEW_TEXT'] . "\n\n" . "Подробнее читайте в нашей статье: " . "https://clanbeauty.ru" . $arFields['DETAIL_PAGE_URL']);
                 \WL\Telegrambotmessenger\TelegramBot::articleForTelegramBot($articleText);
                 \CIBlockElement::SetPropertyValuesEx($arFields['ID'], ARTICLES_IBLOCK_ID, ["IS_PUBLISHED_IN_TELEGRAM" => 119]); //119 = "Y"
             }
