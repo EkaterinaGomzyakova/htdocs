@@ -144,3 +144,32 @@
 	text-align: center;
 	border-bottom: 1px solid #FFF;
 }
+
+.form.comment.main_form p {
+	font-weight: 600;
+}
+
+form {}
+
+.form.comment.main_form form {
+	max-width: 600px;
+}
+
+.comments {
+	max-width: 800px;
+}
+
+.form.comment.main_form {
+	display: flex;
+	/* justify-content: center; */
+}
+
+.wrapper-form-comment {
+	padding: 20px 30px 15px 30px;
+	background: #f8f8f9;
+	border-radius: 4px;
+}
+
+.form.comment.main_form textarea {
+	background: white;
+}

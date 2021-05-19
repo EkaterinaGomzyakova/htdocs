@@ -42,8 +42,11 @@ class Check extends CBitrixComponent
         $this->arResult["GOODS_IN_STOCK_IN_ARCHIVE_SECTION"]["NAME"] = "Товары в архиве с положительным остатком";
         $this->arResult["GOODS_IN_STOCK_IN_ARCHIVE_SECTION"]["VALUE"] = $this->checkGoodsInStockInArchiveSection();
 
-        $this->arResult["GOODS_WITHOUT_SKIN_TYPES_SCOPE_OF_APPLICATION"]["NAME"] = "Активные товары, где не заполнен тип кожи и область применения<br><small>Исключая разделы, к которым это свойство не применимо</small>";
-        $this->arResult["GOODS_WITHOUT_SKIN_TYPES_SCOPE_OF_APPLICATION"]["VALUE"] = $this->checkGoodsWithoutSkinTypesScopeOffApplication();
+        $this->arResult["GOODS_WITHOUT_SCOPE_OF_APPLICATION"]["NAME"] = "Активные товары, где не заполнена область применения<br><small>Исключая разделы, к которым это свойство не применимо</small>";
+        $this->arResult["GOODS_WITHOUT_SCOPE_OF_APPLICATION"]["VALUE"] = $this->checkGoodsWithoutScopeOffApplication();
+
+        $this->arResult["GOODS_WITHOUT_SKIN_TYPES"]["NAME"] = "Активные товары, где не заполнен тип кожи<br><small>Исключая разделы, к которым это свойство не применимо</small>";
+        $this->arResult["GOODS_WITHOUT_SKIN_TYPES"]["VALUE"] = $this->checkGoodsWithoutSkinTypes();
 
         $this->arResult["ARTICLES_LATE_PUBLISHING"]["NAME"] = "Статьи не публиковались больше недели";
         $this->arResult["ARTICLES_LATE_PUBLISHING"]["VALUE"] = $this->checkArticlesLong();
@@ -270,13 +273,39 @@ class Check extends CBitrixComponent
     }
 
     /**
-     * Имя товара, где не заполнен тип кожи и область применения для всех разделов кроме: Патчи, Архив, Подарочные сертификаты, Аксессуары, Для волос, Для тела
+     * Имя товара, где не заполнен тип кожи для всех разделов кроме: Патчи, Архив, Подарочные сертификаты, Аксессуары, Для волос, Для тела
      * @return array
      */
-    public static function checkGoodsWithoutSkinTypesScopeOffApplication() {
+    public static function checkGoodsWithoutSkinTypes() {
         $arItems = [];
         $arSelect = ["ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "NAME", 'DETAIL_PAGE_URL'];
-        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_TIP_KOJI" => false, "PROPERTY_SCOPE_VALUE" => false];
+        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_TIP_KOJI" => false];
+        $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
+        while($ob = $res->GetNextElement()){
+            $arFields = $ob->GetFields();
+            $dbSections = CIBlockElement::GetElementGroups($arFields['ID']);
+            while($arSection = $dbSections->Fetch()) {
+                if(in_array($arSection['ID'], [106, 107, 108, 110, 136, 137, 138, 141, 142, 145, 146, 147, 148, 149, 150, 151, 152, 154] )) {
+                    continue 2;
+                }
+            }
+            $arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
+        }
+        $result = [
+            'isSuccess' => empty($arItems),
+            'items' => $arItems
+        ];
+        return $result;
+    }
+
+    /**
+     * Имя товара, где не заполнена область применения для всех разделов кроме: Патчи, Архив, Подарочные сертификаты, Аксессуары, Для волос, Для тела
+     * @return array
+     */
+    public static function checkGoodsWithoutScopeOffApplication() {
+        $arItems = [];
+        $arSelect = ["ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "NAME", 'DETAIL_PAGE_URL'];
+        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_SCOPE_VALUE" => false];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
         while($ob = $res->GetNextElement()){
             $arFields = $ob->GetFields();

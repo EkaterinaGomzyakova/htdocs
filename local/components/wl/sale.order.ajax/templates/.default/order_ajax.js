@@ -4009,7 +4009,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
         getDeliveryLocationInput: function (node) {
             var currentProperty, locationId, altId, location, k, altProperty,
                 labelHtml, currentLocation, insertedLoc,
-                labelTextHtml, label, input, altNode;
+                labelTextHtml, label, input, altNode, quickLocationsLabel;
 
             for (k in this.result.ORDER_PROP.properties) {
                 if (this.result.ORDER_PROP.properties.hasOwnProperty(k)) {
@@ -4032,12 +4032,15 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
                     + (currentProperty.DESCRIPTION.length ? ' <small>(' + BX.util.htmlspecialchars(currentProperty.DESCRIPTION) + ')</small>' : '')
                     + '</label>';
 
+                /*quickLocationsLabel = '<span class="bx-ui-sls-quick-locations-label">'+ BX.message('SOA_POPULAR_CITY_TITLE') +'</span>';*/
+
                 currentLocation = location[0].output;
+
                 insertedLoc = BX.create('DIV', {
                     attrs: {'data-property-id-row': locationId},
                     props: {className: 'form-group bx-soa-location-input-container'},
                     style: {visibility: 'hidden'},
-                    html: labelHtml + currentLocation.HTML
+                    html: labelHtml + /*quickLocationsLabel +*/ currentLocation.HTML
                 });
                 node.appendChild(insertedLoc);
                 node.appendChild(BX.create('INPUT', {
@@ -7187,6 +7190,9 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
             if (this.options.showOrderWeight) {
                 this.totalInfoBlockNode.appendChild(this.createTotalUnit(BX.message('SOA_SUM_WEIGHT_SUM'), total.ORDER_WEIGHT_FORMATED));
             }
+
+            let bonusEarned = this.result.COUNT_BONUS_POINTS;
+            this.totalInfoBlockNode.appendChild(this.createTotalUnit(BX.message('SOA_BONUS_EARNED_TEXT'), (bonusEarned ? bonusEarned : '0') + ' ' + BX.message('SOA_BONUS_EARNED_TEXT_MEASURE')));
 
             if (this.options.showTaxList) {
                 for (i = 0; i < total.TAX_LIST.length; i++) {

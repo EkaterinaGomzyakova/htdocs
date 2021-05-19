@@ -27,7 +27,7 @@ function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult)
 				<?}?>
 				<p><?=$arItem["PUBLISH_TEXT"]?></p>
 			</p>
-			
+
 			<div class='action'>
 				<?global $USER;?>
 				<?if ($USER->IsAdmin()) {?>
@@ -91,36 +91,7 @@ function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult)
 	<?if (strlen($_POST["ACTION"]) > 0) $GLOBALS["APPLICATION"]->RestartBuffer();?>
 	<p style='color: green; display: none;' class='suc'><?=$arResult["SUCCESS"]?></p>
 	<p style='color: red; display: none;' class='err'><?=$arResult["ERROR_MESSAGE"]?></p>
-	<div class="form comment main_form"<?=($arResult["POST"]["PARENT"] > 0 && !$arResult["SUCCESS"] ? " style='display: none;' " : "")?>>
-		<?if ($arResult["CAN_COMMENT"]) {?>
-			<p><?=GetMessage("KHAYR_MAIN_COMMENT_WELCOME")?></p>
-			<form enctype="multipart/form-data" action="<?=$GLOBALS["APPLICATION"]->GetCurUri()?>" method='POST' onsubmit='return KHAYR_MAIN_COMMENT_validate(this);'>
-				<?if ($arParams["LOAD_DIGNITY"]) {?>
-					<textarea name="DIGNITY" placeholder='<?=GetMessage("KHAYR_MAIN_COMMENT_DIGNITY")?>'><?=$arResult["POST"]["DIGNITY"]?></textarea>
-				<?}?>
-				<?if ($arParams["LOAD_FAULT"]) {?>
-					<textarea name="FAULT" placeholder='<?=GetMessage("KHAYR_MAIN_COMMENT_FAULT")?>'><?=$arResult["POST"]["FAULT"]?></textarea>
-				<?}?>
-				<textarea name="MESSAGE" rows="10" placeholder='<?=GetMessage("KHAYR_MAIN_COMMENT_MESSAGE")?>'><?=$arResult["POST"]["MESSAGE"]?></textarea>
-				<input type='hidden' name='PARENT' value='' />
-				<input type='hidden' name='ACTION' value='add' />
-				<input type='hidden' name='DEPTH' value='1' />
-				<?if ($arParams["USE_CAPTCHA"]) {?>
-					<div>
-						<div><?=GetMessage("KHAYR_MAIN_COMMENT_CAP_1")?></div>
-						<input type="hidden" name="captcha_sid" value="<?=$arResult["capCode"]?>" />
-						<img src="/bitrix/tools/captcha.php?captcha_sid=<?=$arResult["capCode"]?>" width="180" height="40" alt="CAPTCHA" />
-						<div><?=GetMessage("KHAYR_MAIN_COMMENT_CAP_2")?></div>
-						<input type="text" name="captcha_word" size="30" maxlength="50" value="" />
-						<input type='hidden' name='clear_cache' value='Y' />
-					</div>
-				<?}?>
-				<input type="submit" class="btn btn-default" value="<?=GetMessage("KHAYR_MAIN_COMMENT_ADD")?>" />
-			</form>
-		<?} else {?>
-			<p><?=GetMessage("KHAYR_MAIN_COMMENT_DO_AUTH", array("#LINK#" => $arParams["AUTH_PATH"]))?></p>
-		<?}?>
-	</div>
+
 	<?if ($arResult["ITEMS"]) {?>
 		<?if ($arParams["DISPLAY_TOP_PAGER"]) {?>
 			<div class="nav"><?=$arResult["NAV_STRING"]?></div>
@@ -137,5 +108,37 @@ function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult)
 			<div class="nav"><?=$arResult["NAV_STRING"]?></div>
 		<?}?>
 	<?}?>
+    <div class="form comment main_form"<?=($arResult["POST"]["PARENT"] > 0 && !$arResult["SUCCESS"] ? " style='display: none;' " : "")?>>
+        <div class="wrapper-form-comment">
+        <?if ($arResult["CAN_COMMENT"]) {?>
+            <p><?=GetMessage("KHAYR_MAIN_COMMENT_WELCOME")?></p>
+            <form enctype="multipart/form-data" action="<?=$GLOBALS["APPLICATION"]->GetCurUri()?>" method='POST' onsubmit='return KHAYR_MAIN_COMMENT_validate(this);'>
+                <?if ($arParams["LOAD_DIGNITY"]) {?>
+                    <textarea name="DIGNITY" placeholder='<?=GetMessage("KHAYR_MAIN_COMMENT_DIGNITY")?>'><?=$arResult["POST"]["DIGNITY"]?></textarea>
+                <?}?>
+                <?if ($arParams["LOAD_FAULT"]) {?>
+                    <textarea name="FAULT" placeholder='<?=GetMessage("KHAYR_MAIN_COMMENT_FAULT")?>'><?=$arResult["POST"]["FAULT"]?></textarea>
+                <?}?>
+                <textarea name="MESSAGE" rows="10" placeholder='<?=GetMessage("KHAYR_MAIN_COMMENT_MESSAGE")?>'><?=$arResult["POST"]["MESSAGE"]?></textarea>
+                <input type='hidden' name='PARENT' value='' />
+                <input type='hidden' name='ACTION' value='add' />
+                <input type='hidden' name='DEPTH' value='1' />
+                <?if ($arParams["USE_CAPTCHA"]) {?>
+                    <div>
+                        <div><?=GetMessage("KHAYR_MAIN_COMMENT_CAP_1")?></div>
+                        <input type="hidden" name="captcha_sid" value="<?=$arResult["capCode"]?>" />
+                        <img src="/bitrix/tools/captcha.php?captcha_sid=<?=$arResult["capCode"]?>" width="180" height="40" alt="CAPTCHA" />
+                        <div><?=GetMessage("KHAYR_MAIN_COMMENT_CAP_2")?></div>
+                        <input type="text" name="captcha_word" size="30" maxlength="50" value="" />
+                        <input type='hidden' name='clear_cache' value='Y' />
+                    </div>
+                <?}?>
+                <input type="submit" class="btn btn-default" value="<?=GetMessage("KHAYR_MAIN_COMMENT_ADD")?>" />
+            </form>
+        <?} else {?>
+            <p><?=GetMessage("KHAYR_MAIN_COMMENT_DO_AUTH", array("#LINK#" => $arParams["AUTH_PATH"]))?></p>
+        <?}?>
+        </div>
+    </div>
 	<?if (strlen($_POST["ACTION"]) > 0) die();?>
 </div>

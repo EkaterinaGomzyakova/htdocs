@@ -33,7 +33,6 @@ function CalculateDiscountProperty()
         $hasDiscount = false;
         if($arPrice['RESULT_PRICE']['DISCOUNT'] > 0) {
             $hasDiscount = true;
-            AddMessage2Log([$arElement['ID'], $arPrice]);
         }
 
         if ($hasDiscount) {

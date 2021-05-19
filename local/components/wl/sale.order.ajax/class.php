@@ -117,4 +117,9 @@ class WLSaleOrderAjax extends \SaleOrderAjax
         }
         return [$sumToSpend, $arPaySystemServices];
     }
+
+    protected function obtainTotal() {
+        parent::obtainTotal();
+        $this->arResult['JS_DATA']['COUNT_BONUS_POINTS'] = ceil($this->arResult['ORDER_TOTAL_PRICE'] / 100  * COUNT_BONUS_POINTS);
+    }
 }

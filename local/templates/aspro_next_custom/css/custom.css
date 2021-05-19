@@ -331,6 +331,21 @@
     margin-left: 10px;
 }
 
+.bx-ui-sls-quick-locations-label {
+    font-size: 13px;
+    color: #777;
+}
+
+.sdek_pvzAddr {
+    margin-top: 20px;
+    display: block;
+    font-weight: 600;
+}
+
+.SDEK_selectPVZ {
+    margin-top: 10px;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding:0 15px
