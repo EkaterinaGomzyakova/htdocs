@@ -1816,7 +1816,7 @@ $arViewedData = array(
 	"description": "<?=$arResult['SEO_PROPERTIES']['SECTION_META_DESCRIPTION']?>",
 	"sku": "<?=$arResult['ID']?>",
 	"brand": {
-		"@type": "Thing",
+		"@type": "Brand",
 		"name": "<?=$arResult['BRAND_ITEM']['NAME']?>"
 	},
 	"offers": {

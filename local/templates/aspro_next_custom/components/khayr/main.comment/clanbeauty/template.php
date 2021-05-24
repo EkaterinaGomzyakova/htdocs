@@ -1,19 +1,25 @@
 <?
 if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();
 IncludeTemplateLangFile(__FILE__);
-//$($USER->IsAdmin()) { echo "<pre>"; print_r($arParams); print_r($arResult); echo "</pre>"; die(); }
 
 $APPLICATION->SetAdditionalCSS("/bitrix/modules/parnas.khayrcomment/libs/rateit.js/1.0.23/rateit.css");
 $APPLICATION->AddHeadScript("/bitrix/modules/parnas.khayrcomment/libs/rateit.js/1.0.23/jquery.rateit.js");
 
 function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult)
 {
+	global $APPLICATION;
 	?>
 	<div class="stock">
-		<div class="userInfo">
-			<span><?=$arItem["AUTHOR"]["FULL_NAME"]?></span>
+		<div class="userInfo" itemprop="author" itemscope itemtype="https://schema.org/Person">
+			<span itemprop="name"><?= $arItem["AUTHOR"]["FULL_NAME"]?></span>
 		</div>
-		<div class="userText">
+		<span itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating" style="display: none;">
+			<span itemprop="ratingValue">5</span>
+		</span>
+		<span itemprop="name" style="display: none;"><?= $arResult['PRODUCT']['NAME']?></span>
+		<span itemprop="datePublished" style="display: none;"><?= (new DateTime($arItem['DATE_CREATE']))->format('Y-m-d')?></span>
+		<a href="https://clanbeauty.ru/<?= $APPLICATION->GetCurPage();?>" itemprop="url" style="display: none;">https://clanbeauty.ru/<?= $APPLICATION->GetCurPage();?></a>
+		<div class="userText" itemprop="reviewBody">
 			<p>
 				<?if ($arItem["DIGNITY"]) {?>
 					<p><b><?=GetMessage("KHAYR_MAIN_COMMENT_DIGNITY")?></b><br />
@@ -78,6 +84,11 @@ function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult)
 				<?}?>
 			</div>
 		</div>
+		<div style="dispaly: none;" itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
+			<meta itemprop="name" content="ClanBeauty">
+			<meta itemprop="address" content="<?=include_once($_SERVER['DOCUMENT_ROOT'] . "/include/contacts-site-address.php")?>">
+			<meta itemprop="telephone" content="<?= include_once($_SERVER['DOCUMENT_ROOT'] . "/include/contacts-site-phone-one.php")?>">
+		</div>
 		<?if (!empty($arItem["CHILDS"])) {?>
 			<?foreach ($arItem["CHILDS"] as $item) {?>
 				<?=KHAYR_MAIN_COMMENT_ShowTree($item, $arParams, $arResult)?>
@@ -87,10 +98,22 @@ function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult)
 	<?
 }
 ?>
-<div class='khayr_main_comment' id='KHAYR_MAIN_COMMENT_container'>
+<div class='khayr_main_comment' id='KHAYR_MAIN_COMMENT_container' itemscope itemtype="https://schema.org/Review">
 	<?if (strlen($_POST["ACTION"]) > 0) $GLOBALS["APPLICATION"]->RestartBuffer();?>
 	<p style='color: green; display: none;' class='suc'><?=$arResult["SUCCESS"]?></p>
 	<p style='color: red; display: none;' class='err'><?=$arResult["ERROR_MESSAGE"]?></p>
+
+	<div itemprop="itemReviewed" itemscope itemtype="https://schema.org/Product" style="display: none;">
+        <img itemprop="image" src="<?= $arResult['PRODUCT']['IMAGE_URL']?>" alt="<?= $arResult['PRODUCT']['NAME']?>"/>
+        <span itemprop="name"><?= $arResult['PRODUCT']['NAME']?></span>
+        <div class="" itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+			<meta itemprop="price"
+					content="<?= $arResult['PRODUCT']['PRICE']?>"/>
+			<meta itemprop="priceCurrency" content="RUB"/>
+			<link itemprop="availability" href="http://schema.org/<?= ($arResult['PRODUCT']['IS_AVALIABLE'] == 'Y' ? 'InStock' : 'OutOfStock') ?>"/>
+		</div>
+		<span itemprop="description"><?= $arResult['PRODUCT']['DESCRIPTION']?></span>
+	</div>
 
 	<?if ($arResult["ITEMS"]) {?>
 		<?if ($arParams["DISPLAY_TOP_PAGER"]) {?>
