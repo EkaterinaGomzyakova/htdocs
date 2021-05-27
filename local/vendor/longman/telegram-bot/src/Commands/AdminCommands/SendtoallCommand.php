@@ -53,7 +53,7 @@ class SendtoallCommand extends AdminCommand
      * @return ServerResponse
      * @throws TelegramException
      */
-    public function execute(): ServerResponse
+    public function execute()
     {
         $text = $this->getMessage()->getText(true);
 

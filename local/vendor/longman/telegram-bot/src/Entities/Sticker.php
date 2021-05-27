@@ -32,7 +32,7 @@ class Sticker extends Entity
     /**
      * {@inheritdoc}
      */
-    protected function subEntities(): array
+    protected function subEntities()
     {
         return [
             'thumb'         => PhotoSize::class,

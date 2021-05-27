@@ -15,6 +15,22 @@ use CIBlock;
 class Check extends CBitrixComponent
 {
     public function executeComponent(){
+
+        $this->arResult["ORDERS_WITHOUT_RECEIPTS"]["NAME"] = "Заказы без чеков";
+        $this->arResult["ORDERS_WITHOUT_RECEIPTS"]["VALUE"] = $this->checkOrdersWithoutReceipts();
+
+        $this->arResult["ARTICLES_LATE_PUBLISHING"]["NAME"] = "Статьи не публиковались больше недели";
+        $this->arResult["ARTICLES_LATE_PUBLISHING"]["VALUE"] = $this->checkArticlesLong();
+
+        $this->arResult["ORDERS_COMPLETED_UNPAID"]["NAME"] = "Не оплаченные выполненные заказы";
+        $this->arResult["ORDERS_COMPLETED_UNPAID"]["VALUE"] = $this->checkOrdersCompletedUnpaid();
+
+        $this->arResult["ORDERS_COMPLETED_UNSHIPPED"]["NAME"] = "Не отгруженные выполненные заказы";
+        $this->arResult["ORDERS_COMPLETED_UNSHIPPED"]["VALUE"] = $this->checkOrdersCompletedUnloaded();
+
+        $this->arResult["ORDERS_INCORRECT_SUM"]["NAME"] = "Заказы с неверными суммами оплат и отсутствующим флагом оплачено";
+        $this->arResult["ORDERS_INCORRECT_SUM"]["VALUE"] = $this->checkOrdersIncorrectSum();
+
         $this->arResult["GOODS_WITHOUT_PRICE"]["NAME"] = "Активные товары без розничных цен";
         $this->arResult["GOODS_WITHOUT_PRICE"]["VALUE"] = $this->checkGoodsWithoutPrice();
 
@@ -48,24 +64,10 @@ class Check extends CBitrixComponent
         $this->arResult["GOODS_WITHOUT_SKIN_TYPES"]["NAME"] = "Активные товары, где не заполнен тип кожи<br><small>Исключая разделы, к которым это свойство не применимо</small>";
         $this->arResult["GOODS_WITHOUT_SKIN_TYPES"]["VALUE"] = $this->checkGoodsWithoutSkinTypes();
 
-        $this->arResult["ARTICLES_LATE_PUBLISHING"]["NAME"] = "Статьи не публиковались больше недели";
-        $this->arResult["ARTICLES_LATE_PUBLISHING"]["VALUE"] = $this->checkArticlesLong();
-
-        $this->arResult["ORDERS_COMPLETED_UNPAID"]["NAME"] = "Не оплаченные выполненные заказы";
-        $this->arResult["ORDERS_COMPLETED_UNPAID"]["VALUE"] = $this->checkOrdersCompletedUnpaid();
-
-        $this->arResult["ORDERS_COMPLETED_UNSHIPPED"]["NAME"] = "Не отгруженные выполненные заказы";
-        $this->arResult["ORDERS_COMPLETED_UNSHIPPED"]["VALUE"] = $this->checkOrdersCompletedUnloaded();
-
-        $this->arResult["ORDERS_INCORRECT_SUM"]["NAME"] = "Заказы с неверными суммами оплат и отсутствующим флагом оплачено";
-        $this->arResult["ORDERS_INCORRECT_SUM"]["VALUE"] = $this->checkOrdersIncorrectSum();
-
         $this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["NAME"] = "У всех активных разделов первого и второго уровня есть описания";
         $this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkSectionsWithoutDescription();
 
-        $this->arResult["ORDERS_WITHOUT_RECEIPTS"]["NAME"] = "Заказы без чеков";
-        $this->arResult["ORDERS_WITHOUT_RECEIPTS"]["VALUE"] = $this->checkOrdersWithoutReceipts();
-
+        
         usort($this->arResult, function($a, $b) {
             if ($a["VALUE"]['isSuccess'] == $b["VALUE"]['isSuccess']) {
                 return 0;
@@ -311,7 +313,7 @@ class Check extends CBitrixComponent
             $arFields = $ob->GetFields();
             $dbSections = CIBlockElement::GetElementGroups($arFields['ID']);
             while($arSection = $dbSections->Fetch()) {
-                if(in_array($arSection['ID'], [106, 107, 108, 110, 136, 137, 138, 141, 142, 145, 146, 147, 148, 149, 150, 151, 152, 154] )) {
+                if(in_array($arSection['ID'], [106, 107, 108, 109, 110, 112, 113, 114, 115, 136, 137, 138, 141, 142, 145, 146, 147, 148, 149, 150, 151, 152, 154] )) {
                     continue 2;
                 }
             }

@@ -30,7 +30,7 @@ class InlineQuery extends Entity
     /**
      * {@inheritdoc}
      */
-    protected function subEntities(): array
+    protected function subEntities()
     {
         return [
             'from'     => User::class,
@@ -46,7 +46,7 @@ class InlineQuery extends Entity
      *
      * @return ServerResponse
      */
-    public function answer(array $results, array $data = []): ServerResponse
+    public function answer(array $results, array $data = [])
     {
         return Request::answerInlineQuery(array_merge([
             'inline_query_id' => $this->getId(),

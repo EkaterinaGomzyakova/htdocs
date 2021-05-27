@@ -38,7 +38,7 @@ abstract class SystemCommand extends Command
      *
      * @return ServerResponse
      */
-    public function execute(): ServerResponse
+    public function execute()
     {
         // System command, return empty ServerResponse by default
         return Request::emptyResponse();
@@ -51,7 +51,7 @@ abstract class SystemCommand extends Command
      * @throws TelegramException
      * @internal
      */
-    protected function executeActiveConversation(): ?ServerResponse
+    protected function executeActiveConversation()
     {
         $message = $this->getMessage();
         if ($message === null) {
@@ -82,7 +82,7 @@ abstract class SystemCommand extends Command
      * @throws TelegramException
      * @internal
      */
-    protected function executeDeprecatedSystemCommand(): ?ServerResponse
+    protected function executeDeprecatedSystemCommand()
     {
         $message = $this->getMessage();
         if ($message === null) {

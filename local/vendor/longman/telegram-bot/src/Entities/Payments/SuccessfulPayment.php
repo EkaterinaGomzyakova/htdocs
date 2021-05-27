@@ -33,7 +33,7 @@ class SuccessfulPayment extends Entity
     /**
      * {@inheritdoc}
      */
-    protected function subEntities(): array
+    protected function subEntities()
     {
         return [
             'order_info' => OrderInfo::class,

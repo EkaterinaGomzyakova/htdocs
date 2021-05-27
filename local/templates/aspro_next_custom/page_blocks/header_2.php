@@ -26,17 +26,7 @@ $logoClass = ($arTheme['COLORED_LOGO']['VALUE'] !== 'Y' ? '' : ' colored');
                 ); ?>
             </div>
             <div class="col-md-6">
-                <? $APPLICATION->IncludeComponent("bitrix:main.include", ".default",
-                    array(
-                        "COMPONENT_TEMPLATE" => ".default",
-                        "PATH" => SITE_DIR . "include/menu/menu.topest.php",
-                        "AREA_FILE_SHOW" => "file",
-                        "AREA_FILE_SUFFIX" => "",
-                        "AREA_FILE_RECURSIVE" => "Y",
-                        "EDIT_TEMPLATE" => "include_area.php"
-                    ),
-                    false
-                ); ?>
+            <? include($_SERVER['DOCUMENT_ROOT'] .  "/include/menu/menu.topest.php"); ?>
             </div>
             <div class="top-block-item pull-right show-fixed top-ctrl">
                 <div class="personal_wrap">
@@ -86,42 +76,19 @@ $logoClass = ($arTheme['COLORED_LOGO']['VALUE'] !== 'Y' ? '' : ' colored');
                     </div>
                     <div class="col-md-2 hidden-sm hidden-xs">
                         <div class="top-description">
-                            <? $APPLICATION->IncludeFile(SITE_DIR . "include/top_page/slogan.php", array(), array(
-                                    "MODE" => "html",
-                                    "NAME" => "Text in title",
-                                    "TEMPLATE" => "include_area.php",
-                                )
-                            ); ?>
+                        <? include($_SERVER['DOCUMENT_ROOT'] . "/include/top_page/slogan.php"); ?>
                         </div>
                     </div>
                     <? if ($arRegions): ?>
                         <div class="inline-block pull-left">
                             <div class="top-description">
-                                <? $APPLICATION->IncludeComponent("bitrix:main.include", ".default",
-                                    array(
-                                        "COMPONENT_TEMPLATE" => ".default",
-                                        "PATH" => SITE_DIR . "include/top_page/regionality.list.php",
-                                        "AREA_FILE_SHOW" => "file",
-                                        "AREA_FILE_SUFFIX" => "",
-                                        "AREA_FILE_RECURSIVE" => "Y",
-                                        "EDIT_TEMPLATE" => "include_area.php"
-                                    ),
-                                    false
-                                ); ?>
+                            <? include($_SERVER['DOCUMENT_ROOT'] . "/include/top_page/regionality.list.php"); ?>
                             </div>
                         </div>
                     <? endif; ?>
                     <div class="pull-left search_wrap wide_search">
                         <div class="search-block inner-table-block">
-                            <? $APPLICATION->IncludeComponent(
-                                "bitrix:main.include",
-                                "",
-                                array(
-                                    "AREA_FILE_SHOW" => "file",
-                                    "PATH" => SITE_DIR . "include/top_page/search.title.catalog.php",
-                                    "EDIT_TEMPLATE" => "include_area.php"
-                                )
-                            ); ?>
+                        <? include($_SERVER['DOCUMENT_ROOT'] . "/include/top_page/search.title.catalog.php"); ?>
                         </div>
                     </div>
                     <? if ($arTheme['ORDER_BASKET_VIEW']['VALUE'] !== 'NORMAL'): ?>
@@ -131,7 +98,7 @@ $logoClass = ($arTheme['COLORED_LOGO']['VALUE'] !== 'Y' ? '' : ' colored');
                                     <div class="inner-table-block">
                                         <? CNext::ShowHeaderPhones(); ?>
                                         <div class="schedule">
-                                            <? $APPLICATION->IncludeFile(SITE_DIR . "include/header-schedule.php", array(), array("MODE" => "html", "NAME" => GetMessage('HEADER_SCHEDULE'), "TEMPLATE" => "include_area.php")); ?>
+                                        <? include($_SERVER['DOCUMENT_ROOT'] . "/include/header-schedule.php"); ?>
                                         </div>
                                     </div>
                                 <? endif ?>
@@ -162,17 +129,7 @@ $logoClass = ($arTheme['COLORED_LOGO']['VALUE'] !== 'Y' ? '' : ' colored');
                 <div class="col-md-12">
                     <div class="menu-only">
                         <nav class="mega-menu sliced">
-                            <? $APPLICATION->IncludeComponent("bitrix:main.include", ".default",
-                                array(
-                                    "COMPONENT_TEMPLATE" => ".default",
-                                    "PATH" => SITE_DIR . "include/menu/menu.top_catalog_wide.php",
-                                    "AREA_FILE_SHOW" => "file",
-                                    "AREA_FILE_SUFFIX" => "",
-                                    "AREA_FILE_RECURSIVE" => "Y",
-                                    "EDIT_TEMPLATE" => "include_area.php"
-                                ),
-                                false, array("HIDE_ICONS" => "Y")
-                            ); ?>
+                        <? include($_SERVER['DOCUMENT_ROOT'] . "/include/menu/menu.top_catalog_wide.php"); ?>
                         </nav>
                     </div>
                 </div>

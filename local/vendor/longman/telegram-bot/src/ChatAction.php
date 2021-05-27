@@ -16,50 +16,50 @@ class ChatAction
     /**
      * Typing chat action
      */
-    public const TYPING = 'typing';
+    const TYPING = 'typing';
 
     /**
      * Upload Photo chat action
      */
-    public const UPLOAD_PHOTO = 'upload_photo';
+    const UPLOAD_PHOTO = 'upload_photo';
 
     /**
      * Record Video chat action
      */
-    public const RECORD_VIDEO = 'record_video';
+    const RECORD_VIDEO = 'record_video';
 
     /**
      * Upload Video chat action
      */
-    public const UPLOAD_VIDEO = 'upload_video';
+    const UPLOAD_VIDEO = 'upload_video';
 
     /**
      * Record Audio chat action
      */
-    public const RECORD_AUDIO = 'record_audio';
+    const RECORD_AUDIO = 'record_audio';
 
     /**
      * Upload Audio chat action
      */
-    public const UPLOAD_AUDIO = 'upload_audio';
+    const UPLOAD_AUDIO = 'upload_audio';
 
     /**
      * Upload Document chat action
      */
-    public const UPLOAD_DOCUMENT = 'upload_document';
+    const UPLOAD_DOCUMENT = 'upload_document';
 
     /**
      * Find Location chat action
      */
-    public const FIND_LOCATION = 'find_location';
+    const FIND_LOCATION = 'find_location';
 
     /**
      * Record Video Note chat action
      */
-    public const RECORD_VIDEO_NOTE = 'record_video_note';
+    const RECORD_VIDEO_NOTE = 'record_video_note';
 
     /**
      * Upload Video note chat action
      */
-    public const UPLOAD_VIDEO_NOTE = 'upload_video_note';
+    const UPLOAD_VIDEO_NOTE = 'upload_video_note';
 }

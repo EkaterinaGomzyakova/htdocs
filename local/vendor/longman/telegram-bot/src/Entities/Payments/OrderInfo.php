@@ -30,7 +30,7 @@ class OrderInfo extends Entity
     /**
      * {@inheritdoc}
      */
-    protected function subEntities(): array
+    protected function subEntities()
     {
         return [
             'shipping_address' => ShippingAddress::class,

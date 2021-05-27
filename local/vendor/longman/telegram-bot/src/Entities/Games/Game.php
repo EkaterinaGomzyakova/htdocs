@@ -35,7 +35,7 @@ class Game extends Entity
     /**
      * {@inheritdoc}
      */
-    protected function subEntities(): array
+    protected function subEntities()
     {
         return [
             'photo'         => [PhotoSize::class],

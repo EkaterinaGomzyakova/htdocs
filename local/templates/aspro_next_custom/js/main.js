@@ -2924,9 +2924,7 @@ $(document).ready(function(){
 
 				if($mobileMenu.isLeftSide){
 					// show overlay
-					setTimeout(function(){
-						$mobileMenuOverlay.fadeIn('fast')
-					}, 100)
+					$mobileMenuOverlay.show();
 				}
 				else{
 					// scroll body to top & set fixed
@@ -2969,9 +2967,7 @@ $(document).ready(function(){
 
 				if($mobileMenu.isLeftSide){
 					// hide overlay
-					setTimeout(function(){
-						$mobileMenuOverlay.fadeOut('fast')
-					}, 100)
+					$mobileMenuOverlay.hide();
 				}
 				else{
 					// change burger icon

@@ -51,7 +51,7 @@ class ChatsCommand extends AdminCommand
      * @return ServerResponse
      * @throws TelegramException
      */
-    public function execute(): ServerResponse
+    public function execute()
     {
         $message = $this->getMessage();
 

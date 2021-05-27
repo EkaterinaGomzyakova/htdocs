@@ -46,23 +46,24 @@ class InlineKeyboardButton extends KeyboardButton
      *
      * @return bool
      */
-    public static function couldBe(array $data): bool
+    public static function couldBe($data)
     {
-        return array_key_exists('text', $data) && (
-                array_key_exists('url', $data) ||
-                array_key_exists('login_url', $data) ||
-                array_key_exists('callback_data', $data) ||
-                array_key_exists('switch_inline_query', $data) ||
-                array_key_exists('switch_inline_query_current_chat', $data) ||
-                array_key_exists('callback_game', $data) ||
-                array_key_exists('pay', $data)
-            );
+        return is_array($data) &&
+               array_key_exists('text', $data) && (
+                   array_key_exists('url', $data) ||
+                   array_key_exists('login_url', $data) ||
+                   array_key_exists('callback_data', $data) ||
+                   array_key_exists('switch_inline_query', $data) ||
+                   array_key_exists('switch_inline_query_current_chat', $data) ||
+                   array_key_exists('callback_game', $data) ||
+                   array_key_exists('pay', $data)
+               );
     }
 
     /**
      * {@inheritdoc}
      */
-    protected function validate(): void
+    protected function validate()
     {
         if ($this->getProperty('text', '') === '') {
             throw new TelegramException('You must add some text to the button!');

@@ -31,7 +31,7 @@ class CallbackQuery extends Entity
     /**
      * {@inheritdoc}
      */
-    protected function subEntities(): array
+    protected function subEntities()
     {
         return [
             'from'    => User::class,
@@ -46,7 +46,7 @@ class CallbackQuery extends Entity
      *
      * @return ServerResponse
      */
-    public function answer(array $data = []): ServerResponse
+    public function answer(array $data = [])
     {
         return Request::answerCallbackQuery(array_merge([
             'callback_query_id' => $this->getId(),

@@ -20,7 +20,7 @@ define('COUNT_BONUS_POINTS', 0.5);
 
 define('MAX_PERCENT_POINTS_PAY', 10);
 
-define('COUNT_PROBLEMS', 10); // количество проблем в гаджете проверки
+define('COUNT_PROBLEMS', 20); // количество проблем в гаджете проверки
 
 /*
  * login: d.pantushin@weblipka.ru

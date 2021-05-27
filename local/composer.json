@@ -1,5 +1,6 @@
 {
     "require": {
-        "hflabs/dadata": "^20.12"
+        "hflabs/dadata": "^20.12",
+        "longman/telegram-bot": "^0.64.0"
     }
 }

@@ -35,7 +35,7 @@ abstract class Entity
      * @param array  $data
      * @param string $bot_username
      */
-    public function __construct(array $data, string $bot_username = '')
+    public function __construct($data, $bot_username = '')
     {
         //Make sure we're not raw_data inception-ing
         if (array_key_exists('raw_data', $data)) {
@@ -56,7 +56,7 @@ abstract class Entity
      *
      * @return string
      */
-    public function toJson(): string
+    public function toJson()
     {
         return json_encode($this->getRawData());
     }
@@ -76,7 +76,7 @@ abstract class Entity
      *
      * @param array $data
      */
-    protected function assignMemberVariables(array $data): void
+    protected function assignMemberVariables(array $data)
     {
         foreach ($data as $key => $value) {
             $this->$key = $value;
@@ -88,7 +88,7 @@ abstract class Entity
      *
      * @return array
      */
-    protected function subEntities(): array
+    protected function subEntities()
     {
         return [];
     }
@@ -96,21 +96,25 @@ abstract class Entity
     /**
      * Perform any special entity validation
      */
-    protected function validate(): void
+    protected function validate()
     {
     }
 
     /**
      * Get a property from the current Entity
      *
-     * @param string $property
-     * @param mixed  $default
+     * @param mixed $property
+     * @param mixed $default
      *
      * @return mixed
      */
-    public function getProperty(string $property, $default = null)
+    public function getProperty($property, $default = null)
     {
-        return $this->$property ?? $default;
+        if (isset($this->$property)) {
+            return $this->$property;
+        }
+
+        return $default;
     }
 
     /**
@@ -169,7 +173,7 @@ abstract class Entity
      *
      * @return array
      */
-    protected function makePrettyObjectArray(string $class, string $property): array
+    protected function makePrettyObjectArray($class, $property)
     {
         $new_objects = [];
 
@@ -197,7 +201,7 @@ abstract class Entity
      *
      * @return string
      */
-    public static function escapeMarkdown(string $string): string
+    public static function escapeMarkdown($string)
     {
         return str_replace(
             ['[', '`', '*', '_',],
@@ -215,7 +219,7 @@ abstract class Entity
      *
      * @return string
      */
-    public static function escapeMarkdownV2(string $string): string
+    public static function escapeMarkdownV2($string)
     {
         return str_replace(
             ['_', '*', '[', ']', '(', ')', '~', '`', '>', '#', '+', '-', '=', '|', '{', '}', '.', '!'],
@@ -234,13 +238,13 @@ abstract class Entity
      *
      * @param bool $escape_markdown
      *
-     * @return string
+     * @return string|null
      */
-    public function tryMention($escape_markdown = false): string
+    public function tryMention($escape_markdown = false)
     {
-        // TryMention only makes sense for the User and Chat entity.
+        //TryMention only makes sense for the User and Chat entity.
         if (!($this instanceof User || $this instanceof Chat)) {
-            return '';
+            return null;
         }
 
         //Try with the username first...

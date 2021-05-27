@@ -23,7 +23,7 @@ class UserProfilePhotos extends Entity
     /**
      * {@inheritdoc}
      */
-    protected function subEntities(): array
+    protected function subEntities()
     {
         return [
             'photos' => PhotoSize::class,
@@ -37,7 +37,7 @@ class UserProfilePhotos extends Entity
      *
      * @return PhotoSize[][]
      */
-    public function getPhotos(): array
+    public function getPhotos()
     {
         $all_photos = [];
 

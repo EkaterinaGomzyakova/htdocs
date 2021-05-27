@@ -44,21 +44,6 @@ use Longman\TelegramBot\Telegram;
 abstract class Command
 {
     /**
-     * Auth level for user commands
-     */
-    public const AUTH_USER = 'User';
-
-    /**
-     * Auth level for system commands
-     */
-    public const AUTH_SYSTEM = 'System';
-
-    /**
-     * Auth level for admin commands
-     */
-    public const AUTH_ADMIN = 'Admin';
-
-    /**
      * Telegram object
      *
      * @var Telegram
@@ -110,14 +95,14 @@ abstract class Command
     /**
      * If this command is enabled
      *
-     * @var bool
+     * @var boolean
      */
     protected $enabled = true;
 
     /**
      * If this command needs mysql
      *
-     * @var bool
+     * @var boolean
      */
     protected $need_mysql = false;
 
@@ -138,15 +123,13 @@ abstract class Command
     /**
      * Constructor
      *
-     * @param Telegram    $telegram
-     * @param Update|null $update
+     * @param Telegram $telegram
+     * @param Update   $update
      */
-    public function __construct(Telegram $telegram, ?Update $update = null)
+    public function __construct(Telegram $telegram, Update $update = null)
     {
         $this->telegram = $telegram;
-        if ($update !== null) {
-            $this->setUpdate($update);
-        }
+        $this->setUpdate($update);
         $this->config = $telegram->getCommandConfig($this->name);
     }
 
@@ -157,9 +140,11 @@ abstract class Command
      *
      * @return Command
      */
-    public function setUpdate(Update $update): Command
+    public function setUpdate(Update $update = null)
     {
-        $this->update = $update;
+        if ($update !== null) {
+            $this->update = $update;
+        }
 
         return $this;
     }
@@ -170,7 +155,7 @@ abstract class Command
      * @return ServerResponse
      * @throws TelegramException
      */
-    public function preExecute(): ServerResponse
+    public function preExecute()
     {
         if ($this->need_mysql && !($this->telegram->isDbEnabled() && DB::isDbConnected())) {
             return $this->executeNoDb();
@@ -203,7 +188,7 @@ abstract class Command
      * @return ServerResponse
      * @throws TelegramException
      */
-    abstract public function execute(): ServerResponse;
+    abstract public function execute();
 
     /**
      * Execution if MySQL is required but not available
@@ -211,7 +196,7 @@ abstract class Command
      * @return ServerResponse
      * @throws TelegramException
      */
-    public function executeNoDb(): ServerResponse
+    public function executeNoDb()
     {
         return $this->replyToChat('Sorry no database connection, unable to execute "' . $this->name . '" command.');
     }
@@ -219,9 +204,9 @@ abstract class Command
     /**
      * Get update object
      *
-     * @return Update|null
+     * @return Update
      */
-    public function getUpdate(): ?Update
+    public function getUpdate()
     {
         return $this->update;
     }
@@ -236,7 +221,7 @@ abstract class Command
      *
      * @return Command
      */
-    public function __call(string $name, array $arguments)
+    public function __call($name, array $arguments)
     {
         if ($this->update === null) {
             return null;
@@ -247,20 +232,23 @@ abstract class Command
     /**
      * Get command config
      *
-     * Look for config $name if found return it, if not return $default.
+     * Look for config $name if found return it, if not return null.
      * If $name is not set return all set config.
      *
      * @param string|null $name
-     * @param mixed       $default
      *
-     * @return mixed
+     * @return array|mixed|null
      */
-    public function getConfig(?string $name = null, $default = null)
+    public function getConfig($name = null)
     {
         if ($name === null) {
             return $this->config;
         }
-        return $this->config[$name] ?? $default;
+        if (isset($this->config[$name])) {
+            return $this->config[$name];
+        }
+
+        return null;
     }
 
     /**
@@ -268,7 +256,7 @@ abstract class Command
      *
      * @return Telegram
      */
-    public function getTelegram(): Telegram
+    public function getTelegram()
     {
         return $this->telegram;
     }
@@ -278,7 +266,7 @@ abstract class Command
      *
      * @return string
      */
-    public function getUsage(): string
+    public function getUsage()
     {
         return $this->usage;
     }
@@ -288,7 +276,7 @@ abstract class Command
      *
      * @return string
      */
-    public function getVersion(): string
+    public function getVersion()
     {
         return $this->version;
     }
@@ -298,7 +286,7 @@ abstract class Command
      *
      * @return string
      */
-    public function getDescription(): string
+    public function getDescription()
     {
         return $this->description;
     }
@@ -308,7 +296,7 @@ abstract class Command
      *
      * @return string
      */
-    public function getName(): string
+    public function getName()
     {
         return $this->name;
     }
@@ -318,7 +306,7 @@ abstract class Command
      *
      * @return bool
      */
-    public function showInHelp(): bool
+    public function showInHelp()
     {
         return $this->show_in_help;
     }
@@ -328,7 +316,7 @@ abstract class Command
      *
      * @return bool
      */
-    public function isEnabled(): bool
+    public function isEnabled()
     {
         return $this->enabled;
     }
@@ -338,7 +326,7 @@ abstract class Command
      *
      * @return bool
      */
-    public function isPrivateOnly(): bool
+    public function isPrivateOnly()
     {
         return $this->private_only;
     }
@@ -348,7 +336,7 @@ abstract class Command
      *
      * @return bool
      */
-    public function isSystemCommand(): bool
+    public function isSystemCommand()
     {
         return ($this instanceof SystemCommand);
     }
@@ -358,7 +346,7 @@ abstract class Command
      *
      * @return bool
      */
-    public function isAdminCommand(): bool
+    public function isAdminCommand()
     {
         return ($this instanceof AdminCommand);
     }
@@ -368,7 +356,7 @@ abstract class Command
      *
      * @return bool
      */
-    public function isUserCommand(): bool
+    public function isUserCommand()
     {
         return ($this instanceof UserCommand);
     }
@@ -378,7 +366,7 @@ abstract class Command
      *
      * @return bool
      */
-    protected function removeNonPrivateMessage(): bool
+    protected function removeNonPrivateMessage()
     {
         $message = $this->getMessage() ?: $this->getEditedMessage();
 
@@ -408,7 +396,7 @@ abstract class Command
      * @return ServerResponse
      * @throws TelegramException
      */
-    public function replyToChat(string $text, array $data = []): ServerResponse
+    public function replyToChat($text, array $data = [])
     {
         if ($message = $this->getMessage() ?: $this->getEditedMessage() ?: $this->getChannelPost() ?: $this->getEditedChannelPost()) {
             return Request::sendMessage(array_merge([
@@ -429,7 +417,7 @@ abstract class Command
      * @return ServerResponse
      * @throws TelegramException
      */
-    public function replyToUser(string $text, array $data = []): ServerResponse
+    public function replyToUser($text, array $data = [])
     {
         if ($message = $this->getMessage() ?: $this->getEditedMessage()) {
             return Request::sendMessage(array_merge([

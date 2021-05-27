@@ -5,10 +5,10 @@
 	<div class="footer_bottom_inner">
 		<div class="left_block">
 			<div class="copyright">
-				<?$APPLICATION->IncludeFile(SITE_DIR."include/footer/copy/copyright.php", Array(), Array("MODE" => "html", "NAME"  => GetMessage("COPYRIGHT"), "TEMPLATE" => "include_area.php",));?>
+			<? include($_SERVER['DOCUMENT_ROOT'] . "/include/footer/copy/copyright.php");?>
 			</div>
 			<span class="pay_system_icons">
-				<?$APPLICATION->IncludeFile(SITE_DIR."include/footer/copy/pay_system_icons.php", Array(), Array("MODE" => "html", "NAME" => GetMessage("PHONE"), "TEMPLATE" => "include_area.php",));?>
+			<? include($_SERVER['DOCUMENT_ROOT'] . "/include/footer/copy/pay_system_icons.php");?>
 			</span>						
 			<div id="bx-composite-banner"></div>
 		</div>
@@ -78,17 +78,7 @@
 							</div>
 							<div class="social_wrapper">
 								<div class="social">
-									<?$APPLICATION->IncludeComponent("bitrix:main.include", ".default",
-										array(
-											"COMPONENT_TEMPLATE" => ".default",
-											"PATH" => SITE_DIR."include/footer/social.info.next.default.php",
-											"AREA_FILE_SHOW" => "file",
-											"AREA_FILE_SUFFIX" => "",
-											"AREA_FILE_RECURSIVE" => "Y",
-											"EDIT_TEMPLATE" => "include_area.php"
-										),
-										false
-									);?>
+								<? include($_SERVER['DOCUMENT_ROOT'] . "/include/footer/social.info.next.default.php");?>
 								</div>
 							</div>
 						</div>
@@ -99,17 +89,7 @@
 		</div>
 	</div>
 	<div class="mobile_copy">
-		<?$APPLICATION->IncludeComponent("bitrix:main.include", ".default",
-			array(
-				"COMPONENT_TEMPLATE" => ".default",
-				"PATH" => SITE_DIR."include/footer/copyright.php",
-				"AREA_FILE_SHOW" => "file",
-				"AREA_FILE_SUFFIX" => "",
-				"AREA_FILE_RECURSIVE" => "Y",
-				"EDIT_TEMPLATE" => "include_area.php"
-			),
-			false
-		);?>
+	<? include($_SERVER['DOCUMENT_ROOT'] . "/include/footer/copyright.php");?>
 	</div>
 </div>
 </div>

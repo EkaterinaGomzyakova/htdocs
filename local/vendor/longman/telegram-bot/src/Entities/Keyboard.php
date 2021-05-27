@@ -30,9 +30,12 @@ use Longman\TelegramBot\Exception\TelegramException;
  */
 class Keyboard extends Entity
 {
-    public function __construct()
+    /**
+     * {@inheritdoc}
+     */
+    public function __construct($data = [])
     {
-        $data = $this->createFromParams(...func_get_args());
+        $data = call_user_func_array([$this, 'createFromParams'], func_get_args());
         parent::__construct($data);
 
         // Remove any empty buttons.
@@ -44,7 +47,7 @@ class Keyboard extends Entity
      *
      * @return bool
      */
-    public function isInlineKeyboard(): bool
+    public function isInlineKeyboard()
     {
         return $this instanceof InlineKeyboard;
     }
@@ -54,7 +57,7 @@ class Keyboard extends Entity
      *
      * @return string
      */
-    public function getKeyboardButtonClass(): string
+    public function getKeyboardButtonClass()
     {
         return $this->isInlineKeyboard() ? InlineKeyboardButton::class : KeyboardButton::class;
     }
@@ -64,7 +67,7 @@ class Keyboard extends Entity
      *
      * @return string
      */
-    public function getKeyboardType(): string
+    public function getKeyboardType()
     {
         return $this->isInlineKeyboard() ? 'inline_keyboard' : 'keyboard';
     }
@@ -74,7 +77,7 @@ class Keyboard extends Entity
      *
      * @return array
      */
-    protected function createFromParams(): array
+    protected function createFromParams()
     {
         $keyboard_type = $this->getKeyboardType();
 
@@ -109,16 +112,15 @@ class Keyboard extends Entity
             $data[$keyboard_type] = $new_keyboard;
         }
 
-        // If $args was empty, $data still contains `false`
-        return $data ?: [];
+        return $data;
     }
 
     /**
      * Create a new row in keyboard and add buttons.
      *
-     * @return Keyboard
+     * @return $this
      */
-    public function addRow(): Keyboard
+    public function addRow()
     {
         if (($new_row = $this->parseRow(func_get_args())) !== null) {
             $this->{$this->getKeyboardType()}[] = $new_row;
@@ -130,11 +132,11 @@ class Keyboard extends Entity
     /**
      * Parse a given row to the correct array format.
      *
-     * @param array|string $row
+     * @param array $row
      *
-     * @return array|null
+     * @return array
      */
-    protected function parseRow($row): ?array
+    protected function parseRow($row)
     {
         if (!is_array($row)) {
             return null;
@@ -157,7 +159,7 @@ class Keyboard extends Entity
      *
      * @return KeyboardButton|null
      */
-    protected function parseButton($button): ?KeyboardButton
+    protected function parseButton($button)
     {
         $button_class = $this->getKeyboardButtonClass();
 
@@ -175,7 +177,7 @@ class Keyboard extends Entity
     /**
      * {@inheritdoc}
      */
-    protected function validate(): void
+    protected function validate()
     {
         $keyboard_type = $this->getKeyboardType();
         $keyboard      = $this->getProperty($keyboard_type);
@@ -202,7 +204,7 @@ class Keyboard extends Entity
      *
      * @return Keyboard
      */
-    public static function remove(array $data = []): Keyboard
+    public static function remove(array $data = [])
     {
         return new static(array_merge(['keyboard' => [], 'remove_keyboard' => true, 'selective' => false], $data));
     }
@@ -216,7 +218,7 @@ class Keyboard extends Entity
      *
      * @return Keyboard
      */
-    public static function forceReply(array $data = []): Keyboard
+    public static function forceReply(array $data = [])
     {
         return new static(array_merge(['keyboard' => [], 'force_reply' => true, 'selective' => false], $data));
     }

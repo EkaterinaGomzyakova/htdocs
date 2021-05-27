@@ -36,7 +36,7 @@ class EncryptedPassportElement extends Entity
     /**
      * {@inheritdoc}
      */
-    protected function subEntities(): array
+    protected function subEntities()
     {
         return [
             'files'        => [PassportFile::class],

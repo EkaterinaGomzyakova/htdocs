@@ -28,7 +28,7 @@ class MessageEntity extends Entity
     /**
      * {@inheritdoc}
      */
-    protected function subEntities(): array
+    protected function subEntities()
     {
         return [
             'user' => User::class,

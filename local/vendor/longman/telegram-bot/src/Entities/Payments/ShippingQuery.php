@@ -33,7 +33,7 @@ class ShippingQuery extends Entity
     /**
      * {@inheritdoc}
      */
-    protected function subEntities(): array
+    protected function subEntities()
     {
         return [
             'from'             => User::class,
@@ -49,7 +49,7 @@ class ShippingQuery extends Entity
      *
      * @return ServerResponse
      */
-    public function answer(bool $ok, array $data = []): ServerResponse
+    public function answer($ok, array $data = [])
     {
         return Request::answerShippingQuery(array_merge([
             'shipping_query_id' => $this->getId(),

@@ -76,26 +76,42 @@ if($USER->isAdmin())
                 'module_id'	  => 'custom.reports',
                 'more_url'    => Array("wl_maximum_quantity_goods.php"),
             ),
+			7 => Array(
+                'sort'        => 100,
+                'text'        => "Накопительные скидки покупателей",
+                'title'       => "Накопительные скидки покупателей",
+                'url'         => 'wl_user_cumulative_discounts.php',
+                'module_id'	  => 'custom.reports',
+                'more_url'    => Array("wl_user_cumulative_discounts.php"),
+            ),
 		)
 	);
 
     $aMenu[] = [
         'parent_menu' => 'global_menu_marketing',
         'sort'        => 600,
-        'text'        => "Маркетинговые инструменты",
-        'title'       => "Маркетинговые инструменты",
-        'icon'        => 'cb_marketing_tools',
-        'page_icon'   => 'cb_marketing_tools',
+        'text'        => "Маркетинговые инструменты Facebook",
+        'title'       => "Маркетинговые инструменты Facebook",
+        'icon'        => 'cb_audience_facebook',
+        'page_icon'   => 'cb_audience_facebook',
         'items_id'    => 'cb_marketing_tools',
         'module_id'	  => 'wl.snailshop',
         'items'       => array(
             0 => Array(
                 'sort'        => 100,
-                'text'        => "Пользовательская аудитория Facebook",
-                'title'       => "Пользовательская аудитория Facebook",
+                'text'        => "Пользователи не совершавшие заказы N дней",
+                'title'       => "Пользователи не совершавшие заказы N дней",
                 'url'         => 'cb_audience_facebook.php',
                 'module_id'	  => 'wl.snailshop',
-                'icon'        => 'cb_audience_facebook',
+                'icon'        => '',
+            ),
+			1 => Array(
+                'sort'        => 200,
+                'text'        => "Пользователи с брошенными корзинами",
+                'title'       => "Пользователи с брошенными корзинами",
+                'url'         => 'cb_abandonedcart_facebook.php',
+                'module_id'	  => 'wl.snailshop',
+                'icon'        => '',
             ),
         )
     ];

@@ -37,7 +37,7 @@ use Longman\TelegramBot\Exception\TelegramException;
 class KeyboardButton extends Entity
 {
     /**
-     * @param array|string $data
+     * {@inheritdoc}
      */
     public function __construct($data)
     {
@@ -54,15 +54,15 @@ class KeyboardButton extends Entity
      *
      * @return bool
      */
-    public static function couldBe(array $data): bool
+    public static function couldBe($data)
     {
-        return array_key_exists('text', $data);
+        return is_array($data) && array_key_exists('text', $data);
     }
 
     /**
      * {@inheritdoc}
      */
-    protected function validate(): void
+    protected function validate()
     {
         if ($this->getProperty('text', '') === '') {
             throw new TelegramException('You must add some text to the button!');

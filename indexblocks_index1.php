@@ -3,15 +3,7 @@
 <div class="maxwidth-theme">
 
 	<div class="visible-xs mobile-search">
-		<? $APPLICATION->IncludeComponent(
-			"bitrix:main.include",
-			"",
-			array(
-				"AREA_FILE_SHOW" => "file",
-				"PATH" => SITE_DIR . "include/top_page/search.title.catalog.php",
-				"EDIT_TEMPLATE" => "include_area.php"
-			)
-		); ?>
+		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/top_page/search.title.catalog.php"); ?>
 	</div>
 
 	<div class="move-to-catalog visible-xs visible-sm">
@@ -62,112 +54,28 @@
 
 <? if ($isShowCatalogSections || $isShowCatalogElements || $isShowMiddleAdvBottomBanner) : ?>
 	<div class="maxwidth-theme">
-		<? $APPLICATION->IncludeComponent(
-			"bitrix:main.include",
-			".default",
-			array(
-				"COMPONENT_TEMPLATE" => ".default",
-				"PATH" => SITE_DIR . "include/mainpage/comp_catalog_hit.php",
-				"AREA_FILE_SHOW" => "file",
-				"AREA_FILE_SUFFIX" => "",
-				"AREA_FILE_RECURSIVE" => "Y",
-				"EDIT_TEMPLATE" => "standard.php"
-			),
-			false
-		); ?>
-		<? $APPLICATION->IncludeComponent(
-			"bitrix:main.include",
-			".default",
-			array(
-				"COMPONENT_TEMPLATE" => ".default",
-				"PATH" => SITE_DIR . "include/mainpage/comp_adv_middle.php",
-				"AREA_FILE_SHOW" => "file",
-				"AREA_FILE_SUFFIX" => "",
-				"AREA_FILE_RECURSIVE" => "Y",
-				"EDIT_TEMPLATE" => "standard.php"
-			),
-			false
-		); ?>
+		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/mainpage/comp_catalog_hit.php"); ?>
+		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/mainpage/comp_adv_middle.php"); ?>
 	</div>
 <? endif; ?>
 
 <? if ($isShowSale) : ?>
 	<div class="maxwidth-theme">
-		<? $APPLICATION->IncludeComponent(
-			"bitrix:main.include",
-			".default",
-			array(
-				"COMPONENT_TEMPLATE" => ".default",
-				"PATH" => SITE_DIR . "include/mainpage/comp_tizers.php",
-				"AREA_FILE_SHOW" => "file",
-				"AREA_FILE_SUFFIX" => "",
-				"AREA_FILE_RECURSIVE" => "Y",
-				"EDIT_TEMPLATE" => "standard.php"
-			),
-			false
-		); ?>
+		<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_tizers.php"); ?>
 
-        <? $APPLICATION->IncludeComponent(
-            "bitrix:main.include",
-            ".default",
-            array(
-                "COMPONENT_TEMPLATE" => ".default",
-                "PATH" => SITE_DIR . "include/mainpage/comp_catalog_sections.php",
-                "AREA_FILE_SHOW" => "file",
-                "AREA_FILE_SUFFIX" => "",
-                "AREA_FILE_RECURSIVE" => "Y",
-                "EDIT_TEMPLATE" => "standard.php"
-            ),
-            false
-        ); ?>
+		<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_catalog_sections.php"); ?>
 
-		<? $APPLICATION->IncludeComponent(
-			"bitrix:main.include",
-			".default",
-			array(
-				"COMPONENT_TEMPLATE" => ".default",
-				"PATH" => SITE_DIR . "include/mainpage/comp_news_akc.php",
-				"AREA_FILE_SHOW" => "file",
-				"AREA_FILE_SUFFIX" => "",
-				"AREA_FILE_RECURSIVE" => "Y",
-				"EDIT_TEMPLATE" => "standard.php"
-			),
-			false
-		); ?>
+		<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_news_akc.php"); ?>
 	</div>
 <? endif; ?>
 
 <? if ($isShowBlog) : ?>
 	<div class="maxwidth-theme">
-		<? $APPLICATION->IncludeComponent(
-			"bitrix:main.include",
-			".default",
-			array(
-				"COMPONENT_TEMPLATE" => ".default",
-				"PATH" => SITE_DIR . "include/mainpage/comp_blog.php",
-				"AREA_FILE_SHOW" => "file",
-				"AREA_FILE_SUFFIX" => "",
-				"AREA_FILE_RECURSIVE" => "Y",
-				"EDIT_TEMPLATE" => "standard.php"
-			),
-			false
-		); ?>
+	<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_blog.php"); ?>
 	</div>
 <? endif; ?>
 
-<? $APPLICATION->IncludeComponent(
-	"bitrix:main.include",
-	".default",
-	array(
-		"COMPONENT_TEMPLATE" => ".default",
-		"PATH" => SITE_DIR . "include/mainpage/comp_bottom_banners.php",
-		"AREA_FILE_SHOW" => "file",
-		"AREA_FILE_SUFFIX" => "",
-		"AREA_FILE_RECURSIVE" => "Y",
-		"EDIT_TEMPLATE" => "standard.php"
-	),
-	false
-); ?>
+<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_bottom_banners.php"); ?>
 
 <div class="maxwidth-theme">
 	<? global $arRegion, $isShowCompany; ?>
@@ -175,43 +83,19 @@
 		<div class="company_bottom_block">
 			<div class="row wrap_md">
 				<div class="col-md-2 col-sm-2 hidden-xs img">
-					<? $APPLICATION->IncludeFile(SITE_DIR . "include/mainpage/company/front_img.php", array(), array("MODE" => "html", "NAME" => GetMessage("FRONT_IMG"))); ?>
+					<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/company/front_img.php"); ?>
 				</div>
 				<div class="col-md-10 col-sm-10 big">
 					<? if ($arRegion) : ?>
 						<?= $arRegion['DETAIL_TEXT']; ?>
 					<? else : ?>
-						<? $APPLICATION->IncludeComponent("bitrix:main.include", "front", array("AREA_FILE_SHOW" => "file", "PATH" => SITE_DIR . "include/mainpage/company/front_info.php", "EDIT_TEMPLATE" => "")); ?>
+						<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/company/front_info.php"); ?>
 					<? endif; ?>
 				</div>
 			</div>
 		</div>
 	<? endif; ?>
-	<? $APPLICATION->IncludeComponent(
-		"bitrix:main.include",
-		".default",
-		array(
-			"COMPONENT_TEMPLATE" => ".default",
-			"PATH" => SITE_DIR . "include/mainpage/comp_brands.php",
-			"AREA_FILE_SHOW" => "file",
-			"AREA_FILE_SUFFIX" => "",
-			"AREA_FILE_RECURSIVE" => "Y",
-			"EDIT_TEMPLATE" => "standard.php"
-		),
-		false
-	); ?>
+	<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_brands.php"); ?>
 
-	<?/* $APPLICATION->IncludeComponent(
-		"bitrix:main.include",
-		".default",
-		array(
-			"COMPONENT_TEMPLATE" => ".default",
-			"PATH" => SITE_DIR . "include/mainpage/comp_instagram.php",
-			"AREA_FILE_SHOW" => "file",
-			"AREA_FILE_SUFFIX" => "",
-			"AREA_FILE_RECURSIVE" => "Y",
-			"EDIT_TEMPLATE" => "standard.php"
-		),
-		false
-	); */?>
+	<?// include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_instagram.php");?>
 </div>

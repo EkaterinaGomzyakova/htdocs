@@ -1726,7 +1726,7 @@ ul.mobile_menu .search .search-input-div input{border:0;font-size:13px}
 #mobilemenu.leftside{left:-100%;top:0;bottom:0;width:300px;max-width:100%}
 #mobilemenu.leftside.show{left:0;box-shadow:3px 0 10px 0 rgba(0,0,0,.45)}
 #mobilemenu>.scroller{overflow:hidden}
-#mobilemenu>.scroller>.wrap{width:100%;transition:transform .2s ease-in-out;-webkit-transition:transform .2s ease-in-out;-moz-transition:transform .2s ease-in-out;-ms-transition:transform .2s ease-in-out}
+#mobilemenu>.scroller>.wrap{width:100%;}
 #mobilemenu-overlay{display:none;background:#3a3f44;opacity:.7!important;height:100%;width:100%;position:fixed;left:0;top:0;z-index:2999}
 #mobilemenu .dropdown{left:100%;top:0;width:100%;border:medium none;box-shadow:none;visibility:visible;opacity:1;display:none;position:absolute;z-index:5;background:#fff;margin:0;padding:0}
 #mobilemenu .expanded>.dropdown{display:block}
