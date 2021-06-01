@@ -11,7 +11,7 @@ function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult)
 	?>
 	<div class="stock">
 		<div class="userInfo" itemprop="author" itemscope itemtype="https://schema.org/Person">
-			<span itemprop="name"><?= $arItem["AUTHOR"]["FULL_NAME"]?></span>
+			<span itemprop="name"><?=GetMessage("KHAYR_COMMENT_ID")?><?=$arItem['ID']?></span>
 		</div>
 		<span itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating" style="display: none;">
 			<span itemprop="ratingValue">5</span>

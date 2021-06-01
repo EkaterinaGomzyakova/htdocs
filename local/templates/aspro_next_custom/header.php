@@ -71,12 +71,28 @@ $bIncludedModule = (\Bitrix\Main\Loader::includeModule("aspro.next"));?>
 				<?CNext::ShowPageType('header_fixed');?>
 			</div>
 		<?endif;?>
+		<?
+			global $USER;
+			$userId = $USER->GetId();
+			$userTotalOrderCount = 0;
 
-		<?if(!$USER->isAuthorized()) {?>
+			if(intval($userId) > 0) {
+				$dbBuyerStatistic = \Bitrix\Sale\Internals\BuyerStatisticTable::getList([
+					'select' => ['USER_ID'],
+					'count_total' => true,
+					'filter' => ['USER_ID' => 1],
+					'limit' => 1
+				]);
+				$userTotalOrderCount = $dbBuyerStatistic->getCount();
+			}
+		?>
+
+		<?if(!$USER->isAuthorized() || $userTotalOrderCount == 0) {?>
 			<div class="top-mobile-banner">
 				<span>Скидка 5% на первый заказ по промокоду <strong>FIRST</strong>!</span>
 			</div>
 		<? } ?>
+		
 		<div id="mobileheader" class="visible-xs visible-sm">
 			<?CNext::ShowPageType('header_mobile');?>
 			<div id="mobilemenu" class="<?=($arTheme["HEADER_MOBILE_MENU_OPEN"]["VALUE"] == '1' ? 'leftside':'dropdown')?>">

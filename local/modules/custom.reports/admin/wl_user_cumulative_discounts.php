@@ -33,11 +33,38 @@ require_once($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/sale/prolog.php");
 
 $sTableID = "tbl_user_cumulative_discounts";
 
-$oSort = new CAdminUISorting($sTableID, "USER_ID", "DESC");
-$lAdmin = new CAdminUIList($sTableID, $oSort);
+$oSort = new CAdminSorting($sTableID, "USER_ID", "DESC");
+$lAdmin = new CAdminList($sTableID, $oSort);
 
 global $sort_order;
 $sort_order = $_REQUEST['order'];
+
+$arFilterFields = array(
+	"filter_insert_date_from",
+	"filter_insert_date_to",
+);
+
+if($lAdmin->IsDefaultFilter())
+{
+	$filter_insert_date_from_DAYS_TO_BACK = COption::GetOptionString("sale", "order_list_date", 30);
+	$filter_insert_date_from = GetTime(time()-86400*COption::GetOptionString("sale", "order_list_date", 30));
+	
+	$set_filter = "Y";
+}
+
+$lAdmin->InitFilter($arFilterFields);
+
+$arFilter = array();
+
+if (strlen($filter_insert_date_from)>0)
+{
+	$arFilter["DATE_INSERT_FROM"] = Trim($filter_insert_date_from);
+}
+
+if (strlen($filter_insert_date_to)>0)
+{
+	$arFilter["DATE_INSERT_TO"] = Trim($filter_insert_date_to);
+}
 
 $arResult = Array();
 
@@ -71,7 +98,16 @@ while($arUser = $dbUsers->fetch()) {
 
 	$dbLastOrder = CSaleOrder::GetList(['DATE_INSERT' => "DESC"], ["STATUS_ID" => "F", "PAYED" => "Y", "USER_ID" => $arUser['ID']], false, ["nPageSize" => 1], ["DATE_INSERT"]);
 	if($arLastOrder = $dbLastOrder->Fetch()) {
-		$arUsers[$arUser['ID']]['LAST_ORDER_DATE'] = $arLastOrder['DATE_INSERT'];
+		if($_REQUEST['set_filter'] == "Y" && isset($_REQUEST["filter_insert_date_from"]) && isset($_REQUEST["filter_insert_date_to"])) {
+			if(strtotime($arLastOrder['DATE_INSERT']) > strtotime($_REQUEST['filter_insert_date_from'] . " 00:00:00") && strtotime($arLastOrder['DATE_INSERT']) < strtotime($_REQUEST['filter_insert_date_to'] . " 23:59:59")) {
+				$arUsers[$arUser['ID']]['LAST_ORDER_DATE'] = $arLastOrder['DATE_INSERT'];
+			} else {
+				unset($arUsers[$arUser['ID']]);
+			}
+		} else {
+			$arUsers[$arUser['ID']]['LAST_ORDER_DATE'] = $arLastOrder['DATE_INSERT'];
+		}
+		
 	} else {
 		unset($arUsers[$arUser['ID']]);
 	}
@@ -116,7 +152,7 @@ $count = count($arResult['ITEMS']);
 $dbResult = new CDBResult;
 $dbResult->InitFromArray($arResult['ITEMS']);
 
-$dbResult = new CAdminUiResult($dbResult, $sTableID);
+$dbResult = new CAdminResult($dbResult, $sTableID);
 
 $dbResult->NavStart();
 $lAdmin->NavText($dbResult->GetNavPrint(""));
@@ -153,6 +189,34 @@ $APPLICATION->SetTitle("Накопительные скидки покупателей");
 
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_admin_after.php");
 ?>
+<form name="find_form" method="GET" action="<?echo $APPLICATION->GetCurPage()?>?">
+	<?
+		$oFilter = new CAdminFilter(
+			$sTableID."_filter",
+			array(
+			"Дата создания",
+			)
+		);
+
+		$oFilter->Begin();
+	?>
+	<tr>
+		<td>Дата создания заказа:</td>
+		<td>
+			<?echo CalendarPeriod("filter_insert_date_from", $filter_insert_date_from, "filter_insert_date_to", $filter_insert_date_to, "find_form", "Y")?>
+		</td>
+	</tr>
+	<?
+	$oFilter->Buttons(
+		array(
+			"table_id" => $sTableID,
+			"url" => $APPLICATION->GetCurPage(),
+			"form" => "find_form"
+		)
+	);
+	$oFilter->End();
+	?>
+</form>
 <?
 $lAdmin->DisplayList();
 ?>

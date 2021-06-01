@@ -21,4 +21,5 @@ $MESS["KHAYR_MAIN_COMMENT_ADD"] = "Добавить";
 $MESS["KHAYR_MAIN_COMMENT_DEL_MESS"] = "Уверены, что хотите удалить комментарий? ВНИМАНИЕ: все дочерние комментарии тоже будут удалены!";
 $MESS["KHAYR_MAIN_COMMENT_BACK_BUTTON"] = "Закрыть";
 $MESS["KHAYR_MAIN_COMMENT_WELCOME"] = "Поделитесь своим мнением о продукте! Лучше отзывы будут опубликованы.";
+$MESS["KHAYR_COMMENT_ID"] = "Отзыв №";
 ?>
