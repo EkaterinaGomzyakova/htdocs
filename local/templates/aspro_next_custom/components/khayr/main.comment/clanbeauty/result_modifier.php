@@ -9,3 +9,10 @@ if($productId > 0) {
     $arResult['PRODUCT']['PRICE'] = CCatalogProduct::GetOptimalPrice($productId)['RESULT_PRICE']['DISCOUNT_PRICE'];
     $arResult['PRODUCT']['IS_AVALIABLE'] = CCatalogProduct::GetById($productId)['AVAILABLE'];
 }
+foreach($arResult['ITEMS'] as $key => $arItem) {
+    if(!empty($arItem['PROPERTIES']['ADDITIONAL']['VALUE'])) {
+        $arAdditionals = unserialize($arItem['PROPERTIES']['ADDITIONAL']['~VALUE']);
+        $arResult['ITEMS'][$key]['AGE'] = $arAdditionals['AGE'];
+        $arResult['ITEMS'][$key]['SKIN_TYPE'] = $arAdditionals['SKIN_TYPE'];
+    }
+}

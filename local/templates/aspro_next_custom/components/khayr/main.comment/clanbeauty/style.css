@@ -71,10 +71,15 @@
 }
 .khayr_main_comment form input[type="text"],
 .khayr_main_comment form input[type="password"] {
-	height: 27px;
-	line-height: 27px;
-	padding: 0 6px;
-	font-family: Verdana, sans-serif;
+	height: 33px;
+    line-height: 27px;
+    padding: 0 6px;
+    font-family: Verdana, sans-serif;
+    background: white;
+    margin: 0 0 20px;
+    max-height: 90px;
+    width: 200px;
+    display: block;
 }
 .khayr_main_comment form input[type="checkbox"],
 .khayr_main_comment form input[type="radio"] {

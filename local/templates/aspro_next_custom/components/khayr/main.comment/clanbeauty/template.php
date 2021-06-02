@@ -20,7 +20,15 @@ function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult)
 		<span itemprop="datePublished" style="display: none;"><?= (new DateTime($arItem['DATE_CREATE']))->format('Y-m-d')?></span>
 		<a href="https://clanbeauty.ru/<?= $APPLICATION->GetCurPage();?>" itemprop="url" style="display: none;">https://clanbeauty.ru/<?= $APPLICATION->GetCurPage();?></a>
 		<div class="userText" itemprop="reviewBody">
-			<p>
+			<div>
+
+				<?if ($arItem["SKIN_TYPE"]) {?>
+					<p><b><?=GetMessage("KHAYR_MAIN_COMMENT_SKIN_TYPE")?></b>: <?=$arItem["SKIN_TYPE"]?></p>
+				<?}?>
+				<?if ($arItem["AGE"]) {?>
+					<p><b><?=GetMessage("KHAYR_MAIN_COMMENT_AGE")?></b>: <?=$arItem["AGE"]?></p>
+				<?}?>
+
 				<?if ($arItem["DIGNITY"]) {?>
 					<p><b><?=GetMessage("KHAYR_MAIN_COMMENT_DIGNITY")?></b><br />
 					<?=$arItem["DIGNITY"]?>
@@ -32,7 +40,7 @@ function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult)
 					</p>
 				<?}?>
 				<p><?=$arItem["PUBLISH_TEXT"]?></p>
-			</p>
+			</div>
 
 			<div class='action'>
 				<?global $USER;?>
@@ -64,6 +72,9 @@ function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult)
 								<textarea name="FAULT" placeholder='<?=GetMessage("KHAYR_MAIN_COMMENT_FAULT")?>'><?=$arResult["POST"]["FAULT"]?></textarea>
 							<?}?>
 							<textarea name="MESSAGE" rows="10" placeholder='<?=GetMessage("KHAYR_MAIN_COMMENT_MESSAGE")?>'></textarea>
+							<input type="text" name="SKIN_TYPE" placeholder='<?=GetMessage("KHAYR_MAIN_COMMENT_SKIN_TYPE")?>' value="<?=$arResult["POST"]["SKIN_TYPE"]?>">
+							<input type="text" name="AGE" placeholder='<?=GetMessage("KHAYR_MAIN_COMMENT_AGE")?>' value="<?=$arResult["POST"]["AGE"]?>">
+
 							<input type='hidden' name='PARENT' value='<?=$arItem["ID"]?>' />
 							<input type='hidden' name='ACTION' value='add' />
 							<input type='hidden' name='DEPTH' value='<?=($arItem["PROPERTIES"]["DEPTH"]["VALUE"]+1)?>' />
@@ -143,6 +154,8 @@ function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult)
                     <textarea name="FAULT" placeholder='<?=GetMessage("KHAYR_MAIN_COMMENT_FAULT")?>'><?=$arResult["POST"]["FAULT"]?></textarea>
                 <?}?>
                 <textarea name="MESSAGE" rows="10" placeholder='<?=GetMessage("KHAYR_MAIN_COMMENT_MESSAGE")?>'><?=$arResult["POST"]["MESSAGE"]?></textarea>
+				<input type="text" name="SKIN_TYPE" placeholder='<?=GetMessage("KHAYR_MAIN_COMMENT_SKIN_TYPE")?>' value="<?=$arResult["POST"]["SKIN_TYPE"]?>">
+				<input type="text" name="AGE" placeholder='<?=GetMessage("KHAYR_MAIN_COMMENT_AGE")?>' value="<?=$arResult["POST"]["AGE"]?>">
                 <input type='hidden' name='PARENT' value='' />
                 <input type='hidden' name='ACTION' value='add' />
                 <input type='hidden' name='DEPTH' value='1' />
