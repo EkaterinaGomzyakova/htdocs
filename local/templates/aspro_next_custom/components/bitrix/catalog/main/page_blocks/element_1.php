@@ -202,7 +202,7 @@
 				"LOAD_MARK" => "Y",
 				"LOAD_DIGNITY" => "Y",
 				"LOAD_FAULT" => "Y",
-				"ADDITIONAL" => [],
+				"ADDITIONAL" => ["AGE", "SKIN_TYPE"],
 				"ALLOW_RATING" => "N",
 				"DISPLAY_TOP_PAGER" => "N",
 				"DISPLAY_BOTTOM_PAGER" => "Y",

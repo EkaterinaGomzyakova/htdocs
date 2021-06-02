@@ -7,7 +7,7 @@
 				<?$bShowChilds = $arParams['MAX_LEVEL'] > 1;?>
 				<?$bParent = $arItem['CHILD'] && $bShowChilds;?>
 				<li<?=($arItem['SELECTED'] ? ' class="selected"' : '')?>>
-					<a class="dark-color<?=($bParent ? ' parent' : '')?>" href="<?=$arItem["LINK"]?>" title="<?=$arItem["TEXT"]?>">
+					<a class="dark-color<?=($bParent ? ' parent' : '')?> <?= $arItem['PARAMS']['CLASS']?>" href="<?=$arItem["LINK"]?>" title="<?=$arItem["TEXT"]?>">
 						<span><?=$arItem['TEXT']?></span>
 						<?if($bParent):?>
 							<span class="arrow"><i class="svg svg_triangle_right"></i></span>

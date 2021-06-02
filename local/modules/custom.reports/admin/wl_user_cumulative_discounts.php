@@ -179,6 +179,8 @@ $lAdmin->AddFooter(
 	)
 );
 
+$lAdmin->AddAdminContextMenu();
+
 $lAdmin->CheckListMode();
 
 

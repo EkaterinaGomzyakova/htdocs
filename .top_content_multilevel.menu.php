@@ -21,13 +21,13 @@ $aMenuLinks = Array(
 		Array(), 
 		"" 
 	),
-	/*Array(
+	Array(
 		"Акции", 
 		"/promo/", 
 		Array(), 
-		Array(), 
+		Array("CLASS"=>"fa fa-star"), 
 		"" 
-	),*/
+	),
 	Array(
 		"Подарочные сертификаты", 
 		"/catalog/gift-certificates/", 

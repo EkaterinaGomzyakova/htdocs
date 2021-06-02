@@ -1744,7 +1744,10 @@ ul.mobile_menu .search .search-input-div input{border:0;font-size:13px}
 #mobilemenu .menu ul>li .arrow{position:absolute;z-index:1;width:46px;top:0;right:0;bottom:0;cursor:pointer;padding-left:8px;display:block}
 #mobilemenu .menu ul>li .arrow .svg{position:absolute;top:50%;left:50%;margin:-15px 0 0 -15px}
 #mobilemenu .menu ul>li.selected>a:before{content:"";position:absolute;top:30px;left:9px;width:4px;height:4px;border-radius:100%}
-#mobilemenu .menu>ul>li>a{background:#fff;font-size:15px;font-weight:700}
+#mobilemenu .menu>ul>li>a{background:#fff;font-size:15px;font-weight:700;font-family: "Open Sans", Arial, 'FontAwesome';}
+#mobilemenu .menu>ul>li>a.fa:before {
+    margin-right: 4px;
+}
 #mobilemenu .menu>ul>li.selected>a:before{left:0;top:-1px!important;bottom:-1px;width:2px;z-index:1;height:inherit;border-radius:0}
 #mobilemenu .menu>ul>li:not(.counters),.menu ul>li.selected:not(.counters),.menu ul>li.expanded{position:initial}
 #mobilemenu .menu>ul>li.counters>a>span{padding-right:25px;position:relative}
