@@ -3108,8 +3108,12 @@ class CNext{
 			}
 
 			if($totalCount > 0){
-				$totalText = $arQuantityOptions["EXPRESSION_FOR_EXISTS"];
-			}else{
+				if($totalCount === 1) {
+					$totalText = GetMessage("CUSTOM_EXPRESSION_FOR_LAST_ONE");
+				} else {
+					$totalText = $arQuantityOptions["EXPRESSION_FOR_EXISTS"];
+				}
+			} else {
 				if($useStoreClick=="Y"){
 					$totalText = "<span class='store_view'>".$arQuantityOptions["EXPRESSION_FOR_NOTEXISTS"]."</span>";
 				}else{
@@ -3136,7 +3140,7 @@ class CNext{
 				}
 			}
 			$totalHTMLs ='<div class="item-stock" '.($arItemIDs["STORE_QUANTITY"] ? "id=".$arItemIDs["STORE_QUANTITY"] : "").'>';
-			$totalHTMLs .= '<span class="icon '.$arClass[1].($totalCount > 0 ? 'stock' : ' order').'"></span><span class="value">'.$totalText.'</span>';
+			$totalHTMLs .= '<span class="icon '.$arClass[1].($totalCount > 0 ? ($totalCount === 1 ? 'last' : 'stock') : ' order').'"></span><span class="value">'.$totalText.'</span>';
 			$totalHTMLs .='</div>';
 		}
 
