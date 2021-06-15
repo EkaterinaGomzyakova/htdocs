@@ -2368,6 +2368,7 @@ if (!empty($orderList) && is_array($orderList))
 						$tmp .= '<a href="/bitrix/admin/sale_pay_system_edit.php?ID='.$payment["PAY_SYSTEM_ID"].'&lang='.LANGUAGE_ID.'">';
 
 					$tmp .= htmlspecialcharsbx($payment["PAY_SYSTEM_NAME"]);
+					$tmp .= ", <nobr>" . SaleFormatCurrency($payment['SUM'], $payment['CURRENCY']) ."</nobr>";
 
 					if($saleModulePermissions >= "W")
 						$tmp .= "</a>";
