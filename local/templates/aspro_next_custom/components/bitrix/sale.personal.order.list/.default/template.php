@@ -60,45 +60,6 @@ else
 		}
 	}
 	?>
-	<div class="row col-md-12 col-sm-12">
-		<?
-		$nothing = !isset($_REQUEST["filter_history"]) && !isset($_REQUEST["show_all"]);
-		$clearFromLink = array("filter_history","filter_status","show_all", "show_canceled");
-
-		if ($nothing || $_REQUEST["filter_history"] == 'N')
-		{
-			?>
-			<a class="sale-order-history-link" href="<?=$APPLICATION->GetCurPageParam("filter_history=Y", $clearFromLink, false)?>">
-				<?echo Loc::getMessage("SPOL_TPL_VIEW_ORDERS_HISTORY")?>
-			</a>
-			<?
-		}
-		if ($_REQUEST["filter_history"] == 'Y')
-		{
-			?>
-			<a class="sale-order-history-link" href="<?=$APPLICATION->GetCurPageParam("", $clearFromLink, false)?>">
-				<?echo Loc::getMessage("SPOL_TPL_CUR_ORDERS")?>
-			</a>
-			<?
-			if ($_REQUEST["show_canceled"] == 'Y')
-			{
-				?>
-				<a class="sale-order-history-link" href="<?=$APPLICATION->GetCurPageParam("filter_history=Y", $clearFromLink, false)?>">
-					<?echo Loc::getMessage("SPOL_TPL_VIEW_ORDERS_HISTORY")?>
-				</a>
-				<?
-			}
-			else
-			{
-				?>
-				<a class="sale-order-history-link" href="<?=$APPLICATION->GetCurPageParam("filter_history=Y&show_canceled=Y", $clearFromLink, false)?>">
-					<?echo Loc::getMessage("SPOL_TPL_VIEW_ORDERS_CANCELED")?>
-				</a>
-				<?
-			}
-		}
-		?>
-	</div>
 	<?
 	if (!count($arResult['ORDERS']))
 	{
@@ -159,7 +120,7 @@ else
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-md-12 sale-order-list-inner-container">
+					<div class="col-xs-12 sale-order-list-inner-container">
 						<span class="sale-order-list-inner-title-line">
 							<span class="sale-order-list-inner-title-line-item"><?=Loc::getMessage('SPOL_TPL_PAYMENT')?></span>
 							<span class="sale-order-list-inner-title-line-border"></span>
@@ -181,7 +142,7 @@ else
 								);
 							}
 							?>
-							<div class="row sale-order-list-inner-row">
+							<div class="sale-order-list-inner-row">
 								<?
 								if ($showDelimeter)
 								{
@@ -196,17 +157,8 @@ else
 								?>
 
 								<div class="sale-order-list-inner-row-body">
-									<div class="col-md-9 col-sm-8 col-xs-12 sale-order-list-payment">
+									<div class="sale-order-list-payment">
 										<div class="sale-order-list-payment-title">
-											<?
-											$paymentSubTitle = Loc::getMessage('SPOL_TPL_BILL')." ".Loc::getMessage('SPOL_TPL_NUMBER_SIGN').htmlspecialcharsbx($payment['ACCOUNT_NUMBER']);
-											if(isset($payment['DATE_BILL']))
-											{
-												$paymentSubTitle .= " ".Loc::getMessage('SPOL_TPL_FROM_DATE')." ".$payment['DATE_BILL_FORMATED'];
-											}
-											$paymentSubTitle .=",";
-											echo $paymentSubTitle;
-											?>
 											<span class="sale-order-list-payment-title-element"><?=$payment['PAY_SYSTEM_NAME']?></span>
 											<?
 											if ($payment['PAID'] === 'Y')
@@ -235,30 +187,6 @@ else
 											<span class="sale-order-list-payment-number"><?=$payment['FORMATED_SUM']?></span>
 										</div>
 										<?
-										if (!empty($payment['CHECK_DATA']))
-										{
-											$listCheckLinks = "";
-											foreach ($payment['CHECK_DATA'] as $checkInfo)
-											{
-												$title = Loc::getMessage('SPOL_CHECK_NUM', array('#CHECK_NUMBER#' => $checkInfo['ID']))." - ". htmlspecialcharsbx($checkInfo['TYPE_NAME']);
-												if($checkInfo['LINK'] <> '')
-												{
-													$link = $checkInfo['LINK'];
-													$listCheckLinks .= "<div><a href='$link' target='_blank'>$title</a></div>";
-												}
-											}
-											if ($listCheckLinks <> '')
-											{
-												?>
-												<div class="sale-order-list-payment-check">
-													<div class="sale-order-list-payment-check-left"><?= Loc::getMessage('SPOL_CHECK_TITLE')?>:</div>
-													<div class="sale-order-list-payment-check-left">
-														<?=$listCheckLinks?>
-													</div>
-												</div>
-												<?
-											}
-										}
 										if ($payment['PAID'] !== 'Y' && $order['ORDER']['LOCK_CHANGE_PAYSYSTEM'] !== 'Y')
 										{
 											?>
@@ -284,7 +212,7 @@ else
 										if ($order['ORDER']['IS_ALLOW_PAY'] == 'N')
 										{
 											?>
-											<div class="col-md-3 col-sm-4 col-xs-12 sale-order-list-button-container">
+											<div class="sale-order-list-button-container">
 												<a class="sale-order-list-button inactive-button">
 													<?=Loc::getMessage('SPOL_TPL_PAY')?>
 												</a>
@@ -294,7 +222,7 @@ else
 										elseif ($payment['NEW_WINDOW'] === 'Y')
 										{
 											?>
-											<div class="col-md-3 col-sm-4 col-xs-12 sale-order-list-button-container">
+											<div class="sale-order-list-button-container">
 												<a class="sale-order-list-button" target="_blank" href="<?=htmlspecialcharsbx($payment['PSA_ACTION_FILE'])?>">
 													<?=Loc::getMessage('SPOL_TPL_PAY')?>
 												</a>
@@ -304,7 +232,7 @@ else
 										else
 										{
 											?>
-											<div class="col-md-3 col-sm-4 col-xs-12 sale-order-list-button-container">
+											<div class="sale-order-list-button-container">
 												<a class="sale-order-list-button" target="_blank" href="<?=htmlspecialcharsbx($payment['PSA_ACTION_FILE'])?>">
 													<?=Loc::getMessage('SPOL_TPL_PAY')?>
 												</a>
@@ -315,7 +243,7 @@ else
 									?>
 
 								</div>
-								<div class="col-lg-9 col-md-9 col-sm-10 col-xs-12 sale-order-list-inner-row-template">
+								<div class="sale-order-list-inner-row-template">
 									<a class="sale-order-list-cancel-payment">
 										<i class="fa fa-long-arrow-left"></i> <?=Loc::getMessage('SPOL_CANCEL_PAYMENT')?>
 									</a>
@@ -340,7 +268,7 @@ else
 								continue;
 							}
 							?>
-							<div class="row sale-order-list-inner-row">
+							<div class="sale-order-list-inner-row">
 								<?
 									if ($showDelimeter)
 									{
@@ -353,45 +281,19 @@ else
 										$showDelimeter = true;
 									}
 								?>
-								<div class="col-md-9 col-sm-8 col-xs-12 sale-order-list-shipment">
+								<div class="sale-order-list-shipment">
 									<div class="sale-order-list-shipment-title">
 									<span class="sale-order-list-shipment-element">
-										<?=Loc::getMessage('SPOL_TPL_LOAD')?>
 										<?
-										$shipmentSubTitle = Loc::getMessage('SPOL_TPL_NUMBER_SIGN').htmlspecialcharsbx($shipment['ACCOUNT_NUMBER']);
-										/*if ($shipment['DATE_DEDUCTED'])
-										{
-											$shipmentSubTitle .= " ".Loc::getMessage('SPOL_TPL_FROM_DATE')." ".$shipment['DATE_DEDUCTED_FORMATED'];
-										}*/
-
 										if ($shipment['FORMATED_DELIVERY_PRICE'])
 										{
-											$shipmentSubTitle .= ", ".Loc::getMessage('SPOL_TPL_DELIVERY_COST')." ".$shipment['FORMATED_DELIVERY_PRICE'];
+											$shipmentSubTitle = Loc::getMessage('SPOL_TPL_DELIVERY_COST')." ".$shipment['FORMATED_DELIVERY_PRICE'];
 										}
 										echo $shipmentSubTitle;
 										?>
 									</span>
-										<?/*
-										if ($shipment['DEDUCTED'] == 'Y')
-										{
-											?>
-											<span class="sale-order-list-status-success"><?=Loc::getMessage('SPOL_TPL_LOADED');?></span>
-											<?
-										}
-										else
-										{
-											?>
-											<span class="sale-order-list-status-alert"><?=Loc::getMessage('SPOL_TPL_NOTLOADED');?></span>
-											<?
-										}*/
-										?>
 									</div>
 
-									<?/*<div class="sale-order-list-shipment-status">
-										<span class="sale-order-list-shipment-status-item"><?=Loc::getMessage('SPOL_ORDER_SHIPMENT_STATUS');?>:</span>
-										<span class="sale-order-list-shipment-status-block"><?=htmlspecialcharsbx($shipment['DELIVERY_STATUS_NAME'])?></span>
-									</div>
-									*/?>
 									<?
 									if (!empty($shipment['DELIVERY_ID']))
 									{
@@ -431,19 +333,21 @@ else
 							<?
 						}
 						?>
-						<div class="row sale-order-list-inner-row">
-							<div class="sale-order-list-top-border"></div>
-							<div class="col-md-<?=($order['ORDER']['CAN_CANCEL'] !== 'N') ? 8 : 10?>  col-sm-12 sale-order-list-about-container">
+						<div class="sale-order-list-top-border"></div>
+
+						<div class="sale-order-list-inner-row buttons-line">
+
+							<div class="sale-order-list-about-container">
 								<a class="sale-order-list-about-link" href="<?=htmlspecialcharsbx($order["ORDER"]["URL_TO_DETAIL"])?>"><?=Loc::getMessage('SPOL_TPL_MORE_ON_ORDER')?></a>
 							</div>
-							<div class="col-md-2 col-sm-12 sale-order-list-repeat-container">
+							<div class="sale-order-list-repeat-container">
 								<a class="sale-order-list-repeat-link" href="<?=htmlspecialcharsbx($order["ORDER"]["URL_TO_COPY"])?>"><?=Loc::getMessage('SPOL_TPL_REPEAT_ORDER')?></a>
 							</div>
 							<?
 							if ($order['ORDER']['CAN_CANCEL'] !== 'N')
 							{
 								?>
-								<div class="col-md-2 col-sm-12 sale-order-list-cancel-container">
+								<div class="sale-order-list-cancel-container">
 									<a class="sale-order-list-cancel-link" href="<?=htmlspecialcharsbx($order["ORDER"]["URL_TO_CANCEL"])?>"><?=Loc::getMessage('SPOL_TPL_CANCEL_ORDER')?></a>
 								</div>
 								<?
@@ -549,7 +453,7 @@ else
 				);?>
 				<div class="row">
 					<div class="col-md-12 sale-order-list-inner-accomplished">
-						<div class="row sale-order-list-inner-row">
+						<div class="sale-order-list-inner-row">
 							<div class="col-md-3 col-sm-12 sale-order-list-about-accomplished">
 								<a class="sale-order-list-about-link" href="<?=htmlspecialcharsbx($order["ORDER"]["URL_TO_DETAIL"])?>">
 									<?=Loc::getMessage('SPOL_TPL_MORE_ON_ORDER')?>

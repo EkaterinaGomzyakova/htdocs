@@ -42,13 +42,6 @@ $aMenuLinks = Array(
 		Array(), 
 		"" 
 	),
-	Array(
-		"История заказов", 
-		"/personal/orders/?filter_history=Y", 
-		Array(), 
-		Array(), 
-		"" 
-	),
 	/*Array(
 		"Профили заказов", 
 		"/personal/profiles/", 

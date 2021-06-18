@@ -2669,7 +2669,7 @@ body .best_block .tabs_slider .catalog_item .inner_wrap{margin:0}
 .footer_button .name{color:#777}
 .footer_button .char .char_item{margin:0 0 3px;line-height:18px}
 .footer_button .char .char_item:last-child{margin-bottom:0}
-body .catalog_item .footer_button,body .catalog_item.hover .footer_button{opacity:1;visibility:visible;height:30px;margin:11px 0 0;height:auto}
+body .catalog_item .footer_button,body .catalog_item.hover .footer_button{opacity:1;visibility:visible}
 .block .catalog_block .catalog_item_wrapp .catalog_item{cursor:default}
 body .tabs_slider .catalog_item:hover{z-index:4}
 body .tabs_slider .catalog_item:hover .inner_wrap{border-color:#fff;box-shadow:0 0 20px 0 rgba(0,0,0,.15)}
@@ -5590,7 +5590,7 @@ body #bx-soa-order .bx-soa-cart-total-line.bx-soa-cart-total-line-highlighted{ba
 body .ymaps-2-1-50-float-button-icon{left:5px;top:5px}
 body .ymaps-2-1-50-listbox__button-icon.ymaps-2-1-50-_icon_layers{vertical-align:middle;margin-top:-4px;margin-left:2px}
 .personal_wrapper .row>span{font-size:13px}
-.personal_wrapper .row>div[class*="col-md-"],.personal_wrapper .row>ul[class*="col-md-"]{box-sizing:border-box;padding:0 15px;display:inline-block;font-size:12px;vertical-align:top;margin-top:10px}
+.personal_wrapper .row>div[class*="col-md-"],.personal_wrapper .row>ul[class*="col-md-"]{box-sizing:border-box;padding:0 15px;display:inline-block;font-size:12px;vertical-align:top;}
 .personal_wrapper .sale-order-list-container,.personal_wrapper div[class*="col-md-"]{padding:0 15px;box-sizing:border-box;display:inline-block}
 .personal_wrapper div[class*="col-xs"]{padding:0 15px}
 .personal_wrapper .row div.sale-order-list-inner-row-template,.personal_wrapper .row div.sale-order-detail-payment-inner-row-template{display:none;text-align:left;width:100%;max-width:100%;margin:0;font-size:13px}
@@ -5653,10 +5653,12 @@ body .sale-order-link,body .sale-order-history-link{margin-bottom:18px}
 .personal_wrapper .orders_wrapper div.sale-order-detail-payment-options-methods,.personal_wrapper .orders_wrapper div.sale-order-detail-payment-options-shipment{padding:25px 0 26px}
 .personal_wrapper .orders_wrapper .row ul li:before{display:none}
 .personal_wrapper .orders_wrapper .sale-order-list-top-border{margin:15px 23px 22px;background:#f2f2f2}
-.personal_wrapper .orders_wrapper .sale-order-list-inner-row:last-of-type{padding-left:29px;padding-right:29px}
+.sale-order-list-inner-row.buttons-line {
+    display: flex;
+    justify-content: space-between;
+}
 .personal_wrapper .orders_wrapper .sale-order-list-inner-row:last-of-type .sale-order-list-top-border{margin-left:-14px;margin-right:-14px}
 .personal_wrapper .orders_wrapper .sale-order-list-inner-row .sale-order-list-cancel-container{float:right}
-.personal_wrapper .orders_wrapper .sale-order-list-inner-row .sale-order-list-shipment{padding:0 23px}
 .personal_wrapper .orders_wrapper .sale-order-list-inner-row:last-of-type>div:last-of-type a{background:#fff;color:#ddd!important;border:1px solid #ddd}
 .personal_wrapper .orders_wrapper .sale-order-payment-change-pp-list{padding:19px 0 0}
 .personal_wrapper .orders_wrapper .sale-order-payment-change-pp-list .sale-order-payment-change-pp-company{display:inline-block;vertical-align:top;width:50%;padding:2px 10px 15px 0;box-sizing:border-box}

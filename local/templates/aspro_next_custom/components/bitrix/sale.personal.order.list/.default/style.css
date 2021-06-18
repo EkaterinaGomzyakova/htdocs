@@ -368,15 +368,8 @@ div.sale-order-list-repeat-container {
 	font: 13px "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-.sale-order-list-payment-check{
-	width:100%;
-	float: left;
-}
-
-.sale-order-list-payment-check-left{
-	display: inline;
-	float: left;
-	padding-right: 5px;
+.personal_wrapper .orders_wrapper .sale-order-list-inner-row {
+	padding: 0 14px 10px;
 }
 
 .sale-order-list-change-payment {

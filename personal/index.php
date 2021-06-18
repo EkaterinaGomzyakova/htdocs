@@ -44,7 +44,6 @@ else{
 		"ORDER_HISTORIC_STATUSES" => array(
 			0 => "CA",
 			1 => "CE",
-			2 => "F",
 		),
 		"PATH_TO_BASKET" => "/basket/",
 		"PATH_TO_CATALOG" => "/catalog/",
