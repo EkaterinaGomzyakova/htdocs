@@ -1,4 +1,4 @@
 <?
 foreach($arResult['ITEMS'] as $key => $arItem) {
-    $arResult['ITEMS'][$key]['full-text'] = $arItem['ELEMENT']['DETAIL_TEXT'];
+    $arResult['ITEMS'][$key]['full-text'] = htmlentities($arItem['ELEMENT']['DETAIL_TEXT']);;
 }

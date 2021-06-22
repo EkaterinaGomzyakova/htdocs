@@ -313,7 +313,7 @@ class Check extends CBitrixComponent
             $arFields = $ob->GetFields();
             $dbSections = CIBlockElement::GetElementGroups($arFields['ID']);
             while($arSection = $dbSections->Fetch()) {
-                if(in_array($arSection['ID'], [106, 107, 108, 109, 110, 112, 113, 114, 115, 136, 137, 138, 141, 142, 145, 146, 147, 148, 149, 150, 151, 152, 154] )) {
+                if(in_array($arSection['ID'], [106, 107, 108, 109, 110, 112, 113, 114, 115, 123, 136, 137, 138, 141, 142, 145, 146, 147, 148, 149, 150, 151, 152, 154] )) {
                     continue 2;
                 }
             }

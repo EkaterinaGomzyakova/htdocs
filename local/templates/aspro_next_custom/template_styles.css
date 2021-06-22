@@ -5632,7 +5632,7 @@ body .sale-order-link,body .sale-order-history-link{margin-bottom:18px}
 .personal_wrapper .orders_wrapper .sale-order-list-accomplished-date-number{margin:0 5px 0 0}
 .personal_wrapper .orders_wrapper .sale-order-list-inner-row{padding:0 14px 5px}
 .personal_wrapper .orders_wrapper .sale-order-list-inner-accomplished .sale-order-list-inner-row{padding-top:21px}
-.personal_wrapper .orders_wrapper .sale-order-list-inner-row>div{width:auto;padding:0 8px}
+.personal_wrapper .orders_wrapper .sale-order-list-inner-row>div{width:auto;padding:0 8px;flex-grow: 0;flex-shrink: 0;}
 .personal_wrapper .orders_wrapper .sale-order-list-inner-row .sale-order-list-inner-row-body>div{vertical-align:top}
 .personal_wrapper .orders_wrapper .sale-order-list-inner-title-line{border-top:1px solid #f2f2f2;padding:20px 23px 8px;margin:10px 0 0}
 .personal_wrapper .orders_wrapper .sale-order-list-inner-title-line:first-child{margin:0}
@@ -5655,7 +5655,9 @@ body .sale-order-link,body .sale-order-history-link{margin-bottom:18px}
 .personal_wrapper .orders_wrapper .sale-order-list-top-border{margin:15px 23px 22px;background:#f2f2f2}
 .sale-order-list-inner-row.buttons-line {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    text-align: center;
 }
 .personal_wrapper .orders_wrapper .sale-order-list-inner-row:last-of-type .sale-order-list-top-border{margin-left:-14px;margin-right:-14px}
 .personal_wrapper .orders_wrapper .sale-order-list-inner-row .sale-order-list-cancel-container{float:right}

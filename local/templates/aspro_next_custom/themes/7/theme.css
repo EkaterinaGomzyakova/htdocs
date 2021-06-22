@@ -753,14 +753,16 @@ h4:hover .opener_icon,
     color: #ffffff;
 }
 
-.btn.btn-default:hover,
-.btn.btn-default:active,
-.btn.btn-default:focus {
+.btn.btn-default:hover
     background-color: #fff7ec;
     border-color: #285b4d;
     color: #285b4d !important;
 }
 
+.btn.btn-default:active,
+.btn.btn-default:focus {
+    color: white !important;
+}
 .btn.btn-default.white:not(.grey) {
     color: #5F806A !important;
     border: 1px solid #5F806A;
