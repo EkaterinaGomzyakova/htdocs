@@ -457,7 +457,7 @@
     justify-content: flex-start;
     flex-wrap: nowrap;
     align-items: center;
-    flex-grow: 1;
+    flex-grow: 0;
     flex-shrink: 0;
 }
 
@@ -478,9 +478,13 @@
 }
 
 .skin-types-scroller {
-    overflow: scroll;
+    overflow: auto;
     touch-action: manipulation;
     padding-top: 10px;
+}
+
+.skin-types-item:hover {
+    opacity: 0.9;
 }
 
 @media (max-width: 1370px) {
