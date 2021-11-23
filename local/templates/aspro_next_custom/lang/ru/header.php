@@ -108,4 +108,5 @@ $MESS['CONFIG_SAVE_FAIL'] = 'ќшибка сохранени€ настроек';
 $MESS["ITEM_ECONOMY"] = "Ёкономи€";
 $MESS["ITEM_ARTICLE"] = "јртикул: ";
 $MESS['JS_FORMAT_ORDER'] = 'имеет неверный формат';
+$MESS['DISCOUNT_COUPON_FIRST'] = "—кидка 5% на первый заказ по промокоду <strong>FIRST</strong>!";
 ?>

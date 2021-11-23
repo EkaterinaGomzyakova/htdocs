@@ -1,7 +1,10 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
 $APPLICATION->SetTitle("Косметика со скидкой");
-$GLOBALS['arFilter'] = ['PROPERTY_HIT' => 101];
+
+$GLOBALS['arFilter']['PROPERTY_HIT'] = 101;
+$GLOBALS['arFilter']['!SECTION_ID'] = 167; //Пробники
+
 $isAjax = "N";
 if (isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == "xmlhttprequest" && isset($_GET["ajax_get"]) && $_GET["ajax_get"] == "Y" || (isset($_GET["ajax_basket"]) && $_GET["ajax_basket"] == "Y")) {
     $isAjax = "Y";

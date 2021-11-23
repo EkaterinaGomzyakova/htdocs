@@ -5004,8 +5004,26 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
                 });
             }
 
+            if (currentDelivery.PERIOD_TEXT && currentDelivery.PERIOD_TEXT.includes('boxberry')) {
+                var propBoxberryPvz = this.propertyCollection.getAddress().getValue();
+
+                if(propBoxberryPvz.includes('Boxberry')) {
+                    var propBoxberryPvzAddress = BX.create('LI', {
+                        children: [
+                            BX.create('DIV', {
+                                props: {className: 'js-boxberry-pvz'},
+                                html: propBoxberryPvz
+                            })
+                        ]
+                    });
+                }
+            }
+
             clear = BX.create('DIV', {style: {clear: 'both'}});
             infoList = BX.create('UL', {props: {className: 'bx-soa-pp-list'}, children: [price, period]});
+            if(typeof propBoxberryPvzAddress != "undefined") {
+                infoList.appendChild(propBoxberryPvzAddress);
+            }
             extraServices = this.getDeliveryExtraServices(currentDelivery);
 
             if (extraServices.length) {

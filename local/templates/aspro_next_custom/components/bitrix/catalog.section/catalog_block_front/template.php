@@ -137,7 +137,7 @@
                             <?= $arQuantityData["HTML"]; ?>
                             <div class="cost prices clearfix">
                                 <? if ($arItem["OFFERS"]) { ?>
-                                    <? \Aspro\Functions\CAsproSku::showItemPrices($arParams, $arItem, $item_id, $min_price_id, array(), 'Y'); ?>
+                                    <? \Aspro\Functions\CAsproSku::showItemPrices($arParams, $arItem, $item_id, $min_price_id, array(), 'N'); ?>
                                 <? } else { ?>
                                     <?
                                     $item_id = $arItem["ID"];
@@ -154,7 +154,7 @@
                                     } elseif ($arItem["PRICES"]) {
                                         $arCountPricesCanAccess = 0;
                                         $min_price_id = 0; ?>
-                                        <? \Aspro\Functions\CAsproItem::showItemPrices($arParams, $arItem["PRICES"], $strMeasure, $min_price_id, 'Y'); ?>
+                                        <? \Aspro\Functions\CAsproItem::showItemPrices($arParams, $arItem["PRICES"], $strMeasure, $min_price_id, 'N'); ?>
                                     <? } ?>
                                 <? } ?>
                             </div>

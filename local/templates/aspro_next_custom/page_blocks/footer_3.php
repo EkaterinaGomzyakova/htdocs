@@ -17,7 +17,7 @@
 				<div class="row">
 					<div class="item_block col-md-9 menus">
 						<div class="row">
-							<div class="item_block col-md-4 col-sm-4">
+							<div class="item_block col-xs-6 col-md-4 col-sm-4">
 								<?$APPLICATION->IncludeComponent("bitrix:menu", "bottom", array(
 									"ROOT_MENU_TYPE" => "bottom_company",
 									"MENU_CACHE_TYPE" => "Y",
@@ -32,7 +32,7 @@
 									),false
 								);?>
 							</div>
-							<div class="item_block col-md-4 col-sm-4">
+							<div class="item_block col-xs-6 col-md-4 col-sm-4">
 								<?$APPLICATION->IncludeComponent("bitrix:menu", "bottom", array(
 									"ROOT_MENU_TYPE" => "bottom_info",
 									"MENU_CACHE_TYPE" => "Y",

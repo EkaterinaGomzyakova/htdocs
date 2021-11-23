@@ -308,7 +308,7 @@ else
 									if (!empty($shipment['TRACKING_NUMBER']))
 									{
 										?>
-										<div class="sale-order-list-shipment-item">
+										<div class="sale-order-list-shipment-item tracking-number-section">
 											<span class="sale-order-list-shipment-id-name"><?=Loc::getMessage('SPOL_TPL_POSTID')?>:</span>
 											<span class="sale-order-list-shipment-id"><?=htmlspecialcharsbx($shipment['TRACKING_NUMBER'])?></span>
 											<span class="sale-order-list-shipment-id-icon"></span>

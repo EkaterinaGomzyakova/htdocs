@@ -1,6 +1,6 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Авторизация");
+$APPLICATION->SetTitle("Вход на сайт");
 ?>
 <?$APPLICATION->IncludeComponent("aspro:auth.next", "main", array(
 	"SEF_MODE" => "Y",

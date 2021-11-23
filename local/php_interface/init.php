@@ -40,6 +40,13 @@ if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/fixArt
     require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/fixArticlesSpecialChars.php';
 }
 
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/excludeSearchItems.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/excludeSearchItems.php';
+}
+
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/seoFunctions.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/seoFunctions.php';
+}
 
 if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/vendor/autoload.php')) {
     require_once $_SERVER['DOCUMENT_ROOT'] . '/local/vendor/autoload.php';

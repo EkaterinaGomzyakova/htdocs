@@ -14,6 +14,10 @@ $bIncludedModule = (\Bitrix\Main\Loader::includeModule("aspro.next"));?>
 	<?$APPLICATION->ShowMeta("HandheldFriendly");?>
 	<?$APPLICATION->ShowMeta("SKYPE_TOOLBAR");?>
 
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+
+
 	<link rel="icon" type="image/x-icon" href="/favicon.svg" />
 
 	<meta name="theme-color" content="#285b4d" />
@@ -89,7 +93,7 @@ $bIncludedModule = (\Bitrix\Main\Loader::includeModule("aspro.next"));?>
 
 		<?if(!$USER->isAuthorized() || $userTotalOrderCount == 0) {?>
 			<div class="top-mobile-banner">
-				<span>Скидка 5% на первый заказ по промокоду <strong>FIRST</strong>!</span>
+				<span><?= GetMessage('DISCOUNT_COUPON_FIRST');?></span>
 			</div>
 		<? } ?>
 		

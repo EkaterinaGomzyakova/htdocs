@@ -35,3 +35,6 @@
 		$component);
 	?>
 <?endif;?>
+<? if(isset($_GET['order']) || isset($_GET['display']) || isset($_GET['sort']) || strpos($APPLICATION->GetCurPage(), '/clear/apply/') > 0 || strpos($APPLICATION->GetCurPage(), '/filter/') > 0) {
+	$APPLICATION->AddHeadString('<meta name="robots" content="noindex,follow" />');
+} ?>

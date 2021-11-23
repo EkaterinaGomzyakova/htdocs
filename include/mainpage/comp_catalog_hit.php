@@ -1,4 +1,7 @@
 <?if(!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();?>
+<?
+$GLOBALS['arrFilterProp']['!IBLOCK_SECTION_ID'] = 167;
+?>
 <?$APPLICATION->IncludeComponent(
 	"aspro:tabs.next",
 	"main",

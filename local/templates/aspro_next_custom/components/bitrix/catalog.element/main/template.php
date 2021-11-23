@@ -150,8 +150,18 @@ $arViewedData = array(
 <meta itemprop="name"
       content="<?= $name = strip_tags(!empty($arResult['IPROPERTY_VALUES']['ELEMENT_PAGE_TITLE']) ? $arResult['IPROPERTY_VALUES']['ELEMENT_PAGE_TITLE'] : $arResult['NAME']) ?>"/>
 <meta itemprop="category" content="<?= $arResult['CATEGORY_PATH'] ?>"/>
+<?
+
+$without_tags = str_replace(array("</li>", "</ul>"), ". ", $arResult['DETAIL_TEXT']);
+$without_tags = str_replace(". . ", ". ", $without_tags);
+$without_tags = strip_tags($without_tags);;
+$without_tags = str_replace(["\n", "\r", "\t"], '', $without_tags);
+$without_tags = str_replace("  ", ' ', $without_tags);
+$without_tags = trim($without_tags);
+
+?>
 <meta itemprop="description"
-      content="<?= (strlen(strip_tags($arResult['PREVIEW_TEXT'])) ? strip_tags($arResult['PREVIEW_TEXT']) : (strlen(strip_tags($arResult['DETAIL_TEXT'])) ? strip_tags($arResult['DETAIL_TEXT']) : $name)) ?>"/>
+      content="<?= $without_tags ?>"/>
 <div class="item_main_info <?= (!$showCustomOffer ? "noffer" : ""); ?> <?= ($arParams["SHOW_UNABLE_SKU_PROPS"] != "N" ? "show_un_props" : "unshow_un_props"); ?>"
      id="<?= $arItemIDs["strMainID"]; ?>">
     <div class="img_wrapper">
@@ -844,7 +854,7 @@ $arViewedData = array(
         <? endforeach; ?>
     <? endif; ?>
 <? else: ?>
-    <? $APPLICATION->IncludeComponent("bitrix:catalog.set.constructor", "",
+    <? $APPLICATION->IncludeComponent("bitrix:catalog.set.constructor", "bootstrap_v4",
         array(
             "IBLOCK_ID" => $arParams["IBLOCK_ID"],
             "ELEMENT_ID" => $arResult["ID"],
@@ -857,7 +867,8 @@ $arViewedData = array(
             "SHOW_MEASURE" => $arParams["SHOW_MEASURE"],
             "SHOW_DISCOUNT_PERCENT" => $arParams["SHOW_DISCOUNT_PERCENT"],
             "CONVERT_CURRENCY" => $arParams['CONVERT_CURRENCY'],
-            "CURRENCY_ID" => $arParams["CURRENCY_ID"]
+            "CURRENCY_ID" => $arParams["CURRENCY_ID"],
+            "BUNDLE_ITEMS_COUNT" => "3"
         ), $component, array("HIDE_ICONS" => "Y")
     ); ?>
 <? endif; ?>
@@ -943,7 +954,7 @@ $arViewedData = array(
                     <? if ($arParams["USE_REVIEW"] == "Y"): ?>
                         <li class="product_reviews_tab<?= (!($iTab++) ? ' active' : '') ?>">
                             <a href="#review" data-toggle="tab"><span><?= ($arParams["TAB_REVIEW_NAME"] ? $arParams["TAB_REVIEW_NAME"] : GetMessage("REVIEW_TAB")) ?></span><span
-                                        class="count 123"><?=$arResult['REVIEWS_COUNT']?></span></a>
+                                        class="count"><?=$arResult['REVIEWS_COUNT']?></span></a>
                         </li>
                     <? endif; ?>
                     <? if ($arVideo): ?>

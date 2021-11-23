@@ -1607,11 +1607,11 @@ class CNext{
 			if($arTheme['USE_REGIONALITY'] == 'Y')
 				$arRegion = CNextRegionality::getCurrentRegion(); //get current region from regionality module
 
-			if(!$arTheme['FONT_STYLE'] || !self::$arParametrsList['MAIN']['OPTIONS']['FONT_STYLE']['LIST'][$arTheme['FONT_STYLE']])
+			/*if(!$arTheme['FONT_STYLE'] || !self::$arParametrsList['MAIN']['OPTIONS']['FONT_STYLE']['LIST'][$arTheme['FONT_STYLE']])
 				$font_family = 'Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,500,600,700,800&subset=latin,cyrillic-ext';
 			else
 				$font_family = self::$arParametrsList['MAIN']['OPTIONS']['FONT_STYLE']['LIST'][$arTheme['FONT_STYLE']]['LINK'];
-			$APPLICATION->SetAdditionalCSS((CMain::IsHTTPS() ? 'https' : 'http').'://fonts.googleapis.com/css?family='.$font_family);
+			$APPLICATION->SetAdditionalCSS((CMain::IsHTTPS() ? 'https' : 'http').'://fonts.googleapis.com/css?family='.$font_family.'&display=swap');*/
 
 			$APPLICATION->SetPageProperty('viewport', 'initial-scale=1.0, width=device-width');
 			$APPLICATION->SetPageProperty('HandheldFriendly', 'true');

@@ -89,14 +89,19 @@ while($arUser = $dbUsers->fetch()) {
 		"PHONE" => $parsedPhone->format(Format::E164),
 	];
 
-	$tmpDiscount = CCatalogDiscountSave::GetDiscount(["USER_ID" => $arUser['ID'], "USER_GROUPS" => CUser::GetUserGroup($arUser['ID']), "SITE_ID" => "s1"]);
-	if(isset($tmpDiscount[0]['VALUE'])) {
-		$arUsers[$arUser['ID']]['DISCOUNT'] = $tmpDiscount[0]['VALUE'];
+	$tmpDiscount = end(CCatalogDiscountSave::GetDiscount(["USER_ID" => $arUser['ID'], "USER_GROUPS" => CUser::GetUserGroup($arUser['ID']), "SITE_ID" => "s1"]));
+	if(isset($tmpDiscount['VALUE'])) {
+		$arUsers[$arUser['ID']]['DISCOUNT'] = $tmpDiscount['VALUE'];
 	} else {
 		$arUsers[$arUser['ID']]['DISCOUNT'] = false;
 	}
 
-	$dbLastOrder = CSaleOrder::GetList(['DATE_INSERT' => "DESC"], ["STATUS_ID" => "F", "PAYED" => "Y", "USER_ID" => $arUser['ID']], false, ["nPageSize" => 1], ["DATE_INSERT"]);
+	$dbUserOrders = CSaleOrder::GetList([], ["STATUS_ID" => "F", "PAYED" => "Y", "USER_ID" => $arUser['ID']], ['SUM' => "SUM_PAID"], false, ['ID', 'SUM_PAID', 'USER_ID']);
+	if($arUserOrder = $dbUserOrders->Fetch()) {
+		$arUsers[$arUser['ID']]['TOTAL_SUM'] = $arUserOrder['SUM_PAID'];
+	}
+
+	$dbLastOrder = CSaleOrder::GetList(['DATE_INSERT' => "DESC"], ["STATUS_ID" => "F", "PAYED" => "Y", "USER_ID" => $arUser['ID']], false, ["nPageSize" => 1], ["DATE_INSERT", "SUM_PAID"]);
 	if($arLastOrder = $dbLastOrder->Fetch()) {
 		if($_REQUEST['set_filter'] == "Y" && isset($_REQUEST["filter_insert_date_from"]) && isset($_REQUEST["filter_insert_date_to"])) {
 			if(strtotime($arLastOrder['DATE_INSERT']) > strtotime($_REQUEST['filter_insert_date_from'] . " 00:00:00") && strtotime($arLastOrder['DATE_INSERT']) < strtotime($_REQUEST['filter_insert_date_to'] . " 23:59:59")) {
@@ -107,7 +112,6 @@ while($arUser = $dbUsers->fetch()) {
 		} else {
 			$arUsers[$arUser['ID']]['LAST_ORDER_DATE'] = $arLastOrder['DATE_INSERT'];
 		}
-		
 	} else {
 		unset($arUsers[$arUser['ID']]);
 	}
@@ -145,6 +149,7 @@ $lAdmin->AddHeaders(array(
 	array("id"=>"PHONE", "content"=>"Телефон",  "sort"=>"PHONE", "default"=>true, "align" => "left"),
 	array("id"=>"DISCOUNT", "content"=>"Скидка",  "sort"=>"DISCOUNT", "default"=>true, "align" => "left"),
 	array("id"=>"LAST_ORDER_DATE", "content"=>"Последний заказ",  "sort"=>"LAST_ORDER_DATE", "default"=>true, "align" => "left"),
+	array("id"=>"TOTAL_SUM", "content"=>"Сумма покупок",  "sort"=>"TOTAL_SUM", "default"=>true, "align" => "left"),
 ));
 $arVisibleColumns = $lAdmin->GetVisibleHeaderColumns();
 
@@ -167,6 +172,7 @@ while ($arResult = $dbResult->GetNext())
 		$row->AddViewField("PHONE", $arResult['PHONE']);
 		$row->AddViewField("DISCOUNT", $arResult['DISCOUNT'] ? $arResult['DISCOUNT'] . "%" : "—");
 		$row->AddViewField("LAST_ORDER_DATE", $arResult['LAST_ORDER_DATE']);
+		$row->AddViewField("TOTAL_SUM", $arResult['TOTAL_SUM']);
 	}
 }
 

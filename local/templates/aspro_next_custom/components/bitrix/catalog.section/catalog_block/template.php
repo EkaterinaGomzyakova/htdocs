@@ -197,6 +197,7 @@
                              data-name="fast_view"><?= $fast_view_text; ?></div>
                     </div>
                     <div class="item_info <?= $arParams["TYPE_SKU"] ?>">
+                        
                         <div class="brand-title"><?=current($arItem['DISPLAY_PROPERTIES']['BRAND']['LINK_ELEMENT_VALUE'])['NAME']?></div>
                         <div class="item-title">
                             <a href="<?= $arItem["DETAIL_PAGE_URL"] ?>" class="dark_link">
@@ -204,6 +205,7 @@
                                 <span><?= $elementName; ?></span>
                             </a>
                         </div>
+
                         <? if ($arParams["SHOW_RATING"] == "Y"): ?>
                             <div class="rating">
                                 <? $APPLICATION->IncludeComponent(
@@ -375,7 +377,7 @@
                                 <?= $arAddToBasketData["HTML"] ?>
                                 <!--/noindex-->
                                 <?if(!$arAddToBasketData["CAN_BUY"]):?>
-                                    <div class="email-subscribe-description">Уведомление придет на ваш E-Mail</div>
+                                    <div class="email-subscribe-description"><?= GetMessage('NOT_AVAILABLE_SEND_EMAIL')?></div>
                                 <?endif;?>
                             </div>
                         </div>
@@ -462,11 +464,11 @@
     <span itemprop="brand">ClanBeauty</span>
     <span itemprop="name"><?= $arResult['NAME'] ? htmlentities(strip_tags($arResult["NAME"])) : $APPLICATION->GetTitle()?></span>
     <span itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
-        Средняя оценка: <span itemprop="ratingValue">5</span>, на основе
-        <span itemprop="ratingCount">120</span> отзывов
+         : <span itemprop="ratingValue">5</span>,  
+        <span itemprop="ratingCount">120</span> 
     </span>
     <span itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
-        от <span itemprop="lowPrice"><?= $arResult["MIN_PRICE"] ? $arResult["MIN_PRICE"] : 0 ?></span> до
+         <span itemprop="lowPrice"><?= $arResult["MIN_PRICE"] ? $arResult["MIN_PRICE"] : 0 ?></span> 
         <span itemprop="highPrice"><?= $arResult["MAX_PRICE"] ? $arResult["MAX_PRICE"] : 0 ?></span>
         <meta itemprop="priceCurrency" content="RUB"/>
     </span>

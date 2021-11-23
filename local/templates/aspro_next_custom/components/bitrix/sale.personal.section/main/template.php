@@ -36,7 +36,7 @@ if ($arParams['SHOW_PRIVATE_PAGE'] === 'Y')
 	);
 }
 
-if ($arParams['SHOW_ORDER_PAGE'] === 'Y')
+/*if ($arParams['SHOW_ORDER_PAGE'] === 'Y')
 {
 
 	$delimeter = ($arParams['SEF_MODE'] === 'Y') ? "?" : "&";
@@ -45,7 +45,7 @@ if ($arParams['SHOW_ORDER_PAGE'] === 'Y')
 		"name" => Loc::getMessage("SPS_ORDER_PAGE_HISTORY"),
 		"icon" => '<i class="filter_orders"></i>'
 	);
-}
+}*/
 
 if ($arParams['SHOW_PROFILE_PAGE'] === 'Y')
 {

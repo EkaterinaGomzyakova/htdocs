@@ -26,11 +26,20 @@ global $USER;
                 <?= CNext::ShowBasketWithCompareLink('', 'big', false, false, true); ?>
             </div>
         </div>
-        <div class="pull-right">
-            <div class="wrap_icon wrap_cabinet">
-                <?= CNext::showCabinetLink(true, false, 'big'); ?>
+        <? if (!$USER->IsAuthorized()){ ?>
+            <div class="pull-right">
+                <div class="wrap_icon wrap_cabinet">
+                    <?= CNext::showCabinetLink(true, false, 'big'); ?>
+                </div>
             </div>
-        </div>
+        <? } ?>
+        <? if ($USER->IsAuthorized()): ?>
+            <div class="pull-right">
+                <div class="wrap_icon wrap_cabinet">
+                    <? $APPLICATION->IncludeComponent('wl:wishlist', '', []) ?>
+                </div>
+            </div>
+        <? endif; ?>
         <? if ($USER->IsAuthorized()): ?>
             <div class="pull-right">
                 <div class="wrap_icon">

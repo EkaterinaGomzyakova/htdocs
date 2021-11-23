@@ -18,7 +18,7 @@ if($bAjaxMode)
 	<?
 	if($bAjaxMode && (is_array($arGlobalFilter) && $arGlobalFilter))
 		$GLOBALS[$arComponentParams["FILTER_NAME"]] = $arGlobalFilter;
-
+		$GLOBALS[$arComponentParams["FILTER_NAME"]]['!SECTION_ID'] = 167;
 	?>
 
 	<?$APPLICATION->IncludeComponent(

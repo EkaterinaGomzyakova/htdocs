@@ -109,22 +109,10 @@ function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult)
 	<?
 }
 ?>
-<div class='khayr_main_comment' id='KHAYR_MAIN_COMMENT_container' itemscope itemtype="https://schema.org/Review">
+<div class='khayr_main_comment' id='KHAYR_MAIN_COMMENT_container' <?if(count($arResult["ITEMS"]) > 0) {?>itemscope itemtype="https://schema.org/Review"<? } ?>>
 	<?if (strlen($_POST["ACTION"]) > 0) $GLOBALS["APPLICATION"]->RestartBuffer();?>
 	<p style='color: green; display: none;' class='suc'><?=$arResult["SUCCESS"]?></p>
 	<p style='color: red; display: none;' class='err'><?=$arResult["ERROR_MESSAGE"]?></p>
-
-	<div itemprop="itemReviewed" itemscope itemtype="https://schema.org/Product" style="display: none;">
-        <img itemprop="image" src="<?= $arResult['PRODUCT']['IMAGE_URL']?>" alt="<?= $arResult['PRODUCT']['NAME']?>"/>
-        <span itemprop="name"><?= $arResult['PRODUCT']['NAME']?></span>
-        <div class="" itemprop="offers" itemscope itemtype="http://schema.org/Offer">
-			<meta itemprop="price"
-					content="<?= $arResult['PRODUCT']['PRICE']?>"/>
-			<meta itemprop="priceCurrency" content="RUB"/>
-			<link itemprop="availability" href="http://schema.org/<?= ($arResult['PRODUCT']['IS_AVALIABLE'] == 'Y' ? 'InStock' : 'OutOfStock') ?>"/>
-		</div>
-		<span itemprop="description"><?= $arResult['PRODUCT']['DESCRIPTION']?></span>
-	</div>
 
 	<?if ($arResult["ITEMS"]) {?>
 		<?if ($arParams["DISPLAY_TOP_PAGER"]) {?>

@@ -8,7 +8,7 @@
 		"COMPONENT_TEMPLATE" => "top",
 		"COUNT_ITEM" => "6",
 		"DELAY" => "N",
-		"MAX_LEVEL" => $arTheme["MAX_DEPTH_MENU"]["VALUE"],
+		"MAX_LEVEL" => "1",
 		"MENU_CACHE_GET_VARS" => array(),
 		"MENU_CACHE_TIME" => "3600000",
 		"MENU_CACHE_TYPE" => "A",

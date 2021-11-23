@@ -5,7 +5,7 @@
 		<?foreach($arResult["ITEMS"] as $arItem){
 			$this->AddEditAction($arItem['ID'], $arItem['EDIT_LINK'], CIBlock::GetArrayByID($arItem["IBLOCK_ID"], "ELEMENT_EDIT"));
 			$this->AddDeleteAction($arItem['ID'], $arItem['DELETE_LINK'], CIBlock::GetArrayByID($arItem["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BNL_ELEMENT_DELETE_CONFIRM')));
-			$name=strip_tags($arItem["~NAME"], "<br><br/>");
+			$name = $arItem["~NAME"];
 			?>
 			<div class="col-md-3 col-sm-6 col-xs-6">
 				<div id="<?=$this->GetEditAreaId($arItem['ID']);?>" class="item">

@@ -2,6 +2,11 @@
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Корзина");
 ?>
+<?if(!$USER->isAuthorized()) {?>
+	<div class="alert alert-warning">
+		Вы не вошли в свой профиль и не можете воспользоваться персональной скидкой и копить бонусы.<br><a href="/auth/?backurl=%2Fbasket%2F" >Войдите</a>, если у вас уже есть учетная запись, или <a href="/auth/registration/?register=yes&backurl=%2Fbasket%2F">зарегистрируйтесь</a>.
+	</div>
+<? } ?>
 <?$APPLICATION->IncludeComponent(
 	"bitrix:sale.basket.basket", 
 	".default", 
@@ -42,7 +47,7 @@ $APPLICATION->SetTitle("Корзина");
 		"COMPOSITE_FRAME_TYPE" => "AUTO",
 		"USE_GIFTS" => "Y",
 		"GIFTS_PLACE" => "BOTTOM",
-		"GIFTS_BLOCK_TITLE" => "Выберите один из подарков",
+		"GIFTS_BLOCK_TITLE" => "Вы получаете подарок",
 		"GIFTS_HIDE_BLOCK_TITLE" => "N",
 		"GIFTS_TEXT_LABEL_GIFT" => "Подарок",
 		"GIFTS_PRODUCT_QUANTITY_VARIABLE" => "quantity",
@@ -51,7 +56,7 @@ $APPLICATION->SetTitle("Корзина");
 		"GIFTS_SHOW_DISCOUNT_PERCENT" => "Y",
 		"GIFTS_SHOW_NAME" => "Y",
 		"GIFTS_SHOW_IMAGE" => "Y",
-		"GIFTS_MESS_BTN_BUY" => "Выбрать",
+		"GIFTS_MESS_BTN_BUY" => "Получить",
 		"GIFTS_MESS_BTN_DETAIL" => "Подробнее",
 		"GIFTS_PAGE_ELEMENT_COUNT" => "4",
 		"GIFTS_CONVERT_CURRENCY" => "N",
@@ -91,7 +96,7 @@ $APPLICATION->SetTitle("Корзина");
 		"LABEL_PROP_MOBILE" => array(
 			0 => "HIT",
 		),
-		"LABEL_PROP_POSITION" => "top-left",
+		"LABEL_PROP_POSITION" => "top-center",
 		"ADDITIONAL_PICT_PROP_2" => "-",
 		"BASKET_IMAGES_SCALING" => "adaptive",
 		"USE_ENHANCED_ECOMMERCE" => "Y",

@@ -1,5 +1,5 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Каталог");?>
+$APPLICATION->SetTitle("Каталог косметики");?>
 <?
 if(isset($_REQUEST['q'])) {
 	$_REQUEST['q'] = preg_replace('/(\w+)/', '"\\1"', $_REQUEST['q']);
@@ -48,7 +48,7 @@ if(isset($_REQUEST['q'])) {
 		"BLOCK_SERVICES_NAME" => "",
 		"CACHE_FILTER" => "Y",
 		"CACHE_GROUPS" => "Y",
-		"CACHE_TIME" => "3600",
+		"CACHE_TIME" => "36000",
 		"CACHE_TYPE" => "A",
 		"CHEAPER_FORM_NAME" => "",
 		"COMMON_ADD_TO_BASKET_ACTION" => "ADD",
@@ -113,7 +113,7 @@ if(isset($_REQUEST['q'])) {
 		"DETAIL_DISPLAY_NAME" => "Y",
 		"DETAIL_DISPLAY_PREVIEW_TEXT_MODE" => "E",
 		"DETAIL_DOCS_PROP" => "INSTRUCTIONS",
-		"DETAIL_EXPANDABLES_TITLE" => "Смотрите также",
+		"DETAIL_EXPANDABLES_TITLE" => "С этим товаром рекомендуем",
 		"DETAIL_IMAGE_RESOLUTION" => "16by9",
 		"DETAIL_MAIN_BLOCK_OFFERS_PROPERTY_CODE" => "",
 		"DETAIL_MAIN_BLOCK_PROPERTY_CODE" => "",

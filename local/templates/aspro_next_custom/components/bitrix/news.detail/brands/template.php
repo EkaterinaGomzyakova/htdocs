@@ -20,6 +20,7 @@ if($arParams["DISPLAY_PICTURE"] != "N"){
 		global $arBrandFilter, $arTheme;
 		$arBrandFilter = [
 			"=PROPERTY_BRAND" => $arResult['ID'],
+			"!SECTION_ID" => 167,
 		]
 	?>
     <? $APPLICATION->IncludeComponent(
@@ -33,8 +34,8 @@ if($arParams["DISPLAY_PICTURE"] != "N"){
 			"SECTION_ID" => "",
 			"SECTION_CODE" => "",
 			"AJAX_REQUEST" => "N",
-			"ELEMENT_SORT_FIELD" => "sort",
-			"ELEMENT_SORT_ORDER" => "desc",
+			"ELEMENT_SORT_FIELD" => $GLOBALS['sort'],
+			"ELEMENT_SORT_ORDER" => $GLOBALS['sortorders'],
 			"ELEMENT_SORT_FIELD2" => "shows",
 			"ELEMENT_SORT_ORDER2" => "desc",
 			"FILTER_NAME" => "arBrandFilter",

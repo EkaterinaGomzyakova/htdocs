@@ -1,6 +1,6 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Бренды");
+$APPLICATION->SetTitle("Бренды производителей косметики");
 ?><?$APPLICATION->IncludeComponent(
 	"bitrix:news", 
 	"brands", 
@@ -65,7 +65,7 @@ $APPLICATION->SetTitle("Бренды");
 		"MESSAGE_404" => "",
 		"META_DESCRIPTION" => "-",
 		"META_KEYWORDS" => "-",
-		"NEWS_COUNT" => "200",
+		"NEWS_COUNT" => "999",
 		"PAGER_BASE_LINK_ENABLE" => "N",
 		"PAGER_DESC_NUMBERING" => "N",
 		"PAGER_DESC_NUMBERING_CACHE_TIME" => "36000",
@@ -87,7 +87,7 @@ $APPLICATION->SetTitle("Бренды");
 		"SORT_ORDER1" => "ASC",
 		"SORT_ORDER2" => "ASC",
 		"USE_CATEGORIES" => "N",
-		"USE_FILTER" => "N",
+		"USE_FILTER" => "Y",
 		"USE_PERMISSIONS" => "N",
 		"USE_RATING" => "N",
 		"USE_REVIEW" => "N",
@@ -133,7 +133,13 @@ $APPLICATION->SetTitle("Бренды");
 			"section" => "",
 			"detail" => "#ELEMENT_CODE#/",
 		),
-
+		"SORT_BUTTONS" => array(
+			0 => "POPULARITY",
+			1 => "NAME",
+			2 => "PRICE",
+		),
+		"SORT_PRICES" => "BASE",
+		"SORT_REGION_PRICE" => "BASE",
 	),
 	false
 );?><?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

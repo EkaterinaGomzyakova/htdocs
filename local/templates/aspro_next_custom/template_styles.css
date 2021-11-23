@@ -781,7 +781,7 @@ span.form-block-title{display:inline-block;vertical-align:top;*display:inline;zo
 .catalog_detail .set_block .title{font-size:20px;margin-bottom:29px;font-weight:700}
 .set_block .cost .price:not(.discount){padding:0}
 .catalog_detail .bx_item_set_hor_container_big .title{line-height:30px}
-.catalog_detail .set_block{padding:26px 29px 34px;border-top:1px solid #E7E7E7}
+.catalog_detail .set_block{padding:26px 0px 0px;border-top:1px solid #E7E7E7}
 .catalog_detail .bx_item_set_hor_container_big .total_wrapp{clear:left}
 .catalog_detail .set_block .item,.bx_modal_body .bx_kit_item{width:79%;min-width:180px;-webkit-transition:box-shadow ease-out .2s;-moz-transition:box-shadow ease-out .2s;-o-transition:box-shadow ease-out .2s;transition:box-shadow ease-out .2s;padding:0;display:inline-block;vertical-align:top;position:relative;zoom:1;box-sizing:border-box;-moz-box-sizing:border-box;-o-box-sizing:border-box;-webkit-box-sizing:border-box;margin:0 13px 5px 0;width:180px!important}
 .set_block .result_block .item{margin-right:0;margin-top:55px}
@@ -946,9 +946,8 @@ a:hover,a:focus{outline:none;text-decoration:none}
 .print body{background:#fff!important}
 .catalog_detail.share.rss-block+h1{padding-right:195px}
 .catalog_detail.share+h1{padding-right:130px}
-.title_block{display:inline-block;margin:0 38px 0 0;font-size:20px;color:#1d2029;line-height:30px;font-weight:700}
+.title_block{display:inline-block;margin:0 38px 0 0;font-size:18px;color:#1d2029;line-height:30px;font-weight:700}
 .title_block.sm{font-size:18px}
-.title_block.lg{font-size:22px}
 .icon_more{text-decoration:none;font-size:10px;text-transform:uppercase;background:url(images/arrows.png) -1px -78px no-repeat;padding:0 0 0 23px;margin:10px 0 0;display:inline-block}
 .text_before_items,.text_before_items p{color:#555}
 .text_before_items a{text-decoration:underline}
@@ -1124,7 +1123,6 @@ body .svg.svg-inline-wish.big{min-width:23px;width:23px}
 .md-25{width:25%}
 .wrap_md_row>div{padding:0 15px}
 .wrap_md .img img{max-width:100%}
-.wrap_md .big{padding:0 0 0 20px}
 .wrap_md .big p{font-size:14px;color:#555}
 .wrap_md .big .title_block{margin-bottom:8px}
 .border-radius{-webkit-border-radius:2px;-moz-border-radius:2px;border-radius:2px}
@@ -1702,13 +1700,13 @@ ul.mobile_menu .search .search-input-div input{border:0;font-size:13px}
 #mobileheader .logo-block{height:100%;padding:0 5px 0 0}
 #mobileheader .logo{max-width:156px;line-height:60px}
 #mobileheader .logo img{max-height:100%;max-width:100%}
-#mobileheader .right-icons{height:100%;padding-right:5px;margin-left:-15px}
-#mobileheader .wrap_icon{display:table-cell;padding-right:10px;padding-left:10px;vertical-align:middle;line-height:63px}
+#mobileheader .right-icons{height:100%;padding-right:5px;margin-left:-15px;}
+#mobileheader .wrap_icon{display:table-cell;padding-right: 5px;padding-left: 5px;vertical-align:middle;line-height:63px;}
 #mobileheader .inline-search-show{border:none;background:none;padding:0;top:1px;position:relative}
 .ios #mobileheader .inline-search-show{top:4px}
 #mobileheader .inline-search-show .svg-inline-search{top:-4px}
 #mobileheader .basket-link{position:relative;padding-right:12px}
-#mobileheader .basket-link:not(.basket){padding-right:22px}
+#mobileheader .basket-link:not(.basket){padding-right:17px}
 #mobileheader .basket-link.compare{padding-right:24px}
 #mobileheader .basket-link .count{position:absolute;top:-7px;left:16px;box-shadow:0 0 0 2px #fff}
 #mobileheader [class^="mobileheader-"]{height:100%;width:100%;color:#222}
@@ -3286,7 +3284,7 @@ section.page-top.center{text-align:center}
 .title-v1 h1{padding-bottom:3px}
 .title-v2 .page-top.maxwidth-theme,.title-v3 .page-top.maxwidth-theme,.title-v4 .page-top.maxwidth-theme{background:none;padding-top:30px;padding-bottom:8px}
 .title-v3 .page-top.maxwidth-theme,.title-v4 .page-top.maxwidth-theme{padding-top:26px;padding-bottom:15px}
-.title-v3 .page-top.maxwidth-theme h1,.title-v4 .page-top.maxwidth-theme h1{margin-top:0;padding-bottom:22px}
+.title-v3 .page-top.maxwidth-theme h1,.title-v4 .page-top.maxwidth-theme h1{margin-top:0;padding-bottom:22px;padding-top: 22px;}
 section.page-top h1{margin-bottom:0}
 section.page-top .line_block+h1{padding-right:190px}
 .wrapper_inner.wide_page .page-top{padding-left:30px;padding-right:30px}
@@ -4077,7 +4075,7 @@ a .zoom{display:block;width:50px;height:50px;border-radius:100%;overflow:hidden;
 .zoom:before{content:"";position:absolute;top:50%;left:50%;background:url(images/next.png) -250px -171px no-repeat;width:21px;height:22px;margin:-11px 0 0 -11px}
 .title-v4 .share_wrapp .text{border-color:#fff}
 .title-v4 .rss,.title-v4 .breadcrumbs a:hover span{color:#fff}
-.catalog_detail .element_detail_text{font-size:12px;line-height:15px;padding:0 0 39px}
+.catalog_detail .element_detail_text{font-size:12px;line-height:15px;padding:0 0 20px}
 .catalog_detail .element_detail_text .sh{width:120px;float:left}
 .catalog_detail .element_detail_text .price_txt{color:#7d7d7d;font-size:12px;line-height:18px}
 .catalog_detail .props_list{width:100%;margin:0;color:#555}

@@ -38,6 +38,7 @@
 .basket-coupon-block-field-description {
 	color: #a1a1a1;
 	font: 400 12px/18px "Helvetica Neue", Helvetica, Arial, sans-serif;
+	margin-bottom: 5px;
 }
 
 .basket-coupon-block-field {
@@ -185,7 +186,7 @@
 
 /**/
 .basket-checkout-block-total {
-	padding-top: 21px;
+	padding-top: 20px;
 	padding-right: 10px;
 	text-align: right;
 }
@@ -215,7 +216,7 @@
 .basket-checkout-block-total-price-inner {
 	position: relative;
 	display: inline-block;
-	padding-top: 17px;
+	padding-top: 20px;
 	text-align: right;
 }
 
@@ -361,10 +362,6 @@
 		display: block;
 		min-width: 100%;
 		width: 100%;
-	}
-
-	.basket-checkout-block-total {
-		text-align: left;
 	}
 }
 
@@ -522,7 +519,7 @@
 
 .basket-items-list {
 	position: relative;
-	padding: 0 25px;
+	padding: 0 15px;
 }
 
 .basket-items-list-table {
@@ -534,7 +531,7 @@
 
 .basket-items-list-item-container > td { border-top: 1px solid #f2f2f2; }
 
-.basket-items-list-wrapper-compact .basket-items-list-item-container > td { padding-bottom: 12px; }
+.basket-items-list-wrapper-compact .basket-items-list-item-container > td { padding-bottom: 13px; }
 
 .basket-items-list-item-overlay {
 	position: absolute;
@@ -646,7 +643,7 @@
 	}
 
 	.basket-item-image {
-		margin: 10px auto 15px;
+		margin: 0;
 		padding-right: 0;
 		max-width: 230px;
 		max-height: 400px;
@@ -1457,7 +1454,7 @@ h2.basket-item-info-name {
 	.basket-item-block-price {
 		-ms-flex-direction: column;
 		flex-direction: column;
-		margin-bottom: 10px;
+		margin-bottom: 0px;
 		min-width: 0;
 		-webkit-box-orient: vertical;
 		-webkit-box-direction: normal;
@@ -1471,7 +1468,6 @@ h2.basket-item-info-name {
 	.basket-items-list-item-amount {
 		display: block;
 		padding: 0 0 20px;
-		min-width: 100%;
 	}
 
 	.basket-item-block-price {
@@ -1576,13 +1572,13 @@ h2.basket-item-info-name {
 		-webkit-box-align: flex-start;
 		align-items: flex-start;
 		-webkit-box-pack: center;
-		justify-content: center;
+		justify-content: flex-end;
 		-ms-flex-wrap: wrap;
 		flex-wrap: wrap;
 	}
 
 	.basket-items-list-table tr.basket-items-list-item-container:first-child,
-	.basket-items-list-table tbody tr.basket-items-list-item-container:first-child { border: none; }
+	.basket-items-list-table tbody tr.basket-items-list-item-container:first-child { border: none; padding-bottom: 0px;}
 
 	.basket-items-list .basket-items-list-item-container > td { border-top: none; }
 
@@ -2210,14 +2206,26 @@ h2.basket-item-info-name {
 }
 
 .catalog-block-header{
-	font-size:14px;
-	font-weight: bold;
-	text-align: left;
-	margin:5px 0;
-	padding:5px 15px;
-	border-bottom: 2px solid #d9dee6;
-	color: #000;
+	font-size: 18px;
+    font-weight: 600;
+    margin: 5px 0;
+    padding: 5px 15px;
+    color: #000;
+    line-height: 35px;
 }
+
+.catalog-block-header::before {
+    content: '';
+    display: inline-block;
+    vertical-align: middle;
+    background: url('/local/templates/aspro_next_custom/images/svg/gift-icon.svg');
+    width: 20px;
+    height: 22px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    margin-right: 3px;
+}
+
 
 body.bx-theme-blue .catalog-block-header{border-color:#006cc0;}
 body.bx-theme-green .catalog-block-header{border-color:#63aa28;}

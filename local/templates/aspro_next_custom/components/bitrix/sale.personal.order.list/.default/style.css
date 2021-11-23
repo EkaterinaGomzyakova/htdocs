@@ -445,6 +445,8 @@ div.sale-order-list-repeat-container {
 	height: 13px;
 	background: url("images/sale-order-order-list-options-methods-shipment-list-item-id-element.svg") center no-repeat;
 	cursor: pointer;
+	padding-left: 19px;
+	font-size: 12px;
 }
 
 .sale-order-list-top-border {
@@ -529,6 +531,28 @@ div.sale-order-list-repeat-container {
 }
 .sale-order-state-grey {
 	background: #f2f2f2;
+}
+
+.sale-order-list-shipment-id-name {
+    font-weight: 600;
+    display: block;
+}
+
+.sale-order-list-shipment-item.tracking-number-section {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    color: #383838;
+    font-family: Ubuntu,Arial,Helvetica,sans-serif;
+    margin-top: 10px;
+}
+
+span.sale-order-list-shipment-id-icon {
+    margin-left: 7px;
+}
+
+.sale-order-list-shipment-id {
+    margin-left: 7px
 }
 
 @media (max-width: 991px) {

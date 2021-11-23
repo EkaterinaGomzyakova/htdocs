@@ -57,7 +57,8 @@ $bUseFeedback = CNext::GetFrontParametrValue('CONTACTS_USE_FEEDBACK', SITE_ID) !
 <div class="row1">
 	<div class="contacts maxwidth-theme <?=($bUseMap ? 'top-cart' : '');?>">
 		<div class="cols-md-12" itemprop="description">
-			<p style="padding-top: 30px; margin: 0px;"><?$APPLICATION->IncludeFile(SITE_DIR."include/contacts-about.php", Array(), Array("MODE" => "html", "NAME" => "Contacts about"));?></p>
+			<h1 class="h4 mb-0 pb-0">Магазин косметики ClanBeauty</h1>
+			<p><?$APPLICATION->IncludeFile(SITE_DIR."include/contacts-about.php", Array(), Array("MODE" => "html", "NAME" => "Contacts about"));?></p>
 		</div>
 	</div>
 </div>

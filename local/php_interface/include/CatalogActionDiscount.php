@@ -13,6 +13,9 @@ function CalculateDiscountPropertyWrapper($id, $arFields = [])
 
 function CalculateDiscountProperty()
 {
+    $arCurrentCoupons = $_SESSION['CATALOG_USER_COUPONS'];
+    unset($_SESSION['CATALOG_USER_COUPONS']);
+
     CModule::IncludeModule("iblock");
     $arFilter = [
         "IBLOCK_ID" => GOODS_IBLOCK_ID,
@@ -42,7 +45,7 @@ function CalculateDiscountProperty()
                 \Bitrix\Iblock\PropertyIndex\Manager::updateElementIndex(GOODS_IBLOCK_ID, $arElement['ID']);
             }
         } else {
-            if (in_array(CATALOG_DISCOUNT_ACTION_VALUE_ID, $arProperties['HIT'])) {
+            if (!empty($arProperties['HIT']) && in_array(CATALOG_DISCOUNT_ACTION_VALUE_ID, $arProperties['HIT'])) {
                 if (($key = array_search(CATALOG_DISCOUNT_ACTION_VALUE_ID, $arProperties['HIT'])) !== false) {
                     unset($arProperties['HIT'][$key]);
                     if (empty($arProperties['HIT'])) {
@@ -56,4 +59,6 @@ function CalculateDiscountProperty()
     }
     BXClearCache(true);
     Bitrix\Main\Data\Cache::clearCache(true);
+
+    $_SESSION['CATALOG_USER_COUPONS'] = $arCurrentCoupons;
 }

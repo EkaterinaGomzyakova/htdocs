@@ -260,7 +260,7 @@ if ($arNavParams){
 	$arAdditionalData['NAV_CHAIN'] = $APPLICATION->GetNavChain($arNavParams[0], $arNavParams[1], $arNavParams[2], $arNavParams[3], $arNavParams[4]);
 }
 ?>
-<script type="text/javascript">
+<? /* <script type="text/javascript">
 	BX.addCustomEvent(window, "onAjaxSuccess", function(e){
 		var arAjaxPageData = <?=CUtil::PhpToJSObject($arAdditionalData);?>;
 
@@ -282,6 +282,6 @@ if ($arNavParams){
 			BX.ajax.UpdatePageNavChain(arAjaxPageData.NAV_CHAIN);
 		$('.catalog_detail input[data-sid="PRODUCT_NAME"]').attr('value', $('h1').text());
 	});
-</script>
+</script> */?>
 <?/*fix title after ajax form end*/?>
 <?$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.history.js');?>

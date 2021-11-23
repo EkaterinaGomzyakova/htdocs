@@ -30,24 +30,25 @@ class UserHandlers
 
     public static function OnAfterUserRegister(&$arFields)
     {
-        //ѕровер€ем есть ли запись в таблице авторизации по номеру телефона и если записи нет, то добавл€ем ее
-        $phone = '+' . preg_replace("/[^0-9]/", '', $arFields['PERSONAL_PHONE']);
-        $userPhoneAuth = \Bitrix\Main\UserPhoneAuthTable::getList([
-            'filter' => ['PHONE_NUMBER' => $phone]
-        ])->fetch();
-        if (empty($userPhoneAuth)) {
-            //ѕровер€ем создан ли пользователь из публичке, если да, то сразу подтверждаем телефон
-            $confirmed = 'N';
-            if($arFields['LOGIN'] == $phone){
-                $confirmed = 'Y';
+        if(intval($arFields['USER_ID']) > 0) {
+            //ѕровер€ем есть ли запись в таблице авторизации по номеру телефона и если записи нет, то добавл€ем ее
+            $phone = '+' . preg_replace("/[^0-9]/", '', $arFields['PERSONAL_PHONE']);
+            $userPhoneAuth = \Bitrix\Main\UserPhoneAuthTable::getList([
+                'filter' => ['PHONE_NUMBER' => $phone]
+            ])->fetch();
+            if (empty($userPhoneAuth)) {
+                //ѕровер€ем создан ли пользователь из публичке, если да, то сразу подтверждаем телефон
+                $confirmed = 'N';
+                if($arFields['LOGIN'] == $phone){
+                    $confirmed = 'Y';
+                }
+                \Bitrix\Main\UserPhoneAuthTable::add(array(
+                    "USER_ID" => $arFields['USER_ID'],
+                    "PHONE_NUMBER" => $phone,
+                    "CONFIRMED" => $confirmed,
+                    "OTP_SECRET" => uniqid()
+                ));
             }
-            \Bitrix\Main\UserPhoneAuthTable::add(array(
-                "USER_ID" => $arFields['USER_ID'],
-                "PHONE_NUMBER" => $phone,
-                "CONFIRMED" => $confirmed,
-                "OTP_SECRET" => uniqid()
-            ));
         }
     }
-
 }
