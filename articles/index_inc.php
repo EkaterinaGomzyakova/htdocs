@@ -1,2 +1,3 @@
-Мы собрали для вас весь наш опыт и квалификацию. Наши тексты чаще выходят в Instagram: <a href="https://www.instagram.com/clanbeauty.ru/" target="_blank">@clanbeauty.ru</a>, а затем избранные попадают в этот раздел.
+<p>Мы собрали для вас весь наш опыт и квалификацию. Наши тексты чаще выходят в Instagram: <a href="https://www.instagram.com/clanbeauty.ru/" target="_blank">@clanbeauty.ru</a>, а затем избранные попадают в этот раздел.</p>
+<p><a class="google-news-link" href="https://news.google.com/publications/CAAqBwgKMJKYpwsw66K_Aw?hl=ru&gl=RU&ceid=RU%3Aru" target="_blank">Подпишитесь в Google News</a></p>
 <hr class="long">

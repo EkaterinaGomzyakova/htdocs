@@ -4,7 +4,9 @@ $APPLICATION->SetTitle("Корзина");
 ?>
 <?if(!$USER->isAuthorized()) {?>
 	<div class="alert alert-warning">
-		Вы не вошли в свой профиль и не можете воспользоваться персональной скидкой и копить бонусы.<br><a href="/auth/?backurl=%2Fbasket%2F" >Войдите</a>, если у вас уже есть учетная запись, или <a href="/auth/registration/?register=yes&backurl=%2Fbasket%2F">зарегистрируйтесь</a>.
+		Вы не вошли в свой профиль и не можете воспользоваться персональной скидкой и копить бонусы.
+		<br>
+		<a href="/auth/?backurl=%2Fbasket%2F">Войдите</a>, если у вас уже есть учетная запись, или <a href="/auth/registration/?register=yes&backurl=%2Fbasket%2F">зарегистрируйтесь</a>.
 	</div>
 <? } ?>
 <?$APPLICATION->IncludeComponent(
@@ -61,7 +63,7 @@ $APPLICATION->SetTitle("Корзина");
 		"GIFTS_PAGE_ELEMENT_COUNT" => "4",
 		"GIFTS_CONVERT_CURRENCY" => "N",
 		"GIFTS_HIDE_NOT_AVAILABLE" => "N",
-		"DEFERRED_REFRESH" => "N",
+		"DEFERRED_REFRESH" => "Y",
 		"USE_DYNAMIC_SCROLL" => "N",
 		"SHOW_FILTER" => "N",
 		"SHOW_RESTORE" => "Y",
@@ -108,16 +110,6 @@ $APPLICATION->SetTitle("Корзина");
 	false
 );?>
 
-<? $APPLICATION->IncludeComponent(
-	"bitrix:main.include",
-	"",
-	array(
-		"AREA_FILE_SHOW" => "file",
-		"PATH" => SITE_DIR . "include/basket_bottom_description.php",
-		"EDIT_TEMPLATE" => "include_area.php"
-	)
-); ?>
-
 <?$APPLICATION->IncludeComponent(
 	"bitrix:main.include", 
 	"basket", 
@@ -143,4 +135,16 @@ $APPLICATION->SetTitle("Корзина");
 	),
 	false
 );?>
+
+<? $APPLICATION->IncludeComponent(
+	"bitrix:main.include",
+	"",
+	array(
+		"AREA_FILE_SHOW" => "file",
+		"PATH" => SITE_DIR . "include/basket_bottom_description.php",
+		"EDIT_TEMPLATE" => "include_area.php"
+	)
+); ?>
+
+
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

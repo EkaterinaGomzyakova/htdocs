@@ -225,7 +225,7 @@
 	color: #2f3435;
 	text-align: right;
 	white-space: nowrap;
-	font: 400 36px/36px "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font: 400 28px/1.3em "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	transition: 180ms text-shadow ease, 180ms color ease;
 }
 

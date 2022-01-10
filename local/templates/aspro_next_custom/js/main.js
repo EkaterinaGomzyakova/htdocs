@@ -4015,7 +4015,6 @@ $(document).ready(function(){
 							else
 								basketFly('open');
 						}
-
 					}else{
 						showBasketError(BX.message(data.MESSAGE));
 					}
@@ -4121,6 +4120,10 @@ $(document).ready(function(){
 											basketFly('open', 'N');
 										else
 											basketFly('open');
+									}
+
+									if(typeof BX.Sale != "undefined" && typeof BX.Sale.BasketComponent != "undefined") {
+										location.reload();
 									}
 
 								}else{

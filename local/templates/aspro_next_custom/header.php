@@ -96,7 +96,12 @@ $bIncludedModule = (\Bitrix\Main\Loader::includeModule("aspro.next"));?>
 				<span><?= GetMessage('DISCOUNT_COUPON_FIRST');?></span>
 			</div>
 		<? } ?>
-		
+		<?/*
+		<div class="top-mobile-banner">
+			<span><?= GetMessage('IMPORTANT_INFO');?></span>
+		</div>
+		*/?>
+
 		<div id="mobileheader" class="visible-xs visible-sm">
 			<?CNext::ShowPageType('header_mobile');?>
 			<div id="mobilemenu" class="<?=($arTheme["HEADER_MOBILE_MENU_OPEN"]["VALUE"] == '1' ? 'leftside':'dropdown')?>">

@@ -1,6 +1,13 @@
 <?
 $aMenuLinks = Array(
 	Array(
+		"Новый год", 
+		"/catalog/novyy_god/", 
+		Array(), 
+		Array("CLASS"=>"fa fa-star-o has_background"), 
+		"" 
+	),
+	Array(
 		"SALE", 
 		"/offers/discount/", 
 		Array(), 

@@ -13,6 +13,10 @@ function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult)
 		<div class="userInfo" itemprop="author" itemscope itemtype="https://schema.org/Person">
 			<span itemprop="name"><?=GetMessage("KHAYR_COMMENT_ID")?><?=$arItem['ID']?></span>
 		</div>
+		<span itemprop="itemReviewed" itemscope itemtype="https://schema.org/Product" style="display: none;">
+			<span itemprop="name"><?= $arResult['PRODUCT']['NAME']?></span>
+			<span itemprop="name"><?= $arResult['PRODUCT']['NAME']?></span>
+		</span>
 		<span itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating" style="display: none;">
 			<span itemprop="ratingValue">5</span>
 		</span>

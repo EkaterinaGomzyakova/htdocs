@@ -2,6 +2,7 @@
 if(!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 $this->setFrameMode(false);
 ?>
+
 <? if(isset($_REQUEST['no_yandex'])) {?>
 	<?$APPLICATION->IncludeComponent(
 		"bitrix:rss.out",

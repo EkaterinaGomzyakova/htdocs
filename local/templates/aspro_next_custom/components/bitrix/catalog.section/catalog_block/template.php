@@ -428,9 +428,11 @@
     <? if ($arParams["AJAX_REQUEST"] == "Y") { ?>
         <div class="wrap_nav">
     <? } ?>
-    <div class="bottom_nav <?= $arParams["DISPLAY_TYPE"]; ?>" <?= ($arParams["AJAX_REQUEST"] == "Y" ? "style='display: none; '" : ""); ?>>
-        <? if ($arParams["DISPLAY_BOTTOM_PAGER"] == "Y") { ?><?= $arResult["NAV_STRING"] ?><? } ?>
-    </div>
+    <?if($arParams['CUSTOM_HIDE_BOTTOM_NAV'] != "Y") {?>
+        <div class="bottom_nav <?= $arParams["DISPLAY_TYPE"]; ?>" <?= ($arParams["AJAX_REQUEST"] == "Y" ? "style='display: none; '" : ""); ?>>
+            <? if ($arParams["DISPLAY_BOTTOM_PAGER"] == "Y") { ?><?= $arResult["NAV_STRING"] ?><? } ?>
+        </div>
+    <? } ?>
     <? if ($arParams["AJAX_REQUEST"] == "Y") { ?>
         </div>
     <? } ?>

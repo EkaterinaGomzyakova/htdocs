@@ -2337,8 +2337,8 @@ body .logo_and_menu-row .wrap_icon.inner-table-block .basket-link.delay,body .lo
 .counter_block>span.plus:before{background-position:-54px -191px}
 .counter_block>span:hover:before{opacity:1}
 .counter_block input[type="text"]{padding:7px 3px}
-.counter_wrapp{font-size:0;padding:15px 0 0;white-space:nowrap}
-.counter_wrapp .counter_block{margin:0 10px 0 0}
+.counter_wrapp{font-size:0;padding:15px 0 0;}
+.counter_wrapp .counter_block{margin:0 10px 15px 10px;}
 .button_block{display:inline-block;vertical-align:top}
 .counter_wrapp .button_block.wide{display:block;margin:0;width:100%}
 .counter_wrapp .button_block.wide .button{display:block}
@@ -3830,7 +3830,7 @@ div[id^="smartFilterDropDown"] .popup-window-top-row,div[id^="smartFilterDropDow
 .button_block .btn-sm{font-size:13px}
 .bottom_nav.block,.search.block .bottom_nav{position:relative;top:5px;float:left;width:100%}
 .catalog .catalog_block:after{content:"";display:block}
-.catalog_block .counter_wrapp{margin-bottom:0;padding-top:0;margin-top:-1px;white-space:nowrap}
+.catalog_block .counter_wrapp{margin-bottom:0;padding-top:0;margin-top:-1px;}
 .catalog_block .sku_props+.counter_wrapp,.catalog_block .woffers{padding-top:17px}
 .catalog_block .hover_block{opacity:0;visibility:hidden;max-height:0;-webkit-transition:all .15s ease;-webkit-transition-delay:.5s;-moz-transition:all .15s ease;transition:all .15s ease;transition-delay:.05s;padding:17px 0 0}
 .catalog_block .hover_block .sku_props{margin:0;padding:0 0 2px}
@@ -4204,7 +4204,7 @@ div.reviews-code-box ol li{list-style:decimal-leading-zero;list-style-position:o
 .item-views.table-elements .item .image{text-align:center;display:table-cell;vertical-align:middle;display:block;position:relative;overflow:hidden}
 .item-views.table-elements .item .image img{max-height:100%;display:inline-block;width:100%}
 .item-views.table-elements .item .body-info{padding:20px 0 22px}
-.item-views.table-elements.news2 .item .body-info{padding-left:20px;padding-right:20px}
+.item-views.table-elements.news2 .item .body-info{padding-left:5px;padding-right:5px}
 .item-views.table-elements.news2 .item .body-info .period{margin-bottom:3px}
 .item-views.table-elements.news2 .item .body-info .previewtext{margin-top:3px}
 .item-views.table-elements.news2 .item.wti .body-info{border-top:1px solid #f5f5f5}

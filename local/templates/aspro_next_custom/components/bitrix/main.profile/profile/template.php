@@ -100,6 +100,13 @@
 					</div>
 				</div>
 			</div>
+			<div class="form-check">
+				<div class="iblock label_block">
+					<input type="hidden" name="UF_DENY_SMS" value="0" />
+					<input class="form-check-input" type="checkbox" name="UF_DENY_SMS" id="UF_DENY_SMS" value="1" <? if($arResult["arUser"]["UF_DENY_SMS"]) {?>checked<?}?> />
+					<label class="form-check-label"  for="UF_DENY_SMS"><?=GetMessage("USER_UNSUBSCRIBE_FROM_SMS")?></label>
+				</div>
+			</div>
 			<div class="but-r">
 				<button class="btn btn-default" type="submit" name="save" value="<?=(($arResult["ID"]>0) ? GetMessage("MAIN_SAVE_TITLE") : GetMessage("MAIN_ADD_TITLE"))?>"><span><?=(($arResult["ID"]>0) ? GetMessage("MAIN_SAVE_TITLE") : GetMessage("MAIN_ADD_TITLE"))?></span></button>
 			</div>

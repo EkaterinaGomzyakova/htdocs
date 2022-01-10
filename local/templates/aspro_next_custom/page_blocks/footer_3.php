@@ -47,7 +47,7 @@
 									),false
 								);?>
 							</div>
-							<div class="item_block col-md-4 col-sm-4">
+							<div class="item_block col-xs-12 col-md-4 col-sm-4">
 								<?$APPLICATION->IncludeComponent("bitrix:menu", "bottom", array(
 									"ROOT_MENU_TYPE" => "bottom_help",
 									"MENU_CACHE_TYPE" => "Y",

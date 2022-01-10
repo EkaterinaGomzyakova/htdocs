@@ -13,7 +13,7 @@
 $this->setFrameMode(false);
 ?>
 <?='<?xml version="1.0" encoding="'.SITE_CHARSET.'"?>'?>
-<rss version="2.0"<?if($arParams["YANDEX"]) echo ' xmlns="http://backend.userland.com/rss2" xmlns:yandex="http://news.yandex.ru"';?>>
+<rss version="2.0"<?if($arParams["YANDEX"] == "Y") echo ' xmlns="http://backend.userland.com/rss2" xmlns:yandex="http://news.yandex.ru"';?>>
 <channel>
 <title><?=$arResult["NAME"].(strlen($arResult["SECTION"]["NAME"])>0?" / ".$arResult["SECTION"]["NAME"]:"")?></title>
 <link><?=CHTTP::URN2URI("", $arResult["SERVER_NAME"])?></link>
@@ -22,7 +22,7 @@ $this->setFrameMode(false);
 <ttl><?=$arResult["RSS_TTL"]?></ttl>
 <?if(is_array($arResult["PICTURE"])):?>
 	<?$image = substr($arResult["PICTURE"]["SRC"], 0, 1) == "/"? CHTTP::URN2URI($arResult["PICTURE"]["SRC"], $arResult["SERVER_NAME"]): $arResult["PICTURE"]["SRC"];?>
-	<?if($arParams["YANDEX"]):?>
+	<?if($arParams["YANDEX"] == "Y"):?>
 		<yandex:logo><?=$image?></yandex:logo>
 		<?
 		$squareSize = min($arResult["PICTURE"]["WIDTH"], $arResult["PICTURE"]["HEIGHT"]);
@@ -52,17 +52,19 @@ $this->setFrameMode(false);
 	<?endif?>
 <?endif?>
 <?foreach($arResult["ITEMS"] as $arItem):?>
-<item turbo="true">
+<item<?if($arParams["YANDEX"] == "Y") {?> turbo="true"<? } ?>>
 	<title><?=$arItem["title"]?></title>
 	<link><?=$arItem["link"]?></link>
 	<description>
-		<?=$arItem["description"]?>
-		<?= htmlspecialchars("<br>");?>
+		<![CDATA[
+			<?=$arItem["description"]?>
+			<?= htmlspecialchars("<br>");?>
 
-		<?=$arItem["full-text"]?>
-		
-		<?= htmlspecialchars("<br>");?>
-		<?= htmlspecialchars('<a href="' . CHTTP::URN2URI("", $arResult["SERVER_NAME"]). '">' . CHTTP::URN2URI("", $arResult["SERVER_NAME"]) . '</a>');?>
+			<?=$arItem["full-text"]?>
+			
+			<?= htmlspecialchars("<br>");?>
+			<?= htmlspecialchars('<a href="' . CHTTP::URN2URI("", $arResult["SERVER_NAME"]). '">' . CHTTP::URN2URI("", $arResult["SERVER_NAME"]) . '</a>');?>
+		]]>
 	</description>
 	<?if(is_array($arItem["enclosure"])):?>
 		<enclosure url="<?=$arItem["enclosure"]["url"]?>" length="<?=$arItem["enclosure"]["length"]?>" type="<?=$arItem["enclosure"]["type"]?>"/>

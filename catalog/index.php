@@ -291,7 +291,7 @@ if(isset($_REQUEST['q'])) {
 		"MESS_BTN_BUY" => "Купить",
 		"MESS_BTN_COMPARE" => "Сравнение",
 		"MESS_BTN_DETAIL" => "Подробнее",
-		"MESS_BTN_SUBSCRIBE" => "Сообщить о поступлении",
+		"MESS_BTN_SUBSCRIBE" => "Подписаться",
 		"MESS_COMMENTS_TAB" => "Комментарии",
 		"MESS_DESCRIPTION_TAB" => "Описание",
 		"MESS_NOT_AVAILABLE" => "Нет в наличии",

@@ -487,6 +487,44 @@
     opacity: 0.9;
 }
 
+.catalog-section-slider {
+    position: relative;
+}
+
+.menu-item.has_background {
+    background-color: #fb4b4b;
+}
+
+#mobilemenu .menu ul .has_background {
+    background: #fb4b4b;
+    color: white;
+}
+
+#headerfixed .menu-item.has_background {
+    background-color: white;
+    color: #fb4b4b;
+    padding: 10px 0px;
+}
+
+#headerfixed .menu-item.has_background a {
+    padding: 10px 0px !important;
+}
+
+.google-news-link {
+    text-decoration: none !important;
+    background-color: #285b4d;
+    color: white;
+    font-size: 13px;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.google-news-link:focus,
+.google-news-link:hover
+{
+    color: #f6d901;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding:0 15px
@@ -552,9 +590,7 @@
     .sale-order-detail-order-item-properties.bx-text-right .sale-order-detail-order-item-td-text {
         text-align: right;
     }
-}
-
-@media (max-width: 580px) {
+    
     .basket-item-image {
 		margin-top: 0px;
     }
