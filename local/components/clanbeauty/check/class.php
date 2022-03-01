@@ -64,6 +64,9 @@ class Check extends CBitrixComponent
         $this->arResult["GOODS_WITHOUT_SCOPE_OF_APPLICATION"]["NAME"] = "Активные товары, где не заполнена область применения";
         $this->arResult["GOODS_WITHOUT_SCOPE_OF_APPLICATION"]["VALUE"] = $this->checkGoodsWithoutScopeOffApplication();
 
+        $this->arResult["GOODS_WITHOUT_SCOPE_OF_APPLICATION"]["NAME"] = "Активные товары, где не заполнен компонент";
+        $this->arResult["GOODS_WITHOUT_SCOPE_OF_APPLICATION"]["VALUE"] = $this->checkGoodsWithoutComponent();
+
         $this->arResult["GOODS_WITHOUT_SKIN_TYPES"]["NAME"] = "Активные товары, где не заполнен тип кожи";
         $this->arResult["GOODS_WITHOUT_SKIN_TYPES"]["VALUE"] = $this->checkGoodsWithoutSkinTypes();
 
@@ -340,7 +343,7 @@ class Check extends CBitrixComponent
             $arFields = $ob->GetFields();
             $dbSections = CIBlockElement::GetElementGroups($arFields['ID']);
             while($arSection = $dbSections->Fetch()) {
-                if(in_array($arSection['ID'], [106, 107, 108, 109, 110, 112, 113, 114, 115, 123, 136, 137, 138, 141, 142, 145, 146, 147, 148, 149, 150, 151, 152, 154, 167] )) {
+                if(in_array($arSection['ID'], [106, 107, 108, 109, 110, 112, 113, 114, 115, 123, 136, 137, 138, 141, 142, 145, 146, 147, 148, 149, 150, 151, 152, 154, 167, 169] )) {
                     continue 2;
                 }
             }
@@ -352,7 +355,33 @@ class Check extends CBitrixComponent
         ];
         return $result;
     }
+    
 
+    /**
+     * Имя товара, где не заполнены компоненты
+     * @return array
+     */
+    public static function checkGoodsWithoutComponent() {
+        $arItems = [];
+        $arSelect = ["ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "NAME", 'DETAIL_PAGE_URL'];
+        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_COMPONENTS_VALUE" => false];
+        $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
+        while($ob = $res->GetNextElement()){
+            $arFields = $ob->GetFields();
+            $dbSections = CIBlockElement::GetElementGroups($arFields['ID']);
+            while($arSection = $dbSections->Fetch()) {
+                if(in_array($arSection['ID'], [110, 152, 154, 171] )) {
+                    continue 2;
+                }
+            }
+            $arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
+        }
+        $result = [
+            'isSuccess' => empty($arItems),
+            'items' => $arItems
+        ];
+        return $result;
+    }
 
     /**
      * Статьи, где дата последней публикации старше недели

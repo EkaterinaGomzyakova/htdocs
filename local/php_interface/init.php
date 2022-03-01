@@ -16,8 +16,8 @@ if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/paymen
     require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/paymentRestrictions.php';
 }
 
-if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/CatalogDiscountPerHour.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/CatalogDiscountPerHour.php';
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/discountRestrictions.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/discountRestrictions.php';
 }
 
 if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/adminAdditionalMenus.php')) {
@@ -46,6 +46,10 @@ if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/exclud
 
 if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/seoFunctions.php')) {
     require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/seoFunctions.php';
+}
+
+if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/eventsLog.php')) {
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/eventsLog.php';
 }
 
 if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/vendor/autoload.php')) {

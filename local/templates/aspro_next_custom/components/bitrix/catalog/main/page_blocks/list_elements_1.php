@@ -105,6 +105,7 @@
 			"bitrix:catalog.section.list",
 			"front_sections_only",
 			Array(
+				"SECTION_USER_FIELDS" => ['UF_*'],
 				"IBLOCK_TYPE" => $arParams["IBLOCK_TYPE"],
 				"IBLOCK_ID" => $arParams["IBLOCK_ID"],
 				"SECTION_ID" => $arResult["VARIABLES"]["SECTION_ID"],

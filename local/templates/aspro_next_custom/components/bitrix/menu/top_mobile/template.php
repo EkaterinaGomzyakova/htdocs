@@ -20,9 +20,9 @@
 							<?foreach($arItem['CHILD'] as $arSubItem):?>
 								<?$bShowChilds = $arParams['MAX_LEVEL'] > 2;?>
 								<?$bParent = $arSubItem['CHILD'] && $bShowChilds;?>
-								<?if(strpos($arSubItem['LINK'], 'novyy_god') != false) {
+								<? /* if(strpos($arSubItem['LINK'], 'novyy_god') != false) {
 									$arSubItem['HAS_BACKGROUND'] = true;
-								} ?>
+								} */ ?>
 								<li class="<?=($arSubItem['SELECTED'] ? ' selected' : '')?> ">
 									<a class="dark-color<?=($bParent ? ' parent' : '')?> <?=($arSubItem["HAS_BACKGROUND"] ? "has_background" : "")?>" href="<?=$arSubItem["LINK"]?>" title="<?=$arSubItem["TEXT"]?>">
 										<span><?=$arSubItem['TEXT']?></span>

@@ -9,12 +9,11 @@ $iVisibleItemsMenu = ($arTheme['MAX_VISIBLE_ITEMS_MENU']['VALUE'] ? $arTheme['MA
 		<table>
 			<tr>
 				<?foreach($arResult as $arItem):?>
-					<?$bShowChilds = $arParams["MAX_LEVEL"] > 1;
-					$bWideMenu = $arItem["PARAMS"]['FROM_IBLOCK'];?>
-					<?if(strpos($arItem['LINK'], 'novyy_god') != false) {
-						$arItem['HAS_BACKGROUND'] = true;
-					} ?>
-					<td class="menu-item unvisible <?=($arItem["HAS_BACKGROUND"] ? "has_background" : "")?> <?=($arItem["CHILD"] ? "dropdown" : "")?> <?=($bWideMenu ? 'wide_menu' : '');?> <?=(isset($arItem["PARAMS"]["CLASS"]) ? $arItem["PARAMS"]["CLASS"] : "");?>  <?=($arItem["SELECTED"] ? "active" : "")?>">
+					<?
+					$bShowChilds = $arParams["MAX_LEVEL"] > 1;
+					$bWideMenu = $arItem["PARAMS"]['FROM_IBLOCK'];
+					?>
+					<td class="menu-item <?= $arItem['PARAMS']['SECTION']['CODE']?> unvisible <?=($arItem["CHILD"] ? "dropdown" : "")?> <?=($bWideMenu ? 'wide_menu' : '');?> <?=(isset($arItem["PARAMS"]["CLASS"]) ? $arItem["PARAMS"]["CLASS"] : "");?>  <?=($arItem["SELECTED"] ? "active" : "")?>">
 						<div class="wrap">
 							<a class="<?=($arItem["CHILD"] && $bShowChilds ? "dropdown-toggle" : "")?>" href="<?=$arItem["LINK"]?>">
 								<div>

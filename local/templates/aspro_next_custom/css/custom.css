@@ -495,9 +495,25 @@
     background-color: #fb4b4b;
 }
 
+.menu-row .menu-only .mega-menu table td[class*="8_marta"] {
+    background-color: #fb4b4b;
+}
+
+.menu-row .menu-only .mega-menu table td.active[class*="8_marta"] a{
+    color: white !important;
+}
+
 #mobilemenu .menu ul .has_background {
     background: #fb4b4b;
     color: white;
+}
+
+.menu-item.has_color_fill {
+    color: #fb4b4b;
+}
+
+#mobilemenu .menu ul .has_color_fill {
+    color: #fb4b4b;
 }
 
 #headerfixed .menu-item.has_background {
@@ -523,6 +539,120 @@
 .google-news-link:hover
 {
     color: #f6d901;
+}
+
+.auth_wrapp {
+    max-width: 650px;
+}
+
+#bx-soa-order .bx-step-completed .bx-soa-pp-company-selected {
+    position:relative;
+}
+
+#bx-soa-order .bx-step-completed .bx-soa-pp-company-selected:before {
+    content: "";
+    position: absolute;
+    top: 0px;
+    left: -26px;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #f2f2f2;
+    background: #fff;
+    border-radius: 100%;
+    z-index: 1;
+    background-color: #5F806A;
+    border: none;
+}
+
+#bx-soa-order .bx-step-completed .bx-soa-pp-company-selected:after {
+    content: "";
+    position: absolute;
+    left: -21px;
+    top: 6px;
+    width: 10px;
+    height: 8px;
+    background: url('/local/templates/aspro_next_custom/css/../images/order_ext.png') -64px -9px no-repeat;
+    z-index: 2;
+}
+
+#popup-message {
+    max-height: 95vh;
+}
+
+.mobile .mobile-app-menu {
+    display: flex !important;
+}
+
+.mobile-app-menu {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    background-color: #ffffff;
+    box-shadow: 0px -5px 20px rgb(0 0 0 / 15%);
+    width: 100%;
+    left: 0;
+    z-index: 9999;
+    justify-content: space-between;
+    padding: 0px 10px 15px 10px;
+}
+
+@media (max-width: 767px) {
+    .mobile-app-menu {
+        display: flex;
+    }
+}
+
+.mobile-app-menu .icon {
+    display: inline-block;
+    vertical-align: bottom;
+    position: relative;
+    width: 20%;
+    flex: 0 0 auto;
+    background-size: 28px 28px;
+    background-position: center 10px;
+    background-repeat: no-repeat;
+    width: 64px;
+    height: 68px;
+    font-size: 11px;
+    text-decoration: none;
+    font-style: normal;
+    text-align: center;
+    padding-top: 41px;
+}
+
+.mobile-app-menu .icon-index {
+  background-image: url('/local/templates/aspro_next_custom/images/icon-sale.svg');
+}
+.mobile-app-menu .icon-catalog {
+  background-image: url('/local/templates/aspro_next_custom/images/icon-catalog.svg');  
+}
+.mobile-app-menu .icon-basket {
+  background-image: url('/local/templates/aspro_next_custom/images/icon-basket.svg');  
+}
+.mobile-app-menu .icon-orders {
+  background-image: url('/local/templates/aspro_next_custom/images/icon-orders.svg');  
+}
+.mobile-app-menu .icon-profile {
+  background-image: url('/local/templates/aspro_next_custom/images/icon-profile.svg');  
+}
+.mobile-app-menu .icon-barcode {
+    background-image: url('/local/templates/aspro_next_custom/images/icon-barcode.svg');  
+}
+
+.mobile-app-menu .icon a {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0px;
+    top: 0px;
+}
+
+.mobile-app-menu .icon:active {
+    background-color: #fff7ec;
+}
+
+.sale-personal-section-index-block-name {
+    text-align: center;
 }
 
 @media (max-width: 1370px) {

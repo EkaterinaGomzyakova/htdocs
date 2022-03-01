@@ -1,11 +1,11 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Каталог косметики");?>
-<?
-if(isset($_REQUEST['q'])) {
-	$_REQUEST['q'] = preg_replace('/(\w+)/', '"\\1"', $_REQUEST['q']);
+
+<? if(isset($_REQUEST['q'])) {
+	$_REQUEST['q'] = '"' . $_REQUEST['q'] . '"';
 	$_REQUEST['q'] = str_replace('""', '"', $_REQUEST['q']); //replace double quotes
-}
-?>
+} ?>
+
 <div class="visible-xs mobile-search">
 	<?if(!isset($_REQUEST['q'])) {?>
 		<? $APPLICATION->IncludeComponent(

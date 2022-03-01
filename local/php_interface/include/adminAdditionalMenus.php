@@ -6,16 +6,32 @@ function MyOnAdminListDisplay(&$oAdminList)
     global $USER;
     global $APPLICATION;
     CModule::IncludeModule("wl.snailshop");
+
     if (WL\SnailShop::userIsStaff()) {
+
+        $arActions = [];
         if (strpos($oAdminList->table_id, "tbl_iblock_list") === 0) {
             $arActions = $oAdminList->arActions;
             $arActions['printSticker'] = [
-                "action" => "generateStickerUrl()",
-                "name" => "[ClanBeauty] Печать этикеток",
-                "value" => "printSticker",
+                "action" => "generateStickerUrl('tbl_iblock_list')",
             ];
+        }
+
+        if(strpos($oAdminList->table_id, "tbl_iblock_element") === 0) {
+            $arActions = $oAdminList->arActions;
+            $arActions['printSticker'] = [
+                "action" => "generateStickerUrl('tbl_iblock_element')",
+            ];
+        }
+
+        if(!empty($arActions)) {
+            $arActions['printSticker']["name"] = "[ClanBeauty] Печать этикеток";
+            $arActions['printSticker']["value"] = "printSticker";
+
             $oAdminList->AddGroupActionTable($arActions);
         }
+
+
         if(strpos($APPLICATION->GetCurPage(), "cat_store_document_edit.php") > 0) {
             $link = DeleteParam(array("mode"));
             $link = $APPLICATION->GetCurPage()."?mode=excel".($link <> ""? "&".$link:"");

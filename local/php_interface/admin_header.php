@@ -8,8 +8,8 @@
         jQuery("#order_properties_container input[name=PROPERTIES\\[3\\]]").inputmask('+79999999999');
     }, 1500);
 
-    function generateStickerUrl() {
-        let formData = $('[name^=form_tbl_iblock_list]').serialize();
+    function generateStickerUrl(target) {
+        let formData = $('[name^=form_' + target +']').serialize();
         location.href = '/local/admin/generateStickers.php?' + formData;
     }
 </script>

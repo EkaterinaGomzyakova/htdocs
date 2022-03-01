@@ -84,6 +84,14 @@ if($USER->isAdmin())
                 'module_id'	  => 'custom.reports',
                 'more_url'    => Array("wl_user_cumulative_discounts.php"),
             ),
+			8 => Array(
+                'sort'        => 100,
+                'text'        => "Самые комментируемые товары",
+                'title'       => "Самые комментируемые товары",
+                'url'         => 'wl_most_commented_products.php',
+                'module_id'	  => 'custom.reports',
+                'more_url'    => Array("wl_most_commented_products.php"),
+            ),
 		)
 	);
 

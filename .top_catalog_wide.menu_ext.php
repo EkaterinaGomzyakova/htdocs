@@ -10,4 +10,3 @@ if($arSections)
 	CNext::getSectionChilds(false, $arSections, $arSectionsByParentSectionID, $arItemsBySectionID, $aMenuLinksExt);
 
 $aMenuLinks = array_merge($aMenuLinks, $aMenuLinksExt);
-?>

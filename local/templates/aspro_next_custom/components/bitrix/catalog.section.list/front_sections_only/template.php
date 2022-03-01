@@ -1,5 +1,6 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();?>
 <? $this->setFrameMode( true );?>
+
 <?if($arResult['SECTIONS']):?>
 	<div class="sections_wrapper">
 		<?if($arParams["TITLE_BLOCK"] || $arParams["TITLE_BLOCK_ALL"]):?>
@@ -13,8 +14,15 @@
 				<?foreach($arResult['SECTIONS'] as $arSection):
 					$this->AddEditAction($arSection['ID'], $arSection['EDIT_LINK'], CIBlock::GetArrayByID($arSection["IBLOCK_ID"], "ELEMENT_EDIT"));
 					$this->AddDeleteAction($arSection['ID'], $arSection['DELETE_LINK'], CIBlock::GetArrayByID($arSection["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BNL_ELEMENT_DELETE_CONFIRM')));?>
+
+					<?
+						$backgroundStyle = '';
+						if(!empty($arSection['UF_BACKGROUND_COLOR'])) {
+							$backgroundStyle = 'style="background-color: ' . $arSection['UF_BACKGROUND_COLOR'].' !important;"';
+						}
+					?>
 					<div class="col-md-3 col-sm-4 col-xs-6">
-						<div class="item" id="<?=$this->GetEditAreaId($arSection['ID']);?>">
+						<div class="item" id="<?=$this->GetEditAreaId($arSection['ID']);?>" <?= $backgroundStyle?>>
 							<?if ($arParams["SHOW_SECTION_LIST_PICTURES"]!="N"):?>
 								<div class="img shine">
 									<?if($arSection["PICTURE"]["SRC"]):?>
@@ -29,7 +37,13 @@
 								</div>
 							<?endif;?>
 							<div class="name">
-								<a href="<?=$arSection['SECTION_PAGE_URL'];?>" class="dark_link"><?=$arSection['NAME'];?></a>
+								<?
+									$fontStyle = '';
+									if(!empty($arSection['UF_COLOR'])) {
+										$fontStyle = 'style="color: ' . $arSection['UF_COLOR'].' !important;"';
+									}
+								?>
+								<a href="<?=$arSection['SECTION_PAGE_URL'];?>" class="dark_link" <?= $fontStyle?>><?=$arSection['NAME'];?></a>
 							</div>
 						</div>
 					</div>

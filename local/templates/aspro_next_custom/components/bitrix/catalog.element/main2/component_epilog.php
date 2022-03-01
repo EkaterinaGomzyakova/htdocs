@@ -5,36 +5,46 @@
 use Bitrix\Main\Loader;
 use Bitrix\Main\ModuleManager;
 ?>
+<div id="reviews_content">
+	<?$APPLICATION->IncludeComponent(
+		"khayr:main.comment",
+		"clanbeauty",
+		Array(
+			"OBJECT_ID" => $arResult["ID"],
+			"COUNT" => "5",
+			"MAX_DEPTH" => "2",
+			"JQUERY" => "N",
+			"MODERATE" => "Y",
+			"LEGAL" => "N",
+			"LEGAL_TEXT" => "Я согласен с правилами размещения сообщений на сайте.",
+			"CAN_MODIFY" => "N",
+			"NON_AUTHORIZED_USER_CAN_COMMENT" => "N",
+			"REQUIRE_EMAIL" => "N",
+			"USE_CAPTCHA" => "Y",
+			"AUTH_PATH" => "/auth/",
+			"ACTIVE_DATE_FORMAT" => "j F Y, G:i",
+			"LOAD_AVATAR" => "N",
+			"LOAD_MARK" => "Y",
+			"LOAD_DIGNITY" => "Y",
+			"LOAD_FAULT" => "Y",
+			"ADDITIONAL" => ["AGE", "SKIN_TYPE"],
+			"ALLOW_RATING" => "N",
+			"DISPLAY_TOP_PAGER" => "N",
+			"DISPLAY_BOTTOM_PAGER" => "Y",
+			"PAGER_TITLE" => "",
+			"PAGER_SHOW_ALWAYS" => "N",
+			"PAGER_TEMPLATE" => "",
+			"PAGER_DESC_NUMBERING" => "N",
+			"PAGER_DESC_NUMBERING_CACHE_TIME" => "36000",
+			"PAGER_SHOW_ALL" => "N"
+		)
+		);?>
+</div>
+<script>
+	$("#reviews_content").appendTo($('#js-review-target'));
+</script>
+
 <?if($arResult["ID"]):?>
-	<?if($arParams["USE_REVIEW"] == "Y" && IsModuleInstalled("forum")):?>
-		<div id="reviews_content">
-			<?Bitrix\Main\Page\Frame::getInstance()->startDynamicWithID("area");?>
-				<?$APPLICATION->IncludeComponent(
-					"bitrix:forum.topic.reviews",
-					"main",
-					Array(
-						"CACHE_TYPE" => $arParams["CACHE_TYPE"],
-						"CACHE_TIME" => $arParams["CACHE_TIME"],
-						"MESSAGES_PER_PAGE" => $arParams["MESSAGES_PER_PAGE"],
-						"USE_CAPTCHA" => $arParams["USE_CAPTCHA"],
-						"FORUM_ID" => $arParams["FORUM_ID"],
-						"ELEMENT_ID" => $arResult["ID"],
-						"IBLOCK_ID" => $arParams["IBLOCK_ID"],
-						"AJAX_POST" => $arParams["REVIEW_AJAX_POST"],
-						"SHOW_RATING" => "N",
-						"SHOW_MINIMIZED" => "Y",
-						"SECTION_REVIEW" => "Y",
-						"POST_FIRST_MESSAGE" => "Y",
-						"MINIMIZED_MINIMIZE_TEXT" => GetMessage("HIDE_FORM"),
-						"MINIMIZED_EXPAND_TEXT" => GetMessage("ADD_REVIEW"),
-						"SHOW_AVATAR" => "N",
-						"SHOW_LINK_TO_FORUM" => "N",
-						"PATH_TO_SMILE" => "/bitrix/images/forum/smile/",
-					),	false
-				);?>
-			<?Bitrix\Main\Page\Frame::getInstance()->finishDynamicWithID("area", "");?>
-		</div>
-	<?endif;?>
 	<?if(($arParams["SHOW_ASK_BLOCK"] == "Y") && (intVal($arParams["ASK_FORM_ID"]))):?>
 		<div id="ask_block_content">
 			<?$APPLICATION->IncludeComponent(

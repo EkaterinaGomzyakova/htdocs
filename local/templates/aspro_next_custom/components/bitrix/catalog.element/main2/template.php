@@ -1379,7 +1379,7 @@ setViewedProduct(<?=$arResult['ID']?>, <?=CUtil::PhpToJSObject($arViewedData, fa
 				"AJAX_OPTION_JUMP" => "N",
 				"AJAX_OPTION_STYLE" => "Y",
 				"AJAX_OPTION_HISTORY" => "N",
-				"CACHE_TYPE" => "N",
+				"CACHE_TYPE" => "A",
 				"CACHE_TIME" => "36000000",
 				"CACHE_FILTER" => "Y",
 				"CACHE_GROUPS" => "N",

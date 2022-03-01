@@ -16,7 +16,7 @@ $APPLICATION->SetTitle("Бренды производителей косметики");
 		"CACHE_FILTER" => "Y",
 		"CACHE_GROUPS" => "N",
 		"CACHE_TIME" => "3600",
-		"CACHE_TYPE" => "A",
+		"CACHE_TYPE" => "N",
 		"CHECK_DATES" => "Y",
 		"COMPONENT_TEMPLATE" => "brands",
 		"COMPOSITE_FRAME_MODE" => "A",

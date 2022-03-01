@@ -2024,7 +2024,7 @@ body .menu-row .mega-menu table td.wide_menu>.wrap>.dropdown-menu>li>.dropdown-m
 .mega-menu table td:not(.wide_menu) .wrap>.dropdown-menu li:first-of-type>.dropdown-menu li:first-of-type>a{padding-top:15px!important}
 .mega-menu table .dropdown-submenu,.dropdown-menu li{position:relative;padding:0;margin-bottom:0}
 .mega-menu table .dropdown-submenu:before,.dropdown-menu li:before{display:none}
-.mega-menu table td:not(.wide_menu) .dropdown-submenu>a:after{display:block;font-family:FontAwesome;content:"\f105";right:10px;position:absolute;top:50%;margin:-6px 0 0;font-weight:700;font-size:11px}
+.mega-menu table td:not(.wide_menu) .dropdown-submenu>a:after{display:block;font-family:FontAwesome;content:'\f105';right:10px;position:absolute;top:50%;margin:-6px 0 0;font-weight:700;font-size:11px}
 .menu-row .mega-menu table td.wide_menu .dropdown-submenu .dropdown-menu{display:block;position:static;opacity:1;box-shadow:none}
 .menu-row .mega-menu table td.wide_menu.hover .dropdown-submenu .dropdown-menu{display:block!important;opacity:1!important}
 .mega-menu table td.wide_menu .dropdown-submenu .dropdown-menu>li.collapsed{display:none}
@@ -2085,7 +2085,7 @@ body .menu-row .mega-menu table td.wide_menu>.wrap>.dropdown-menu>li>.dropdown-m
 .menu-row.middle-block .mega-menu table td.catalog .wrap>a:before,.menu-row.middle-block .mega-menu table td.dropdown .wrap>a:after{content:"";position:absolute;display:block}
 .menu-row.middle-block .mega-menu table td.catalog .wrap>a:before{top:23px;left:20px;background:url(images/svg/Catalog_menu.svg) 0 0 no-repeat;width:15px;height:12px}
 .menu-row.middle-block.bglight .mega-menu table td.catalog .wrap>a:before{background:url(images/svg/Catalog_menu_black.svg) 0 0 no-repeat;top:22px}
-.menu-row.middle-block .mega-menu table td.dropdown .wrap>a:not(.more-items):after{top:21px;right:3px;font-family:FontAwesome;content:"\f107";font-size:14px;width:15px;height:12px;text-align:center}
+.menu-row.middle-block .mega-menu table td.dropdown .wrap>a:not(.more-items):after{top:21px;right:3px;font-family:FontAwesome;content:'\f107';font-size:14px;width:15px;height:12px;text-align:center}
 .menu-row.middle-block .mega-menu table td.dropdown .wrap>a:not(.more-items){padding-right:20px}
 .menu-row.middle-block .mega-menu table td.icon .wrap>a{padding-left:50px;padding-right:40px}
 .menu-row.middle-block .mega-menu table td.icon.sale_icon .wrap>a{padding-right:20px}
@@ -2348,7 +2348,7 @@ body .logo_and_menu-row .wrap_icon.inner-table-block .basket-link.delay,body .lo
 .ajax_load.block .counter_wrapp .counter_block,.ajax_load.block .counter_wrapp .button_block{margin:11px 5px 0}
 body .ajax_load.block .catalog_item:hover .footer_button,body .ajax_load.block .catalog_item.hover .footer_button{margin-top:0}
 .basket_wrapp .basket-link{position:relative}
-.basket_wrapp .basket-link .basket-go:before{position:absolute;font-family:FontAwesome;content:"\f105";font-size:20px;right:-17px;font-weight:400;top:9px;opacity:1}
+.basket_wrapp .basket-link .basket-go:before{position:absolute;font-family:FontAwesome;content:'\f105';font-size:20px;right:-17px;font-weight:400;top:9px;opacity:1}
 .basket_wrapp .basket-link:not(:hover) .basket-go:before{color:#969ba5}
 .catalog_detail a.wish_item i,.catalog_detail a.compare_item i,.display_list a.wish_item i,.display_list a.compare_item i,.module-cart a.wish_item .icon i{background:url(images/icons_wish.png) 0 0 no-repeat}
 .module-cart a.wish_item .icon i{background-position:5px -14px}
@@ -4113,7 +4113,7 @@ a .zoom{display:block;width:50px;height:50px;border-radius:100%;overflow:hidden;
 .catalog_detail .tabs_content .serv{width:50%}
 .catalog_detail .tabs_content .serv.block_view{padding:0}
 .catalog_detail .title-tab-heading{background:#fff;border:1px solid #f5f5f5;color:#222;margin:0 0 -1px;padding:18px 25px 17px;border-radius:0;font-weight:700;font-size:15px;cursor:pointer;position:relative}
-.catalog_detail .title-tab-heading:before{content:"";position:absolute;width:11px;height:20px;font-family:FontAwesome;content:\f107;font-size:17px;right:25px;font-weight:400}
+.catalog_detail .title-tab-heading:before{content:"";position:absolute;width:11px;height:20px;font-family:FontAwesome;content:'\f107';font-size:17px;right:25px;font-weight:400}
 .catalog_detail .active .title-tab-heading:before{content:"\f106"}
 .table-elements .item .text{line-height:24px;display:table;width:100%;height:100%}
 .table-elements .items .item:hover .dark_block_animate{opacity:0}

@@ -19,7 +19,7 @@ define('DELIVERY_PICKUP_ID', 3);
 
 define('COUNT_BONUS_POINTS', 0.5);
 
-define('MAX_PERCENT_POINTS_PAY', 10);
+define('MAX_PERCENT_POINTS_PAY', 5); //Какой процент от заказа можно оплатить баллами
 
 define('COUNT_PROBLEMS', 20); // количество проблем в гаджете проверки
 

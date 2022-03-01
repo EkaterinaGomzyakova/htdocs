@@ -1,10 +1,10 @@
 <?
 $aMenuLinks = Array(
 	Array(
-		"Новый год", 
-		"/catalog/novyy_god/", 
+		"8 марта", 
+		"/catalog/8_marta/", 
 		Array(), 
-		Array("CLASS"=>"fa fa-star-o has_background"), 
+		Array("CLASS"=>"fa fa-heart has_color_fill"), 
 		"" 
 	),
 	Array(

@@ -22,10 +22,10 @@ class DisableCumulativeDiscounts {
                 ['ID' => self::$productID, 'IBLOCK_ID' => self::$iblockID],
                 false,
                 false,
-                ['ID', 'PROPERTY_GIFT_CERTIFICATE', 'IBLOCK_SECTION_ID']
+                ['ID', 'PROPERTY_GIFT_CERTIFICATE', 'IBLOCK_SECTION_ID', 'PROPERTY_DISABLE_CUMULATIVE_DISCOUNT']
             )->fetch();
 
-            if ($product['PROPERTY_GIFT_CERTIFICATE_VALUE'] > 0) {
+            if ($product['PROPERTY_GIFT_CERTIFICATE_VALUE'] > 0 || $product['PROPERTY_DISABLE_CUMULATIVE_DISCOUNT_VALUE'] == "Y") {
                 foreach($arResult as $key => $arDiscount) {
                     unset($arResult[$key]);
                 }

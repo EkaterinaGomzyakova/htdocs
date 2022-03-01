@@ -187,8 +187,10 @@ ul.tabs li.stretch { display: none; }
 	#bx-soa-order #bx-soa-total .bx-soa-cart-total-ghost{padding:0!important;}
 	#bx-soa-order .bx-soa-pp-desc-container .bx-soa-pp-company-graf-container{float:left;}
 	#bx-soa-order .bx-soa-pp-desc-container .bx-soa-pp-company .bx-soa-pp-company-desc{margin-top:0;padding-left:140px;}
-	#bx-soa-order .bx-soa-section .bx-soa-section-content{padding-left:29px;}
-	#bx-soa-order .bx-soa-pp-company-selected{float:left;width:75%;}
+	#bx-soa-order .bx-soa-section .bx-soa-section-content{padding-left:40px;}
+	#bx-soa-order .bx-soa-pp-company-selected{float:left;width:70%;}
+	#bx-soa-order #bx-soa-paysystem .bx-soa-pp-company-selected{width:100%;}
+
 	#bx-soa-order .bx-soa-pp-price{float:right;width:25%;}
 	#bx-soa-order .bx-soa-item-tr{padding:20px 20px 20px 110px;border-top:1px solid #f3f3f3;}
 	#bx-soa-order .bx-soa-item-tr.bx-soa-item-tr-first{border-top:none;}

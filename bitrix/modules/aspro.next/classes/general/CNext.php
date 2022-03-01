@@ -2853,7 +2853,10 @@ class CNext{
 					$arItem[3]['IS_PARENT'] = (isset($arItemsBySectionID[$arSection['ID']]) || isset($arSectionsByParentSectionID[$arSection['ID']]) ? 1 : 0);
 					if($arSection["PICTURE"])
 						$arItem[3]["PICTURE"]=$arSection["PICTURE"];
+
+					$arItem[3]['SECTION'] = $arSection;
 					$aMenuLinksExt[] = $arItem;
+					
 					if($arItem[3]['IS_PARENT']){
 						// subsections
 						self::getSectionChilds($arSection['ID'], $arSections, $arSectionsByParentSectionID, $arItemsBySectionID, $aMenuLinksExt);

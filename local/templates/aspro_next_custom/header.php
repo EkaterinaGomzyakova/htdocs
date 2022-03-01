@@ -60,6 +60,8 @@ $bIncludedModule = (\Bitrix\Main\Loader::includeModule("aspro.next"));?>
 	<?include_once('defines.php');?>
 	<?CNext::SetJSOptions();?>
 
+	<? include($_SERVER['DOCUMENT_ROOT'] . "/include/menu/mobileappmenu.php");?>
+
 	<div class="wrapper1 <?=($isIndex && $isShowIndexLeftBlock ? "with_left_block" : "");?> <?=CNext::getCurrentPageClass();?> <?=CNext::getCurrentThemeClasses();?>">
 		<?CNext::get_banners_position('TOP_HEADER');?>
 
