@@ -1,5 +1,9 @@
 <?php
 
+use Bitrix\Main\EventManager;
+use Bitrix\Main\Loader;
+
+Loader::includeModule('wl.snailshop');
 if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/const.php')) {
     require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/const.php';
 }
@@ -58,53 +62,58 @@ if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/vendor/autoload.php')) {
 
 require_once 'autoload.php';
 
-\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+EventManager::getInstance()->addEventHandler(
     'iblock',
     'OnIBlockPropertyBuildList',
     ['Clanbeauty\Properties\BasketRule', 'GetUserTypeDescription']
 );
 
-\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+EventManager::getInstance()->addEventHandler(
     'sale',
     'OnSaleOrderSaved',
     '\WL\OrderHandlers::OnSaleOrderPaid'
 );
 
-\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+EventManager::getInstance()->addEventHandler(
     'sale',
     'OnSaleOrderSaved',
     '\WL\OrderHandlers::setPayedAndShipped'
 );
 
-\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+EventManager::getInstance()->addEventHandler(
     'main',
     'OnBeforeUserRegister',
     '\WL\UserHandlers::OnBeforeUserRegister'
 );
 
-\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+EventManager::getInstance()->addEventHandler(
     'main',
     'OnAfterUserRegister',
     '\WL\UserHandlers::OnAfterUserRegister'
 );
 
-\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+EventManager::getInstance()->addEventHandler(
     'main',
     'OnAdminContextMenuShow',
     '\WL\MainHandlers::OnAdminContextMenuShow'
 );
 
-\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+EventManager::getInstance()->addEventHandler(
     'iblock',
     'OnAfterIBlockElementUpdate',
     ['Clanbeauty\IblockHandlers', 'OnAfterIBlockElementUpdate']
 );
 
-\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+EventManager::getInstance()->addEventHandler(
     'iblock',
     'OnAfterIBlockElementAdd',
     ['Clanbeauty\IblockHandlers', 'OnAfterIBlockElementAdd']
 );
+
+EventManager::getInstance()->addEventHandler('catalog', '\Bitrix\Catalog\Price::OnAfterAdd', [WL\Handlers\Catalog::class, 'onPriceUpdate']);
+EventManager::getInstance()->addEventHandler('catalog', '\Bitrix\Catalog\Price::OnAfterUpdate', [WL\Handlers\Catalog::class, 'onPriceUpdate']);
+EventManager::getInstance()->addEventHandler('catalog', 'Bitrix\Catalog\Model\Product::OnAfterAdd', [WL\Handlers\Catalog::class, 'onProductUpdate']);
+EventManager::getInstance()->addEventHandler('catalog', 'Bitrix\Catalog\Model\Product::OnAfterUpdate', [WL\Handlers\Catalog::class, 'onProductUpdate']);
 
 function dump($data, $allUsers = false, $die = false)
 {

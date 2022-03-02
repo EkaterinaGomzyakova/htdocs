@@ -92,6 +92,14 @@ if($USER->isAdmin())
                 'module_id'	  => 'custom.reports',
                 'more_url'    => Array("wl_most_commented_products.php"),
             ),
+            9 => Array(
+                'sort'        => 110,
+                'text'        => "История цен",
+                'title'       => "История цен",
+                'url'         => 'wl_history_price.php',
+                'module_id'	  => 'wl.snailshop',
+                'more_url'    => Array("wl_history_price.php"),
+            ),
 		)
 	);
 
