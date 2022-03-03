@@ -49,7 +49,7 @@ while ($row = $rows->fetch()) {
     $arResult['PRODUCTS'][$row['ID']] = $row;
 }
 
-$items = HL::table('HistoryPrice')->filter(['UF_PRODUCT_ID' => array_keys($arResult['PRODUCTS'])])->all();
+$items = HL::table('HistoryPrice')->filter(['UF_PRODUCT_ID' => array_keys($arResult['PRODUCTS'])])->sort(['ID' => 'DESC'])->all();
 
 $arResult['PRICE_TYPE'] = [];
 $arResult['PRICE_TYPE'][0] = [
@@ -93,9 +93,11 @@ foreach ($report as $rowKey => &$reportItem) {
             unset($report[$rowKey]);
         }
         foreach ($priceType['ITEMS'] as $key => &$item) {
-            if ($key > 0) {
-                $item['PREV_VALUE'] = $priceType['ITEMS'][$key - 1]['VALUE'];
+            $nextValue = $priceType['ITEMS'][$key + 1];
+            if($nextValue){
+                $item['PREV_VALUE'] = $nextValue['VALUE'];
                 $item['DIFF'] = $item['VALUE'] - $item['PREV_VALUE'];
+                $item['DIFF_PERCENT'] = round($item['DIFF'] / $item['PREV_VALUE']  * 100);
             }
         }
         unset($item);
@@ -121,7 +123,8 @@ foreach ($report as $reportItem) {
                 'NAME' => '',
                 'PRICE_TYPE' => $priceType['NAME'],
                 'PRICE' => CCurrencyLang::CurrencyFormat($item['VALUE'], 'RUB'),
-                'DIFF' => ($item['DIFF'] > 0 ? '+' : '') . CCurrencyLang::CurrencyFormat($item['DIFF'], 'RUB'),
+                'DIFF' => $item['DIFF'],
+                'DIFF_PERCENT' => $item['DIFF_PERCENT'],
                 'DATE' => $item['DATE'],
             ];
         }
@@ -162,6 +165,10 @@ while ($res = $dbResult->GetNext()) {
     $row =& $lAdmin->AddRow($res["NAME"], $res);
     if($res["NAME"]){
         $row->AddViewField("NAME", "<b>".$res["NAME"]."</b>");
+    }
+
+    if($res['DIFF']){
+        $row->AddViewField("DIFF", ($res['DIFF'] > 0 ? '+' : '') . CCurrencyLang::CurrencyFormat($res['DIFF'], 'RUB')." ({$res['DIFF_PERCENT']}%)");
     }
 }
 

@@ -4,6 +4,7 @@
 namespace WL\Handlers;
 
 
+use Bitrix\Catalog\PriceTable;
 use Bitrix\Catalog\ProductTable;
 use Bitrix\Main\Event;
 use CEventLog;
@@ -20,8 +21,8 @@ class Catalog
     {
         $id = $event->getParameter('id');
         try {
-            $arFields = $event->getParameter('fields');
-            HistoryPrice::add($arFields['PRODUCT_ID'], $arFields['PRICE'], $arFields['CATALOG_GROUP_ID'], $id['ID']);
+            $price = PriceTable::getList(['filter' => ['ID' => $id['ID']]])->fetch();
+            HistoryPrice::add($price['PRODUCT_ID'], $price['PRICE'], $price['CATALOG_GROUP_ID'], $id['ID']);
         } catch (Exception $exception) {
             CEventLog::Add([
                 'SEVERITY' => 'ERROR',
