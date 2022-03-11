@@ -22,7 +22,9 @@ class Catalog
         $id = $event->getParameter('id');
         try {
             $price = PriceTable::getList(['filter' => ['ID' => $id['ID']]])->fetch();
-            HistoryPrice::add($price['PRODUCT_ID'], $price['PRICE'], $price['CATALOG_GROUP_ID'], $id['ID']);
+            if(!empty($price)) {
+                HistoryPrice::add($price['PRODUCT_ID'], $price['PRICE'], $price['CATALOG_GROUP_ID'], $id['ID']);
+            }
         } catch (Exception $exception) {
             CEventLog::Add([
                 'SEVERITY' => 'ERROR',
@@ -34,13 +36,14 @@ class Catalog
         }
     }
 
-    public function onProductUpdate(Event $event){
+    public function onProductUpdate(Event $event)
+    {
         $id = $event->getParameter('id');
         try {
             $product = ProductTable::getList([
                 'filter' => ['ID' => $id]
             ])->fetch();
-            if($product){
+            if ($product) {
                 HistoryPrice::add($product['ID'], $product['PURCHASING_PRICE'] ?? 0, 0);
             }
         } catch (Exception $exception) {
