@@ -14,13 +14,6 @@ $aMenuLinks = Array(
 		array(),
 		""
 	),
-	Array(
-		"Мои заказы",
-		"/personal/orders/",
-		Array(),
-		Array(),
-		""
-	),
     Array(
         "Мои покупки",
         "/personal/shopping-list/",
@@ -28,6 +21,13 @@ $aMenuLinks = Array(
         Array(),
         ""
     ),
+	Array(
+		"Мои заказы",
+		"/personal/orders/",
+		Array(),
+		Array(),
+		""
+	),
 	/*Array(
 		"Личный счет", 
 		"/personal/account/", 
