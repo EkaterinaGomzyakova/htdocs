@@ -34,11 +34,19 @@ while ($section = $dbSections->Fetch()) {
 
     while ($dbElement = $dbSectionElements->Fetch()) {
         $arProduct = CCatalogProduct::GetByID($dbElement["ID"]);
+
+        $storeAmount = 0;
+        $dbStoreProduct = CCatalogStoreProduct::GetList([], ['PRODUCT_ID' => $dbElement['ID']], false, false, ['ID', 'AMOUNT']);
+        while($arStoreProduct = $dbStoreProduct->Fetch()) {
+            $storeAmount += intval($arStoreProduct['AMOUNT']);
+        }
+
         $product = [
             "PRODUCT_NAME" => $dbElement["NAME"],
             "QUANTITY" => $arProduct["QUANTITY"],
             "QUANTITY_RESERVED" => $arProduct["QUANTITY_RESERVED"],
             "TOTAL_QUANTITY" => $arProduct["QUANTITY"] + $arProduct["QUANTITY_RESERVED"],
+            "STORE_AMOUNT" => $storeAmount,
         ];
         $sectionData["GOODS"][] = $product;
     }
@@ -73,11 +81,14 @@ while ($section = $dbSections->Fetch()) {
         <th style="width: 50px;">
             Доступный остаток
         </th>
+        <th style="width: 50px;">
+            Остаток <small>по данным из документов</small>
+        </th>
     </tr>
     <?php foreach ($arReportData as $section) { ?>
-        <tr><td colspan="4"><strong><?= $section["NAME"] ?></strong></td></tr>
+        <tr><td colspan="5"><strong><?= $section["NAME"] ?></strong></td></tr>
         <?php foreach ($section["GOODS"] as $product) { ?>
-            <tr>
+            <tr <? if($product['TOTAL_QUANTITY'] != $product['STORE_AMOUNT']) { echo 'class="red"';}?>>
                 <td>
                     <?= $product["PRODUCT_NAME"] ?>
                 </td>
@@ -90,11 +101,18 @@ while ($section = $dbSections->Fetch()) {
                 <td>
                     <?= $product["QUANTITY"] ?>
                 </td>
+                <td>
+                    <?= $product["STORE_AMOUNT"] ?>
+                </td>
             </tr>
-        <?php  }
+        <?php  } 
     } ?>
 </table>
-
+<style>
+    tr.red td {
+        background-color: coral;
+    }
+</style>
 <?php
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/epilog_admin.php");
 ?>

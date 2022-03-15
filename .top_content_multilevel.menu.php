@@ -1,12 +1,12 @@
 <?
 $aMenuLinks = Array(
-	Array(
-		"8 марта", 
-		"/catalog/8_marta/", 
-		Array(), 
-		Array("CLASS"=>"fa fa-heart has_color_fill"), 
-		"" 
-	),
+	// Array(
+	// 	"8 марта", 
+	// 	"/catalog/8_marta/", 
+	// 	Array(), 
+	// 	Array("CLASS"=>"fa fa-heart has_color_fill"), 
+	// 	"" 
+	// ),
 	Array(
 		"SALE", 
 		"/offers/discount/", 
