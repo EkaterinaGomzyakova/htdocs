@@ -14,6 +14,13 @@ $aMenuLinks = Array(
 		array(),
 		""
 	),
+    array(
+        "Мои отзывы",
+        "/personal/my-reviews/",
+        array(),
+        array(),
+        ""
+    ),
     Array(
         "Мои покупки",
         "/personal/shopping-list/",
