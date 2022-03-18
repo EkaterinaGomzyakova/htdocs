@@ -181,8 +181,11 @@ use Bitrix\Main\ModuleManager;
     });
 </script>
 
-<? if($_GET['open_review'] == "Y") {?>
+<? if ($_GET['open_review'] == "Y") {?>
 	<script>
-		$('.product_reviews_tab a').click();
-	</script>
+		$('.product_reviews_tab>a').click();
+        $('html, body').animate({
+            scrollTop:  $("#review").offset().top
+        }, 600);
+    </script>
 <? } ?>
