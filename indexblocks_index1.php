@@ -53,7 +53,7 @@
 	<div class="move-to-catalog visible-xs visible-sm">
 		<a class="btn social-btn social-btn-vk" target="_blank" href="https://vk.com/clanbeauty">VK</a>
 		<a class="btn social-btn social-btn-tg" target="_blank" href="https://t.me/clanbeauty">Telegram</a>
-		<a class="btn social-btn social-btn-ig" target="_blank" href="https://instagram.com/clanbeauty">Instagram</a>
+		<a class="btn social-btn social-btn-ig" target="_blank" href="https://instagram.com/clanbeauty.ru">Instagram</a>
 		<a class="btn social-btn social-btn-wa" target="_blank" href="https://api.whatsapp.com/send?phone=79202488898">WhatsApp</a>
 	</div>
 </div>
