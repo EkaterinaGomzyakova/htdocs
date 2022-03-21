@@ -112,7 +112,6 @@
 <? } ?>
 <script>
     $('#js-published-comments').owlCarousel({
-        loop:true,
         margin:10,
         nav:true,
         autoHeight: true,
