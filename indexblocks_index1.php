@@ -13,43 +13,49 @@
 	</div>
 
 	<? $APPLICATION->IncludeComponent(
-	"aspro:com.banners.next", 
-	"top_big_banners", 
-	array(
-		"IBLOCK_TYPE" => "aspro_next_adv",
-		"IBLOCK_ID" => "6",
-		"TYPE_BANNERS_IBLOCK_ID" => "4",
-		"SET_BANNER_TYPE_FROM_THEME" => "N",
-		"NEWS_COUNT" => "10",
-		"NEWS_COUNT2" => "4",
-		"SORT_BY1" => "SORT",
-		"SORT_ORDER1" => "ASC",
-		"SORT_BY2" => "ID",
-		"SORT_ORDER2" => "DESC",
-		"PROPERTY_CODE" => array(
-			0 => "TEXT_POSITION",
-			1 => "TARGETS",
-			2 => "TEXTCOLOR",
-			3 => "URL_STRING",
-			4 => "BUTTON1TEXT",
-			5 => "BUTTON1LINK",
-			6 => "BUTTON2TEXT",
-			7 => "BUTTON2LINK",
-			8 => "",
+		"aspro:com.banners.next", 
+		"top_big_banners", 
+		array(
+			"IBLOCK_TYPE" => "aspro_next_adv",
+			"IBLOCK_ID" => "6",
+			"TYPE_BANNERS_IBLOCK_ID" => "4",
+			"SET_BANNER_TYPE_FROM_THEME" => "N",
+			"NEWS_COUNT" => "10",
+			"NEWS_COUNT2" => "4",
+			"SORT_BY1" => "SORT",
+			"SORT_ORDER1" => "ASC",
+			"SORT_BY2" => "ID",
+			"SORT_ORDER2" => "DESC",
+			"PROPERTY_CODE" => array(
+				0 => "TEXT_POSITION",
+				1 => "TARGETS",
+				2 => "TEXTCOLOR",
+				3 => "URL_STRING",
+				4 => "BUTTON1TEXT",
+				5 => "BUTTON1LINK",
+				6 => "BUTTON2TEXT",
+				7 => "BUTTON2LINK",
+				8 => "",
+			),
+			"CHECK_DATES" => "Y",
+			"CACHE_GROUPS" => "N",
+			"CACHE_TYPE" => "A",
+			"CACHE_TIME" => "3600",
+			"BANNER_TYPE_THEME" => "TOP",
+			"BANNER_TYPE_THEME_CHILD" => "TOP_SMALL_BANNER",
+			"COMPONENT_TEMPLATE" => "top_big_banners",
+			"FILTER_NAME" => "arRegionLink",
+			"CATALOG" => "/catalog/"
 		),
-		"CHECK_DATES" => "Y",
-		"CACHE_GROUPS" => "N",
-		"CACHE_TYPE" => "A",
-		"CACHE_TIME" => "3600",
-		"BANNER_TYPE_THEME" => "TOP",
-		"BANNER_TYPE_THEME_CHILD" => "TOP_SMALL_BANNER",
-		"COMPONENT_TEMPLATE" => "top_big_banners",
-		"FILTER_NAME" => "arRegionLink",
-		"CATALOG" => "/catalog/"
-	),
-	false
-); ?>
-	
+		false
+	); ?>
+
+	<div class="move-to-catalog visible-xs visible-sm">
+		<a class="btn social-btn social-btn-vk" target="_blank" href="https://vk.com/clanbeauty">VK</a>
+		<a class="btn social-btn social-btn-tg" target="_blank" href="https://t.me/clanbeauty">Telegram</a>
+		<a class="btn social-btn social-btn-ig" target="_blank" href="https://instagram.com/clanbeauty.ru">Instagram</a>
+		<a class="btn social-btn social-btn-wa" target="_blank" href="https://api.whatsapp.com/send?phone=79202488898">WhatsApp</a>
+	</div>
 </div>
 <hr>
 <? if($USER->isAdmin()) {?>

@@ -655,6 +655,29 @@
     text-align: center;
 }
 
+.btn.social-btn {
+    padding-left: 38px;
+    background-size: 16px;
+    background-repeat: no-repeat;
+    background-position: left 10px center;
+}
+
+.social-btn-wa {
+    background-image: url('../images/socials/whatsapp-logo.svg') !important;
+}
+
+.social-btn-tg {
+    background-image: url('../images/socials/telegram-logo.svg') !important;
+}
+
+.social-btn-vk {
+    background-image: url('../images/socials/vk-logo.svg') !important;
+}
+
+.social-btn-ig {
+    background-image: url('../images/socials/instagram-logo.svg') !important;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding:0 15px
