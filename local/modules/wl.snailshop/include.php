@@ -4,6 +4,8 @@ $arClasses = array(
     "WL\\SnailShop" => "lib/snailshop.php",
     'WL\HistoryPrice' => 'lib/HistoryPrice.php',
     'WL\HL' => 'lib/HL.php',
+
+    'SnailShop\Controller\Price' => 'lib/controllers/Price.php',
 );
 
 Loader::registerAutoLoadClasses("wl.snailshop", $arClasses);
