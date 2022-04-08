@@ -12,7 +12,7 @@ if(isset($_REQUEST['PERSONAL_PHONE'])){
 ?>
 <div class="personal_wrapper">
 	<?$APPLICATION->IncludeComponent(
-		"bitrix:main.profile",
+		"wl:main.profile",
 		"profile",
 		Array(
 			"SET_TITLE" => "Y",

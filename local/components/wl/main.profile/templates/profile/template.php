@@ -12,10 +12,6 @@
 		$(".form-block-wr form").validate({rules:{ EMAIL: { email: true }}	});
 	})
 </script>
-    <?
-    $new_date = \CDatabase::FormatDate($_REQUEST["PERSONAL_BIRTHDAY"], "YYYY-MM-DD", "DD.MM.YYYY");
-    $_REQUEST["PERSONAL_BIRTHDAY"] = $new_date;
-    ?>
 	<?global $arTheme?>
 	<div class="form-block-wr">
 		<form method="post" name="form1" class="main" action="<?=$arResult["FORM_TARGET"]?>?" enctype="multipart/form-data">
@@ -117,7 +113,11 @@
                         <? } ?>
                     </div>
                     <div class="iblock text_block">
-                        <?=GetMessage("PERSONAL_BIRTHDAY_DESCRIPTION")?>
+                        <? if (empty($arResult["arUser"]["PERSONAL_BIRTHDAY"])) { ?>
+                            <?=GetMessage("PERSONAL_BIRTHDAY_DESCRIPTION")?>
+                        <? } else { ?>
+                            <?=GetMessage("PERSONAL_BIRTHDAY_DESCRIPTION_COMPLETED")?>
+                        <? } ?>
                     </div>
                 </div>
             </div>

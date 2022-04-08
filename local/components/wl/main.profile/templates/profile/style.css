@@ -1,16 +1,3 @@
-#PERSONAL_BIRTHDAY {
-    background: #f7f7f7;
-    border: 1px solid #eee;
-    border-radius: 2px;
-    box-shadow: none;
-    color: #383838;
-    height: auto;
-    font-size: 13px;
-    padding: 8px 13px 7px;
-    width: 100%;
-    outline: none;
-}
-
 .birthday-date {
     font-size: 13px;
     padding: 8px 13px 7px;

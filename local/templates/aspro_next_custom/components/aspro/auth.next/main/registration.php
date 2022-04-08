@@ -21,8 +21,9 @@ if (!$USER->IsAuthorized()) {
     }
     ?>
     <?
-    $formatBirthday = \CDatabase::FormatDate($_REQUEST['REGISTER']['PERSONAL_BIRTHDAY'], "YYYY-MM-DD", "DD.MM.YYYY");
-    $_REQUEST['REGISTER']['PERSONAL_BIRTHDAY'] = $formatBirthday;
+    if(!empty($_REQUEST['REGISTER']['PERSONAL_BIRTHDAY'])) {
+        $_REQUEST['REGISTER']['PERSONAL_BIRTHDAY'] = \CDatabase::FormatDate($_REQUEST['REGISTER']['PERSONAL_BIRTHDAY'], "YYYY-MM-DD", "DD.MM.YYYY");
+    }
     ?>
     <? $APPLICATION->IncludeComponent(
         "bitrix:main.register",
