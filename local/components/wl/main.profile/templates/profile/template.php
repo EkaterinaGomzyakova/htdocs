@@ -1,4 +1,6 @@
-<?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
+<? use Bitrix\Main\Localization\Loc;
+
+    if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
 
 <div class="module-form-block-wr lk-page border_block">
 
@@ -10,6 +12,10 @@
 		$(".form-block-wr form").validate({rules:{ EMAIL: { email: true }}	});
 	})
 </script>
+    <?
+    $new_date = \CDatabase::FormatDate($_REQUEST["PERSONAL_BIRTHDAY"], "YYYY-MM-DD", "DD.MM.YYYY");
+    $_REQUEST["PERSONAL_BIRTHDAY"] = $new_date;
+    ?>
 	<?global $arTheme?>
 	<div class="form-block-wr">
 		<form method="post" name="form1" class="main" action="<?=$arResult["FORM_TARGET"]?>?" enctype="multipart/form-data">
@@ -100,6 +106,21 @@
 					</div>
 				</div>
 			</div>
+            <div class="form-control">
+                <div class="wrap_md">
+                    <div class="iblock label_block">
+                        <label><?=GetMessage("PERSONAL_BIRTHDAY")?></label>
+                        <? if (empty($arResult["arUser"]["PERSONAL_BIRTHDAY"])) { ?>
+                            <input required type="date" id="PERSONAL_BIRTHDAY" name="PERSONAL_BIRTHDAY" value="<? echo $arResult["arUser"]["PERSONAL_BIRTHDAY"]?>" />
+                        <? } else { ?>
+                            <span class="birthday-date"><? echo $arResult["arUser"]["PERSONAL_BIRTHDAY"]?></span>
+                        <? } ?>
+                    </div>
+                    <div class="iblock text_block">
+                        <?=GetMessage("PERSONAL_BIRTHDAY_DESCRIPTION")?>
+                    </div>
+                </div>
+            </div>
 			<div class="form-check">
 				<div class="iblock label_block">
 					<input type="hidden" name="UF_DENY_SMS" value="0" />
