@@ -41,7 +41,10 @@ try{
     //Список всех товаров
     $elements = [];
     $elementsID = [];
-    $filter = ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'ACTIVE' => 'Y'];
+    $filter = ['IBLOCK_ID' => GOODS_IBLOCK_ID];
+    if ($filterData['ACTIVE']) {
+        $filter['ACTIVE'] = $filterData['ACTIVE'];
+    }
     if ($filterData['BRAND']) {
         $filter['PROPERTY_BRAND'] = array_keys($brands);
     }
@@ -108,6 +111,8 @@ try{
         $list[$brand['ID']] = $brand['NAME'];
     }
     $filter[] = ['id' => 'BRAND', 'name' => 'Бренд', 'type' => 'list', 'items' => $list, 'default' => true];
+    $filter[] = ['id' => 'ACTIVE', 'name' => 'Активность', 'type' => 'list', 'items' => ['Y' => 'Да', 'N' => 'Нет'], 'default' => true];
+
     $arHeaders = array(
         ["id" => "BRAND", "name" => "Бренд", "sort" => false, "default" => true, "align" => "left"],
         ["id" => "NAME", "name" => "Наименование", "sort" => false, "default" => true, "align" => "left"],
