@@ -1,18 +1,33 @@
 document.addEventListener('DOMContentLoaded', function () {
-    $('#report_ajax').on('change', '.js-price', function () {
+    $('#report_ajax').on('click', '.js-price-save', function (){
+        let $block = $(this).closest('.js-price-block');
+
         BX.ajax.runAction(
             'wl:snailshop.api.Price.updatePrice',
             {
                 data: {
-                    value: $(this).val(),
-                    price_id: $(this).data('price-id'),
-                    product_id: $(this).data('product-id')
+                    value: $block.find('.js-price').val(),
+                    price_id: $block.data('price-id'),
+                    product_id: $block.data('product-id')
                 }
             }
         ).then(function () {
-            alert('Y')
+            $block.removeClass('changed');
         }, function(response) {
             alert(response.errors[0].message);
         });
+       return false;
     });
+
+    $('#report_ajax').on('input', '.js-price', function (e) {
+        $(this).closest('.js-price-block').addClass('changed');
+
+    });
+
+    $('#report_ajax').on('keydown', '.js-price', function (e) {
+        if (e.keyCode === 13) {
+            $(this).closest('.js-price-block').find('.js-price-save').click();
+        }
+    });
+
 })

@@ -1,0 +1,17 @@
+.report-purchasing-price .save{
+    opacity: 0;
+    transition: all 0.3s;
+}
+
+.report-purchasing-price.changed .save{
+    opacity: 1;
+}
+
+.report-purchasing-price{
+    display: flex;
+    justify-content: right;
+}
+
+.report-purchasing-price .main-grid-editor-text{
+    max-width: 100px;
+}

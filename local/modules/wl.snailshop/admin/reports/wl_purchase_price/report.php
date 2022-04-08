@@ -26,7 +26,7 @@ try{
     $currentOptions = $grid_options->getCurrentOptions();
     $sort = $grid_options->getSorting();
     $maxCount = (empty($currentOptions['page_size'])) ? 20 : $currentOptions['page_size'];
-//Список брендов
+    //Список брендов
     $brands = [];
     $filter = ['IBLOCK_ID' => BRANDS_IBLOCK_ID, 'ACTIVE' => 'Y'];
     if ($filterData['BRAND']) {
@@ -38,7 +38,7 @@ try{
     }
     $nav->allowAllRecords(true)->setPageSize($maxCount)->initFromUri();
 
-//Список всех товаров
+    //Список всех товаров
     $elements = [];
     $elementsID = [];
     $filter = ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'ACTIVE' => 'Y'];
@@ -55,21 +55,21 @@ try{
         $elementsID[] = $row['ID'];
     }
 
-//Список документов закупки
+    //Список документов закупки
     $catalogDocsElement = [];
     $rows = CCatalogStoreDocsElement::getList(['ID' => 'DESC'], ['ELEMENT_ID' => $elementsID], false, false, ['ID', 'ELEMENT_ID', 'PURCHASING_PRICE', 'DOC_ID']);
     while ($row = $rows->fetch()) {
         $catalogDocsElement[$row['ID']] = $row;
     }
 
-//Список проведенных документов
+    //Список проведенных документов
     $catalogStoreDocs = [];
     $rows = CCatalogDocs::getList([], ['ID' => array_column($catalogDocsElement, 'DOC_ID'), 'DOC_TYPE' => 'A', 'STATUS' => 'Y'], false, false, ['ID']);
     while ($row = $rows->fetch()) {
         $catalogStoreDocs[$row['ID']] = $row;
     }
 
-//Заполняем закупочные цены
+    //Заполняем закупочные цены
     foreach ($catalogDocsElement as $element) {
         if (isset($catalogStoreDocs[$element['DOC_ID']])) {
             if (isset($elements[$element['ELEMENT_ID']])) {
@@ -97,7 +97,7 @@ try{
             'OLD_PURCHASING_PRICE' => CCurrencyLang::CurrencyFormat($element['PURCHASING_PRICE'][1]['PURCHASING_PRICE'], 'RUB'),
             'PURCHASING_PRICE' => CCurrencyLang::CurrencyFormat($element['PURCHASING_PRICE'][0]['PURCHASING_PRICE'], 'RUB'),
             'PRICE' => '<div><b>' . $element['PRICE']['PRICE'] . '</b></div>',
-            'DISPLAY_PRICE' => '<div><input type="number" value="' . $element['PRICE']['PRICE'] . '" class="js-price" data-price-id="'.intval($element['PRICE']['ID']).'" data-product-id="'.intval($element['ID']).'"></div>',
+            'DISPLAY_PRICE' => '<div class="main-grid-editor-container report-purchasing-price js-price-block" data-product-id="' . intval($element['ID']) . '" data-price-id="' . intval($element['PRICE']['ID']) . '"><input type="number" value="' . $element['PRICE']['PRICE'] . '" class="js-price main-grid-editor main-grid-editor-text" ><button class="main-grid-buttons save js-price-save" type="button" >OK</button></div>',
         ];
         $arResult['ITEMS'][] = $item;
     }
@@ -116,6 +116,7 @@ try{
         ["id" => "DISPLAY_PRICE", "name" => "Розничная цена", "sort" => false, "default" => true, "align" => "right"],
     );
     ?>
+    <link rel="stylesheet" type="text/css" href="/local/modules/wl.snailshop/admin/reports/wl_purchase_price/style.css">
     <? $APPLICATION->IncludeComponent(
         'bitrix:main.ui.filter',
         '',
