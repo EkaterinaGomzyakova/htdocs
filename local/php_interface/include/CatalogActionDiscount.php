@@ -6,6 +6,11 @@ AddEventHandler("catalog", "OnDiscountAdd", "CalculateDiscountPropertyWrapper");
 AddEventHandler("catalog", "OnDiscountUpdate", "CalculateDiscountPropertyWrapper");
 AddEventHandler("catalog", "OnDiscountDelete", "CalculateDiscountPropertyWrapper");
 
+AddEventHandler("catalog", "OnCouponAdd", "CalculateDiscountPropertyWrapper");
+AddEventHandler("catalog", "OnCouponDelete", "CalculateDiscountPropertyWrapper");
+AddEventHandler("catalog", "OnCouponUpdate", "CalculateDiscountPropertyWrapper");
+
+
 function CalculateDiscountPropertyWrapper($id, $arFields = [])
 {
     CalculateDiscountProperty();

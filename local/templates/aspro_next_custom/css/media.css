@@ -841,7 +841,7 @@ ul.tabs li.stretch { display: none; }
 		.module_products_list td.price-cell{padding-right:15px;}
 		.module_products_list .adaptive_button_buy .more_text{display:none;}
 
-		.item-views.list.image_right .item .image, .item-views.list.image_left .item .image, .item-views.list.image_right .item .text, .item-views.list.image_left .item .text{padding:24px;}
+		.item-views.list.image_right .item .image, .item-views.list.image_left .item .image, .item-views.list.image_right .item .text, .item-views.list.image_left .item .text{padding:0px;}
 		.item-views.list.image_right .item .image{padding-top:0;}
 		.item-views.list .item  .image{margin:auto;}
 
@@ -1445,7 +1445,7 @@ ul.tabs li.stretch { display: none; }
 	.personal_wrapper .orders_wrapper .sale-order-list-button, .personal_wrapper .orders_wrapper .sale-order-detail-about-order-inner-container-repeat > a, .sale-order-detail-payment-options-methods-button-element, .sale-order-detail-payment-options-methods-button-element-new-window{float:none;}
 	.personal_wrapper .orders_wrapper .sale-order-list-inner-row:last-of-type{}
 }
-@media (max-width: 470px){
+@media (max-width: 767px){
 	.phones .order_wrap_btn { display: none; }
 	.top-h-row .phones { width: 48%; }
 	.button.video::before { display: none; }

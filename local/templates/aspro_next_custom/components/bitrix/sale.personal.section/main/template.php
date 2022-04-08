@@ -4,9 +4,21 @@ use Bitrix\Main\Localization\Loc;
 $availablePages = [];
 
 $availablePages[] = array(
-	"path" => "/personal/whishlist",
+	"path" => "/personal/wishlist/",
 	"name" => Loc::getMessage("SPS_WISHLIST"),
 	"icon" => '<i class="whishlist"></i>'
+);
+
+$availablePages[] = array(
+	"path" => "/personal/my-reviews/",
+	"name" => Loc::getMessage("SPS_MY_REVIEWS"),
+	"icon" => '<i class="reviews"></i>'
+);
+
+$availablePages[] = array(
+	"path" => "/personal/shopping-list/",
+	"name" => Loc::getMessage("SPS_MY_PRODUCTS"),
+	"icon" => '<i class="cur_orders"></i>'
 );
 
 if ($arParams['SHOW_ORDER_PAGE'] === 'Y')
@@ -83,7 +95,7 @@ if ($arParams['SHOW_CONTACT_PAGE'] === 'Y')
 	);
 }
 
-$customPagesList = json_decode(htmlspecialchars_decode($arParams['CUSTOM_PAGES']));
+$customPagesList = \Bitrix\Main\Web\Json::decode(htmlspecialchars_decode($arParams['CUSTOM_PAGES']));
 if ($customPagesList)
 {
 	foreach ($customPagesList as $page)
