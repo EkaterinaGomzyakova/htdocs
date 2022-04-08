@@ -48,7 +48,7 @@ try{
     if ($filterData['BRAND']) {
         $filter['PROPERTY_BRAND'] = array_keys($brands);
     }
-    $rows = CIBlockElement::GetList([], $filter, false, ['nPageSize' => $maxCount, 'iNumPage' => $nav->getCurrentPage()], ['ID', 'NAME', 'PROPERTY_BRAND']);
+    $rows = CIBlockElement::GetList(['NAME' => 'ASC'], $filter, false, ['nPageSize' => $maxCount, 'iNumPage' => $nav->getCurrentPage()], ['ID', 'NAME', 'PROPERTY_BRAND', 'ACTIVE']);
     $rows->NavStart();
     $nav->setRecordCount($rows->NavRecordCount);
 
@@ -95,6 +95,7 @@ try{
         $item = [
             'ID' => $element['ID'],
             'BRAND_ID' => $element['BRAND']['ID'],
+            'ACTIVE' => $element['ACTIVE'] == 'Y' ? 'Да' : 'Нет',
             'BRAND' => $element['BRAND']['NAME'],
             'NAME' => $element['NAME'],
             'OLD_PURCHASING_PRICE' => CCurrencyLang::CurrencyFormat($element['PURCHASING_PRICE'][1]['PURCHASING_PRICE'], 'RUB'),
@@ -115,6 +116,7 @@ try{
 
     $arHeaders = array(
         ["id" => "BRAND", "name" => "Бренд", "sort" => false, "default" => true, "align" => "left"],
+        ["id" => "ACTIVE", "name" => "Активность", "sort" => false, "default" => true, "align" => "left"],
         ["id" => "NAME", "name" => "Наименование", "sort" => false, "default" => true, "align" => "left"],
         ["id" => "OLD_PURCHASING_PRICE", "name" => "Предыдущая закупочная цена", "sort" => false, "default" => true, "align" => "right"],
         ["id" => "PURCHASING_PRICE", "name" => "Закупочная цена", "sort" => false, "default" => true, "align" => "right"],
