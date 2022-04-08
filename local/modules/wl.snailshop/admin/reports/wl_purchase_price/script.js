@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         ).then(function () {
             $block.removeClass('changed');
+            $block.addClass('success');
         }, function(response) {
             alert(response.errors[0].message);
         });
