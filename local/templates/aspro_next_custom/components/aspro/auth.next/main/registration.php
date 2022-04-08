@@ -19,14 +19,18 @@ if (!$USER->IsAuthorized()) {
         $_REQUEST['REGISTER']['PHONE_NUMBER'] = $_REQUEST['REGISTER']['LOGIN'];
         $_REQUEST['REGISTER']['PERSONAL_PHONE'] = $_REQUEST['REGISTER']['LOGIN'];
     }
-    //print_r($_REQUEST);
+    ?>
+    <?
+    if(!empty($_REQUEST['REGISTER']['PERSONAL_BIRTHDAY'])) {
+        $_REQUEST['REGISTER']['PERSONAL_BIRTHDAY'] = \CDatabase::FormatDate($_REQUEST['REGISTER']['PERSONAL_BIRTHDAY'], "YYYY-MM-DD", "DD.MM.YYYY");
+    }
     ?>
     <? $APPLICATION->IncludeComponent(
         "bitrix:main.register",
         "main",
         array(
             "USER_PROPERTY_NAME" => "",
-            "SHOW_FIELDS" => array("LOGIN", "LAST_NAME", "NAME", "SECOND_NAME", "EMAIL", "PERSONAL_PHONE"),
+            "SHOW_FIELDS" => array("LOGIN", "LAST_NAME", "NAME", "SECOND_NAME", "EMAIL", "PERSONAL_PHONE", "PERSONAL_BIRTHDAY"),
             "REQUIRED_FIELDS" => array("NAME", "PERSONAL_PHONE", "EMAIL"),
             "AUTH" => "Y",
             "USE_BACKURL" => "Y",

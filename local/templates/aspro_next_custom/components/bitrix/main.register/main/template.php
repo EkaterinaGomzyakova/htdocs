@@ -180,25 +180,14 @@
 											<?break;?>
 											<?case "PERSONAL_PHONE":?>
 												<input size="30" type="tel" id="input_<?=$FIELD;?>" name="REGISTER[<?=$FIELD?>]" class="phone_input <?=(array_key_exists( $FIELD, $arResult["ERRORS"] ))? 'error': ''?>" <?=($arResult["REQUIRED_FIELDS_FLAGS"][$FIELD] == "Y" ? "required": "");?> value="<?=$arResult["VALUES"][$FIELD]?>" />
-											<?break;?>	
+											<?break;?>
+                                            <?case "PERSONAL_BIRTHDAY":?>
+                                                <input required type="date" id="input_<?=$FIELD;?>" name="REGISTER[<?=$FIELD?>]" value="<?=$arResult["VALUES"][$FIELD]?>" />
+                                            <?break;?>
 											<?break;
 											default:?>
 												<?// hide login?>
 												<input size="30" id="input_<?=$FIELD;?>" <?=(($FIELD == "LOGIN" && $arTheme["LOGIN_EQUAL_EMAIL"]["VALUE"] == "Y") ? 'type="hidden" value="1"' : 'type="hidden" value="1"');?> name="REGISTER[<?=$FIELD?>]" value="<?=$arResult["VALUES"][$FIELD]?>" />
-												<?if ($FIELD == "PERSONAL_BIRTHDAY"){?>
-													<?$APPLICATION->IncludeComponent(
-														'bitrix:main.calendar',
-														'',
-														array(
-															'SHOW_INPUT' => 'N',
-															'FORM_NAME' => 'regform',
-															'INPUT_NAME' => 'REGISTER[PERSONAL_BIRTHDAY]',
-															'SHOW_TIME' => 'N'
-														),
-														null,
-														array("HIDE_ICONS"=>"Y")
-													);?>
-												<?}?>
 												<?break;?>
 										<?}?>
 							<?if(($FIELD != "LOGIN" && $arTheme["LOGIN_EQUAL_EMAIL"]["VALUE"] == "Y") || $arTheme["LOGIN_EQUAL_EMAIL"]["VALUE"] != "Y"){?>

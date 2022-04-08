@@ -1,4 +1,6 @@
-<?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
+<? use Bitrix\Main\Localization\Loc;
+
+    if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
 
 <div class="module-form-block-wr lk-page border_block">
 
@@ -100,6 +102,25 @@
 					</div>
 				</div>
 			</div>
+            <div class="form-control">
+                <div class="wrap_md">
+                    <div class="iblock label_block">
+                        <label><?=GetMessage("PERSONAL_BIRTHDAY")?></label>
+                        <? if (empty($arResult["arUser"]["PERSONAL_BIRTHDAY"])) { ?>
+                            <input required type="date" id="PERSONAL_BIRTHDAY" name="PERSONAL_BIRTHDAY" value="<? echo $arResult["arUser"]["PERSONAL_BIRTHDAY"]?>" />
+                        <? } else { ?>
+                            <span class="birthday-date"><? echo $arResult["arUser"]["PERSONAL_BIRTHDAY"]?></span>
+                        <? } ?>
+                    </div>
+                    <div class="iblock text_block">
+                        <? if (empty($arResult["arUser"]["PERSONAL_BIRTHDAY"])) { ?>
+                            <?=GetMessage("PERSONAL_BIRTHDAY_DESCRIPTION")?>
+                        <? } else { ?>
+                            <?=GetMessage("PERSONAL_BIRTHDAY_DESCRIPTION_COMPLETED")?>
+                        <? } ?>
+                    </div>
+                </div>
+            </div>
 			<div class="form-check">
 				<div class="iblock label_block">
 					<input type="hidden" name="UF_DENY_SMS" value="0" />
