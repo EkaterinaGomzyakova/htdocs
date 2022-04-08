@@ -100,6 +100,14 @@ if($USER->isAdmin())
                 'module_id'	  => 'wl.snailshop',
                 'more_url'    => Array("wl_history_price.php"),
             ),
+            10 => Array(
+                'sort'        => 120,
+                'text'        => "Установка розничных цен",
+                'title'       => "Установка розничных цен",
+                'url'         => 'wl_purchase_price.php',
+                'module_id'	  => 'wl.snailshop',
+                'more_url'    => Array("wl_purchase_price.php"),
+            ),
 		)
 	);
 
