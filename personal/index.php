@@ -37,7 +37,7 @@ else{
 		"CACHE_TYPE" => "A",
 		"CHECK_RIGHTS_PRIVATE" => "N",
 		"COMPATIBLE_LOCATION_MODE_PROFILE" => "N",
-		"CUSTOM_PAGES" => "",
+		"CUSTOM_PAGES" => "[]",
 		"CUSTOM_SELECT_PROPS" => array(
 		),
 		"NAV_TEMPLATE" => "",
@@ -81,9 +81,9 @@ else{
 			0 => "0",
 		),
 		"ORDER_RESTRICT_CHANGE_PAYSYSTEM" => array(
-			0 => "CA",
-			1 => "CE",
-			2 => "F",
+			0 => "F",
+			1 => "CA",
+			2 => "CE",
 		),
 		"ORDER_DEFAULT_SORT" => "STATUS",
 		"ALLOW_INNER" => "N",

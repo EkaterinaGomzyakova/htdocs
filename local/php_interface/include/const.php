@@ -23,6 +23,11 @@ define('MAX_PERCENT_POINTS_PAY', 5); //Какой процент от заказа можно оплатить ба
 
 define('COUNT_PROBLEMS', 20); // количество проблем в гаджете проверки
 
+define('CUMULATIVE_DISCOUNT_EXCLUDE_BRANDS_ID_ARRAY',
+[
+    2677, //Hempz
+]);
+
 /*
  * login: d.pantushin@weblipka.ru
  * password: gh3kvgu46x

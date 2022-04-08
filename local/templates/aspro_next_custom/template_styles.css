@@ -3066,7 +3066,7 @@ footer .footer-grey.ext_view .bottom-under{border-color:#555}
 .bx-firefox .subscribe-block-wrapper .subscribe-btn{padding-bottom:13px}
 .container>.subscribe-edit+.row.guest-block{margin-top:25px}
 #footer .wrapper_inner{background:#fff}
-#footer .footer_bottom_inner{padding:31px 0 39px}
+#footer .footer_bottom_inner{padding-top:31px}
 #footer ul,#footer ul li{vertical-align:top}
 #footer ul{margin:0}
 #footer .footer_bottom_inner .phone_block{white-space:nowrap;margin-top:-2px;padding-right:3px}
@@ -4244,7 +4244,7 @@ div.reviews-code-box ol li{list-style:decimal-leading-zero;list-style-position:o
 .item-views .item.noborder{border:none!important;box-shadow:none!important}
 .item-views .item .title{font-weight:700;margin-bottom:6px}
 .item-views .item .section_name{color:#85878b;font-size:11px;line-height:13px;margin:7px 0 10px}
-.item-views .item .previewtext{margin-bottom:20px;margin-top:10px;color:#555;overflow:hidden}
+.item-views .item .previewtext{margin-bottom:20px;margin-top:10px;color:#555;overflow:hidden; text-overflow: ellipsis;}
 .item-views .item .previewtext a{text-decoration:underline}
 .item-views .item .previewtext p{margin-bottom:0;color:#555}
 .item-views.table .item{margin-bottom:30px}

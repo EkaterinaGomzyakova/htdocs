@@ -322,6 +322,13 @@
     background-color: transparent;
 }
 
+.sale-personal-section-index-block-ico i.reviews {
+    background-image: url("../images/reviews-icon.svg");
+    background-size: contain;
+    background-color: transparent;
+    background-position: center;
+}
+
 .basket-coupon-block-field .form-group {
     display: flex;
 }
@@ -678,6 +685,11 @@
     background-image: url('../images/socials/instagram-logo.svg') !important;
 }
 
+.list-type-block .row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding:0 15px
@@ -727,6 +739,12 @@
     }
     .catalog_detail .props_list .char_name {
         min-width: unset;
+    }
+}
+
+@media (max-width: 768px) {
+    #footer {
+        padding-bottom: 80px;
     }
 }
 

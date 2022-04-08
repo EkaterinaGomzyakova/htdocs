@@ -249,7 +249,7 @@ class Check extends CBitrixComponent
 
             $dbSections = CIBlockElement::GetElementGroups($arFields['ID']);
             while($arSection = $dbSections->Fetch()) {
-                if(in_array($arSection['ID'], [110, 154, 167, 171] )) {
+                if(in_array($arSection['ID'], [110, 111, 154, 167, 171, 172, 173, 174, 175] )) {
                     continue 2;
                 }
             }
@@ -291,7 +291,10 @@ class Check extends CBitrixComponent
     public static function checkGoodsWithoutSimilar() {
         $arItems = [];
         $arSelect = ["ID", "IBLOCK_ID", "NAME", 'DETAIL_PAGE_URL'];
-        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_EXPANDABLES" => false, "PROPERTY_ASSOCIATED" => false, "!SECTION_ID" => [167]];
+        $arFilter = [
+            "IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "GLOBAL_ACTIVE" => "Y", "PROPERTY_EXPANDABLES" => false, "PROPERTY_ASSOCIATED" => false,
+            "!SECTION_ID" => [111, 167, ]
+        ];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
         while($ob = $res->GetNextElement()){
             $arFields = $ob->GetFields();
@@ -311,13 +314,13 @@ class Check extends CBitrixComponent
     public static function checkGoodsWithoutSkinTypes() {
         $arItems = [];
         $arSelect = ["ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "NAME", 'DETAIL_PAGE_URL'];
-        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_TIP_KOJI" => false];
+        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "SECTION_GLOBAL_ACTIVE" => "Y", "PROPERTY_TIP_KOJI" => false];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
         while($ob = $res->GetNextElement()){
             $arFields = $ob->GetFields();
             $dbSections = CIBlockElement::GetElementGroups($arFields['ID']);
             while($arSection = $dbSections->Fetch()) {
-                if(in_array($arSection['ID'], [106, 107, 110, 136, 137, 138, 141, 142, 145, 146, 147, 148, 149, 150, 151, 152, 154, 156, 160, 161, 162, 163, 164, 167] )) {
+                if(in_array($arSection['ID'], [106, 107, 109, 110, 111, 120, 136, 137, 138, 141, 142, 145, 146, 147, 148, 149, 150, 151, 152, 154, 156, 160, 161, 162, 163, 164, 167, 169, 172, 173, 174, 175] )) {
                     continue 2;
                 }
             }
@@ -364,13 +367,13 @@ class Check extends CBitrixComponent
     public static function checkGoodsWithoutComponent() {
         $arItems = [];
         $arSelect = ["ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "NAME", 'DETAIL_PAGE_URL'];
-        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_COMPONENTS_VALUE" => false];
+        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_COMPONENTS" => false, 'PROPERTY_NOT_CHECK_COMPONENTS' => false];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
         while($ob = $res->GetNextElement()){
             $arFields = $ob->GetFields();
             $dbSections = CIBlockElement::GetElementGroups($arFields['ID']);
             while($arSection = $dbSections->Fetch()) {
-                if(in_array($arSection['ID'], [110, 152, 154, 171] )) {
+                if(in_array($arSection['ID'], [106, 107, 108, 109, 112, 111, 113, 114, 115, 116, 117, 123, 124, 152, 154, 171, 172, 173, 174, 175] )) {
                     continue 2;
                 }
             }
