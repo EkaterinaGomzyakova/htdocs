@@ -14,12 +14,6 @@ class WLAreaDelivery {
     zone = null;
     address = null;
 
-    constructor() {
-        $('body').on('shown.bs.modal', '#wl_delivery_map_modal', () => {
-
-        })
-    }
-
     onAjaxSuccess(){
         if(typeof BX.Sale.OrderAjaxComponent != 'undefined')
         {
