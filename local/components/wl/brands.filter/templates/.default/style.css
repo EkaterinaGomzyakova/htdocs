@@ -1,0 +1,7 @@
+.brands-filter .item.active {
+    background: #285b4d;
+}
+
+.brands-filter .item.active a {
+    color: white !important;
+}
