@@ -51,7 +51,7 @@ function onStripTagsEventHandler(Bitrix\Main\Event $event) {
      $arParam = $event->getParameters();
      $functionClass = $arParam[0];
      if (is_string($functionClass) && class_exists($functionClass) && $functionClass=='striptags'){
-        $result = new Bitrix\Main\EventResult(1,$functionClass);
+        $result = new Bitrix\Main\EventResult(1, $functionClass);
         return $result;
      }
 }
@@ -79,6 +79,8 @@ class striptags extends Bitrix\Iblock\Template\Functions\FunctionBase
             $without_tags = strip_tags($without_tags);;
             $without_tags = str_replace(["\n", "\r", "\t"], '', $without_tags);
             $without_tags = str_replace("  ", ' ', $without_tags);
+            $without_tags = str_replace('"', "'", $without_tags);
+            $without_tags = str_replace('&nbsp;', " ", $without_tags);
             $without_tags = trim($without_tags);
             return $without_tags;
         }

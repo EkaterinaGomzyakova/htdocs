@@ -150,7 +150,7 @@
 	</div>
 <?endif;?>
 
-<p><a class="google-news-link" href="https://news.google.com/publications/CAAqBwgKMJKYpwsw66K_Aw?hl=ru&gl=RU&ceid=RU%3Aru" target="_blank">Подпишитесь в Google News</a></p>
+<?//<p><a class="google-news-link" href="https://news.google.com/publications/CAAqBwgKMJKYpwsw66K_Aw?hl=ru&gl=RU&ceid=RU%3Aru" target="_blank">Подпишитесь в Google News</a></p>?>
 
 <?// show link sale?>
 <?$bShowSales =  (count($arResult['DISPLAY_PROPERTIES']['LINK_SALE']['VALUE'])>0);?>

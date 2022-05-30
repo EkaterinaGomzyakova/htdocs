@@ -204,10 +204,14 @@ if (!empty($arResult['ITEMS'])) {
         $arItem['PREVIEW_PICTURE'] = CFile::ResizeImageGet(CFile::GetFileArray($arItem['PREVIEW_PICTURE']['ID']), array('width'=>340, 'height'=>340), BX_RESIZE_IMAGE_PROPORTIONAL_ALT);
         $arItem['PREVIEW_PICTURE'] = array_change_key_case($arItem['PREVIEW_PICTURE'], CASE_UPPER);
 
+        $dbReviews = CIBlockElement::GetList([], ['IBLOCK_ID' => REVIEWS_IBLOCK_ID, 'PROPERTY_OBJECT' => $arItem['ID'], 'ACTIVE' => "Y"]);
+        $arItem['REVIEWS_COUNT'] = $dbReviews->result->num_rows;
+
         $arNewItemsList[$key] = $arItem;
     }
 
     $arNewItemsList[$key]['LAST_ELEMENT'] = 'Y';
+    
     $arResult['ITEMS'] = $arNewItemsList;
     $arResult['SKU_PROPS'] = $arSKUPropList;
     $arResult['DEFAULT_PICTURE'] = $arEmptyPreview;

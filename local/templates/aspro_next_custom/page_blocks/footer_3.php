@@ -5,11 +5,8 @@
 	<div class="footer_bottom_inner">
 		<div class="left_block">
 			<div class="copyright">
-			<? include($_SERVER['DOCUMENT_ROOT'] . "/include/footer/copy/copyright.php");?>
-			</div>
-			<span class="pay_system_icons">
-			<? include($_SERVER['DOCUMENT_ROOT'] . "/include/footer/copy/pay_system_icons.php");?>
-			</span>						
+				<? include($_SERVER['DOCUMENT_ROOT'] . "/include/footer/copy/copyright.php");?>
+			</div>					
 			<div id="bx-composite-banner"></div>
 		</div>
 		<div class="right_block">

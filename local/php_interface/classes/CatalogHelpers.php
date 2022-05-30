@@ -1,10 +1,6 @@
 <?php
-
-
 namespace Clanbeauty;
 
-
-use Bitrix\Main\Diag\Debug;
 use Bitrix\Main\Loader;
 
 class CatalogHelpers
@@ -12,7 +8,6 @@ class CatalogHelpers
     public static function onSave($id)
     {
         if ($id > 0) {
-            Debug::writeToFile($id);
             Loader::includeModule('iblock');
             $item = \CIBlockElement::GetList(
                 [],

@@ -125,6 +125,13 @@
 												);?>
 											</div>
 										<?endif;?>
+2
+										<? if($arItem['REVIEWS_COUNT'] > 0) {?>
+											<div class="reviews-section">
+												<span><?= GetMessage("CATALOG_REVIEWS_COUNT"); ?>:</span> <span class="reviews-count"><?= $arItem['REVIEWS_COUNT']?></span>
+											</div>
+										<? } ?>
+
 										<div class="sa_block">
 											<?=$arQuantityData["HTML"];?>
 										</div>
@@ -140,11 +147,13 @@
 											<?$arUserGroups = $USER->GetUserGroupArray();?>
 											<?if($arParams['SHOW_DISCOUNT_TIME_EACH_SKU'] != 'Y' || ($arParams['SHOW_DISCOUNT_TIME_EACH_SKU'] == 'Y' && !$arItem['OFFERS'])):?>
 												<?$arDiscounts = CCatalogDiscount::GetDiscountByProduct($item_id, $arUserGroups, "N", $min_price_id, SITE_ID);
-												$arDiscount=array();
+												$arDiscount = [];
+
 												if($arDiscounts)
-													$arDiscount=current($arDiscounts);
-												if($arDiscount["ACTIVE_TO"]){?>
-													<div class="view_sale_block <?=($arQuantityData["HTML"] ? '' : 'wq');?>"">
+													$arDiscount = current($arDiscounts);
+													
+												if($arDiscount["ACTIVE_TO"]  && $arDiscount['USE_COUPONS'] != "Y"){?>
+													<div class="view_sale_block <?=($arQuantityData["HTML"] ? '' : 'wq');?>">
 														<div class="count_d_block">
 															<span class="active_to hidden"><?=$arDiscount["ACTIVE_TO"];?></span>
 															<div class="title"><?=GetMessage("UNTIL_AKC");?></div>
@@ -162,7 +171,7 @@
 															</div>
 														<?endif;?>
 													</div>
-												<?}?>
+												<? } ?>
 											<?else:?>
 												<?if($arItem['JS_OFFERS'])
 												{

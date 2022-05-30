@@ -6,7 +6,7 @@
 		<?if($arParams["TITLE_BLOCK"] || $arParams["TITLE_BLOCK_ALL"]):?>
 			<div class="top_block">
 				<h3 class="title_block"><?=$arParams["TITLE_BLOCK"];?></h3>
-				<a href="<?=SITE_DIR.$arParams["ALL_URL"];?>"><?=$arParams["TITLE_BLOCK_ALL"] ;?></a>
+				<a class="btn btn-lg btn-default" href="<?=SITE_DIR.$arParams["ALL_URL"];?>"><?=$arParams["TITLE_BLOCK_ALL"] ;?></a>
 			</div>
 		<?endif;?>
 		<div class="list items">

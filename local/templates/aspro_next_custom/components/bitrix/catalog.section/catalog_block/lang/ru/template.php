@@ -38,3 +38,4 @@ $MESS["TITLE_QUANTITY_BLOCK"] = "Остаток";
 $MESS["CATALOG_ECONOMY"] = "Экономия";
 $MESS['TOOLTIP_WISHIST'] = 'Войдите или зарегистрируйтесь, чтобы добавлять товары в избранное';
 $MESS['NOT_AVAILABLE_SEND_EMAIL'] = "Уведомление придет на ваш E-Mail";
+$MESS['CATALOG_REVIEWS_COUNT'] = 'Отзывы';

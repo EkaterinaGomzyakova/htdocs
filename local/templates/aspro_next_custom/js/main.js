@@ -5965,6 +5965,7 @@ BX.addCustomEvent('onCounterGoals', function(eventdata){
 					var obCounter = window['yaCounter' + idCounter];
 					if(typeof obCounter == 'object'){
 						obCounter.reachGoal(eventdata.goal);
+						console.log(eventdata);
 					}
 				});
 			}

@@ -39,6 +39,7 @@
 }
 .khayr_main_comment .comments .stock .userText p {
 	margin-bottom: 10px;
+	white-space: pre-line;
 }
 .khayr_main_comment .comments .stock .userText img:not([alt=CAPTCHA]) {
 	float: left;

@@ -1039,7 +1039,6 @@ form label{font-weight:400}
 .rows_block .col-3{width:33.33%}
 .rows_block .col-2{width:50%}
 .rows_block .col-1{width:100%}
-.hover{cursor:pointer}
 .grey_bg{background:#f7f7f9}
 hr{padding:0;margin:20px 0;height:1px}
 hr.white{background:#fff}
@@ -1167,7 +1166,7 @@ body .wrapper_inner.wide_page>.middle.error-page div.maxwidth-theme{padding-top:
 .bg_image_site.opacity{transition:opacity .4s ease}
 input::-webkit-input-placeholder,input::-moz-input-placeholder,input::-ms-input-placeholder,input::-o-input-placeholder{color:#6a6a6a}
 input[type="text"]:focus,input[type="password"]:focus,input[type="email"]:focus,textarea:focus,select:focus{outline:none}
-input[type="text"],input[type="password"],input[type="email"],input[type="tel"],select,textarea{background:#f7f7f7;border:1px solid #eee;border-radius:2px;box-shadow:none;color:#383838;height:auto;font-size:13px;padding:8px 13px 7px;width:100%}
+input[type="text"],input[type="password"],input[type="email"],input[type="tel"],select,textarea{background:#f7f7f7;border:1px solid #258d70;border-radius:2px;box-shadow:none;color:#383838;height:auto;font-size:13px;padding:8px 13px 7px;width:100%}
 textarea{resize:none;min-height:90px}
 input[readonly],select[readonly],textarea[readonly]{background:#fff}
 input:not(.btn){line-height:20px}
@@ -3458,7 +3457,7 @@ input::-ms-clear{display:none;width:0;height:0;visibility:hidden}
 .bx_scu_scroller_container .missing{opacity:.4}
 .sku_props ul li:before{display:none}
 .sku_props .bx_item_section_name{color:#888;font-size:12px}
-.catalog_detail .sku_props .bx_item_section_name{font-size:13px}
+.catalog_detail .sku_props .bx_item_section_name{font-size:13px;color: black;font-weight: 600;}
 .sku_props .bx_item_section_name{color:#888;font-size:12px}
 .sku_props .bx_item_section_name.char_name{position:relative}
 .sku_props .bx_item_section_name.char_name .hint{position:relative}
@@ -5461,7 +5460,7 @@ body #bx-soa-order .bx-soa-cart-total-line.bx-soa-cart-total-line-highlighted{ba
 #bx-soa-order #bx-soa-properties .form-group{margin:0 0 30px}
 #bx-soa-order #bx-soa-properties.bx-selected .form-group label{position:relative;top:0;left:0;cursor:text;font-size:13px;margin-bottom:6px}
 #bx-soa-order #bx-soa-properties.bx-selected .form-group.value_y label{background:#fff;top:-10px;left:10px;padding:0 7px}
-#bx-soa-order #bx-soa-properties .form-group textarea{height:106px;border:1px solid #ececec}
+#bx-soa-order #bx-soa-properties .form-group textarea{height:106px;border:1px solid #258d70}
 #bx-soa-order #propsMap{margin:0 0 20px;height:332px!important}
 #bx-soa-order #propsMap>ymaps{height:332px!important}
 #bx-soa-order .bx-soa-cart-total{padding:30px 29px 40px;border:1px solid #f2f2f2;border-radius:0;background:#fff}

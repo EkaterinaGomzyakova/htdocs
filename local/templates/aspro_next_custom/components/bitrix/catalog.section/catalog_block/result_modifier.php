@@ -568,6 +568,10 @@ if (!empty($arResult['ITEMS'])){
 			}
 		}
 		$arItem['LAST_ELEMENT'] = 'N';
+
+		$dbReviews = CIBlockElement::GetList([], ['IBLOCK_ID' => REVIEWS_IBLOCK_ID, 'PROPERTY_OBJECT' => $arItem['ID'], 'ACTIVE' => "Y"]);
+		$arItem['REVIEWS_COUNT'] = $dbReviews->result->num_rows;
+
 		$arNewItemsList[$key] = $arItem;
 	}
 	$arNewItemsList[$key]['LAST_ELEMENT'] = 'Y';
@@ -654,6 +658,8 @@ if (!empty($arResult['ITEMS'])){
 			$arResult["MAX_PRICE"] = $arFields["PRICE"];
 		}
 	}
+
+
 
 }
 

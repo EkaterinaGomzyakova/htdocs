@@ -157,6 +157,8 @@ $without_tags = str_replace(". . ", ". ", $without_tags);
 $without_tags = strip_tags($without_tags);;
 $without_tags = str_replace(["\n", "\r", "\t"], '', $without_tags);
 $without_tags = str_replace("  ", ' ', $without_tags);
+$without_tags = str_replace('"', "'", $without_tags);
+$without_tags = str_replace('&nbsp;', " ", $without_tags);
 $without_tags = trim($without_tags);
 
 ?>
@@ -502,30 +504,30 @@ $without_tags = trim($without_tags);
                     <? $arUserGroups = $USER->GetUserGroupArray(); ?>
                     <? if ($arParams['SHOW_DISCOUNT_TIME_EACH_SKU'] != 'Y' || ($arParams['SHOW_DISCOUNT_TIME_EACH_SKU'] == 'Y' && !$arResult['OFFERS'])): ?>
                     <? $arDiscounts = CCatalogDiscount::GetDiscountByProduct($item_id, $arUserGroups, "N", $min_price_id, SITE_ID);
-                    $arDiscount = array();
+                    $arDiscount = [];
+
                     if ($arDiscounts)
                         $arDiscount = current($arDiscounts);
-                    if ($arDiscount["ACTIVE_TO"]){
+                    if ($arDiscount["ACTIVE_TO"] && $arDiscount['USE_COUPONS'] != "Y"){
                     ?>
-                    <div class="view_sale_block <?= ($arQuantityData["HTML"] ? '' : 'wq'); ?>"
-                    ">
-                    <div class="count_d_block">
-                        <span class="active_to hidden"><?= $arDiscount["ACTIVE_TO"]; ?></span>
-                        <div class="title"><?= GetMessage("UNTIL_AKC"); ?></div>
-                        <span class="countdown values"><span class="item"></span><span class="item"></span><span class="item"></span><span class="item"></span></span>
-                    </div>
-                    <? if ($arQuantityData["HTML"]): ?>
-                        <div class="quantity_block">
-                            <div class="title"><?= GetMessage("TITLE_QUANTITY_BLOCK"); ?></div>
-                            <div class="values">
-												<span class="item">
-													<span class="value" <?= ((count($arResult["OFFERS"]) > 0 && $arParams["TYPE_SKU"] == 'TYPE_1') ? 'style="opacity:0;"' : '') ?>><?= $totalCount; ?></span>
-													<span class="text"><?= GetMessage("TITLE_QUANTITY"); ?></span>
-												</span>
-                            </div>
+                    <div class="view_sale_block <?= ($arQuantityData["HTML"] ? '' : 'wq'); ?>">
+                        <div class="count_d_block">
+                            <span class="active_to hidden"><?= $arDiscount["ACTIVE_TO"]; ?></span>
+                            <div class="title"><?= GetMessage("UNTIL_AKC"); ?></div>
+                            <span class="countdown values"><span class="item"></span><span class="item"></span><span class="item"></span><span class="item"></span></span>
                         </div>
-                    <? endif; ?>
-                </div>
+                        <? if ($arQuantityData["HTML"]) { ?>
+                            <div class="quantity_block">
+                                <div class="title"><?= GetMessage("TITLE_QUANTITY_BLOCK"); ?></div>
+                                <div class="values">
+                                                    <span class="item">
+                                                        <span class="value" <?= ((count($arResult["OFFERS"]) > 0 && $arParams["TYPE_SKU"] == 'TYPE_1') ? 'style="opacity:0;"' : '') ?>><?= $totalCount; ?></span>
+                                                        <span class="text"><?= GetMessage("TITLE_QUANTITY"); ?></span>
+                                                    </span>
+                                </div>
+                            </div>
+                        <? } ?>
+                    </div>
                 <? } ?>
                 <? else: ?>
                     <? if ($arResult['JS_OFFERS']) {

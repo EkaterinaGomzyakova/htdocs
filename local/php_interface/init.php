@@ -4,6 +4,9 @@ use Bitrix\Main\EventManager;
 use Bitrix\Main\Loader;
 
 Loader::includeModule('wl.snailshop');
+Loader::includeModule('shestpa.lastmodified');
+
+
 if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/const.php')) {
     require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/const.php';
 }

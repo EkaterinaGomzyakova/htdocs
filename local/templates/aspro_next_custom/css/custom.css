@@ -692,7 +692,7 @@
 
 [type="date"] {
     background: #f7f7f7;
-    border: 1px solid #eee;
+    border: 1px solid #258d70;
     border-radius: 2px;
     box-shadow: none;
     color: #383838;
@@ -702,6 +702,26 @@
     width: 100%;
     outline: none;
 }
+
+.reviews-section {
+    font-size: 12px;
+}
+
+.reviews-section .reviews-count {
+    width: 17px;
+    height: 17px;
+    line-height: 17px;
+    white-space: nowrap;
+    font-size: 12px;
+    color: #fff;
+    background: #5F806A;
+    border-radius: 8px;
+    text-align: center;
+    display: inline-block;
+    margin-top: -8px;
+    font-weight: initial;
+}
+
 
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {

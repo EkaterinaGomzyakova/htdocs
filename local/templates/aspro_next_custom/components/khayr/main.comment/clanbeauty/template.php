@@ -40,12 +40,12 @@ function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult)
 					<?}?>
 
 					<?if ($arItem["DIGNITY"]) {?>
-						<p><b><?=GetMessage("KHAYR_MAIN_COMMENT_DIGNITY")?></b><br />
+						<p><b><?=GetMessage("KHAYR_MAIN_COMMENT_DIGNITY")?></b>
 						<?=$arItem["DIGNITY"]?>
 						</p>
 					<?}?>
 					<?if ($arItem["FAULT"]) {?>
-						<p><b><?=GetMessage("KHAYR_MAIN_COMMENT_FAULT")?></b><br />
+						<p><b><?=GetMessage("KHAYR_MAIN_COMMENT_FAULT")?></b>
 						<?=$arItem["FAULT"]?>
 						</p>
 					<?}?>

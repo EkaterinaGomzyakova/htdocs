@@ -225,6 +225,13 @@
                                 ); ?>
                             </div>
                         <? endif; ?>
+
+                        <? if($arItem['REVIEWS_COUNT'] > 0) {?>
+                            <div class="reviews-section">
+                                <span><?= GetMessage("CATALOG_REVIEWS_COUNT"); ?>:</span> <span class="reviews-count"><?= $arItem['REVIEWS_COUNT']?></span>
+                            </div>
+                        <? } ?>
+                        
                         <div class="sa_block">
                             <?= $arQuantityData["HTML"]; ?>
                             <div class="article_block">
@@ -275,29 +282,29 @@
                         <? $arUserGroups = $USER->GetUserGroupArray(); ?>
                         <? if ($arParams['SHOW_DISCOUNT_TIME_EACH_SKU'] != 'Y' || ($arParams['SHOW_DISCOUNT_TIME_EACH_SKU'] == 'Y' && !$arItem['OFFERS'])): ?>
                         <? $arDiscounts = CCatalogDiscount::GetDiscountByProduct($item_id, $arUserGroups, "N", $min_price_id, SITE_ID);
-                        $arDiscount = array();
+                        $arDiscount = [];
+
                         if ($arDiscounts)
                             $arDiscount = current($arDiscounts);
-                        if ($arDiscount["ACTIVE_TO"]){
+                        if ($arDiscount["ACTIVE_TO"] && $arDiscount['USE_COUPONS'] != "Y"){
                         ?>
-                        <div class="view_sale_block <?= ($arQuantityData["HTML"] ? '' : 'wq'); ?>"
-                        ">
+                        <div class="view_sale_block <?= ($arQuantityData["HTML"] ? '' : 'wq'); ?>">
                         <div class="count_d_block">
                             <span class="active_to hidden"><?= $arDiscount["ACTIVE_TO"]; ?></span>
                             <div class="title"><?= GetMessage("UNTIL_AKC"); ?></div>
                             <span class="countdown values"><span class="item"></span><span class="item"></span><span class="item"></span><span class="item"></span></span>
                         </div>
-                        <? if ($arQuantityData["HTML"]):?>
+                        <? if ($arQuantityData["HTML"]) {?>
                             <div class="quantity_block">
                                 <div class="title"><?= GetMessage("TITLE_QUANTITY_BLOCK"); ?></div>
                                 <div class="values">
-															<span class="item">
-																<span class="value" <?= ((count($arItem["OFFERS"]) > 0 && $arParams["TYPE_SKU"] == 'TYPE_1') ? 'style="opacity:0;"' : '') ?>><?= $totalCount; ?></span>
-																<span class="text"><?= GetMessage("TITLE_QUANTITY"); ?></span>
-															</span>
+                                    <span class="item">
+                                        <span class="value" <?= ((count($arItem["OFFERS"]) > 0 && $arParams["TYPE_SKU"] == 'TYPE_1') ? 'style="opacity:0;"' : '') ?>><?= $totalCount; ?></span>
+                                        <span class="text"><?= GetMessage("TITLE_QUANTITY"); ?></span>
+                                    </span>
                                 </div>
                             </div>
-                        <? endif; ?>
+                        <? } ?>
                     </div>
                     <? } ?>
                     <? else: ?>
@@ -466,11 +473,11 @@
     <span itemprop="brand">ClanBeauty</span>
     <span itemprop="name"><?= $arResult['NAME'] ? htmlentities(strip_tags($arResult["NAME"])) : $APPLICATION->GetTitle()?></span>
     <span itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
-        ˜˜˜˜˜˜˜ ˜˜˜˜˜˜: <span itemprop="ratingValue">5</span>, ˜˜ ˜˜˜˜˜˜
-        <span itemprop="ratingCount">120</span> ˜˜˜˜˜˜˜
+        Rating: <span itemprop="ratingValue">5</span>, stars by
+        <span itemprop="ratingCount">120</span> reviews
     </span>
     <span itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
-        ˜˜ <span itemprop="lowPrice"><?= $arResult["MIN_PRICE"] ? $arResult["MIN_PRICE"] : 0 ?></span> ˜˜
+        From <span itemprop="lowPrice"><?= $arResult["MIN_PRICE"] ? $arResult["MIN_PRICE"] : 0 ?></span> to
         <span itemprop="highPrice"><?= $arResult["MAX_PRICE"] ? $arResult["MAX_PRICE"] : 0 ?></span>
         <meta itemprop="priceCurrency" content="RUB"/>
     </span>

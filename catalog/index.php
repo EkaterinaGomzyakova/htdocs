@@ -307,8 +307,7 @@ $APPLICATION->SetTitle("Каталог косметики");?>
 		"OFFER_ADD_PICT_PROP" => "MORE_PHOTO",
 		"OFFER_HIDE_NAME_PROPS" => "N",
 		"OFFER_TREE_PROPS" => array(
-			0 => "SIZES",
-			1 => "COLOR_REF",
+			0 => "VARIANT",
 		),
 		"PAGER_BASE_LINK_ENABLE" => "N",
 		"PAGER_DESC_NUMBERING" => "N",
@@ -483,7 +482,7 @@ $APPLICATION->SetTitle("Каталог косметики");?>
 		"USE_STORE_SCHEDULE" => "Y",
 		"VIEWED_BLOCK_TITLE" => "Ранее вы смотрели",
 		"VIEWED_ELEMENT_COUNT" => "20",
-		"SHOW_SKU_DESCRIPTION" => "N",
+		"SHOW_SKU_DESCRIPTION" => "Y",
 		"SEF_URL_TEMPLATES" => array(
 			"sections" => "",
 			"section" => "#SECTION_CODE_PATH#/",
