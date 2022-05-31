@@ -26,6 +26,7 @@ class BrandsFilterComponent extends CBitrixComponent
 
         $cache = Application::getInstance()->getManagedCache();
         $cacheId = md5($this->getName() . serialize([$this->arParams['BRAND_IBLOCK_ID'], $this->arParams['BRAND_CODE']]));
+
         if ($cache->read($this->arParams['CACHE_TIME'], $cacheId)) {
             $this->arResult = $cache->get($cacheId);
         } else {
@@ -44,7 +45,7 @@ class BrandsFilterComponent extends CBitrixComponent
             $sectionsIDs = [];
             $rows = CIBlockElement::GetList(
                 [],
-                ['IBLOCK_ID' => $this->arParams['CATALOG_IBLOCK_ID'], 'PROPERTY_' . $this->arParams['CATALOG_PROPERTY_BRAND'] => $brand['ID']],
+                ['IBLOCK_ID' => $this->arParams['CATALOG_IBLOCK_ID'], 'PROPERTY_' . $this->arParams['CATALOG_PROPERTY_BRAND'] => $brand['ID'], 'ACTIVE' => 'Y'],
                 ['IBLOCK_SECTION_ID'],
             );
             while ($row = $rows->fetch()) {
@@ -55,7 +56,7 @@ class BrandsFilterComponent extends CBitrixComponent
             $this->arResult['ITEMS'] = [];
             $rows = CIBlockSection::GetList(
                 ['NAME' => 'ASC'],
-                ['IBLOCK_ID' => $this->arParams['CATALOG_IBLOCK_ID'], 'ID' => $sectionsIDs],
+                ['IBLOCK_ID' => $this->arParams['CATALOG_IBLOCK_ID'], 'ID' => $sectionsIDs, 'ACTIVE' => 'Y'],
                 false,
                 ['ID', 'NAME']
             );
