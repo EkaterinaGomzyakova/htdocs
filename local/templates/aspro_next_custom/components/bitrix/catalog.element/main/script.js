@@ -2859,8 +2859,12 @@ window.JCCatalogElement.prototype.ChangeInfo = function()
 
 		let skuPreviewTextBlock = document.querySelector('.js-sku-preview-text');
 		if(skuPreviewTextBlock){
-			skuPreviewTextBlock.style.display = 'block';
-			skuPreviewTextBlock.innerText = this.offers[index].PREVIEW_TEXT;
+			if(this.offers[index].PREVIEW_TEXT.length === 0){
+				skuPreviewTextBlock.style.display = 'none';
+			}else {
+				skuPreviewTextBlock.style.display = 'block';
+				skuPreviewTextBlock.innerText = this.offers[index].PREVIEW_TEXT;
+			}
 		}
 	}
 };
