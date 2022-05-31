@@ -599,6 +599,7 @@ $without_tags = trim($without_tags);
                             var <? echo $arItemIDs["strObName"]; ?> =
                             new JCCatalogElement(<? echo CUtil::PhpToJSObject($arItemJSParams, false, true); ?>);
                         </script>
+                        <div class="sku-preview-text js-sku-preview-text" style="display: none"></div>
                     </div>
                 <? } ?>
                 <? if (!$arResult["OFFERS"]): ?>
