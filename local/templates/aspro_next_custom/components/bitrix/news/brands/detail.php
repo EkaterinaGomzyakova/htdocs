@@ -35,14 +35,25 @@ $arElement = CNextCache::CIblockElement_GetList(array("CACHE" => array("TAG" => 
 	<?//element
 
     ?>
-	<?include_once(__DIR__."/sort.php");?>
-	<?$sViewElementTemplate = ($arParams["ELEMENT_TYPE_VIEW"] == "FROM_MODULE" ? $arTheme["NEWS_PAGE_DETAIL"]["VALUE"] : $arParams["ELEMENT_TYPE_VIEW"]);?>
-	<?@include_once('page_blocks/'.$sViewElementTemplate.'.php');?>
-	<?
-	if(is_array($arElement["IBLOCK_SECTION_ID"]) && count($arElement["IBLOCK_SECTION_ID"]) > 1){
-		CNext::CheckAdditionalChainInMultiLevel($arResult, $arParams, $arElement);
-	}
-	?>
+    <?php
+
+    $APPLICATION->IncludeComponent('wl:brands.filter', '', [
+        'BRAND_CODE' => $arResult['VARIABLES']['ELEMENT_CODE'],
+        'BRAND_IBLOCK_ID' => BRANDS_IBLOCK_ID,
+        'CATALOG_IBLOCK_ID' => GOODS_IBLOCK_ID,
+        'CATALOG_PROPERTY_BRAND' => 'BRAND',
+        'CACHE_TIME' => $arParams['CACHE_TIME'],
+        'FILTER_NAME' => 'arBrandFilter'
+    ], false);
+    ?>
+    <? include_once(__DIR__ . "/sort.php"); ?>
+    <? $sViewElementTemplate = ($arParams["ELEMENT_TYPE_VIEW"] == "FROM_MODULE" ? $arTheme["NEWS_PAGE_DETAIL"]["VALUE"] : $arParams["ELEMENT_TYPE_VIEW"]);?>
+    <? @include_once('page_blocks/' . $sViewElementTemplate . '.php'); ?>
+    <?
+    if (is_array($arElement["IBLOCK_SECTION_ID"]) && count($arElement["IBLOCK_SECTION_ID"]) > 1) {
+        CNext::CheckAdditionalChainInMultiLevel($arResult, $arParams, $arElement);
+    }
+    ?>
 <?endif;?>
 <div style="clear:both"></div>
 <hr class="bottoms" />

@@ -17,11 +17,9 @@ if($arParams["DISPLAY_PICTURE"] != "N"){
 ?>
 <div class="detail <?=($templateName = $component->{"__parent"}->{"__template"}->{"__name"})?>">
 	<?
-		global $arBrandFilter, $arTheme;
-		$arBrandFilter = [
-			"=PROPERTY_BRAND" => $arResult['ID'],
-			"!SECTION_ID" => 167,
-		]
+		global $arTheme;
+        $GLOBALS['arBrandFilter']['PROPERTY_BRAND'] = $arResult['ID'];
+        $GLOBALS['arBrandFilter']['!SECTION_ID'] = 167;
 	?>
     <? $APPLICATION->IncludeComponent(
 		"bitrix:catalog.section", 
