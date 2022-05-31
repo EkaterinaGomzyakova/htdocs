@@ -2863,7 +2863,7 @@ window.JCCatalogElement.prototype.ChangeInfo = function()
 				skuPreviewTextBlock.style.display = 'none';
 			}else {
 				skuPreviewTextBlock.style.display = 'block';
-				skuPreviewTextBlock.innerText = this.offers[index].PREVIEW_TEXT;
+				skuPreviewTextBlock.innerHTML = this.offers[index].PREVIEW_TEXT;
 			}
 		}
 	}
