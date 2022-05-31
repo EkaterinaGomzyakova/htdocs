@@ -49,10 +49,10 @@ class wl_delivery_area extends CModule
 
     function installProperties(){
         Loader::includeModule('sale');
-        $row = CSaleOrderProps::GetList([], ['CODE' => 'ADDRESS'])->fetch();
+        $row = CSaleOrderProps::GetList([], ['CODE' => 'WL_DELIVERY_ADDRESS'])->fetch();
         $arFields = [
             'PERSON_TYPE_ID' => 1,
-            'NAME' => 'Адрес доставки',
+            'NAME' => 'Адрес доставки по Липецку',
             'TYPE' => 'TEXT',
             'REQUIED' => 'N',
             'USER_PROPS' => 'Y',
@@ -62,10 +62,10 @@ class wl_delivery_area extends CModule
             'IS_PROFILE_NAME' => 'N',
             'IS_PAYER' => 'N',
             'IS_LOCATION4TAX' => 'N',
-            'CODE' => 'ADDRESS',
+            'CODE' => 'WL_DELIVERY_ADDRESS',
             'IS_FILTERED' => 'N',
             'IS_ZIP' => 'N',
-            'UTIL' => 'N',
+            'UTIL' => 'Y',
         ];
         if (empty($row)) {
             CSaleOrderProps::Add($arFields);

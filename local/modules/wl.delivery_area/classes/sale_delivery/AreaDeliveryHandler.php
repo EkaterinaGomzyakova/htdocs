@@ -45,7 +45,7 @@ class AreaDeliveryHandler extends Base
         ob_start();
         $APPLICATION->IncludeComponent('wl:delivery_area', '', [
             'PROPERTY_DELIVERY_ZONE' => $properties['DELIVERY_AREA'],
-            'PROPERTY_DELIVERY_ADDRESS' => $properties['ADDRESS'],
+            'PROPERTY_DELIVERY_ADDRESS' => $properties[Option::get('wl.delivery_area', 'property_address_delivery', 'WL_DELIVERY_ADDRESS')],
             'SHOW_TEMPLATE' => true
         ], false);
         $html = ob_get_contents();

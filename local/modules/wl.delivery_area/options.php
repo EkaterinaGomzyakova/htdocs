@@ -22,10 +22,18 @@ $aTabs = [
         "TAB" => "Основные настройки",
         "TITLE" => "Основные настройки",
         "OPTIONS" => [
-            ['yandex_api_key', 'Ключ Yandex.Карты:', '', ['text', 80]],
             'map' => ['yandex_coordinates', 'Координаты области', '', ['text']],
             ['price_in_area', 'Стоимость доставки внутри зоны:', '', ['text', 10]],
             ['price_out_area', 'Стоимость доставки вне зоны:', '', ['text', 10]],
+        ]
+    ],
+    [
+        "DIV" => "wl_delivery_area_tab_2",
+        "TAB" => "Служебные данные",
+        "TITLE" => "Служебные данные",
+        "OPTIONS" => [
+            ['yandex_api_key', 'Ключ Yandex.Карты:', '', ['text', 80]],
+            ['property_address_delivery', 'Символьный код свойства с адресом доставки', 'WL_DELIVERY_ADDRESS', ['text', 80]],
         ]
     ]
 ];
