@@ -1133,6 +1133,6 @@ if(!empty($arResult['JS_OFFERS'])){
         $originalOffer = $arResult['OFFERS'][$keyOffer];
         $jsOffer['PREVIEW_TEXT'] = $originalOffer['PREVIEW_TEXT'];
     }
-    unset($offer);
+    unset($jsOffer);
 }
 ?>
