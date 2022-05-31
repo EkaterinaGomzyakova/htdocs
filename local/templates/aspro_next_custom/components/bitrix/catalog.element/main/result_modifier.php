@@ -1127,4 +1127,12 @@ $dbReviewCount = CIBlockElement::GetList([],['IBLOCK_ID' => REVIEWS_IBLOCK_ID, '
 while($arReview = $dbReviewCount->Fetch()) {
 	$arResult['REVIEWS_COUNT']++;
 }
+
+if(!empty($arResult['JS_OFFERS'])){
+    foreach ($arResult['JS_OFFERS'] as $keyOffer => &$jsOffer){
+        $originalOffer = $arResult['OFFERS'][$keyOffer];
+        $jsOffer['PREVIEW_TEXT'] = $originalOffer['PREVIEW_TEXT'];
+    }
+    unset($jsOffer);
+}
 ?>
