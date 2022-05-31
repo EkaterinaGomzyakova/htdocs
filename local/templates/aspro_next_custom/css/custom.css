@@ -755,6 +755,10 @@
     margin-bottom: 7px;
 }
 
+.max-width-100 {
+    max-width: 100%;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding:0 15px

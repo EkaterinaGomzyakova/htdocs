@@ -57,7 +57,7 @@ $arElement = CNextCache::CIblockElement_GetList(array("CACHE" => array("TAG" => 
 <?endif;?>
 <div style="clear:both"></div>
 <hr class="bottoms" />
-<div class="row">
+<div class="row max-width-100">
 	<div class="col-md-6 share">
 		<?if($arParams["USE_SHARE"] == "Y" && $arElement):?>
 			<div class="line_block">
