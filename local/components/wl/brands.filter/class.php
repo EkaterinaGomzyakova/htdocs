@@ -17,6 +17,7 @@ class BrandsFilterComponent extends CBitrixComponent
 
     public function executeComponent()
     {
+        global $APPLICATION;
         $request = Application::getInstance()->getContext()->getRequest();
 
         if (empty($this->arParams['BRAND_CODE'])) {
@@ -72,6 +73,7 @@ class BrandsFilterComponent extends CBitrixComponent
 
         foreach ($this->arResult['ITEMS'] as &$arItem) {
             if ($request['section'] == $arItem['ID']) {
+                $arItem['LINK'] = $APPLICATION->GetCurPage();
                 $arItem['ACTIVE'] = true;
             }
         }
