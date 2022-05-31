@@ -124,7 +124,7 @@ $APPLICATION->SetTitle("Каталог косметики");?>
 			1 => "PREVIEW_PICTURE",
 			2 => "DETAIL_PICTURE",
 			3 => "DETAIL_PAGE_URL",
-			4 => "",
+			4 => "PREVIEW_TEXT",
 		),
 		"DETAIL_OFFERS_LIMIT" => "0",
 		"DETAIL_OFFERS_PROPERTY_CODE" => array(

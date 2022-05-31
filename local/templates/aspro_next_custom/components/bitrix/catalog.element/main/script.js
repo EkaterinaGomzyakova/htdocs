@@ -2856,6 +2856,16 @@ window.JCCatalogElement.prototype.ChangeInfo = function()
 		}
 
 		$('.catalog_detail input[data-sid="PRODUCT_NAME"]').attr('value', $('h1').text());
+
+		let skuPreviewTextBlock = document.querySelector('.js-sku-preview-text');
+		if(skuPreviewTextBlock){
+			if(this.offers[index].PREVIEW_TEXT.length === 0){
+				skuPreviewTextBlock.style.display = 'none';
+			}else {
+				skuPreviewTextBlock.style.display = 'block';
+				skuPreviewTextBlock.innerText = this.offers[index].PREVIEW_TEXT;
+			}
+		}
 	}
 };
 
