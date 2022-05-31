@@ -77,6 +77,7 @@
 								<div class="social">
 								<? include($_SERVER['DOCUMENT_ROOT'] . "/include/footer/social.info.next.default.php");?>
 								</div>
+								<p><small>Сайт разработан в "<a href="https://wlagency.ry" target="_blank">WL, digital-агентство</a>"</small></p>
 							</div>
 						</div>
 						<div class="clearfix"></div>

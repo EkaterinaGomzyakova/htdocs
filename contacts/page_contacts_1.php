@@ -52,7 +52,7 @@ $bUseFeedback = CNext::GetFrontParametrValue('CONTACTS_USE_FEEDBACK', SITE_ID) !
 				</table>
 			</div>
 
-			<div class="move-to-catalog visible-xs visible-sm">
+			<div class="col-xs-12 move-to-catalog">
 				<a class="btn social-btn social-btn-vk" target="_blank" href="https://vk.com/clanbeauty">VK</a>
 				<a class="btn social-btn social-btn-tg" target="_blank" href="https://t.me/clanbeauty">Telegram</a>
 				<a class="btn social-btn social-btn-ig" target="_blank" href="https://instagram.com/clanbeauty">Instagram</a>
@@ -62,11 +62,22 @@ $bUseFeedback = CNext::GetFrontParametrValue('CONTACTS_USE_FEEDBACK', SITE_ID) !
 	</div>
 </div>
 
-<div class="row1">
+<div class="row">
 	<div class="contacts maxwidth-theme <?=($bUseMap ? 'top-cart' : '');?>">
-		<div class="cols-md-12" itemprop="description">
+		<div class="col-xs-12" itemprop="description">
 			<h1 class="h4 mb-0 pb-0">Магазин косметики ClanBeauty</h1>
 			<p><?$APPLICATION->IncludeFile(SITE_DIR."include/contacts-about.php", Array(), Array("MODE" => "html", "NAME" => "Contacts about"));?></p>
+		</div>
+	</div>
+</div>
+
+<div class="row maxwidth-theme pb-5">
+	<div class="col-xs-12">
+		<h3>ИП Ануфриева Ирина Сергеевна</h3>
+		<div>
+			ИНН: 482614116612<br>
+			ОГРНИП: 320482700034770 от 09.09.2020<br>
+			Адрес осуществления деятельности: г. Липецк, пр. Победы, 61Б
 		</div>
 	</div>
 </div>
