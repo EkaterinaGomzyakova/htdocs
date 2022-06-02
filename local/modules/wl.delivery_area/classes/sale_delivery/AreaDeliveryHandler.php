@@ -52,11 +52,16 @@ class AreaDeliveryHandler extends Base
         ob_clean();
         $result->setDescription($html);
 
-        if($properties['DELIVERY_AREA']['VALUE'][0] == 'lipetsk'){
+        if(empty($properties['DELIVERY_AREA']['VALUE'][0])){
             $result->setDeliveryPrice(Option::get('wl.delivery_area', 'price_in_area'));
         }else{
-            $result->setDeliveryPrice(Option::get('wl.delivery_area', 'price_out_area'));
+            if($properties['DELIVERY_AREA']['VALUE'][0] == 'lipetsk'){
+                $result->setDeliveryPrice(Option::get('wl.delivery_area', 'price_in_area'));
+            }else{
+                $result->setDeliveryPrice(Option::get('wl.delivery_area', 'price_out_area'));
+            }
         }
+
         return $result;
     }
 
