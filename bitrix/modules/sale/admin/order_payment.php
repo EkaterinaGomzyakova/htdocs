@@ -471,6 +471,7 @@ $visibleHeaders = $lAdmin->GetVisibleHeaderColumns();
 
 while ($payment = $dbResultList->Fetch())
 {
+
 	if ($payment['ORDER_USER_NAME'] || $payment['ORDER_USER_LAST_NAME'])
 		$userName = htmlspecialcharsbx($payment['ORDER_USER_NAME'])." ".htmlspecialcharsbx($payment['ORDER_USER_LAST_NAME']);
 	else
@@ -532,6 +533,7 @@ $lAdmin->AddFooter(
     </script>
 <?php
 $lAdmin->CheckListMode();
+
 $APPLICATION->SetTitle(GetMessage("PAYMENT_TITLE"));
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_admin_after.php");
 ?>
@@ -608,7 +610,7 @@ $oFilter->Begin();
 	</td>
 </tr>
 <?
-	$res = CSite::GetList($bySite="sort", $orderSite="asc");
+	$res = CSite::GetList();
 	$siteInfo = array();
 	while ($site = $res->Fetch())
 	{
@@ -731,7 +733,9 @@ $oFilter->Begin();
 		<input type="text" name="filter_user_email" value="<?echo htmlspecialcharsbx($filter_user_email)?>" size="40">
 	</td>
 </tr>
+
 <?
+
 $oFilter->Buttons(
 	array(
 		"table_id" => $tableId,
