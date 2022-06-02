@@ -345,27 +345,6 @@
                     <? } ?>
                 </div>
                 <div class="footer_button">
-                    <? if ($arItem["OFFERS"]) { ?>
-                        <? if (!empty($arItem['OFFERS_PROP'])) { ?>
-                            <div class="sku_props">
-                                <div class="bx_catalog_item_scu wrapper_sku" id="<? echo $arItemIDs["ALL_ITEM_IDS"]['PROP_DIV']; ?>">
-                                    <? $arSkuTemplate = array(); ?>
-                                    <? $arSkuTemplate = CNext::GetSKUPropsArray($arItem['OFFERS_PROPS_JS'], $arResult["SKU_IBLOCK_ID"], $arParams["DISPLAY_TYPE"], $arParams["OFFER_HIDE_NAME_PROPS"]); ?>
-                                    <? foreach ($arSkuTemplate as $code => $strTemplate) {
-                                        if (!isset($arItem['OFFERS_PROP'][$code]))
-                                            continue;
-                                        echo '<div>', str_replace('#ITEM#_prop_', $arItemIDs["ALL_ITEM_IDS"]['PROP'], $strTemplate), '</div>';
-                                    } ?>
-                                </div>
-                                <? $arItemJSParams = CNext::GetSKUJSParams($arResult, $arParams, $arItem); ?>
-
-                                <script type="text/javascript">
-                                    var <? echo $arItemIDs["strObName"]; ?> =
-                                    new JCCatalogSection(<? echo CUtil::PhpToJSObject($arItemJSParams, false, true); ?>);
-                                </script>
-                            </div>
-                        <? } ?>
-                    <? } ?>
                     <? if (!$arItem["OFFERS"] || $arParams['TYPE_SKU'] !== 'TYPE_1'): ?>
                         <div class="counter_wrapp <?= ($arItem["OFFERS"] && $arParams["TYPE_SKU"] == "TYPE_1" ? 'woffers' : '') ?>">
                             <? if (($arAddToBasketData["OPTIONS"]["USE_PRODUCT_QUANTITY_LIST"] && $arAddToBasketData["ACTION"] == "ADD") && $arAddToBasketData["CAN_BUY"]): ?>
