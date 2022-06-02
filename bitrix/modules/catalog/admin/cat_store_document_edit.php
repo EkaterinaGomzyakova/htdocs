@@ -1578,7 +1578,7 @@ if (!empty($readyFunc))
 unset($readyFunc);
 ?>
 </script>
-    //WL custom
+    <?//WL custom ?>
     <script>
         $(document).on('click', '.js-recalc-price', function () {
 
@@ -1595,7 +1595,7 @@ unset($readyFunc);
             return false;
         })
     </script>
-    //WL custom end
+    <?//WL custom end ?>
 <?
 
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/epilog_admin.php");
