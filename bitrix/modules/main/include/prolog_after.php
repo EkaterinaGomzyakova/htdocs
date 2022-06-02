@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Bitrix Framework
  * @package bitrix
@@ -17,7 +18,7 @@ use Bitrix\Main;
 
 global $USER, $APPLICATION;
 
-define("START_EXEC_PROLOG_AFTER_1", microtime());
+define("START_EXEC_PROLOG_AFTER_1", microtime(true));
 $GLOBALS["BX_STATE"] = "PA";
 
 if(!headers_sent())
@@ -78,7 +79,7 @@ elseif (defined("TIMELIMIT_EDITION") && TIMELIMIT_EDITION == "Y")
 	}
 }
 
-if(COption::GetOptionString("main", "site_stopped", "N")=="Y" && !$USER->CanDoOperation('edit_own_profile'))
+if(COption::GetOptionString("main", "site_stopped", "N")=="Y" && !$USER->CanDoOperation('edit_other_settings'))
 {
 	if(($siteClosed = getLocalPath("php_interface/".LANG."/site_closed.php", BX_PERSONAL_ROOT)) !== false)
 	{
@@ -141,7 +142,7 @@ if($APPLICATION->GetShowIncludeAreas())
 		}
 	}
 }
-define("START_EXEC_PROLOG_AFTER_2", microtime());
+define("START_EXEC_PROLOG_AFTER_2", microtime(true));
 $GLOBALS["BX_STATE"] = "WA";
 $APPLICATION->RestartWorkarea(true);
 
