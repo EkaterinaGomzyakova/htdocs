@@ -105,9 +105,6 @@ if (isset($data['kkm']) && count($data['kkm']) > 0)
 			}
 		}
 
-		AddMessage2Log($enabledCashbox);
-
-
 		if ($enabledCashbox)
 		{
 			$cashboxIds = array_keys($enabledCashbox);
