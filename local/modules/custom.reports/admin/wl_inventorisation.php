@@ -22,6 +22,10 @@ require($DOCUMENT_ROOT."/bitrix/modules/main/include/prolog_admin_after.php");
 $APPLICATION->SetTitle("Инвентаризация");
 $arReportData = [];
 
+define('REPORT_PRODUCT_TYPE_SIMPLE', 1);
+define('REPORT_PRODUCT_TYPE_WITH_SKU', 3);
+define('REPORT_PRODUCT_TYPE_SKU', 4);
+
 $dbSections = CIBlockSection::GetList(["NAME"=>"ASC"], ["IBLOCK_ID" => GOODS_IBLOCK_ID], false, ["ID"]);
 
 while ($section = $dbSections->Fetch()) {
@@ -35,20 +39,55 @@ while ($section = $dbSections->Fetch()) {
     while ($dbElement = $dbSectionElements->Fetch()) {
         $arProduct = CCatalogProduct::GetByID($dbElement["ID"]);
 
-        $storeAmount = 0;
-        $dbStoreProduct = CCatalogStoreProduct::GetList([], ['PRODUCT_ID' => $dbElement['ID']], false, false, ['ID', 'AMOUNT']);
-        while($arStoreProduct = $dbStoreProduct->Fetch()) {
-            $storeAmount += intval($arStoreProduct['AMOUNT']);
-        }
+        if($arProduct['TYPE'] != REPORT_PRODUCT_TYPE_WITH_SKU) {
 
-        $product = [
-            "PRODUCT_NAME" => $dbElement["NAME"],
-            "QUANTITY" => $arProduct["QUANTITY"],
-            "QUANTITY_RESERVED" => $arProduct["QUANTITY_RESERVED"],
-            "TOTAL_QUANTITY" => $arProduct["QUANTITY"] + $arProduct["QUANTITY_RESERVED"],
-            "STORE_AMOUNT" => $storeAmount,
-        ];
-        $sectionData["GOODS"][] = $product;
+            $storeAmount = 0;
+            $dbStoreProduct = CCatalogStoreProduct::GetList([], ['PRODUCT_ID' => $dbElement['ID']], false, false, ['ID', 'AMOUNT']);
+            while($arStoreProduct = $dbStoreProduct->Fetch()) {
+                $storeAmount += intval($arStoreProduct['AMOUNT']);
+            }
+
+            $product = [
+                "PRODUCT_NAME" => $dbElement["NAME"] . ' <small style="color: #a7a7a7">ID: '. $dbElement['ID'].'</small>',
+                "QUANTITY" => $arProduct["QUANTITY"],
+                "QUANTITY_RESERVED" => $arProduct["QUANTITY_RESERVED"],
+                "TOTAL_QUANTITY" => $arProduct["QUANTITY"] + $arProduct["QUANTITY_RESERVED"],
+                "STORE_AMOUNT" => $storeAmount,
+                "TYPE" => REPORT_PRODUCT_TYPE_SIMPLE
+            ];
+            
+            $sectionData["GOODS"][] = $product;
+
+        } else {
+
+            $parentProduct = [
+                "PRODUCT_NAME" => $dbElement["NAME"] . ' <small style="color: #a7a7a7">ID: '. $dbElement['ID'].'</small>',
+                "TYPE" => REPORT_PRODUCT_TYPE_WITH_SKU,
+            ];
+            $sectionData["GOODS"][] = $parentProduct;
+
+
+            $dbSKU = CIBlockElement::GetList([], ['IBLOCK_ID' => SKU_IBLOCK_ID, 'PROPERTY_CML2_LINK' => $dbElement['ID']], false, false, ['ID', 'IBLOCK_ID', 'NAME', 'QUANTITY', 'QUANTITY_RESERVED']);
+            while($arSKU = $dbSKU->Fetch()) {
+                
+                $storeAmount = 0;
+                $dbStoreProduct = CCatalogStoreProduct::GetList([], ['PRODUCT_ID' => $arSKU['ID']], false, false, ['ID', 'AMOUNT']);
+                while($arStoreProduct = $dbStoreProduct->Fetch()) {
+                    $storeAmount += intval($arStoreProduct['AMOUNT']);
+                }
+
+                $product = [
+                    "PRODUCT_NAME" => $arSKU["NAME"] . ' <small style="color: #a7a7a7">ID: '. $arSKU['ID']. '</small>',
+                    "QUANTITY" => $arSKU["QUANTITY"],
+                    "QUANTITY_RESERVED" => $arSKU["QUANTITY_RESERVED"],
+                    "TOTAL_QUANTITY" => $arSKU["QUANTITY"] + $arSKU["QUANTITY_RESERVED"],
+                    "STORE_AMOUNT" => $storeAmount,
+                    "TYPE" => REPORT_PRODUCT_TYPE_SKU
+                ];
+                
+                $sectionData["GOODS"][] = $product;
+            }
+        }
     }
     if (empty($sectionData["GOODS"])) continue;
     $arReportData[] = $sectionData;
@@ -89,21 +128,35 @@ while ($section = $dbSections->Fetch()) {
         <tr><td colspan="5"><strong><?= $section["NAME"] ?></strong></td></tr>
         <?php foreach ($section["GOODS"] as $product) { ?>
             <tr <? if($product['TOTAL_QUANTITY'] != $product['STORE_AMOUNT']) { echo 'class="red"';}?>>
-                <td>
-                    <?= $product["PRODUCT_NAME"] ?>
-                </td>
-                <td>
-                    <?= $product["TOTAL_QUANTITY"] ?>
-                </td>
-                <td>
-                    <?= $product["QUANTITY_RESERVED"] ?>
-                </td>
-                <td>
-                    <?= $product["QUANTITY"] ?>
-                </td>
-                <td>
-                    <?= $product["STORE_AMOUNT"] ?>
-                </td>
+                <? if(in_array($product['TYPE'], [REPORT_PRODUCT_TYPE_SIMPLE, REPORT_PRODUCT_TYPE_SKU])) {?>
+                    <?
+                    $style = 'padding-left: 15px;';
+                    if($product['TYPE'] == REPORT_PRODUCT_TYPE_SKU) {
+                        $style = "padding-left: 40px;";
+                    }
+                    ?>
+
+                    <td style="<?=$style?>">
+                        <?= $product["PRODUCT_NAME"] ?>
+                    </td>
+                    <td>
+                        <?= $product["TOTAL_QUANTITY"] ?>
+                    </td>
+                    <td>
+                        <?= $product["QUANTITY_RESERVED"] ?>
+                    </td>
+                    <td>
+                        <?= $product["QUANTITY"] ?>
+                    </td>
+                    <td>
+                        <?= $product["STORE_AMOUNT"] ?>
+                    </td>
+                <? } else { ?>
+                    <td colspan="5" style="padding-left: 15px;">
+                        <?= $product["PRODUCT_NAME"] ?>
+                    </td>
+                <? } ?>
+                
             </tr>
         <?php  } 
     } ?>
