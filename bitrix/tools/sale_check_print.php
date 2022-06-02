@@ -83,12 +83,14 @@ if (isset($data['kkm']) && count($data['kkm']) > 0)
 	else
 	{
 		$cashboxList = $cashboxHandler::getCashboxList($data);
-		foreach ($cashboxList as $item)
+
+		foreach ($cashboxList as $key => $item)
 		{
-            //WL
-            $item['PRESENTLY_ENABLED'] = "Y";
-            $item['ENABLED'] = "Y";
-            //WL end
+			//WL
+            $cashboxList[$key]['PRESENTLY_ENABLED'] = "Y";
+			$cashboxList[$key]['ENABLED'] = "Y";
+			//WL end
+			
 			$cashboxHandler::saveCashbox($item);
 		}
 
@@ -102,6 +104,9 @@ if (isset($data['kkm']) && count($data['kkm']) > 0)
 				$enabledCashbox[$item['ID']] = $item;
 			}
 		}
+
+		AddMessage2Log($enabledCashbox);
+
 
 		if ($enabledCashbox)
 		{
