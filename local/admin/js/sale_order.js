@@ -4,9 +4,9 @@ function showCourierMsgDialog(id) {
             title: "Сообщение курьеру",
             content: response,
             icon: 'head-block',
-            resizable: true,
-            draggable: true,
-            height: '168',
+            resizable: false,
+            draggable: false,
+            height: '140',
             width: '400',
             buttons: [BX.CDialog.btnClose]
         });
