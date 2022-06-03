@@ -433,6 +433,7 @@ if($USER->IsAuthorized()):
 				$sSupportMess = '';
 				$sSupWIT = " (<span onclick=\"BX.toggle(BX('supdescr'))\" style='border-bottom: 1px dashed #1c91e7; color: #1c91e7; cursor: pointer;'>".GetMessage("prolog_main_support_wit")."</span>)";
 
+				/* WL custom
 				if($supportDateDiff >= 0 && $supportDateDiff <= 30)
 				{
 					$sSupportMess = GetMessage("prolog_main_support11_l", array(
@@ -461,6 +462,9 @@ if($USER->IsAuthorized()):
 						'#WHAT_IS_IT#' => $sSupWIT,
 					));
 				}
+				
+				WL custom end
+				*/
 
 				if($sSupportMess <> '')
 				{
