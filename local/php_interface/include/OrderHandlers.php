@@ -31,8 +31,8 @@ class OrderHandlers
             $paymentCollection = $order->getPaymentCollection();
             if ($isNew) {
                 if (SITE_ID == "s1") {
-                    $cuser = new \CUser();
-                    $cuser->Update($USER->GetID(), ['UF_CONSENT_PROCESSING' => 1]);
+                    $obUser = new \CUser();
+                    $obUser->Update($USER->GetID(), ['UF_CONSENT_PROCESSING' => 1]);
                     $propertyCollection = $order->getPropertyCollection();
                     foreach ($propertyCollection as $property) {
                         if ($property->getField('CODE') == "ORDER_CREATED_BY_BUYER") {
@@ -44,12 +44,13 @@ class OrderHandlers
                 $shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
 
                 if ($order->getField('STATUS_ID') == "F") {
-                    foreach ($shipmentCollection as $shipment) {
-                        $shipment->setField('DEDUCTED', 'Y');
-                    }
 
                     foreach ($paymentCollection as $payment) {
                         $payment->setPaid("Y");
+                    }
+
+                    foreach ($shipmentCollection as $shipment) {
+                        $shipment->setField('DEDUCTED', 'Y');
                     }
 
                     $isChange = true;
@@ -57,7 +58,6 @@ class OrderHandlers
 
                 if ($order->getField('STATUS_ID') == "N") {
                     $order->setField('RESPONSIBLE_ID', 1);
-
                     $isChange = true;
                 }
             }
@@ -77,11 +77,14 @@ class OrderHandlers
                 $isChange = true;
             }
 
+            $paymentCollection = $order->getPaymentCollection();
+
             $paidSum = $paymentCollection->getPaidSum();
-            if($paidSum > 0){
+            AddMessage2Log(['Update order', 'orderid: ' . $order->getId(), 'sumPad: ' . $paidSum, 'paymentCollectionSum: ' . $paymentCollection->getSum()]);
+            if ($paidSum > 0) {
                 $order->setFieldNoDemand('SUM_PAID', $paidSum);
 
-                if($paidSum == $paymentCollection->getSum()) {
+                if ($paidSum == $paymentCollection->getSum()) {
                     $order->setFieldNoDemand('PAYED', 'Y');
                 }
                 $isChange = true;
@@ -92,6 +95,5 @@ class OrderHandlers
                 $order->save();
             }
         }
-
     }
 }
