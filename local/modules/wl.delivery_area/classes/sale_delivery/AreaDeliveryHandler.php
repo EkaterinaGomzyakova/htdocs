@@ -3,6 +3,7 @@
 namespace Sale\Handlers\Delivery;
 
 use Bitrix\Main\Config\Option;
+use Bitrix\Main\Context;
 use Bitrix\Main\Loader;
 use Bitrix\Sale\Delivery\CalculationResult;
 use Bitrix\Sale\Delivery\Services\Base;
@@ -42,15 +43,17 @@ class AreaDeliveryHandler extends Base
         foreach ($propertyCollection['properties'] as $prop) {
             $properties[$prop['CODE']] = $prop;
         }
-        ob_start();
-        $APPLICATION->IncludeComponent('wl:delivery_area', '', [
-            'PROPERTY_DELIVERY_ZONE' => $properties['DELIVERY_AREA'],
-            'PROPERTY_DELIVERY_ADDRESS' => $properties[Option::get('wl.delivery_area', 'property_address_delivery', 'WL_DELIVERY_ADDRESS')],
-            'SHOW_TEMPLATE' => true
-        ], false);
-        $html = ob_get_contents();
-        ob_clean();
-        $result->setDescription($html);
+        if(!Context::getCurrent()->getRequest()->isAdminSection()){
+            ob_start();
+            $APPLICATION->IncludeComponent('wl:delivery_area', '', [
+                'PROPERTY_DELIVERY_ZONE' => $properties['DELIVERY_AREA'],
+                'PROPERTY_DELIVERY_ADDRESS' => $properties[Option::get('wl.delivery_area', 'property_address_delivery', 'WL_DELIVERY_ADDRESS')],
+                'SHOW_TEMPLATE' => true
+            ], false);
+            $html = ob_get_contents();
+            ob_clean();
+            $result->setDescription($html);
+        }
 
         if(empty($properties['DELIVERY_AREA']['VALUE'][0])){
             $result->setDeliveryPrice(Option::get('wl.delivery_area', 'price_in_area'));
