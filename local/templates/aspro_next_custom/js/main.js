@@ -3532,7 +3532,10 @@ $(document).ready(function(){
 					if($('.basket-link.basket .prices').length)
 						$('.basket-link.basket .prices').html(arBasketPrices.BASKET_SUMM_TITLE_SMALL);
 				}
+				
 				$('.basket-link.basket .count').text(arBasketPrices.BASKET_COUNT);
+				$('.mobile-app-menu .icon-basket .count').text(arBasketPrices.BASKET_COUNT);
+
 				if(arBasketPrices.DELAY_COUNT>0)
 				{
 					$('.basket-link.delay').addClass('basket-count');

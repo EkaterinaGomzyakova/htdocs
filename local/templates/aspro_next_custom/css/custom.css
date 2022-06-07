@@ -673,6 +673,7 @@
     height: 100%;
     left: 0px;
     top: 0px;
+    z-index: 1;
 }
 
 .mobile-app-menu .icon:active {
@@ -757,6 +758,36 @@
 
 .max-width-100 {
     max-width: 100%;
+}
+
+.list-props-wrapper {
+    display: flex;
+    font-size: 13px;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.list-props-wrapper .prop {
+    white-space: pre;
+    font-weight: 600;
+    color: black;
+}
+
+.mobile-app-menu .icon-basket .count {
+    font-size: 11px;
+    border-radius: 100%;
+    text-align: center;
+    color: #fff;
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    line-height: 20px;
+    background-color: #5F806A;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    box-shadow: 0 0 0 2px #fff;
+    letter-spacing: -1px;
 }
 
 @media (max-width: 1370px) {
