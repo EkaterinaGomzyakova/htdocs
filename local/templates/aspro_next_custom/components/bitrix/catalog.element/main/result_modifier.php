@@ -206,7 +206,13 @@ if (empty($productSlider))
 {
 	if($arResult['PREVIEW_PICTURE'] && 'Y' == $arParams['ADD_DETAIL_TO_SLIDER']){
 		$productSlider = array(
-			0 => $arResult['PREVIEW_PICTURE'],
+			0 => $arOffers['PREVIEW_PICTURE'],
+		);
+	}
+	else if(count($arResult['OFFERS']) > 0 && strlen(current($arResult['OFFERS'])['PREVIEW_PICTURE']['SRC']) > 0) {
+		$arOffer = current($arResult['OFFERS']);
+		$productSlider = array(
+			0 => $arOffer['PREVIEW_PICTURE']['SRC'],
 		);
 	}
 	else{
@@ -987,6 +993,42 @@ if($arSKUPropList)
 	}
 }
 
+foreach($arResult['OFFERS'] as $key1 => $arOffer) {
+	foreach($arOffer['DISPLAY_PROPERTIES'] as $key2 => $displayProp) {
+		foreach($arSKUPropList as $key3 => $arProp) {
+			if($displayProp['ID'] == $arProp['ID']) {
+				$id = $displayProp['VALUE'];
+				$arSKUPropList[$key3]['VALUES'][$id]['AVAILABLE'] = $arOffer['PRODUCT']['AVAILABLE'];
+			}
+		}
+	}
+}
+
+
+
+// https://www.php.net/manual/ru/function.array-multisort.php#100534
+function array_orderby()
+{
+    $args = func_get_args();
+    $data = array_shift($args);
+    foreach ($args as $n => $field) {
+        if (is_string($field)) {
+            $tmp = array();
+            foreach ($data as $key => $row)
+                $tmp[$key] = $row[$field];
+            $args[$n] = $tmp;
+            }
+    }
+    $args[] = &$data;
+    call_user_func_array('array_multisort', $args);
+    return array_pop($args);
+}
+
+foreach($arSKUPropList as $key => $arProp) {
+	$arSKUPropList[$key]['VALUES'] = array_orderby($arSKUPropList[$key]['VALUES'], 'AVAILABLE', SORT_DESC, 'NAME', SORT_ASC);
+}
+
+
 $arResult['SKU_PROPS'] = $arSKUPropList;
 $arResult['DEFAULT_PICTURE'] = $arEmptyPreview;
 
@@ -1135,4 +1177,3 @@ if(!empty($arResult['JS_OFFERS'])){
     }
     unset($jsOffer);
 }
-?>
