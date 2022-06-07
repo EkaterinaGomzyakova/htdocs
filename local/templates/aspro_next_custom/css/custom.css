@@ -790,6 +790,19 @@
     letter-spacing: -1px;
 }
 
+.wl-delivery-selected-address {
+    background: #ffeeb2;
+    padding: 8px 8px;
+    border-radius: 3px;
+    margin: 10px 0;
+    font-weight: 600;
+    color: black;
+}
+
+.wl-delivery-selected-address span {
+    font-weight: 400;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding:0 15px

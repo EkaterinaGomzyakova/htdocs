@@ -38,7 +38,7 @@ $MESS["SOA_ORDER_SUC"] = "<strong>Спасибо за заказ!</strong><br>Номер заказа №#O
 $MESS["SOA_PAYMENT_SUC"] = "Номер вашей оплаты: <b>№#PAYMENT_ID#</b>";
 $MESS["SOA_ORDER_SUC1"] = "Вы можете следить за выполнением своего заказа в <a href=\"#LINK#\">Персональном разделе сайта</a>.";
 $MESS["SOA_PAY"] = "Оплата заказа";
-$MESS["SOA_PAY_LINK"] = "Если окно с платежной информацией не открылось автоматически, нажмите на ссылку <a href=\"#LINK#\" target=\"_blank\">Оплатить заказ</a>.";
+$MESS["SOA_PAY_LINK"] = "<p>Если окно оплаты не открылось, нажмите на кнопку</p><p><a class='btn btn-default' href=\"#LINK#\" target=\"_blank\">Оплатить заказ</a></p>";
 $MESS["SOA_PAY_PDF"] = "Для того, чтобы скачать счет в формате pdf, нажмите на ссылку <a href=\"#LINK#\" target=\"_blank\">Скачать счет</a>.";
 $MESS["SOA_ERROR_ORDER"] = "Ошибка формирования заказа";
 $MESS["SOA_ERROR_ORDER_LOST"] = "Заказ №#ORDER_ID# не найден.";
