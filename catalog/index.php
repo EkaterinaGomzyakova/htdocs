@@ -259,7 +259,7 @@ $APPLICATION->SetTitle("Каталог косметики");?>
 			2 => "DETAIL_PAGE_URL",
 			3 => "",
 		),
-		"LIST_OFFERS_LIMIT" => "10",
+		"LIST_OFFERS_LIMIT" => "50",
 		"LIST_OFFERS_PROPERTY_CODE" => array(
 			0 => "ARTICLE",
 			1 => "VOLUME",
@@ -309,6 +309,7 @@ $APPLICATION->SetTitle("Каталог косметики");?>
 		"OFFER_TREE_PROPS" => array(
 			0 => "VARIANT",
 		),
+        "OFFER_TREE_LIST_PROPS" => [],
 		"PAGER_BASE_LINK_ENABLE" => "N",
 		"PAGER_DESC_NUMBERING" => "N",
 		"PAGER_DESC_NUMBERING_CACHE_TIME" => "36000",

@@ -301,7 +301,7 @@
 						"OFFERS_SORT_ORDER" => $arParams["OFFERS_SORT_ORDER"],
 						"OFFERS_SORT_FIELD2" => $arParams["OFFERS_SORT_FIELD2"],
 						"OFFERS_SORT_ORDER2" => $arParams["OFFERS_SORT_ORDER2"],
-						'OFFER_TREE_PROPS' => $arParams['OFFER_TREE_PROPS'],
+						'OFFER_TREE_PROPS' => $arParams['OFFER_TREE_LIST_PROPS'],
 
 						"OFFERS_LIMIT" => $arParams["LIST_OFFERS_LIMIT"],
 
