@@ -14,7 +14,7 @@ class wl_delivery_area extends CModule
 
     function __construct()
     {
-        $this->MODULE_VERSION = "1.0.1";
+        $this->MODULE_VERSION = "1.0.2";
         $this->MODULE_VERSION_DATE = "2022-05-16";
         $this->MODULE_NAME = "WL. Зоны доставки";
         $this->MODULE_DESCRIPTION = "WL. Зоны доставки";
@@ -39,12 +39,14 @@ class wl_delivery_area extends CModule
     {
         \Bitrix\Main\EventManager::getInstance()->registerEventHandler('sale', 'OnSaleComponentOrderResultPrepared', $this->MODULE_ID, '\\WLDeliveryArea\\Handlers', 'OnSaleComponentOrderResultPrepared');
         \Bitrix\Main\EventManager::getInstance()->registerEventHandler('sale', 'OnSaleOrderBeforeSaved', $this->MODULE_ID, '\\WLDeliveryArea\\Handlers', 'OnSaleOrderBeforeSaved');
+        \Bitrix\Main\EventManager::getInstance()->registerEventHandler('sale', 'onSaleDeliveryHandlersClassNamesBuildList', $this->MODULE_ID, '\\WLDeliveryArea\\Handlers', 'onSaleDeliveryHandlersClassNamesBuildList');
     }
 
     function UnInstallEvents()
     {
         \Bitrix\Main\EventManager::getInstance()->unRegisterEventHandler('sale', 'OnSaleComponentOrderResultPrepared', $this->MODULE_ID, '\\WLDeliveryArea\\Handlers', 'OnSaleComponentOrderResultPrepared');
         \Bitrix\Main\EventManager::getInstance()->unRegisterEventHandler('sale', 'OnSaleOrderBeforeSaved', $this->MODULE_ID, '\\WLDeliveryArea\\Handlers', 'OnSaleOrderBeforeSaved');
+        \Bitrix\Main\EventManager::getInstance()->unRegisterEventHandler('sale', 'onSaleDeliveryHandlersClassNamesBuildList', $this->MODULE_ID, '\\WLDeliveryArea\\Handlers', 'onSaleDeliveryHandlersClassNamesBuildList');
     }
 
     function installProperties(){

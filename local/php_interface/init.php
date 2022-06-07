@@ -4,6 +4,7 @@ use Bitrix\Main\EventManager;
 use Bitrix\Main\Loader;
 
 Loader::includeModule('wl.snailshop');
+Loader::includeModule('wl.delivery_area');
 Loader::includeModule('shestpa.lastmodified');
 
 

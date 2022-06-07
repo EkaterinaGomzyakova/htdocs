@@ -67,20 +67,4 @@ class AreaDeliveryHandler extends Base
 
         return $result;
     }
-
-    protected function getConfigStructure()
-    {
-        return array(
-            "MAIN" => array(
-                "TITLE" => 'Настройка обработчика',
-                "DESCRIPTION" => 'Настройка обработчика', "ITEMS" => array(
-                    "PRICE" => array(
-                        "TYPE" => "NUMBER",
-                        "MIN" => 0,
-                        "NAME" => 'Стоимость доставки за грамм'
-                    )
-                )
-            )
-        );
-    }
 }
