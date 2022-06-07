@@ -135,6 +135,13 @@
                                 </div>
                             <? endif; ?>
 
+                            <? if(!empty($arItem['DISPLAY_PROPERTIES']['VOLUME']['DISPLAY_VALUE'])) {?>
+                                <div class="list-props-wrapper">
+                                    <span class="prop"><?= $arItem['DISPLAY_PROPERTIES']['VOLUME']['NAME']?>: </span>
+                                    <span class="value"><?= $arItem['DISPLAY_PROPERTIES']['VOLUME']['DISPLAY_VALUE']?></span>
+                                </div>
+                            <? } ?>
+
                             <? if($arItem['REVIEWS_COUNT'] > 0) {?>
                                 <div class="reviews-section">
                                     <span><?= GetMessage("CATALOG_REVIEWS_COUNT"); ?>:</span> <span class="reviews-count"><?= $arItem['REVIEWS_COUNT']?></span>
