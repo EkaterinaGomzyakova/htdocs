@@ -3282,7 +3282,7 @@ section.page-top.center{text-align:center}
 .right_block section.page-top.maxwidth-theme{padding:0}
 .title-v1 h1{padding-bottom:3px}
 .title-v2 .page-top.maxwidth-theme,.title-v3 .page-top.maxwidth-theme,.title-v4 .page-top.maxwidth-theme{background:none;padding-top:30px;padding-bottom:8px}
-.title-v3 .page-top.maxwidth-theme,.title-v4 .page-top.maxwidth-theme{padding-top:26px;padding-bottom:15px}
+.title-v3 .page-top.maxwidth-theme,.title-v4 .page-top.maxwidth-theme{padding-top:26px;padding-bottom:3px}
 .title-v3 .page-top.maxwidth-theme h1,.title-v4 .page-top.maxwidth-theme h1{margin-top:0;padding-bottom:22px;padding-top: 22px;}
 section.page-top h1{margin-bottom:0}
 section.page-top .line_block+h1{padding-right:190px}
@@ -3301,7 +3301,7 @@ section.page-top .line_block+h1{padding-right:190px}
 body .title-v4 .page-top-wrapper.color,body.header-v4 .page-top-wrapper.color.v3,body.header-v5 .page-top-wrapper.color.v3,body.header-v6 .page-top-wrapper.color.v3,body.header-v7 .page-top-wrapper.color.v3,body.header-v8 .page-top-wrapper.color.v3,body.header-v9 .page-top-wrapper.color.v3{margin-top:0;box-shadow:0 4px 10px 0 rgba(0,0,0,.15) inset}
 body .title-v4.wrapper1 header .header-wrapper>.wrapper_inner{border:none}
 .regions_padding{padding:0 15px}
-.top_inner_block_wrapper{padding:0 0 30px}
+.top_inner_block_wrapper{padding:0px}
 .fill_bg_n .top_inner_block_wrapper{max-width:none}
 .catalog.item-views.blocks h3{padding-bottom:33px}
 .tabs_ajax .head-block{text-align:center}
