@@ -5,6 +5,7 @@ Bitrix\Main\Loader::registerAutoLoadClasses(null, [
     'WL\MainHandlers' => '/local/php_interface/include/MainHandlers.php',
     'WL\Handlers\Catalog' => '/local/php_interface/include/handlers/catalog.php',
     'WL\Handlers\Sale' => '/local/php_interface/include/handlers/sale.php',
+    'WL\Handlers\Main' => '/local/php_interface/include/handlers/main.php',
     'WL\Agents' => '/local/php_interface/include/Agents.php',
     'WL\WishList' => '/local/php_interface/classes/WishList.php',
     'Clanbeauty\Tools' => '/local/php_interface/classes/Tools.php',
