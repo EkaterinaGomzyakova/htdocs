@@ -2,6 +2,7 @@
 
 namespace WL\Handlers;
 
+use Bitrix\Main\Application;
 use Bitrix\Main\Context;
 use Bitrix\Main\Event;
 use Bitrix\Main\EventResult;
@@ -29,12 +30,17 @@ class Sale
         $request = Context::getCurrent()->getRequest();
         if ($ordeId == 0) {
             if (!$request->isAdminSection()) {
+                $session = Application::getInstance()->getSession();
                 $obUser = new CUser();
                 $obUser->Update($USER->GetID(), ['UF_CONSENT_PROCESSING' => 1]);
                 $propertyCollection = $order->getPropertyCollection();
                 foreach ($propertyCollection as $property) {
                     if ($property->getField('CODE') == "ORDER_CREATED_BY_BUYER") {
                         $property->setValue('Y');
+                    }
+
+                    if ($property->getField('CODE') == 'UTM' && $session->get('utm_source')) {
+                        $property->setValue($session->get('utm_source'));
                     }
                 }
             }
