@@ -87,7 +87,7 @@ class Sale
      * @return void
      * @throws Exception
      */
-    function OnSaleOrderSaved(Event $event)
+    function OnSaleOrderPaid(Event $event)
     {
         $order = $event->getParameter("ENTITY");
         Loader::includeModule('sale');
