@@ -75,13 +75,13 @@ EventManager::getInstance()->addEventHandler(
 EventManager::getInstance()->addEventHandler(
     'sale',
     'OnSaleOrderSaved',
-    '\WL\OrderHandlers::OnSaleOrderPaid'
+    '\WL\Handlers\Sale::OnSaleOrderSaved'
 );
 
 EventManager::getInstance()->addEventHandler(
     'sale',
-    'OnSaleOrderSaved',
-    '\WL\OrderHandlers::setPayedAndShipped'
+    'OnSaleOrderBeforeSaved',
+    '\WL\Handlers\Sale::OnSaleOrderBeforeSaved'
 );
 
 EventManager::getInstance()->addEventHandler(

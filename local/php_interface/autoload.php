@@ -1,10 +1,10 @@
 <?php
 Bitrix\Main\Loader::registerAutoLoadClasses(null, [
     'WL\Order' => '/local/php_interface/include/Order.php',
-    'WL\OrderHandlers' => '/local/php_interface/include/OrderHandlers.php',
     'WL\UserHandlers' => '/local/php_interface/include/UserHandlers.php',
     'WL\MainHandlers' => '/local/php_interface/include/MainHandlers.php',
     'WL\Handlers\Catalog' => '/local/php_interface/include/handlers/catalog.php',
+    'WL\Handlers\Sale' => '/local/php_interface/include/handlers/sale.php',
     'WL\Agents' => '/local/php_interface/include/Agents.php',
     'WL\WishList' => '/local/php_interface/classes/WishList.php',
     'Clanbeauty\Tools' => '/local/php_interface/classes/Tools.php',
