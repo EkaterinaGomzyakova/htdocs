@@ -7,6 +7,7 @@ use Bitrix\Main\Context;
 use Bitrix\Main\Event;
 use Bitrix\Main\EventResult;
 use Bitrix\Main\Loader;
+use Bitrix\Main\Web\Cookie;
 use CUser;
 use Exception;
 use WL\Order;
@@ -39,8 +40,9 @@ class Sale
                         $property->setValue('Y');
                     }
 
-                    if ($property->getField('CODE') == 'UTM' && $session->get('utm_source')) {
-                        $property->setValue($session->get('utm_source'));
+                    if ($property->getField('CODE') == 'UTM' && $request->getCookie('utm_source')) {
+                        $property->setValue($request->getCookie('utm_source'));
+                        Context::getCurrent()->getResponse()->addCookie(new Cookie('utm_source', '', time() - 3600));
                     }
                 }
             }
