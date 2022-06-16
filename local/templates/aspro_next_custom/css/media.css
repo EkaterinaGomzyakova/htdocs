@@ -1051,10 +1051,6 @@ ul.tabs li.stretch {
 			width: 58.33333333%;
 		}
 
-		.personal_wrapper .orders_wrapper .col-sm-6 {
-			width: 50% !important;
-		}
-
 		.personal_wrapper .orders_wrapper .col-sm-5 {
 			width: 41.66666667%;
 		}
@@ -1401,12 +1397,6 @@ ul.tabs li.stretch {
 
 		body .personal_page #content .wrapper_inner .left_block .left_menu>li {
 			display: none;
-		}
-
-		body .personal_page #content .wrapper_inner .left_block .left_menu>li.exit {
-			display: block;
-			width: 50%;
-			padding-right: 10px;
 		}
 
 		body .personal_page #content .wrapper_inner .right_block .breadcrumbs {

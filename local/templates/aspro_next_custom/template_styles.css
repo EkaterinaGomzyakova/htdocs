@@ -246,7 +246,8 @@ table.title-search-result td.title-search-separator, table.title-search-result t
 }
 
 #header .basket_fly {
-    -webkit-transform: translateZ(0)
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
 }
 
 #header .basket_fly td {
@@ -482,6 +483,7 @@ ul.menu>li>a {
 
 .flexslider .slides>li {
     -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
     overflow: hidden
 }
 
@@ -2367,19 +2369,23 @@ table.offers_table td {
 }
 
 .front_slider .image:hover img, .specials_slider li:hover .image img, .advt_banner:hover img, .viewed_products_column .view-item:hover img, .item_slider .thumbs li:hover img, .articles-list .item:hover .left-data img, .module-cart tr:hover img, .catalog_item:hover .image img, .module_products_list tr:hover td.foto-cell img, .display_list .list_item:hover .image img, .catalog_detail .set_wrapp .item:hover .image img, .bx_item_set_hor .bx_item_set_hor_item .item_wrapp:hover .bx_item_set_img_container img, .bx_modal_body .bx_kit_item:hover .bx_kit_img_container img, .catalog_section_list .section_item_inner:hover .image img, .basket_popup_wrapp .cart_shell .catalog_item:hover .thumb-cell img, .news_slider_wrapp .item:hover img, .news_block .news_items .item .image:hover img {
-    -webkit-filter: saturate(1.7)
+    -webkit-filter: saturate(1.7);
+    filter: saturate(1.7);
 }
 
 .brands_list li:hover img {
-    -webkit-filter: saturate(1.5)
+    -webkit-filter: saturate(1.5);
+    filter: saturate(1.5);
 }
 
 .bx_filter_vertical [class^=specials_] input[type="checkbox"]+label:hover .icon {
-    -webkit-filter: saturate(2)
+    -webkit-filter: saturate(2);
+    filter: saturate(2);
 }
 
 .include_module_error img:hover, .flexslider .slides li:hover img {
-    -webkit-filter: saturate(1.2)
+    -webkit-filter: saturate(1.2);
+    filter: saturate(1.2);
 }
 
 .detail_picture_block .picture_description {
@@ -2678,7 +2684,7 @@ body .left_block .left_menu li.exit a:before {
 }
 
 .module-cart table td.thumb-cell {
-    positon: relative;
+    position: relative;
     overflow: hidden
 }
 
@@ -2695,7 +2701,7 @@ body .left_block .left_menu li.exit a:before {
 }
 
 .module-cart table td.thumb-cell {
-    positon: relative
+    position: relative
 }
 
 .module-cart table td.thumb-cell a {
@@ -2824,7 +2830,6 @@ body .left_block .left_menu li.exit a:before {
     display: inline-block;
     height: 15px;
     width: 15px;
-    float: right;
     position: absolute;
     right: 8px;
     top: 9px
@@ -5475,49 +5480,31 @@ a:focus {
 
 .animation-width {
     -webkit-transition: width ease .1s;
-    moz-transition: width ease .1s;
-    ms-transition: width ease .1s;
-    o-transition: width ease .1s;
     transition: width ease .1s
 }
 
 .animation-bg {
     -webkit-transition: background ease .1s;
-    moz-transition: background ease .1s;
-    ms-transition: background ease .1s;
-    o-transition: background ease .1s;
     transition: background ease .1s
 }
 
 .animation-height {
     -webkit-transition: height ease .1s;
-    moz-transition: height ease .1s;
-    ms-transition: height ease .1s;
-    o-transition: height ease .1s;
     transition: height ease .1s
 }
 
 .animation-all {
     -webkit-transition: all ease .1s;
-    moz-transition: all ease .1s;
-    ms-transition: all ease .1s;
-    o-transition: all ease .1s;
     transition: all ease .1s
 }
 
 .animation-opacity {
     -webkit-transition: opacity ease .1s;
-    moz-transition: opacity ease .1s;
-    ms-transition: opacity ease .1s;
-    o-transition: opacity ease .1s;
     transition: opacity ease .1s
 }
 
 .animation-boxs {
     -webkit-transition: box-shadow ease .1s, border-color ease .1s;
-    moz-transition: box-shadow ease .1s, border-color ease .1s;
-    ms-transition: box-shadow ease .1s, border-color ease .1s;
-    o-transition: box-shadow ease .1s, border-color ease .1s;
     transition: box-shadow ease .1s, border-color ease .1s
 }
 
@@ -18230,7 +18217,7 @@ body .title-v4.wrapper1 header .header-wrapper>.wrapper_inner {
     position: relative;
     padding: 0 0 0 42px;
     margin: 0;
-    line-height: 32px
+    line-height: 1.5em;
 }
 
 .registraion-page .top p:before {
@@ -18642,7 +18629,7 @@ body .catalog_section_list .item_block {
 }
 
 .section_info .dark_link {
-    color: #666 !important
+    color: #285b4d !important
 }
 
 .section_info .dark_link span {
@@ -18665,7 +18652,6 @@ body .catalog_section_list .item_block {
 }
 
 .catalog_section_list .section_item li.sect {
-    display: inline-block;
     padding: 0 8px 0 0;
     margin: 0
 }
@@ -20435,7 +20421,7 @@ div[id^="smartFilterDropDown"] .popup-window-top-row, div[id^="smartFilterDropDo
 }
 
 .sort_header {
-    padding: 0 0 21px;
+    padding: 0 0 5px;
     position: relative;
     zoom: 1;
     opacity: 1
@@ -20448,7 +20434,7 @@ div[id^="smartFilterDropDown"] .popup-window-top-row, div[id^="smartFilterDropDo
 
 .sort_header .sort_filter {
     float: left;
-    margin-top: 10px
+    margin-top: 20px
 }
 
 .sort_header .sort_filter a {
@@ -26749,7 +26735,7 @@ body .table-type-block.item-views .row>div .item {
 }
 
 .print h1 {
-    padding-top-top: 20px
+    padding-top: 20px
 }
 
 .print .basket_print_desc .store_property {

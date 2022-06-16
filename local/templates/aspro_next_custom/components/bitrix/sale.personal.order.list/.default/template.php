@@ -100,7 +100,7 @@ if (!empty($arResult['ERRORS']['FATAL'])) {
                 <div class="row">
                     <div class="col-xs-12 sale-order-list-inner-container">
                         <div class="row">
-                            <div class="col-sm-6">
+                            <div class="col-sm-6 col-xs-12">
                                 <div class="sale-order-list-inner-title-line">
                                     <span class="sale-order-list-inner-title-line-item"><?= Loc::getMessage('SPOL_TPL_PAYMENT') ?></span>
                                     <div class="sale-order-list-inner-title-line-border"></div>
@@ -218,7 +218,7 @@ if (!empty($arResult['ERRORS']['FATAL'])) {
                                 }
                                 ?>
                             </div>
-                            <div class="col-sm-6">
+                            <div class="col-sm-6 col-xs-12">
                                 <? if (!empty($order['SHIPMENT'])) {
                                     ?>
                                     <div class="sale-order-list-inner-title-line">
