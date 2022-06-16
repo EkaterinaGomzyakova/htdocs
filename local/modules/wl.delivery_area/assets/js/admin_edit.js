@@ -27,7 +27,14 @@ class AdminDelivery {
             return;
         }
         this.containerID = parseInt(container.getAttribute('id').replace('shipment_container_', ''));
+         
+
+        if(!container.querySelector('#DELIVERY_' + this.containerID)) {
+            return;
+        } 
+        
         let selectedDeliveryID = container.querySelector('#DELIVERY_' + this.containerID).value;
+
         if (selectedDeliveryID != this.selectedDeliveryID) {
             this.selectedDeliveryID = selectedDeliveryID;
             let sectionMap = container.querySelector('#section_map_' + this.containerID);
