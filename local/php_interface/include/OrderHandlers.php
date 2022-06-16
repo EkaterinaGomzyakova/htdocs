@@ -80,7 +80,7 @@ class OrderHandlers
             $paymentCollection = $order->getPaymentCollection();
 
             $paidSum = $paymentCollection->getPaidSum();
-            AddMessage2Log(['Update order', 'orderid: ' . $order->getId(), 'sumPad: ' . $paidSum, 'paymentCollectionSum: ' . $paymentCollection->getSum()]);
+
             if ($paidSum > 0) {
                 $order->setFieldNoDemand('SUM_PAID', $paidSum);
 
