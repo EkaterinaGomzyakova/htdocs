@@ -27,11 +27,12 @@ class Sale
         Loader::includeModule('wl.snailshop');
         $order = $event->getParameter("ENTITY");
         $paymentCollection = $order->getPaymentCollection();
-        $ordeId = $order->getId();
+        $orderId = $order->getId();
         $request = Context::getCurrent()->getRequest();
-        if ($ordeId == 0) {
+
+        if ($orderId == 0) {
             if (!$request->isAdminSection()) {
-                $session = Application::getInstance()->getSession();
+
                 $obUser = new CUser();
                 $obUser->Update($USER->GetID(), ['UF_CONSENT_PROCESSING' => 1]);
                 $propertyCollection = $order->getPropertyCollection();
@@ -47,6 +48,7 @@ class Sale
                 }
             }
 
+            
             $shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
             if ($order->getField('STATUS_ID') == "F") {
                 foreach ($paymentCollection as $payment) {
