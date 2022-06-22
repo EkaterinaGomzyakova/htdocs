@@ -456,7 +456,7 @@ $without_tags = trim($without_tags);
             <? } ?>
             <div class="middle_info main_item_wrapper">
                 <div class="prices_block">
-                    <div class="cost prices clearfix">
+                    <div class="cost prices">
                         <? if (count($arResult["OFFERS"]) > 0) { ?>
                             <div class="with_matrix" style="display:none;">
                                 <div class="price price_value_block"><span class="values_wrapper"></span></div>
@@ -467,7 +467,6 @@ $without_tags = trim($without_tags);
                                     <div class="sale_block matrix" style="display:none;">
                                         <span class="title"><?= GetMessage("CATALOG_ECONOMY"); ?></span>
                                         <div class="text"><span class="values_wrapper"></span></div>
-                                        <div class="clearfix"></div>
                                     </div>
                                 <? } ?>
                             </div>
@@ -676,6 +675,12 @@ $without_tags = trim($without_tags);
                 <? endforeach; ?>
             </div>
         <? endif; ?>
+        <? if($USER->isAdmin()) { ?>
+            <div class="tinkoff-loan">
+                <p class="heading">Можно в рассрочку по 100 руб. в месяц</p>
+                <p class="rules">Доступно при оформлении заказа от 3 000 руб.</p>
+            </div>
+        <? } ?>
         <div class="element_detail_text wrap_md">
             <?if(!$USER->IsAuthorized()):?><div class="price_txt">Войдите в свой профиль, чтобы получать бьюти-баллы.</div><?endif;?>
             <div class="price_txt">При покупке товара вы получите: <span
@@ -789,7 +794,7 @@ $without_tags = trim($without_tags);
                                 <a href="<?= $arSetItem["DETAIL_PAGE_URL"] ?>"><span><?= $arSetItem["NAME"] ?></span></a>
                             </div>
                             <? if ($arParams["SHOW_KIT_PARTS_PRICES"] == "Y"): ?>
-                                <div class="cost prices clearfix">
+                                <div class="cost prices">
                                     <?
                                     $arCountPricesCanAccess = 0;
                                     foreach ($arSetItem["PRICES"] as $key => $arPrice) {
@@ -1150,7 +1155,7 @@ $without_tags = trim($without_tags);
                                                     <?
                                                 } ?>
                                                 <td class="price">
-                                                    <div class="cost prices clearfix">
+                                                    <div class="cost prices">
                                                         <?
                                                         $collspan++;
                                                         $arCountPricesCanAccess = 0;
@@ -1383,7 +1388,7 @@ $without_tags = trim($without_tags);
                                                 <? foreach ($arFiles as $arItem): ?>
                                                     <div class="col-md-3 col-sm-6">
                                                         <? $arFile = CNext::GetFileInfo($arItem); ?>
-                                                        <div class="file_type clearfix <?= $arFile["TYPE"]; ?>">
+                                                        <div class="file_type <?= $arFile["TYPE"]; ?>">
                                                             <i class="icon"></i>
                                                             <div class="description">
                                                                 <a target="_blank" href="<?= $arFile["SRC"]; ?>" class="dark_link"><?= $arFile["DESCRIPTION"]; ?></a>

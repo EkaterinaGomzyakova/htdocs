@@ -810,6 +810,37 @@
     padding: 0px 7px;
 }
 
+.tinkoff-loan {
+    margin-bottom: 17px;
+    padding-left: 52px;
+    position: relative;
+}
+
+.tinkoff-loan .heading {
+    margin-bottom: 0px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tinkoff-loan .rules {
+    margin-bottom: 0;
+    font-size: 12px;
+    line-height: 1.2em;
+}
+
+.tinkoff-loan::before {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    background-image: url(../images/tinkoff-logo.svg);
+    left: 0px;
+    top: 0;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding:0 15px

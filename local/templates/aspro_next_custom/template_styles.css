@@ -1652,7 +1652,6 @@ body .breadcrumbs .dropdown {
 .catalog_detail .item_main_info .price {
     font-size: 24px;
     line-height: 26px;
-    float: left;
     width: auto;
     white-space: nowrap;
     box-sizing: border-box;
@@ -7042,10 +7041,6 @@ table.title-search-result .price, .card_popup_frame.popup .total_wrapp, .module_
 
 .show_number, .show_number *, .module-cart [data-id="total_buttons"] .description, .catalog_detail .bx_item_set_hor_container_big .total_wrapp .total_title, .display_list .availability-row .value {
     color: #777
-}
-
-.catalog_detail .element_detail_text, .tabs_content li.video {
-    color: #7e7e7e
 }
 
 .tooltip .tooltip_close:hover {
@@ -13025,7 +13020,7 @@ body .logo_and_menu-row .wrap_icon.inner-table-block .basket-link.delay, body .l
 }
 
 .counter_wrapp .counter_block {
-    margin: 0 10px 15px 10px;
+    margin: 0 10px 15px 0px;
 }
 
 .button_block {
@@ -21501,7 +21496,6 @@ div[id^="smartFilterDropDown"] .popup-window-top-row, div[id^="smartFilterDropDo
 }
 
 .info_item .middle_info {
-    float: left;
     overflow: visible;
     width: 100%
 }
@@ -21724,7 +21718,6 @@ body .ajax_load.table .main_item_wrapper .counter_wrapp div.total_summ {
 
 .quantity_block_wrapper {
     font-size: 0;
-    padding: 10px 0
 }
 
 #fast_view_item .quantity_block_wrapper {
@@ -22424,7 +22417,6 @@ a .zoom {
 }
 
 .catalog_detail .element_detail_text .price_txt {
-    color: #7d7d7d;
     font-size: 12px;
     line-height: 18px
 }
