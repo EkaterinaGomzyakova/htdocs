@@ -676,9 +676,8 @@ $without_tags = trim($without_tags);
             </div>
         <? endif; ?>
         <? if($USER->isAdmin()) { ?>
-            <div class="tinkoff-loan">
-                <p class="heading">Можно в рассрочку по 100 руб. в месяц</p>
-                <p class="rules">Доступно при оформлении заказа от 3 000 руб.</p>
+            <div class="dolyami-wrapper">
+                <p class="heading">Можно частями: 4 платежа по <?= CurrencyFormat(ceil($arResult['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
             </div>
         <? } ?>
         <div class="element_detail_text wrap_md">

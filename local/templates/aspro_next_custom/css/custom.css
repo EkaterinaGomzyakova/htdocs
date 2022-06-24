@@ -810,33 +810,33 @@
     padding: 0px 7px;
 }
 
-.tinkoff-loan {
+.dolyami-wrapper {
     margin-bottom: 17px;
-    padding-left: 52px;
+    padding-left: 95px;
     position: relative;
 }
 
-.tinkoff-loan .heading {
+.dolyami-wrapper .heading {
     margin-bottom: 0px;
     font-size: 13px;
     font-weight: 600;
 }
 
-.tinkoff-loan .rules {
+.dolyami-wrapper .rules {
     margin-bottom: 0;
     font-size: 12px;
     line-height: 1.2em;
 }
 
-.tinkoff-loan::before {
+.dolyami-wrapper::before {
     content: '';
     display: block;
     position: absolute;
-    width: 46px;
-    height: 46px;
-    background-image: url(../images/tinkoff-logo.svg);
+    width: 85px;
+    height: 15px;
+    background-image: url(../images/dolyami-logo.svg);
     left: 0px;
-    top: 0;
+    top: 6px;
     background-size: contain;
     background-repeat: no-repeat;
 }
