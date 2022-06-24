@@ -134,7 +134,7 @@ body .items-services.item-views .item .body-info .previewtext, .item-views.table
 .introtext, .preview-text-detail{font-size:15px;}
 
 /*catalog*/
-.sections_wrapper .list .item .name a{font-size:13px;}
+.sections_wrapper .list .item .name a{font-size:13px;padding: 10px;}
 .bx_filter .bx_filter_parameters_box_title:after{top:4px;}
 .stickers .stickers-wrapper > div{font-size:10px;}
 .main-block .prop_title_table .item .prop-block, .main-block .item .prop-block{font-size:13px;}

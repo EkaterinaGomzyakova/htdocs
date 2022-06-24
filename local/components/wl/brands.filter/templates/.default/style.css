@@ -6,10 +6,6 @@
     color: white !important;
 }
 
-.sections_wrapper.brands-filter .list .item {
-    padding: 10px 7px;
-}
-
 .sections_wrapper.brands-filter .list .item .name a {
     font-size: 13px;
 }
