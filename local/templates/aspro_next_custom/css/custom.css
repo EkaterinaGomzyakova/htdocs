@@ -161,8 +161,10 @@
 .move-to-catalog {
     text-align: center;
 }
+
 .mobile-search {
-    padding-bottom: 30px;
+    padding-bottom: 20px;
+    padding-top: 10px;
 }
 
 .mobile-search .close-block {

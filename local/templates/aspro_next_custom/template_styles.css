@@ -14575,7 +14575,6 @@ body .flexslider li, body .flex-direction-nav li {
 .sections_wrapper .list .item {
     text-align: center;
     border: 1px solid #f2f2f2;
-    padding: 10px 7px;
     transition: all ease .2s;
     height: 100% !important
 }
