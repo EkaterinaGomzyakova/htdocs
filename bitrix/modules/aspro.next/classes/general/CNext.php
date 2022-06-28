@@ -1637,26 +1637,34 @@ class CNext{
 			else // 1 - Bold
 				$APPLICATION->SetAdditionalCSS(SITE_TEMPLATE_PATH.'/css/h1-bold.css');
 
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.actual.min.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jqModal.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/vendor/js/bootstrap.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/vendor/js/jquery.appear.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/browser.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.fancybox.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.flexslider.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.validate.min.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.inputmask.bundle.min.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.easing.1.3.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/equalize.min.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.alphanumeric.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.cookie.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.plugin.min.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.countdown.min.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.countdown-ru.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.ikSelect.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.mobile.custom.touch.min.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.dotdotdot.js');
-			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/rating_likes.js');
+			/* custom start */
+
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.actual.min.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jqModal.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/vendor/js/bootstrap.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/vendor/js/jquery.appear.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/browser.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.fancybox.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.flexslider.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.validate.min.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.inputmask.bundle.min.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.easing.1.3.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/equalize.min.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.alphanumeric.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.cookie.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.plugin.min.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.countdown.min.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.countdown-ru.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.ikSelect.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.mobile.custom.touch.min.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/jquery.dotdotdot.js');
+			// $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/rating_likes.js');
+
+			/* custom end */
+
+			//custom
+			$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/cnext.bundle.js');
+			
 
 			if($arTheme['DETAIL_PICTURE_MODE'] == 'MAGNIFIER')
 				$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/xzoom.js');
