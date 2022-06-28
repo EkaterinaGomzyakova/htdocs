@@ -154,7 +154,7 @@ class Check extends CBitrixComponent
      */
     public static function checkGoodsWithRepeatingVolumeInName() {
         CModule::IncludeModule("iblock");
-        $dbProducts = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, '!PROPERTY_VOLUME' => false], false, false, ['ID', 'IBLOCK_ID', 'NAME', 'PROPERTY_VOLUME']);
+        $dbProducts = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, '!PROPERTY_VOLUME' => false, "PROPERTY_NOT_CHECK_VOLUME_IN_NAME" => false], false, false, ['ID', 'IBLOCK_ID', 'NAME', 'PROPERTY_VOLUME']);
         while($arProduct = $dbProducts->Fetch()) {
             if(intval($arProduct['PROPERTY_VOLUME_VALUE']) > 0) {
                 
@@ -245,7 +245,7 @@ class Check extends CBitrixComponent
     public static function checkGoodsWithoutVolume() {
         $arItems = [];
         $arSelect = ["ID", "IBLOCK_ID", "NAME", 'DETAIL_PAGE_URL'];
-        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_VOLUME" => false];
+        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_VOLUME" => false, "PROPERTY_NOT_CHECK_VOLUME" => false];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
         while($ob = $res->GetNextElement()){
             $arFields = $ob->GetFields();
@@ -317,7 +317,7 @@ class Check extends CBitrixComponent
     public static function checkGoodsWithoutSkinTypes() {
         $arItems = [];
         $arSelect = ["ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "NAME", 'DETAIL_PAGE_URL'];
-        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "SECTION_GLOBAL_ACTIVE" => "Y", "PROPERTY_TIP_KOJI" => false];
+        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "SECTION_GLOBAL_ACTIVE" => "Y", "PROPERTY_TIP_KOJI" => false, 'PROPERTY_NOT_CHECK_SKIN_TYPE' => false];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
         while($ob = $res->GetNextElement()){
             $arFields = $ob->GetFields();
@@ -343,7 +343,7 @@ class Check extends CBitrixComponent
     public static function checkGoodsWithoutScopeOffApplication() {
         $arItems = [];
         $arSelect = ["ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "NAME", 'DETAIL_PAGE_URL'];
-        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_SCOPE_VALUE" => false];
+        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_SCOPE_VALUE" => false, "PROPERTY_NOT_CHECK_SCOPE" => false];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
         while($ob = $res->GetNextElement()){
             $arFields = $ob->GetFields();
@@ -396,7 +396,7 @@ class Check extends CBitrixComponent
     public static function checkGoodsWithoutContents() {
         $arItems = [];
         $arSelect = ["ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "NAME", 'DETAIL_PAGE_URL'];
-        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_CONTENTS" => false];
+        $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_CONTENTS" => false, "PROPERTY_NOT_CHECK_CONTENTS" => false];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
         while($ob = $res->GetNextElement()){
             $arFields = $ob->GetFields();
