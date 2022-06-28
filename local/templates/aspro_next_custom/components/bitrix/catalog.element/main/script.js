@@ -2629,11 +2629,13 @@ window.JCCatalogElement.prototype.SetCurrent = function()
 			arCanBuyValues = arShowValues;
 		}
 
-		this.UpdateRow(i, arFilter[strName], arShowValues, arCanBuyValues);
+		this.UpdateRow(i, arCanBuyValues[0], arShowValues, arCanBuyValues);
 	}
 
 	this.selectedValues = arFilter;
 	this.ChangeInfo();
+	$('.bx_size li:first-child').click();
+
 };
 
 window.JCCatalogElement.prototype.ChangeInfo = function()
