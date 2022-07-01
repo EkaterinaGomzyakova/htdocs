@@ -17,7 +17,7 @@
 							<div class="item_block col-xs-6 col-md-4 col-sm-4">
 								<?$APPLICATION->IncludeComponent("bitrix:menu", "bottom", array(
 									"ROOT_MENU_TYPE" => "bottom_company",
-									"MENU_CACHE_TYPE" => "Y",
+									"MENU_CACHE_TYPE" => "A",
 									"MENU_CACHE_TIME" => "3600000",
 									"MENU_CACHE_USE_GROUPS" => "N",
 									"CACHE_SELECTED_ITEMS" => "N",
@@ -32,7 +32,7 @@
 							<div class="item_block col-xs-6 col-md-4 col-sm-4">
 								<?$APPLICATION->IncludeComponent("bitrix:menu", "bottom", array(
 									"ROOT_MENU_TYPE" => "bottom_info",
-									"MENU_CACHE_TYPE" => "Y",
+									"MENU_CACHE_TYPE" => "A",
 									"MENU_CACHE_TIME" => "3600000",
 									"MENU_CACHE_USE_GROUPS" => "N",
 									"CACHE_SELECTED_ITEMS" => "N",
@@ -47,7 +47,7 @@
 							<div class="item_block col-xs-12 col-md-4 col-sm-4">
 								<?$APPLICATION->IncludeComponent("bitrix:menu", "bottom", array(
 									"ROOT_MENU_TYPE" => "bottom_help",
-									"MENU_CACHE_TYPE" => "Y",
+									"MENU_CACHE_TYPE" => "A",
 									"MENU_CACHE_TIME" => "3600000",
 									"MENU_CACHE_USE_GROUPS" => "N",
 									"CACHE_SELECTED_ITEMS" => "N",
