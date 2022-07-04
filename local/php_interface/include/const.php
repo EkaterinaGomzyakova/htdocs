@@ -27,7 +27,7 @@ define('COUNT_PROBLEMS', 20); // количество проблем в гаджете проверки
 
 define('CUMULATIVE_DISCOUNT_EXCLUDE_BRANDS_ID_ARRAY',
 [
-    2677, //Hempz
+    //2677, //Hempz
 ]);
 
 /*
