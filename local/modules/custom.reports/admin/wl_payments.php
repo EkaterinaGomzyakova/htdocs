@@ -141,6 +141,16 @@ foreach($arResult as $key => $sum) {
 	];
 }
 
+if(isset($_REQUEST['by'])) {
+	usort($arResult['ITEMS'], function($a, $b) {
+		if($_REQUEST['order'] == 'asc') {
+			return $a[$_REQUEST['by']] <=> $b[$_REQUEST['by']];
+		} else {
+			return -($a[$_REQUEST['by']] <=> $b[$_REQUEST['by']]);
+		}
+	});
+}
+
 $arHeaders = array(
 	array("id"=>"PAYSYSTEM_ID", "content"=>"Платежная система", "sort"=>"PAYSYSTEM_ID", "default"=>true),
 	array("id"=>"SUM", "content"=>"Сумма продаж",  "sort"=>"SUM", "default"=>true, "align" => "left"),

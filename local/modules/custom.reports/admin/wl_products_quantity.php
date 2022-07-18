@@ -80,6 +80,10 @@ if($set_filter == 'Y'){
 		$arProductFilter['?NAME'] = $filter_product_name;
 	}
 
+	if(strlen($filter_product_id)) {
+		$arProductFilter['=ID'] = $filter_product_id;
+	}
+
 	if(is_array($filter_product_section_id)) {
 		$filter_product_section_id = array_filter($filter_product_section_id);
 		if(!empty($filter_product_section_id)){			
@@ -588,7 +592,7 @@ $lAdmin->CheckListMode();
 /****************************************************************************/
 /***********  MAIN PAGE  ****************************************************/
 /****************************************************************************/
-$APPLICATION->SetTitle("Ведомость по остаткам ТМЦ");
+$APPLICATION->SetTitle("История складских остатков");
 
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_admin_after.php");
 ?>
@@ -599,7 +603,7 @@ $oFilter = new CAdminFilter(
 	$sTableID."_filter",
 	[
 		'Наименование товара',
-		'Артикул',
+		'ID',
 		'Штрихкод',		
 		'Раздел',
 		'Дата',
@@ -617,9 +621,9 @@ $oFilter->Begin();
 		</td>
 	</tr>
 	<tr>
-		<td>Артикул:</td>
+		<td>ID:</td>
 		<td>
-			<input type="text" name="filter_product_art" value="<?=$filter_product_art?>" size="40" class="adm-input">
+			<input type="text" name="filter_product_id" value="<?=$filter_product_id?>" size="40" class="adm-input">
 		</td>
 	</tr>
 	<tr>
