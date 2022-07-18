@@ -19,6 +19,9 @@ class Check extends CBitrixComponent
         $this->arResult["ORDERS_WITHOUT_RECEIPTS"]["NAME"] = "Заказы без чеков";
         $this->arResult["ORDERS_WITHOUT_RECEIPTS"]["VALUE"] = $this->checkOrdersWithoutReceipts();
 
+        // $this->arResult["ORDERS_WITH_WRONG_BONUS"]["NAME"] = "Заказы с неверными списанных или начисленных бонусов";
+        // $this->arResult["ORDERS_WITH_WRONG_BONUS"]["VALUE"] = $this->checkOrdersWithWrongBonus();
+
         $this->arResult["ARTICLES_LATE_PUBLISHING"]["NAME"] = "Статьи не публиковались больше недели";
         $this->arResult["ARTICLES_LATE_PUBLISHING"]["VALUE"] = $this->checkArticlesLong();
 
@@ -530,7 +533,6 @@ class Check extends CBitrixComponent
             $arPayments[] = $arPayment;
         }
 
-        $totalOrdersWithoutChecks = 0;
         foreach($arPayments as $payment) {
             $dbChecks = \Bitrix\Sale\Cashbox\Internals\CashboxCheckTable::getList(['select' => ['ID'], 'filter' => ['ORDER_ID' => $payment['ORDER_ID'],]]);
             $checkCount = 0;
@@ -539,10 +541,9 @@ class Check extends CBitrixComponent
             }
             if(!$checkCount) {
                 $arItems[] = ['name' => $payment['ORDER_ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID='. $payment['ORDER_ID']];
-                $totalOrdersWithoutChecks++;
             }
-
         }
+
         $result = [
             'isSuccess' => empty($arItems),
             'items' => $arItems
@@ -550,4 +551,39 @@ class Check extends CBitrixComponent
         return $result;
     }
 
+    public static function checkOrdersWithWrongBonus() {
+        \CModule::IncludeModule("sale");
+        global $DB;
+
+        $arItems = [];
+
+        $arOrders = [];
+        $dbOrders = \CSaleOrder::GetList(
+            ["ID" => "DESC"],
+            [
+                'DATE_UPDATE' => date($DB->DateFormatToPHP(CSite::GetDateFormat("SHORT")), strtotime("-30 days")),
+                "PAY_SYSTEM_ID" => INNER_PAY_SYSTEM_ID
+            ],
+            false,
+            ['ID', 'PRICE', 'USER_ID']
+        );
+        while($arOrder = $dbOrders->Fetch()) {
+            $arOrders[$arOrder['ID']] = $arOrder;
+        }
+
+
+        $dbTransactions = \CSaleUserTransact::GetList([], ['ORDER_ID' => array_keys($arOrders)]);
+        while($arTransaction = $dbTransactions->Fetch()) {
+            $arOrder = $arOrders[$arTransaction['ORDER_ID']];
+            if(ceil($arTransaction['AMOUNT']) != floor($arOrder['PRICE'] * COUNT_BONUS_POINTS)) {
+                $arItems[] = ['name' => $arOrder['ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID='. $arOrder['ID']];
+            }
+        }
+
+        $result = [
+            'isSuccess' => empty($arItems),
+            'items' => $arItems
+        ];
+        return $result;
+    }
 }
