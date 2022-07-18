@@ -19,6 +19,8 @@ define("NEW_YEAR_SECTION_ID", 171);
 
 define('DELIVERY_PICKUP_ID', 3);
 
+define('INNER_PAY_SYSTEM_ID', 10);
+
 define('COUNT_BONUS_POINTS', 0.5);
 
 define('MAX_PERCENT_POINTS_PAY', 5); //Какой процент от заказа можно оплатить баллами
