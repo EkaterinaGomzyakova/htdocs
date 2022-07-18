@@ -14,6 +14,13 @@ $aMenuLinks = Array(
 		Array(), 
 		"" 
 	),
+	Array(
+        "Советуем",
+        "recommend/",
+        Array(),
+        Array(),
+        ""
+    ),
     Array(
         "Скидки",
         "discount/",
