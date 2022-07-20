@@ -115,18 +115,16 @@ function getSiteTitle(?string $siteId): string
 if($bVarsFromForm)
 	$DB->InitTableVarsForEdit("b_catalog_store_docs", "", "str_");
 
-$documentTypes = CCatalogDocs::$types;
-//WL custom
-if(!$USER->isAdmin()) {
-	unset($documentTypes['D']);
-}
-//WL custom end
-
 $arSiteMenu = array();
 
 $listDocType = Catalog\StoreDocumentTable::getTypeList(true);
 foreach ($listDocType as $type => $title)
 {
+	//WL custom
+	if(!$USER->isAdmin() && $type == "D") {
+		continue;
+	}
+	//WL custom end
 	$addUrl = $selfFolderUrl."cat_store_document_edit.php?lang=".LANGUAGE_ID."&DOCUMENT_TYPE=".$type."";
 	$addUrl = $adminSidePanelHelper->editUrlToPublicPage($addUrl);
 	if ($publicMode)
