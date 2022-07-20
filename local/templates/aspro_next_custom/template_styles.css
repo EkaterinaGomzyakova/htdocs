@@ -28902,7 +28902,8 @@ div.bx_item_list_you_looked_horizontal:not(.subsribe-page) .bx_item_list_slide {
 }
 
 #bx-soa-order-form {
-    font-size: 12px
+    font-size: 12px;
+    overflow-x: hidden;
 }
 
 #bx-soa-order .form-control:focus {

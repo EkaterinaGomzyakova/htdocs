@@ -122,4 +122,16 @@ class WLSaleOrderAjax extends \SaleOrderAjax
         parent::obtainTotal();
         $this->arResult['JS_DATA']['COUNT_BONUS_POINTS'] = ceil($this->arResult['ORDER_TOTAL_PRICE'] / 100  * COUNT_BONUS_POINTS);
     }
+
+    protected function obtainPaySystem() {
+        parent::obtainPaySystem();
+        
+        foreach($this->arResult['PAY_SYSTEM'] as $key => $paysystem) {
+            if($paysystem['CODE'] == "DOLYAMI") {
+                $this->arResult['PAY_SYSTEM'][$key]['CAN_PAY_BONUS'] = "N";
+            } else {
+                $this->arResult['PAY_SYSTEM'][$key]['CAN_PAY_BONUS'] = "Y";
+            }
+        }
+    }
 }

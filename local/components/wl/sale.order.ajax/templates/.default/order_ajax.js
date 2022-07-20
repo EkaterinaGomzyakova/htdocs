@@ -4545,12 +4545,13 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 
             BX.cleanNode(paySystemInfoContainer);
 
-            if (this.result.PAY_FROM_ACCOUNT == 'Y') {
+            
+            currentPaySystem = this.getSelectedPaySystem();
+
+            if (this.result.PAY_FROM_ACCOUNT == 'Y' && currentPaySystem.CAN_PAY_BONUS == 'Y') {
                 innerPs = this.getInnerPaySystem(paySystemInfoContainer);
             }
 
-
-            currentPaySystem = this.getSelectedPaySystem();
             if (currentPaySystem) {
                 logoNode = BX.create('DIV', {props: {className: 'bx-soa-pp-company-image'}});
                 logotype = this.getImageSources(currentPaySystem, 'PSA_LOGOTIP');
