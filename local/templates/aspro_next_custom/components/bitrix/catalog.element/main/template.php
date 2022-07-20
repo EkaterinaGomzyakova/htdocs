@@ -672,12 +672,12 @@ $without_tags = trim($without_tags);
                 <? endforeach; ?>
             </div>
         <? endif; ?>
-        <? if($USER->isAdmin()) { ?>
-            <div class="dolyami-wrapper">
-                <p class="heading">Можно частями: 4 платежа по <?= CurrencyFormat(ceil($arResult['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
-                <p class="small">При заказе от 3 000 руб. <a href="/info/dolyami/" target="_blank">Подробнее &rarr;</a></p>
-            </div>
-        <? } ?>
+
+        <div class="dolyami-wrapper">
+            <p class="heading">Можно частями: 4 платежа по <?= CurrencyFormat(ceil($arResult['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
+            <p class="small">При заказе от 3 000 руб. <a href="/info/dolyami/" target="_blank">Подробнее &rarr;</a></p>
+        </div>
+
         <div class="element_detail_text wrap_md">
             <?if(!$USER->IsAuthorized()):?><div class="price_txt">Войдите в свой профиль, чтобы получать бьюти-баллы.</div><?endif;?>
             <div class="price_txt">При покупке товара вы получите: <span
