@@ -170,7 +170,7 @@ if (is_array($arElements) && !empty($arElements))
 		<div class="catalog <?=$display;?> search">
 			<?$APPLICATION->IncludeComponent(
 				"bitrix:catalog.section",
-				$template,
+				"catalog_block",
 				array(
 					"USE_REGION" => ($arRegion ? "Y" : "N"),
 					"STORES" => $arParams['STORES'],
@@ -196,7 +196,7 @@ if (is_array($arElements) && !empty($arElements))
 					"OFFERS_LIMIT" => $arParams["OFFERS_LIMIT"],
 					"OFFERS_SORT_FIELD2" => $arParams["OFFERS_SORT_FIELD2"],
 					"OFFERS_SORT_ORDER2" => $arParams["OFFERS_SORT_ORDER2"],
-					'OFFER_TREE_PROPS' => $arParams['OFFER_TREE_PROPS'],
+					//'OFFER_TREE_PROPS' => $arParams['OFFER_TREE_PROPS'],
 					"SHOW_COUNTER_LIST" => $arParams["SHOW_COUNTER_LIST"],
 
 					"SECTION_URL" => $arParams["SECTION_URL"],
