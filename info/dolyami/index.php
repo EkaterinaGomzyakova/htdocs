@@ -10,6 +10,7 @@ $APPLICATION->SetTitle("Оплата Долями");
 		<img src="steps.svg" class="img-responsive" style="margin: 0 auto;" />
 		<div class="features">
 			<p>Оплачивайте покупки частями — по 25% каждые две недели</p>
+			<br>
 			<p>Никаких дополнительных платежей — как обычная оплата картой</p>
 		</div>
 	</div>
