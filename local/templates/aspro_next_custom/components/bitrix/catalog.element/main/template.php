@@ -244,11 +244,8 @@ $without_tags = trim($without_tags);
                                 <div class="zoom"></div>
                             </a>
                         <? } else { ?>
-                            <a href="javascript:void(0)" class="" title="<?= $title; ?>">
-                                <img id="<? echo $arItemIDs["ALL_ITEM_IDS"]['PICT']; ?>" src="<?= $arFirstPhoto['SRC']; ?>" alt="<?= $alt; ?>" title="<?= $title; ?>"
+                            <img id="<? echo $arItemIDs["ALL_ITEM_IDS"]['PICT']; ?>" src="<?= $arFirstPhoto['SRC']; ?>" alt="<?= $alt; ?>" title="<?= $title; ?>"
                                      itemprop="image">
-                                <div class="zoom"></div>
-                            </a>
                         <? } ?>
                     </div>
                 <? } else {
