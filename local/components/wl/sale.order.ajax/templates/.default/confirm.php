@@ -18,7 +18,7 @@ if ($arParams["SET_TITLE"] == "Y")
 
 	<table class="sale_order_full_table">
 		<tr>
-			<td>
+			<td style="margin: 0 auto; display: block;">
 				<?=Loc::getMessage("SOA_ORDER_SUC", array(
 					"#ORDER_DATE#" => $arResult["ORDER"]["DATE_INSERT"]->toUserTime()->format('d.m.Y H:i'),
 					"#ORDER_ID#" => $arResult["ORDER"]["ACCOUNT_NUMBER"]
