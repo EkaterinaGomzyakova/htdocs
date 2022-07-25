@@ -43,7 +43,7 @@ class Sale
 
                     if ($property->getField('CODE') == 'UTM' && $request->getCookie('utm_source')) {
                         $property->setValue($request->getCookie('utm_source'));
-                        Context::getCurrent()->getResponse()->addCookie(new Cookie('utm_source', '', time() - 3600));
+                        Context::getCurrent()->getResponse()->addCookie(new Cookie('utm_source', '', time() - 86400));
                     }
                 }
             }
