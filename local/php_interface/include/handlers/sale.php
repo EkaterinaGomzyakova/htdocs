@@ -77,8 +77,6 @@ class Sale
             }
         }
 
-        $paymentCollection = $order->getPaymentCollection();
-
         $paidSum = $paymentCollection->getPaidSum();
         if ($paidSum > 0) {
             $order->setFieldNoDemand('SUM_PAID', $paidSum);
