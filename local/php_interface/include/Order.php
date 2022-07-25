@@ -1,7 +1,9 @@
 <?php
 namespace WL;
 
+use Bitrix\Main\Application;
 use Bitrix\Main\Loader;
+use SnailShop\Controller\GenerateCertificate;
 
 class Order
 {
@@ -91,6 +93,8 @@ class Order
                         ])->fetch();
                         $couponSum = number_format($basketItem->getBasePrice(), 0, '.', ' ');
 
+                        $couponFile = GenerateCertificate::generateAction($coupon);
+
                         \Bitrix\Main\Mail\Event::send([
                             "EVENT_NAME" => "CLAN_SEND_COUPON",
                             "LID" => "s1",
@@ -101,6 +105,9 @@ class Order
                                 "COUPONSUM" => $couponSum,
                                 "COUPON_IMG" => $product['DETAIL_PICTURE_SRC'],
                             ),
+                            'FILE' => [
+                                Application::getDocumentRoot().$couponFile['link']
+                            ]
                         ]);
 
                         if(!empty($user['PERSONAL_PHONE']) && file_exists($_SERVER['DOCUMENT_ROOT'].'/include/sms_templates/certificate.php')){

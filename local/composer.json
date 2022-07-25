@@ -1,6 +1,8 @@
 {
     "require": {
         "hflabs/dadata": "^20.12",
-        "longman/telegram-bot": "^0.64.0"
+        "longman/telegram-bot": "^0.64.0",
+        "setasign/fpdf": "^1.8",
+        "setasign/fpdi": "^2.3"
     }
 }

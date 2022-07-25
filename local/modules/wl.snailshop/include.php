@@ -6,6 +6,7 @@ $arClasses = array(
     'WL\HL' => 'lib/HL.php',
 
     'SnailShop\Controller\Price' => 'lib/controllers/Price.php',
+    'SnailShop\Controller\GenerateCertificate' => 'lib/controllers/generatecertificate.php',
 );
 
 Loader::registerAutoLoadClasses("wl.snailshop", $arClasses);
