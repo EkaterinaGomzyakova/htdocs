@@ -3,9 +3,6 @@
 if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
 \Bitrix\Main\Page\Asset::getInstance()->addJs('/local/gadgets/wl/generate_certificate/script.js');
 $APPLICATION->SetAdditionalCSS('/local/gadgets/wl/generate_certificate/style.css');
-
-include 'GenerateCertificateWidget.php';
-$arResult = GenerateCertificateWidget::execute();
 ?>
 
 <form data-form-generate-ceartificate class="wl-gadget-generate-certificate">

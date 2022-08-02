@@ -1,4 +1,4 @@
-class GenerateCertifacate {
+class GenerateCertificate {
     constructor() {
         this.$form = document.querySelector('[data-form-generate-ceartificate]');
         this.$fieldCoupon = this.$form.querySelector('[data-field-coupon]')
@@ -25,8 +25,13 @@ class GenerateCertifacate {
                     <table class="bx-gadgets-info-site-table">
                         <tbody>
                         <tr>
-                            <td class="bx-gadget-gray">Родительское правило скидки</td>
+                            <td class="bx-gadget-gray">Название скидки</td>
                             <td>${response.data.DISCOUNT_NAME}</td>
+                        </tr>
+                        <tr>
+                            <td class="bx-gadget-gray">Номинал</td>
+                            <td>${response.data.SUM_DISPLAY}</td>
+                            <input type="hidden" name="sum" value="${response.data.SUM}" >
                         </tr>
                         <tr>
                             <td class="bx-gadget-gray">Активность</td>
@@ -39,6 +44,10 @@ class GenerateCertifacate {
                         <tr>
                             <td class="bx-gadget-gray">Дата создания</td>
                             <td>${response.data.DATE_CREATE}</td>
+                        </tr>
+                        <tr>
+                            <td class="bx-gadget-gray">Комментарий</td>
+                            <td style="white-space: pre">${response.data.DESCRIPTION}</td>
                         </tr>
                         </tbody>
                     </table>
@@ -78,6 +87,5 @@ class GenerateCertifacate {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    new GenerateCertifacate();
+    new GenerateCertificate();
 });
-
