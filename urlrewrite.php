@@ -144,14 +144,6 @@ $arUrlRewrite=array (
     'PATH' => '/projects/index.php',
     'SORT' => 100,
   ),
-  39 => 
-  array (
-    'CONDITION' => '#^/info/faq/#',
-    'RULE' => '',
-    'ID' => 'bitrix:news',
-    'PATH' => '/info/faq/index.php',
-    'SORT' => 100,
-  ),
   16 => 
   array (
     'CONDITION' => '#^/landings/#',
@@ -174,6 +166,14 @@ $arUrlRewrite=array (
     'RULE' => '',
     'ID' => 'bitrix:sale.personal.section',
     'PATH' => '/personal/index.php',
+    'SORT' => 100,
+  ),
+  48 => 
+  array (
+    'CONDITION' => '#^/info/faq/#',
+    'RULE' => '',
+    'ID' => 'bitrix:news.list',
+    'PATH' => '/info/faq/index.php',
     'SORT' => 100,
   ),
   45 => 

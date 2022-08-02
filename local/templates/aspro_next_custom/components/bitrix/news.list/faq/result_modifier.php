@@ -1,20 +1,26 @@
 <?
-if($arResult['ITEMS']){
-	$arSectionIDs = array();
-	
-	foreach($arResult['ITEMS'] as $i => $arItem){
-		$arSectionIDs[] = $arItem['IBLOCK_SECTION_ID'];
-		$arResult['ITEMS_BY_SECTIONS'][($arItem['IBLOCK_SECTION_ID'] ? $arItem['IBLOCK_SECTION_ID'] : 0)][] = &$arResult['ITEMS'][$i];
+foreach($arResult['ITEMS'] as $arItem){
+	if($SID = $arItem['IBLOCK_SECTION_ID']){
+		$arSectionsIDs[] = $SID;
 	}
-	
-	if($arSectionIDs){
-		CModule::IncludeModule('iblock');
-		$dbRes = CIBlockSection::GetList(array(), array('ID' => $arSectionIDs, 'ACTIVE' => 'Y', 'LEVEL_DEPTH' => 0), false, array('ID', 'NAME'));
-		while($arSection = $dbRes->Fetch()){
-			$arResult['SECTIONS'][$arSection['ID']] = $arSection['NAME'];
+}
+
+if($arSectionsIDs){
+	$arResult['SECTIONS'] = CNextCache::CIBLockSection_GetList(array('SORT' => 'ASC', 'NAME' => 'ASC', 'CACHE' => array('TAG' => CNextCache::GetIBlockCacheTag($arParams['IBLOCK_ID']), 'GROUP' => array('ID'), 'MULTI' => 'N')), array('ID' => $arSectionsIDs));
+}
+
+// group elements by sections
+foreach($arResult['ITEMS'] as $arItem){
+	$SID = ($arItem['IBLOCK_SECTION_ID'] ? $arItem['IBLOCK_SECTION_ID'] : 0);
+	$arResult['SECTIONS'][$SID]['ITEMS'][$arItem['ID']] = $arItem;
+}
+
+// unset empty sections
+if(is_array($arResult['SECTIONS'])){
+	foreach($arResult['SECTIONS'] as $i => $arSection){
+		if(!$arSection['ITEMS']){
+			unset($arResult['SECTIONS'][$i]);
 		}
 	}
-	
-	$arResult['SECTIONS'][0] = GetMessage('FAQ_OTHER_SECTION');
 }
 ?>

@@ -1,38 +1,45 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Вопросы и ответы");
-?><div>
+?><div style="margin-top: 10px">
 	В данном разделе приведены ответа на часто задаваемые вопросы посетителей сайта. Если вы не нашли ответа на свой вопрос, напишите нам в WhatsApp на номер +7 920 248 88 98.
 </div>
 <div>
  <br>
 </div>
 <?$APPLICATION->IncludeComponent(
-	"bitrix:news",
-	"faq",
-	Array(
+	"bitrix:news.list", 
+	"faq", 
+	array(
 		"ADD_ELEMENT_CHAIN" => "N",
 		"ADD_SECTIONS_CHAIN" => "N",
 		"AJAX_MODE" => "N",
 		"AJAX_OPTION_ADDITIONAL" => "",
 		"AJAX_OPTION_HISTORY" => "N",
 		"AJAX_OPTION_JUMP" => "N",
-		"AJAX_OPTION_STYLE" => "Y",
+		"AJAX_OPTION_STYLE" => "N",
 		"BROWSER_TITLE" => "-",
 		"CACHE_FILTER" => "N",
 		"CACHE_GROUPS" => "N",
-		"CACHE_TIME" => "100000",
+		"CACHE_TIME" => "36000",
 		"CACHE_TYPE" => "A",
 		"CHECK_DATES" => "Y",
 		"COUNT_IN_LINE" => "3",
 		"DETAIL_ACTIVE_DATE_FORMAT" => "d.m.Y",
 		"DETAIL_DISPLAY_BOTTOM_PAGER" => "Y",
 		"DETAIL_DISPLAY_TOP_PAGER" => "N",
-		"DETAIL_FIELD_CODE" => array(0=>"",1=>"",),
+		"DETAIL_FIELD_CODE" => array(
+			0 => "",
+			1 => "",
+		),
 		"DETAIL_PAGER_SHOW_ALL" => "Y",
 		"DETAIL_PAGER_TEMPLATE" => "",
 		"DETAIL_PAGER_TITLE" => "Страница",
-		"DETAIL_PROPERTY_CODE" => array(0=>"TITLE_BUTTON",1=>"LINK_BUTTON",2=>"",),
+		"DETAIL_PROPERTY_CODE" => array(
+			0 => "TITLE_BUTTON",
+			1 => "LINK_BUTTON",
+			2 => "",
+		),
 		"DISPLAY_BOTTOM_PAGER" => "Y",
 		"DISPLAY_NAME" => "Y",
 		"DISPLAY_TOP_PAGER" => "N",
@@ -42,8 +49,16 @@ $APPLICATION->SetTitle("Вопросы и ответы");
 		"IMAGE_POSITION" => "left",
 		"INCLUDE_IBLOCK_INTO_CHAIN" => "N",
 		"LIST_ACTIVE_DATE_FORMAT" => "d.m.Y",
-		"LIST_FIELD_CODE" => array(0=>"PREVIEW_TEXT",1=>"PREVIEW_PICTURE",2=>"",),
-		"LIST_PROPERTY_CODE" => array(0=>"TITLE_BUTTON",1=>"LINK_BUTTON",2=>"",),
+		"LIST_FIELD_CODE" => array(
+			0 => "PREVIEW_TEXT",
+			1 => "PREVIEW_PICTURE",
+			2 => "",
+		),
+		"LIST_PROPERTY_CODE" => array(
+			0 => "TITLE_BUTTON",
+			1 => "LINK_BUTTON",
+			2 => "",
+		),
 		"META_DESCRIPTION" => "-",
 		"META_KEYWORDS" => "-",
 		"NEWS_COUNT" => "40",
@@ -52,18 +67,17 @@ $APPLICATION->SetTitle("Вопросы и ответы");
 		"PAGER_SHOW_ALL" => "N",
 		"PAGER_SHOW_ALWAYS" => "N",
 		"PAGER_TEMPLATE" => ".default",
-		"PAGER_TITLE" => "Новости",
+		"PAGER_TITLE" => "Вопросы",
 		"PREVIEW_TRUNCATE_LEN" => "",
 		"SECTION_ELEMENTS_TYPE_VIEW" => "list_elements_1",
 		"SEF_FOLDER" => "/info/faq/",
 		"SEF_MODE" => "Y",
-		"SEF_URL_TEMPLATES" => array("news"=>"","section"=>"","detail"=>"",),
 		"SET_STATUS_404" => "Y",
 		"SET_TITLE" => "Y",
 		"SHOW_DETAIL_LINK" => "Y",
 		"SHOW_SECTION_NAME" => "N",
 		"SHOW_SECTION_PREVIEW_DESCRIPTION" => "Y",
-		"SHOW_TABS" => "Y",
+		"SHOW_TABS" => "N",
 		"SORT_BY1" => "SORT",
 		"SORT_BY2" => "ID",
 		"SORT_ORDER1" => "ASC",
@@ -76,6 +90,30 @@ $APPLICATION->SetTitle("Вопросы и ответы");
 		"USE_RSS" => "N",
 		"USE_SEARCH" => "N",
 		"USE_SHARE" => "N",
-		"VIEW_TYPE" => "accordion"
-	)
+		"VIEW_TYPE" => "accordion",
+		"COMPONENT_TEMPLATE" => "faq",
+		"FILTER_NAME" => "",
+		"FIELD_CODE" => array(
+			0 => "PREVIEW_TEXT",
+			1 => "",
+		),
+		"PROPERTY_CODE" => array(
+			0 => "",
+			1 => "",
+		),
+		"DETAIL_URL" => "",
+		"ACTIVE_DATE_FORMAT" => "d.m.Y",
+		"SET_BROWSER_TITLE" => "Y",
+		"SET_META_KEYWORDS" => "Y",
+		"SET_META_DESCRIPTION" => "Y",
+		"SET_LAST_MODIFIED" => "Y",
+		"PARENT_SECTION" => "",
+		"PARENT_SECTION_CODE" => "",
+		"INCLUDE_SUBSECTIONS" => "Y",
+		"STRICT_SECTION_CHECK" => "N",
+		"PAGER_BASE_LINK_ENABLE" => "N",
+		"SHOW_404" => "Y",
+		"FILE_404" => "/404.php"
+	),
+	false
 );?><?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
