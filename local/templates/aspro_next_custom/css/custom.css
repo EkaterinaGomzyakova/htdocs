@@ -843,6 +843,14 @@
     background-repeat: no-repeat;
 }
 
+.catalog_detail .props_list .char_value p {
+    margin-bottom: 0px;
+}
+
+.catalog_detail .props_list .property {
+    margin-bottom: 5px;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding:0 15px

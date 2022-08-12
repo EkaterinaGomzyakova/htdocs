@@ -430,7 +430,13 @@ $without_tags = trim($without_tags);
                                             <div class="char_value">
 												<span itemprop="value">
 													<? if (count($arProp["DISPLAY_VALUE"]) > 1): ?>
-                                                        <?= implode(', ', $arProp["DISPLAY_VALUE"]); ?>
+                                                        <? if($arProp['CODE'] == "SCOPE") {
+                                                            foreach($arProp["DISPLAY_VALUE"] as $value) {
+                                                                echo "<p>" . $value ."</p>";
+                                                            }
+                                                        } else { ?>
+                                                            <?= implode(', ', $arProp["DISPLAY_VALUE"]); ?>
+                                                        <? } ?>
                                                     <? else: ?>
                                                         <?= $arProp["DISPLAY_VALUE"]; ?>
                                                     <? endif; ?>
