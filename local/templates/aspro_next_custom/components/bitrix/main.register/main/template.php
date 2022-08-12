@@ -254,7 +254,7 @@
 						"bitrix:system.auth.form",
 						"popup",
 						array(
-							"TITLE" => "�����������",
+							"TITLE" => "",
 							"PROFILE_URL" => $arParams["PATH_TO_PERSONAL"],
 							"SHOW_ERRORS" => "Y",
 							"POPUP_AUTH" => "Y"
@@ -266,5 +266,5 @@
 	<?}?>
 </div>
 <script>
-    $('#input_PERSONAL_PHONE').inputmask("+7(999)999-99-99");
+    $('#input_PERSONAL_PHONE').inputmask("+7 (999) 999-99-99");
 </script>

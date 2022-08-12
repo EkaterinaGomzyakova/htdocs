@@ -111,7 +111,7 @@
 				</div>
 			</div>
 			<script>
-                $('#USER_LOGIN_POPUP').inputmask("+7(999)999-99-99");
+                $('#USER_LOGIN_POPUP').inputmask("+7 (999) 999-99-99");
 			</script>
 			
 			<?if($arResult["AUTH_SERVICES"]):?>
@@ -151,6 +151,6 @@
 	</script>
 <?}?>
 <script>
-    $('#USER_LOGIN_POPUP').inputmask("+7(999)999-99-99");
+    $('#USER_LOGIN_POPUP').inputmask("+7 (999) 999-99-99");
     checkUser();
 </script>
