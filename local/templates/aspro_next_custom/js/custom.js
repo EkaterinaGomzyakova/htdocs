@@ -105,5 +105,5 @@ $(document).on('submit', '#avtorization-form', function () {
 });
 
 function InitPhoneMask() {
-    $('.phone').inputmask("+7(999)999-99-99");
+    $('input.phone').inputmask("+7(999)999-99-99");
 }
