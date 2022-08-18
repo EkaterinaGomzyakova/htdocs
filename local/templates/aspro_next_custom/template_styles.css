@@ -23270,7 +23270,9 @@ div.reviews-code-box ol li {
 .item-views.accordion .item {
     border-color: #f5f5f5;
     margin-bottom: 1px;
-    padding-bottom: 11px
+    padding-bottom: 11px;
+    background: #f5f5f5;
+    border-bottom: 1px solid white !important;
 }
 
 .item-views.accordion .item.opened {
@@ -24060,7 +24062,8 @@ body .list-type-block.item-views.reviews .item>.body-info {
 }
 
 .group-content h3 {
-    font-weight: 700
+    font-weight: 700;
+    margin-bottom: 20px;
 }
 
 body .group-content .tab-pane:first-of-type h3 {
@@ -25429,10 +25432,10 @@ tr.drop td {
 
 .accordion-head {
     cursor: pointer;
-    padding: 20px 80px 10px 45px;
+    padding: 20px 80px 10px 25px;
     position: relative;
-    font-size: 1.067em;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 600;
     z-index: 1;
     color: #222
 }
@@ -25481,7 +25484,7 @@ tr.drop td {
 }
 
 .panel-collapse .accordion-body {
-    padding: 0 80px 30px 45px;
+    padding: 0 80px 30px 25px;
     position: relative;
     z-index: 2
 }

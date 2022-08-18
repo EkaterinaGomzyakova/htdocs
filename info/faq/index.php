@@ -75,7 +75,7 @@ $APPLICATION->SetTitle("Вопросы и ответы");
 		"SET_STATUS_404" => "Y",
 		"SET_TITLE" => "Y",
 		"SHOW_DETAIL_LINK" => "Y",
-		"SHOW_SECTION_NAME" => "N",
+		"SHOW_SECTION_NAME" => "Y",
 		"SHOW_SECTION_PREVIEW_DESCRIPTION" => "Y",
 		"SHOW_TABS" => "N",
 		"SORT_BY1" => "SORT",
