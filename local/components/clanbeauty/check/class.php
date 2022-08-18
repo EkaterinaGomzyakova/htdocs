@@ -1,6 +1,7 @@
 <?php
 
 namespace Clanbeauty;
+
 use CIBlockElement;
 use CModule;
 use CCatalogProduct;
@@ -8,14 +9,13 @@ use CSite;
 use CSaleOrder;
 use CIBlockSection;
 use CBitrixComponent;
-use \Bitrix\Sale\PaymentCollection;
 use CIBlock;
 
 
 class Check extends CBitrixComponent
 {
-    public function executeComponent(){
-
+    public function executeComponent()
+    {
         CModule::IncludeModule("iblock");
         CModule::IncludeModule("catalog");
 
@@ -79,8 +79,8 @@ class Check extends CBitrixComponent
         $this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["NAME"] = "У всех активных разделов первого и второго уровня есть описания";
         $this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkSectionsWithoutDescription();
 
-        
-        usort($this->arResult, function($a, $b) {
+
+        usort($this->arResult, function ($a, $b) {
             if ($a["VALUE"]['isSuccess'] == $b["VALUE"]['isSuccess']) {
                 return 0;
             }
@@ -96,17 +96,17 @@ class Check extends CBitrixComponent
      * Активные Товары без розничных цен
      * @return array
      */
-    public static function checkGoodsWithoutPrice(){
+    public static function checkGoodsWithoutPrice()
+    {
         $arItems = [];
 
         $dbProducts = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, "ACTIVE" => "Y", '!SECTION_ID' => [167]], false, false, ['ID', 'IBLOCK_ID', 'NAME']);
-        while($arProduct = $dbProducts->Fetch()) {
+        while ($arProduct = $dbProducts->Fetch()) {
 
             $arPrice = CCatalogProduct::GetOptimalPrice($arProduct['ID']);
-            if($arPrice['PRICE']['PRICE'] == 0.0 || empty($arPrice)) {
+            if ($arPrice['PRICE']['PRICE'] == 0.0 || empty($arPrice)) {
                 $arItems[] = ['name' => $arProduct['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
             }
-
         }
         $result = [
             'isSuccess' => empty($arItems),
@@ -120,11 +120,12 @@ class Check extends CBitrixComponent
      * Бренды с пустым описанием
      * @return array
      */
-    public static function checkBrandsWithEmptyDescription() {
+    public static function checkBrandsWithEmptyDescription()
+    {
         $arItems = [];
 
         $dbBrands = CIBlockElement::GetList([], ['IBLOCK_ID' => BRANDS_IBLOCK_ID, "ACTIVE" => "Y", "DETAIL_TEXT" => false], false, false, ['ID', 'IBLOCK_ID', 'NAME', 'DETAIL_TEXT']);
-        while($arBrand = $dbBrands->Fetch()) {
+        while ($arBrand = $dbBrands->Fetch()) {
             $arItems[] = ['name' => $arBrand['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arBrand['IBLOCK_ID'], $arBrand['ID'])];
         }
         $result = [
@@ -139,11 +140,12 @@ class Check extends CBitrixComponent
      * Товары с положительным остатком в разделе Архив
      * @return array
      */
-    public static function checkGoodsInStockInArchiveSection() {
+    public static function checkGoodsInStockInArchiveSection()
+    {
         $arItems = [];
 
         $dbProducts = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, "SECTION_ID" => [152], ">QUANTITY" => 0], false, false, ['ID', 'IBLOCK_ID', 'NAME']);
-        while($arProduct = $dbProducts->Fetch()) {
+        while ($arProduct = $dbProducts->Fetch()) {
             $arItems[] = ['name' => $arProduct['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
         }
         $result = [
@@ -158,25 +160,26 @@ class Check extends CBitrixComponent
      * Товары с дублирующимся свойством Объем в Наименовании
      * @return array
      */
-    public static function checkGoodsWithRepeatingVolumeInName() {
+    public static function checkGoodsWithRepeatingVolumeInName()
+    {
         $arItems = [];
 
         $dbProducts = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, '!PROPERTY_VOLUME' => false, "PROPERTY_NOT_CHECK_VOLUME_IN_NAME" => false], false, false, ['ID', 'IBLOCK_ID', 'NAME', 'PROPERTY_VOLUME']);
-        while($arProduct = $dbProducts->Fetch()) {
-            if(intval($arProduct['PROPERTY_VOLUME_VALUE']) > 0) {
-                
+        while ($arProduct = $dbProducts->Fetch()) {
+            if (intval($arProduct['PROPERTY_VOLUME_VALUE']) > 0) {
+
                 $ipropTemplates = new \Bitrix\Iblock\InheritedProperty\ElementTemplates(GOODS_IBLOCK_ID, $arProduct['ID']);
                 $arProduct['SEO_TEMPLATES']  = $ipropTemplates->findTemplates();
-                if(strpos($arProduct['NAME'], (string)intval($arProduct['PROPERTY_VOLUME_VALUE'])) && strpos($arProduct['SEO_TEMPLATES']['ELEMENT_META_TITLE']['TEMPLATE'], "this.property.VOLUME")) {
+                if (strpos($arProduct['NAME'], (string)intval($arProduct['PROPERTY_VOLUME_VALUE'])) && strpos($arProduct['SEO_TEMPLATES']['ELEMENT_META_TITLE']['TEMPLATE'], "this.property.VOLUME")) {
                     $arItems[] = ['name' => $arProduct['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
                 }
-            }            
+            }
         }
         $result = [
             'isSuccess' => empty($arItems),
             'items' => $arItems
         ];
-        
+
         return $result;
     }
 
@@ -184,13 +187,14 @@ class Check extends CBitrixComponent
      * Имя товара без детального описания
      * @return array
      */
-    public static function checkGoodsWithoutDescription() {
+    public static function checkGoodsWithoutDescription()
+    {
         $arItems = [];
-       
+
         $arSelect = ["ID", "IBLOCK_ID", "NAME", 'DETAIL_PAGE_URL'];
         $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "DETAIL_TEXT" => false, "!SECTION_ID" => [167]];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
-        while($ob = $res->GetNextElement()){
+        while ($ob = $res->GetNextElement()) {
             $arFields = $ob->GetFields();
             $arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
         }
@@ -206,9 +210,10 @@ class Check extends CBitrixComponent
      * Имя товара без картинок
      * @return array
      */
-    public static function checkGoodsWithoutPicture() {
+    public static function checkGoodsWithoutPicture()
+    {
         $arItems = [];
-        
+
         $arSelect = ["ID", "IBLOCK_ID", "NAME", 'DETAIL_PAGE_URL'];
         $arFilter = [
             "IBLOCK_ID" => GOODS_IBLOCK_ID,
@@ -218,7 +223,7 @@ class Check extends CBitrixComponent
             "PROPERTY_NOT_CHECK_DETAIL_PICTURE" => false
         ];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
-        while($ob = $res->GetNextElement()){
+        while ($ob = $res->GetNextElement()) {
             $arFields = $ob->GetFields();
             $arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
         }
@@ -234,17 +239,18 @@ class Check extends CBitrixComponent
      * Имя товара без штрихкода, кроме раздела Миниатюры
      * @return array
      */
-    public static function checkGoodsWithoutBarcode() {
+    public static function checkGoodsWithoutBarcode()
+    {
         $arItems = [];
-       
+
         $arSelect = ["ID", "IBLOCK_ID", "NAME", 'DETAIL_PAGE_URL'];
         $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_BARCODE" => false];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
-        while($ob = $res->GetNextElement()){
+        while ($ob = $res->GetNextElement()) {
             $arFields = $ob->GetFields();
             $dbSections = CIBlockElement::GetElementGroups($arFields['ID']);
-            while($arSection = $dbSections->Fetch()) {
-                if(in_array($arSection['ID'], [135] )) {
+            while ($arSection = $dbSections->Fetch()) {
+                if (in_array($arSection['ID'], [135])) {
                     continue 2;
                 }
             }
@@ -262,18 +268,19 @@ class Check extends CBitrixComponent
      * Имя товара без объема
      * @return array
      */
-    public static function checkGoodsWithoutVolume() {
+    public static function checkGoodsWithoutVolume()
+    {
         $arItems = [];
 
         $arSelect = ["ID", "IBLOCK_ID", "NAME", 'DETAIL_PAGE_URL'];
         $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_VOLUME" => false, "PROPERTY_NOT_CHECK_VOLUME" => false];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
-        while($ob = $res->GetNextElement()){
+        while ($ob = $res->GetNextElement()) {
             $arFields = $ob->GetFields();
 
             $dbSections = CIBlockElement::GetElementGroups($arFields['ID']);
-            while($arSection = $dbSections->Fetch()) {
-                if(in_array($arSection['ID'], [110, 111, 154, 167, 171, 172, 173, 174, 175] )) {
+            while ($arSection = $dbSections->Fetch()) {
+                if (in_array($arSection['ID'], [110, 111, 154, 167, 171, 172, 173, 174, 175])) {
                     continue 2;
                 }
             }
@@ -286,20 +293,20 @@ class Check extends CBitrixComponent
         ];
 
         return $result;
-
     }
 
     /**
      * Имя товара без минимального остатка
      * @return array
      */
-    public static function checkGoodsWithoutMinRemains() {
+    public static function checkGoodsWithoutMinRemains()
+    {
         $arItems = [];
 
         $arSelect = ["ID", "IBLOCK_ID", "NAME", 'DETAIL_PAGE_URL'];
         $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_MIN_REMAINS" => false];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
-        while($ob = $res->GetNextElement()){
+        while ($ob = $res->GetNextElement()) {
             $arFields = $ob->GetFields();
             $arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
         }
@@ -315,16 +322,17 @@ class Check extends CBitrixComponent
      *  Имя товара без списка "с этим товаров рекомендуют" и "похожие товары"
      * @return array
      */
-    public static function checkGoodsWithoutSimilar() {
+    public static function checkGoodsWithoutSimilar()
+    {
         $arItems = [];
 
         $arSelect = ["ID", "IBLOCK_ID", "NAME", 'DETAIL_PAGE_URL'];
         $arFilter = [
             "IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "GLOBAL_ACTIVE" => "Y", "PROPERTY_EXPANDABLES" => false, "PROPERTY_ASSOCIATED" => false,
-            "!SECTION_ID" => [111, 167, ]
+            "!SECTION_ID" => [111, 167,]
         ];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
-        while($ob = $res->GetNextElement()){
+        while ($ob = $res->GetNextElement()) {
             $arFields = $ob->GetFields();
             $arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
         }
@@ -340,17 +348,18 @@ class Check extends CBitrixComponent
      * Имя товара, где не заполнен тип кожи для всех разделов кроме: Патчи, Архив, Подарочные сертификаты, Аксессуары, Для волос, Для тела
      * @return array
      */
-    public static function checkGoodsWithoutSkinTypes() {
+    public static function checkGoodsWithoutSkinTypes()
+    {
         $arItems = [];
 
         $arSelect = ["ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "NAME", 'DETAIL_PAGE_URL'];
         $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "SECTION_GLOBAL_ACTIVE" => "Y", "PROPERTY_TIP_KOJI" => false, 'PROPERTY_NOT_CHECK_SKIN_TYPE' => false];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
-        while($ob = $res->GetNextElement()){
+        while ($ob = $res->GetNextElement()) {
             $arFields = $ob->GetFields();
             $dbSections = CIBlockElement::GetElementGroups($arFields['ID']);
-            while($arSection = $dbSections->Fetch()) {
-                if(in_array($arSection['ID'], [106, 107, 109, 110, 111, 120, 136, 137, 138, 141, 142, 145, 146, 147, 148, 149, 150, 151, 152, 154, 156, 160, 161, 162, 163, 164, 167, 169, 172, 173, 174, 175] )) {
+            while ($arSection = $dbSections->Fetch()) {
+                if (in_array($arSection['ID'], [106, 107, 109, 110, 111, 120, 136, 137, 138, 141, 142, 145, 146, 147, 148, 149, 150, 151, 152, 154, 156, 160, 161, 162, 163, 164, 167, 169, 172, 173, 174, 175])) {
                     continue 2;
                 }
             }
@@ -368,17 +377,18 @@ class Check extends CBitrixComponent
      * Имя товара, где не заполнена область применения для всех разделов кроме: Патчи, Архив, Подарочные сертификаты, Аксессуары, Для волос, Для тела
      * @return array
      */
-    public static function checkGoodsWithoutScopeOffApplication() {
+    public static function checkGoodsWithoutScopeOffApplication()
+    {
         $arItems = [];
 
         $arSelect = ["ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "NAME", 'DETAIL_PAGE_URL'];
         $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_SCOPE_VALUE" => false, "PROPERTY_NOT_CHECK_SCOPE" => false];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
-        while($ob = $res->GetNextElement()){
+        while ($ob = $res->GetNextElement()) {
             $arFields = $ob->GetFields();
             $dbSections = CIBlockElement::GetElementGroups($arFields['ID']);
-            while($arSection = $dbSections->Fetch()) {
-                if(in_array($arSection['ID'], [106, 107, 108, 109, 110, 112, 113, 114, 115, 123, 136, 137, 138, 141, 142, 145, 146, 147, 148, 149, 150, 151, 152, 154, 167, 169] )) {
+            while ($arSection = $dbSections->Fetch()) {
+                if (in_array($arSection['ID'], [106, 107, 108, 109, 110, 112, 113, 114, 115, 123, 136, 137, 138, 141, 142, 145, 146, 147, 148, 149, 150, 151, 152, 154, 167, 169])) {
                     continue 2;
                 }
             }
@@ -390,23 +400,24 @@ class Check extends CBitrixComponent
         ];
         return $result;
     }
-    
+
 
     /**
      * Имя товара, где не заполнены компоненты
      * @return array
      */
-    public static function checkGoodsWithoutComponent() {
+    public static function checkGoodsWithoutComponent()
+    {
         $arItems = [];
 
         $arSelect = ["ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "NAME", 'DETAIL_PAGE_URL'];
         $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_COMPONENTS" => false, 'PROPERTY_NOT_CHECK_COMPONENTS' => false];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
-        while($ob = $res->GetNextElement()){
+        while ($ob = $res->GetNextElement()) {
             $arFields = $ob->GetFields();
             $dbSections = CIBlockElement::GetElementGroups($arFields['ID']);
-            while($arSection = $dbSections->Fetch()) {
-                if(in_array($arSection['ID'], [106, 107, 108, 109, 112, 111, 113, 114, 115, 116, 117, 123, 124, 152, 154, 171, 172, 173, 174, 175] )) {
+            while ($arSection = $dbSections->Fetch()) {
+                if (in_array($arSection['ID'], [106, 107, 108, 109, 112, 111, 113, 114, 115, 116, 117, 123, 124, 152, 154, 171, 172, 173, 174, 175])) {
                     continue 2;
                 }
             }
@@ -424,17 +435,18 @@ class Check extends CBitrixComponent
      * Имя товара, где не заполнен состав
      * @return array
      */
-    public static function checkGoodsWithoutContents() {
+    public static function checkGoodsWithoutContents()
+    {
         $arItems = [];
 
         $arSelect = ["ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "NAME", 'DETAIL_PAGE_URL'];
         $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_CONTENTS" => false, "PROPERTY_NOT_CHECK_CONTENTS" => false];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
-        while($ob = $res->GetNextElement()){
+        while ($ob = $res->GetNextElement()) {
             $arFields = $ob->GetFields();
             $dbSections = CIBlockElement::GetElementGroups($arFields['ID']);
-            while($arSection = $dbSections->Fetch()) {
-                if(in_array($arSection['ID'], [111, 154, 167] )) {
+            while ($arSection = $dbSections->Fetch()) {
+                if (in_array($arSection['ID'], [111, 154, 167])) {
                     continue 2;
                 }
             }
@@ -452,13 +464,14 @@ class Check extends CBitrixComponent
      * Статьи, где дата последней публикации старше недели
      * @return array
      */
-    public static function checkArticlesLong() {
+    public static function checkArticlesLong()
+    {
         $dateLong = 7;
-        $arSelect = ["ID", "IBLOCK_ID", "NAME", "DETAIL_PAGE_URL", "DATE_CREATE" ];
+        $arSelect = ["ID", "IBLOCK_ID", "NAME", "DETAIL_PAGE_URL", "DATE_CREATE"];
         $arFilter = ["IBLOCK_ID" => 21, "ACTIVE" => "Y", ">=DATE_CREATE" => date($GLOBALS['DB']->DateFormatToPHP(CSite::GetDateFormat("FULL")), mktime(0, 0, 0, date('m'), date('d') - $dateLong, date('Y')))];
         $res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
 
-        while($ob = $res->GetNextElement()){
+        while ($ob = $res->GetNextElement()) {
             $arFields = $ob->GetFields();
         }
         $result = [
@@ -473,14 +486,15 @@ class Check extends CBitrixComponent
      * Не оплаченные выполненные заказы
      * @return array
      */
-    public static function checkOrdersCompletedUnpaid(){
+    public static function checkOrdersCompletedUnpaid()
+    {
         $arItems = [];
 
         $arSelect = ["ID"];
         $arFilter = array("PAYED" => "N", "STATUS_ID" => "F");
         $db_sales = CSaleOrder::GetList([], $arFilter, false, false, $arSelect);
-        while($ob = $db_sales->Fetch()){
-            $arItems[] = ['name' => $ob['ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID='. $ob['ID']];
+        while ($ob = $db_sales->Fetch()) {
+            $arItems[] = ['name' => $ob['ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $ob['ID']];
         }
         $result = [
             'isSuccess' => empty($arItems),
@@ -495,14 +509,15 @@ class Check extends CBitrixComponent
      * Не отгруженные выполненные заказы
      * @return array
      */
-    public static function checkOrdersCompletedUnloaded() {
+    public static function checkOrdersCompletedUnloaded()
+    {
         $arItems = [];
 
         $arSelect = ["ID"];
         $arFilter = array("DEDUCTED" => "N", "STATUS_ID" => "F");
         $db_sales = CSaleOrder::GetList([], $arFilter, false, false, $arSelect);
-        while($ob = $db_sales->Fetch()){
-            $arItems[] = ['name' => $ob['ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID='. $ob['ID']];
+        while ($ob = $db_sales->Fetch()) {
+            $arItems[] = ['name' => $ob['ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $ob['ID']];
         }
         $result = [
             'isSuccess' => empty($arItems),
@@ -516,14 +531,15 @@ class Check extends CBitrixComponent
      * Заказы с неверными суммами оплат и отсутствующим флагом оплачено
      * @return array
      */
-    public static function checkOrdersIncorrectSum() {
+    public static function checkOrdersIncorrectSum()
+    {
         $arItems = [];
 
         $arSelect = ["ID"];
         $arFilter = array("PAYED" => "N", "STATUS_ID" => "F", ">SUM_PAID" => 0);
         $db_sales = CSaleOrder::GetList([], $arFilter, false, false, $arSelect);
-        while($ob = $db_sales->Fetch()){
-            $arItems[] = ['name' => $ob['ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID='. $ob['ID']];
+        while ($ob = $db_sales->Fetch()) {
+            $arItems[] = ['name' => $ob['ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $ob['ID']];
         }
         $result = [
             'isSuccess' => empty($arItems),
@@ -537,18 +553,18 @@ class Check extends CBitrixComponent
      * У всех активных разделов первого и второго уровня есть описания
      * @return array
      */
-    public static function checkSectionsWithoutDescription() {
+    public static function checkSectionsWithoutDescription()
+    {
         $arItems = [];
 
         $arSelect = [];
         $arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "<=DEPTH_LEVEL" => 2, "DESCRIPTION" => false];
         $res_section = CIBlockSection::GetList([], $arFilter, false, $arSelect, false);
-        while($ob = $res_section->GetNextElement()) {
+        while ($ob = $res_section->GetNextElement()) {
             $arFields = $ob->GetFields();
-            if(empty($arFields['DESCRIPTION']) == true) {
-                $arItems[] = ['name' => $arFields['NAME'], 'url' => '/bitrix/admin/iblock_section_edit.php?IBLOCK_ID=2&type=catalog&lang=ru&ID='. $arFields['ID']];
+            if (empty($arFields['DESCRIPTION']) == true) {
+                $arItems[] = ['name' => $arFields['NAME'], 'url' => '/bitrix/admin/iblock_section_edit.php?IBLOCK_ID=2&type=catalog&lang=ru&ID=' . $arFields['ID']];
             }
-
         }
         $result = [
             'isSuccess' => empty($arItems),
@@ -563,24 +579,24 @@ class Check extends CBitrixComponent
      * Заказы без чеков
      * @return array
      */
-    public static function checkOrdersWithoutReceipts() {
+    public static function checkOrdersWithoutReceipts()
+    {
         $arItems = [];
 
         $arPayments = [];
         $dbPayments = \Bitrix\Sale\PaymentCollection::getList(['select' => ['ORDER_ID'], 'filter' => ['PAID' => 'Y', 'PAY_SYSTEM_ID' => [16, 18, 19],]]);
-        while ($arPayment = $dbPayments->fetch())
-        {
+        while ($arPayment = $dbPayments->fetch()) {
             $arPayments[] = $arPayment;
         }
 
-        foreach($arPayments as $payment) {
+        foreach ($arPayments as $payment) {
             $dbChecks = \Bitrix\Sale\Cashbox\Internals\CashboxCheckTable::getList(['select' => ['ID'], 'filter' => ['ORDER_ID' => $payment['ORDER_ID'],]]);
             $checkCount = 0;
             while ($arCheck = $dbChecks->fetch()) {
                 $checkCount++;
             }
-            if(!$checkCount) {
-                $arItems[] = ['name' => $payment['ORDER_ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID='. $payment['ORDER_ID']];
+            if (!$checkCount) {
+                $arItems[] = ['name' => $payment['ORDER_ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $payment['ORDER_ID']];
             }
         }
 
@@ -588,7 +604,7 @@ class Check extends CBitrixComponent
             'isSuccess' => empty($arItems),
             'items' => $arItems
         ];
-        
+
         return $result;
     }
 }
