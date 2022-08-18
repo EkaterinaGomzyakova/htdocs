@@ -201,7 +201,7 @@ while ($arResult = $dbResult->GetNext())
 		$row->AddViewField("SUM_RETAIL", CurrencyFormat($arResult['SUM_RETAIL'], "RUB"));
 		$row->AddViewField("SUM_ESHOP", CurrencyFormat($arResult['SUM_ESHOP'], "RUB"));
 		$row->AddViewField("SUM_TOTAL", CurrencyFormat($arResult['SUM_TOTAL'], "RUB"));
-		$priceOnPage += $arResult["SUM_RETAIL"] + $arResult['SUM_ESHOP'];
+		$priceOnPage += $arResult['SUM_TOTAL'];
 	}
 	$key++;
 }
@@ -287,7 +287,7 @@ CAdminMessage::ShowNote("Сумма заказов в выборке: ".CurrencyFormat($priceOnPage,
 
 		if (e.target.id == "tbl_coupons_orders_result_div") {
 			var element = document.getElementsByClassName('adm-info-message-title');
-			var items = document.querySelectorAll('.adm-list-table-row > td:nth-child(2)');
+			var items = document.querySelectorAll('.adm-list-table-row > td:nth-child(4)');
 			var sum = 0.0;
 			for (var i = 0; i < items.length; i++) {
 				sum += parseFloat(items[i].innerHTML.replace(" руб.", "").replace(" ", ""));
@@ -297,8 +297,6 @@ CAdminMessage::ShowNote("Сумма заказов в выборке: ".CurrencyFormat($priceOnPage,
 				currency: 'RUB'
 			});
 		}
-
-		//console.log(document.getElementsByClassName('adm-info-message-title'));
 	});
 </script>
 <?
