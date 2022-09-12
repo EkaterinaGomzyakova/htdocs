@@ -73,7 +73,7 @@ while($arStore = $rsStore->fetch()){
 $arProducts = [];
 
 if($set_filter == 'Y'){
-	$arProductFilter = ['IBLOCK_ID' => GOODS_IBLOCK_ID,'ID'=>[]];
+	$arProductFilter = ['IBLOCK_ID' => [GOODS_IBLOCK_ID, SKU_IBLOCK_ID],'ID'=>[]];
 
 	
 	if(strlen($filter_product_name)) {
@@ -89,7 +89,7 @@ if($set_filter == 'Y'){
 		if(!empty($filter_product_section_id)){			
 			$arCatalogProductIds = [];
 			$arFilter = [
-				'IBLOCK_ID' => GOODS_IBLOCK_ID,
+				'IBLOCK_ID' => [GOODS_IBLOCK_ID, SKU_IBLOCK_ID],
 				'SECTION_ID' => $filter_product_section_id,
 				'INCLUDE_SUBSECTIONS' => 'Y',
 			];
@@ -100,7 +100,7 @@ if($set_filter == 'Y'){
 			
 			if(!empty($arCatalogProductIds)){
 				$arFilter = [
-					'IBLOCK_ID' => GOODS_IBLOCK_ID,
+					'IBLOCK_ID' => [GOODS_IBLOCK_ID, SKU_IBLOCK_ID],
 					'PROPERTY_CML2_LINK' => $arCatalogProductIds
 				];
 				$rsOfferProductId = CIBlockElement::GetList([],$arFilter,false,false,['ID']);	
@@ -129,7 +129,7 @@ if($set_filter == 'Y'){
 	
 
 	$arBarCodes = [];
-	$dbBarCode = CCatalogStoreBarCode::getList(array(), array("IBLOCK_ID" => GOODS_IBLOCK_ID));
+	$dbBarCode = CCatalogStoreBarCode::getList(array(), array("IBLOCK_ID" => [GOODS_IBLOCK_ID, SKU_IBLOCK_ID]));
 	while($arBarCode = $dbBarCode->GetNext()) {
 		$arBarCodes[$arBarCode['PRODUCT_ID']] = $arBarCode['BARCODE'];
 	}
@@ -563,7 +563,7 @@ while ($arResult = $dbResult->GetNext())
 }
 
 $arSections = [];
-$arFilter = ['IBLOCK_ID' => GOODS_IBLOCK_ID,'ACTIVE'=>'Y'];
+$arFilter = ['IBLOCK_ID' => [GOODS_IBLOCK_ID, SKU_IBLOCK_ID],'ACTIVE'=>'Y'];
 $arSelect = ['ID','NAME','IBLOCK_ID','DEPTH_LEVEL'];
 $rsSection = CIBlockSection::getlist(['LEFT_MARGIN'=>'ASC'],$arFilter,false,$arSelect);
 $selectedSections = array_flip($filter_product_section_id);
