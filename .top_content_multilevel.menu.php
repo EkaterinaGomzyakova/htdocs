@@ -70,5 +70,12 @@ $aMenuLinks = Array(
 		Array(), 
 		"" 
 	),
+	Array(
+		"Отследить заказ", 
+		"/tracking/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
 );
 ?>
