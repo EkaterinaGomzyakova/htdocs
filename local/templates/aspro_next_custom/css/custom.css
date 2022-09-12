@@ -851,6 +851,16 @@
     margin-bottom: 5px;
 }
 
+.top-block .social-icons li a {
+    width: 25px;
+}
+
+.sections_wrapper.main-page .top_block {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding:0 15px

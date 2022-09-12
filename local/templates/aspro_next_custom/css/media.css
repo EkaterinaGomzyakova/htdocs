@@ -4725,10 +4725,6 @@ ul.tabs li.stretch {
 		margin-right: 0px;
 	}
 
-	.specials.tab_slider_wrapp ul.tabs_content li.tab .catalog_block>div.item, .rows_block .item_block .catalog_item_wrapp {
-		width: 100% !important;
-	}
-
 	.contacts-page-map .bx-yandex-view-layout {
 		padding-left: 20px;
 		padding-right: 20px;
@@ -4764,10 +4760,6 @@ ul.tabs li.stretch {
 		font-size: 14px;
 		line-height: 14px;
 		margin: 10px 0
-	}
-
-	.specials.tab_slider_wrapp ul.tabs_content li.tab .catalog_block>div.item, .rows_block:not(.slides) .item_block {
-		width: 100% !important;
 	}
 
 	.md-25.img {
