@@ -3,7 +3,7 @@ $bUseMap = CNext::GetFrontParametrValue('CONTACTS_USE_MAP', SITE_ID) != 'N';
 $bUseFeedback = CNext::GetFrontParametrValue('CONTACTS_USE_FEEDBACK', SITE_ID) != 'N';
 ?>
 <?if($bUseMap):?>
-	<div class="contacts-page-map">
+	<div class="maxwidth-theme" style="padding: 0;">
 		<?$APPLICATION->IncludeFile(SITE_DIR."include/contacts-site-map.php", Array(), Array("MODE" => "html", "TEMPLATE" => "include_area.php", "NAME" => "Карта"));?>
 	</div>
 <?endif;?>
@@ -62,17 +62,13 @@ $bUseFeedback = CNext::GetFrontParametrValue('CONTACTS_USE_FEEDBACK', SITE_ID) !
 	</div>
 </div>
 
-<div class="row">
-	<div class="contacts maxwidth-theme <?=($bUseMap ? 'top-cart' : '');?>">
-		<div class="col-xs-12" itemprop="description">
-			<h1 class="h4 mb-0 pb-0">Магазин косметики ClanBeauty</h1>
-			<p><?$APPLICATION->IncludeFile(SITE_DIR."include/contacts-about.php", Array(), Array("MODE" => "html", "NAME" => "Contacts about"));?></p>
-		</div>
+<div class="maxwidth-theme <?=($bUseMap ? 'top-cart' : '');?>">
+	<div class="col-xs-12" itemprop="description">
+		<h1 class="h4 mb-0 pb-0">Магазин косметики ClanBeauty</h1>
+		<p><?$APPLICATION->IncludeFile(SITE_DIR."include/contacts-about.php", Array(), Array("MODE" => "html", "NAME" => "Contacts about"));?></p>
 	</div>
-</div>
 
-<div class="row maxwidth-theme pb-5">
-	<div class="col-xs-12">
+	<div class="col-xs-12 mt-5">
 		<h3>ИП Ануфриева Ирина Сергеевна</h3>
 		<div>
 			ИНН: 482614116612<br>
