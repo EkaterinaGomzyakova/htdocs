@@ -443,3 +443,26 @@ if ($this->hideCoupon !== 'Y' && !empty($result['COUPON_LIST']))
 }
 
 $result['TOTAL_RENDER_DATA'] = $totalData;
+
+/*
+* WL: отображение рекомендаций по сумме заказа
+*/
+ob_start();
+global $APPLICATION;
+$APPLICATION->IncludeComponent(
+    "wl:basket.discount.advice",
+    "",
+    [
+		"THRESHOLD_PERCENT" => 60,
+		"TARGETS" => [
+			"DOLYAMI_PAYMENT" => 5_000,
+			"FREE_DELIVERY_LIPETSK" => 2_500,
+			"FREE_DELIVERY_RUSSIA" => 7_000,
+			"FREE_DELIVERY_LIPETSK_REGION" => 5_000,
+		],
+	]
+);
+
+$result['WL_BASKET_DISCOUNT_ADVICE'] = ob_get_contents();
+ob_end_clean();
+?>

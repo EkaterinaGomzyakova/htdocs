@@ -674,6 +674,10 @@
 					{
 						BX.Sale.OrderAjaxComponent.sendRequest();
 					}
+
+					//WL Custom
+					document.getElementById('wl-basket-discount-advice').innerHTML =  result.BASKET_DATA.WL_BASKET_DISCOUNT_ADVICE;
+
 				}, this),
 				onfailure: BX.delegate(function() {
 					this.actionPool.doProcessing(false);

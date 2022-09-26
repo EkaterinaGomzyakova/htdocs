@@ -256,6 +256,7 @@ if (empty($arResult['ERROR_MESSAGE']))
 				</div>
 			</div>
 		</div>
+
 		<?
 		if (
 			$arParams['BASKET_WITH_ORDER_INTEGRATION'] !== 'Y'
@@ -269,6 +270,7 @@ if (empty($arResult['ERROR_MESSAGE']))
 			<?
 		}
 		?>
+		<div class="row" id="wl-basket-discount-advice"></div>
 	</div>
 	<?
 	if (!empty($arResult['CURRENCIES']) && Main\Loader::includeModule('currency'))
