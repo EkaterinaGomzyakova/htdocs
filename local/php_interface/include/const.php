@@ -20,6 +20,8 @@ define("NEW_YEAR_SECTION_ID", 171);
 define('DELIVERY_PICKUP_ID', 3);
 
 define('INNER_PAY_SYSTEM_ID', 10);
+define('PAY_SYSTEMS_ID_EXCLUDE_FROM_SALARY', [15, 20]); //[Уточняется, Реклама]
+
 
 define('COUNT_BONUS_POINTS', 0.5);
 

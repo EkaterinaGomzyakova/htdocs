@@ -98,6 +98,7 @@ $arResult = Array();
 $arFilter['CANCELED'] = "N";
 $arFilter['STATUS_ID'] = "F";
 $arFilter['PAYED'] = "Y";
+$arFilter['!PAY_SYSTEM_ID'] = PAY_SYSTEMS_ID_EXCLUDE_FROM_SALARY;
 
 $giftCertificateIds = [
 	GIFT_CERTIFICATE_PRODUCT_ID
