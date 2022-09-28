@@ -6,6 +6,7 @@
 			$this->AddEditAction($arItem['ID'], $arItem['EDIT_LINK'], CIBlock::GetArrayByID($arItem["IBLOCK_ID"], "ELEMENT_EDIT"));
 			$this->AddDeleteAction($arItem['ID'], $arItem['DELETE_LINK'], CIBlock::GetArrayByID($arItem["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BNL_ELEMENT_DELETE_CONFIRM')));
 			$name = $arItem["~NAME"];
+			$seoName = strip_tags($name);
 			?>
 			<div class="col-md-3 col-sm-6 col-xs-6">
 				<div id="<?=$this->GetEditAreaId($arItem['ID']);?>" class="item">
@@ -14,7 +15,7 @@
 							<?if($arItem["PROPERTIES"]["LINK"]["VALUE"]):?>
 								<a class="name" href="<?=$arItem["PROPERTIES"]["LINK"]["VALUE"]?>">
 							<?endif;?>
-							<img src="<?=$arItem["PREVIEW_PICTURE"]["SRC"]?>" alt="<?=$name;?>" title="<?=$name;?>"/>
+							<img src="<?=$arItem["PREVIEW_PICTURE"]["SRC"]?>" alt="<?=$seoName;?>" title="<?=$seoName;?>"/>
 							<?if($arItem["PROPERTIES"]["LINK"]["VALUE"]):?>
 								</a>
 							<?endif;?>

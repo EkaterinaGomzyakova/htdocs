@@ -35,7 +35,7 @@
 									<div class="img shine">
 										<? $img = CFile::ResizeImageGet($img_source, array("width" => 400, "height" => 270), BX_RESIZE_IMAGE_PROPORTIONAL_ALT, true, false, false, 75); ?>
 										<a href="<?= $arItem["DETAIL_PAGE_URL"] ?>">
-											<img src="<?= $img["src"] ?>" alt="<?= $arItem["NAME"]; ?>" />
+											<img src="<?= $img["src"] ?>" alt="<?= $arItem["NAME"]; ?>" loading="lazy"/>
 										</a>
 									</div>
 								<? } ?>
