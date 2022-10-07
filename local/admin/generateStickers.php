@@ -18,7 +18,7 @@ if (WL\SnailShop::userIsStaff()) {
             $arElement['PROPERTIES']['STICKER_MANUFACTURER'] = CIBlockFormatProperties::GetDisplayValue($arElement, $arElement['PROPERTIES']['STICKER_MANUFACTURER'], false);
             $arElement['PROPERTIES']['STICKER_IMPORTER'] = CIBlockFormatProperties::GetDisplayValue($arElement, $arElement['PROPERTIES']['STICKER_IMPORTER'], false);
 
-			$maxLength = 480;
+			$maxLength = 700;
 			if(strlen($arElement['PROPERTIES']['STICKER_DETAIL']['DISPLAY_VALUE']) > $maxLength) {
 				$arElement['PROPERTIES']['STICKER_DETAIL']['DISPLAY_VALUE'] = substr($arElement['PROPERTIES']['STICKER_DETAIL']['DISPLAY_VALUE'], 0, $maxLength) . '..';
 			}
