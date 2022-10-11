@@ -1,1 +1,67 @@
 <?
+
+use Bitrix\Main\Application;
+
+if (!$USER->IsAdmin())
+    return;
+
+global $APPLICATION;
+IncludeModuleLangFile(__FILE__);
+$request = Application::getInstance()->getContext()->getRequest();
+$module_id = htmlspecialchars($request['mid'] != '' ? $request['mid'] : $request['id']);
+$lang = LANGUAGE_ID;
+$url = "{$APPLICATION->getCurPage()}?mid={$module_id}&lang={$lang}";
+
+// build page
+$aTabs = [
+    [
+        "DIV" => "edit_1",
+        "TAB" => "Общие настройки",
+        "TITLE" => "Общие настройки",
+        "ICON" => 'tbIcon',
+        "OPTIONS" => [
+            ['roulete_is_active', '[Рулетка] Активность', '', ['checkbox', '']],
+            //['roulete_order_date_status', '[Рулетка] Начальная дата статуса Выполнен у заказов', '30.10.2022', ['text', 10]],
+            ['roulete_order_sum', '[Рулетка] Сумма заказа для участия', '2000', ['text', 10]],
+        ]
+    ]
+];
+
+if (!empty($strError) || !empty($strOk)) {
+    CAdminMessage::ShowMessage(array(
+        "DETAILS" => !empty($strError) ? $strError : $strOk,
+        "TYPE" => !empty($strError) ? 'ERROR' : 'OK',
+    ));
+}
+
+$tabControl = new CAdminTabControl("tabControl", $aTabs);
+?>
+<? $tabControl->Begin(); ?>
+<form method="post" action="<? echo $APPLICATION->GetCurPage() ?>?mid=<?= $_REQUEST['mid'] ?>&lang=<? echo LANGUAGE_ID ?>">
+    <? foreach ($aTabs as $aTab) {
+        $tabControl->BeginNextTab();
+        if(isset($aTab['OPTIONS'])){
+            __AdmSettingsDrawList($module_id, $aTab['OPTIONS']);
+        }
+    } ?>
+    <tr>
+        <td width="40%" nowrap>[Рулетка] Начальная дата статуса Выполнен у заказов</td>
+        <td width="60%"><?echo CalendarDate("roulete_order_date_status", COption::GetOptionString("wl.snailshop", "roulete_order_date_status", ""), "cleanupform", "10")?></td>
+    </tr>
+    <?
+    $tabControl->Buttons(array(
+        "disabled" => false,
+        "back_url" => $_REQUEST["back_url"]
+    ));
+    ?>
+    <?= bitrix_sessid_post(); ?>
+</form>
+<? $tabControl->End(); ?>
+
+<? if ($request->isPost() && check_bitrix_sessid()) {
+    foreach ($aTabs as $aTab) {
+        __AdmSettingsSaveOptions($module_id, $aTab['OPTIONS']);
+    }
+
+    LocalRedirect($url);
+} ?>
