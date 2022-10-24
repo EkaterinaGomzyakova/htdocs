@@ -123,6 +123,7 @@
 <hr>
 <? if ($isShowCatalogSections || $isShowCatalogElements || $isShowMiddleAdvBottomBanner) : ?>
 	<div class="maxwidth-theme">
+		<h1>Косметика</h1>	
 		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/mainpage/comp_catalog_hit.php"); ?>
 		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/mainpage/comp_adv_middle.php"); ?>
 	</div>
