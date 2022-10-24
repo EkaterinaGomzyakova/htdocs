@@ -93,7 +93,7 @@ class Order
                         ])->fetch();
                         $couponSum = number_format($basketItem->getBasePrice(), 0, '.', ' ');
 
-                        $couponFile = GenerateCertificate::generateAction($coupon);
+                        $couponFile = GenerateCertificate::generateAction($coupon, $couponSum);
 
                         \Bitrix\Main\Mail\Event::send([
                             "EVENT_NAME" => "CLAN_SEND_COUPON",
