@@ -556,21 +556,6 @@
     padding: 10px 0px !important;
 }
 
-.google-news-link {
-    text-decoration: none !important;
-    background-color: #285b4d;
-    color: white;
-    font-size: 13px;
-    padding: 2px 8px;
-    border-radius: 4px;
-}
-
-.google-news-link:focus,
-.google-news-link:hover
-{
-    color: #f6d901;
-}
-
 .auth_wrapp {
     max-width: 650px;
 }
