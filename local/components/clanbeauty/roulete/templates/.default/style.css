@@ -1,0 +1,90 @@
+.roulete-container #roulete-circle {
+    width: 300px;
+    height: 300px;
+    max-width: 100%;
+    font-size: 12px;
+    margin: 0 auto;
+    transform: rotate(0deg);
+    transform-origin: 50%;
+    transition: transform 6s ease-in-out;
+}
+
+.roulete-container g[aria-label="Chart"] + g {
+    display: none;
+}
+
+.roulete-container {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999999;
+    width: 100%;
+    text-align: center;
+    max-width: 600px;
+}
+
+.roulete-container .roulete-form {
+    background: white;
+    border-radius: 10px 10px 0px 0px;
+    padding: 10px;
+    box-shadow: 0px 0px 20px rgba(0,0,0, 0.2);
+    margin: 10px;
+}
+
+.roulete-container .roulete-heading {
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.roulete-container .roulete-order-id {
+    font-size: 12px;
+}
+
+.roulete-container .btn-roulete {
+    margin-top: 10px;
+}
+
+.roulete-container .close {
+    position: absolute;
+    right: 20px;
+    width: 20px;
+    height: 20px;
+    display: block;
+    text-indent: -99999px;
+    background-image: url(close.svg);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.roulete-container .roulete-circle-container {
+    position: relative;
+}
+
+.roulete-container .roulete-circle-container::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 60px;
+    background-image: url('arrow.svg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 13px;
+    z-index: 1;
+}
+
+.roulete-container #roulete-message {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2em;
+}
+
+.roulete-container #roulete-message.win {
+    color: #298d00;
+}

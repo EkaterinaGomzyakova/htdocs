@@ -21,7 +21,7 @@ $aTabs = [
         "ICON" => 'tbIcon',
         "OPTIONS" => [
             ['roulete_is_active', '[Рулетка] Активность', '', ['checkbox', '']],
-            //['roulete_order_date_status', '[Рулетка] Начальная дата статуса Выполнен у заказов', '30.10.2022', ['text', 10]],
+            ['roulete_order_date_status', '[Рулетка] Начальная дата статуса Выполнен у заказов', '30.10.2022', ['date', 10]],
             ['roulete_order_sum', '[Рулетка] Сумма заказа для участия', '2000', ['text', 10]],
         ]
     ]
@@ -40,14 +40,19 @@ $tabControl = new CAdminTabControl("tabControl", $aTabs);
 <form method="post" action="<? echo $APPLICATION->GetCurPage() ?>?mid=<?= $_REQUEST['mid'] ?>&lang=<? echo LANGUAGE_ID ?>">
     <? foreach ($aTabs as $aTab) {
         $tabControl->BeginNextTab();
-        if(isset($aTab['OPTIONS'])){
-            __AdmSettingsDrawList($module_id, $aTab['OPTIONS']);
+
+        foreach($aTab['OPTIONS'] as $option) {
+            if($option[3][0] == 'date') { ?>
+                <tr>
+                    <td width="40%" nowrap>[Рулетка] Начальная дата статуса Выполнен у заказов</td>
+                    <td width="60%"><? echo CalendarDate("roulete_order_date_status", COption::GetOptionString("wl.snailshop", "roulete_order_date_status", ""), "cleanupform", "10") ?></td>
+                </tr>
+            <? } else {
+                __AdmSettingsDrawRow($module_id, $option);
+            }
         }
     } ?>
-    <tr>
-        <td width="40%" nowrap>[Рулетка] Начальная дата статуса Выполнен у заказов</td>
-        <td width="60%"><?echo CalendarDate("roulete_order_date_status", COption::GetOptionString("wl.snailshop", "roulete_order_date_status", ""), "cleanupform", "10")?></td>
-    </tr>
+    
     <?
     $tabControl->Buttons(array(
         "disabled" => false,
