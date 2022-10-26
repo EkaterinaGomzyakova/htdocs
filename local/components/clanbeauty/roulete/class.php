@@ -171,7 +171,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
                 [],
                 [
                     'ID' => $chosenPrize['id'],
-                    'IBLOCK_ID' => $this->arResult['PRIZES']['ITEMS'][$chosenPrize['id']]['IBLOCK_ID']
+                    'IBLOCK_ID' => $this->arParams['IBLOCK_ID'],
                 ],
                 false,
                 false,
@@ -183,7 +183,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
 
             $arChosenPrize['PROPERTIES'] = $obChosenPrize->GetProperties();
             $arChosenPrize['PROPERTIES']['WINNERS']['VALUE'][] = $this->arResult['ORDER_ID'];
-            \CIBlockElement::SetPropertyValuesEx($arChosenPrize['ID'], $arChosenPrize['IBLOCK_ID'], ['WINNERS' => $arChosenPrize['PROPERTIES']['WINNERS']['VALUE']]);
+            \CIBlockElement::SetPropertyValuesEx($arChosenPrize['ID'], $this->arParams['IBLOCK_ID'], ['WINNERS' => $arChosenPrize['PROPERTIES']['WINNERS']['VALUE']]);
         }
 
         return $chosenPrize;
@@ -216,7 +216,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
                         $arMessage['message'] = "К сожалению, вы ничего не выиграли";
                     } else {
                         $arMessage['status'] = "win";
-                        $arMessage['message'] = "Вы выиграли приз: " . $arPrize['name'] . ".<br><small>Мы свяжемся с вами в ближайшее время.</small>";
+                        $arMessage['message'] = "Вы выиграли '" . $arPrize['name'] . "'<br><small>Мы свяжемся с вами в ближайшее время.</small>";
                     }
                 } else {
                     $arMessage['status'] = "no-prizes";
