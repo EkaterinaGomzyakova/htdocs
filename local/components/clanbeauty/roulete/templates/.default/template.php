@@ -16,7 +16,7 @@
     </div>
 </div>
 <script defer>
-    let roulete = new Roulete();
+    let roulete = new Roulete('<?= $this->getComponent()->getSignedParameters()?>');
     const prizes = <?= CUtil::PhpToJSObject($arResult['PRIZES']['JS_DATA']); ?>;
     roulete.initChart(prizes);
 </script>

@@ -1,9 +1,14 @@
 class Roulete {
 	chart = {};
 	pieSeries = {};
+	signedParameters = '';
+
+	constructor(signedParameters) {
+		this.signedParameters = signedParameters;
+	}
 
 	closeWindow() {
-		BX.setCookie("roulete_disabled", "true", { expires: 43200, path: '/' });
+		BX.setCookie("roulete_disabled", "true", { expires: 3600, path: '/' });
 		$('.roulete-container').hide();
 	}
 
@@ -11,7 +16,10 @@ class Roulete {
 		$('.btn-roulete').hide();
 		$('#roulete-message').show();
 
-		BX.ajax.runComponentAction("clanbeauty:roulete", 'getRouleteResult', {mode: 'class'}).then((response) => {
+		BX.ajax.runComponentAction("clanbeauty:roulete", 'getRouleteResult', {
+			mode: 'class',
+			signedParameters: this.signedParameters
+		}).then((response) => {
 			if(response.data.id) {
 				this.rotateRoulete(response.data.id);
 				window.setTimeout(() => {this.showMessage(response.data.status, response.data.message)}, 6000);
