@@ -2917,14 +2917,6 @@ body .left_block .left_menu li.exit a:before {
     background-position: -1px -61px
 }
 
-.filter_opener.active i {
-    background-position: 2px -288px
-}
-
-.filter_opener.opened.active i, .filter_opener.active:hover i {
-    background-position: -102px -288px
-}
-
 .block .catalog_block .catalog_item_wrapp:hover, .block .catalog_block .catalog_item_wrapp.hover {
     z-index: 60
 }

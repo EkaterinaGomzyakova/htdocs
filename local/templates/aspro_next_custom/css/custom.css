@@ -147,7 +147,7 @@
     display: block;
     width: 30px;
     height: 20px;
-    background: url(/local/templates/aspro_next_custom/images/svg/bonus-icon.svg) no-repeat center;
+    background: url(../images/svg/bonus-icon.svg) no-repeat center;
     background-size: cover;
     margin-right: 10px
 }
@@ -174,7 +174,7 @@
 .beauity-ico {
     width: 20px;
     height: 14px;
-    background: url(/local/templates/aspro_next_custom/images/svg/bonus-icon.svg) no-repeat center;
+    background: url(../images/svg/bonus-icon.svg) no-repeat center;
     background-size: contain;
     display: inline-block;
     margin-bottom: -2px
@@ -586,7 +586,7 @@
     top: 6px;
     width: 10px;
     height: 8px;
-    background: url('/local/templates/aspro_next_custom/css/../images/order_ext.png') -64px -9px no-repeat;
+    background: url('../css/../images/order_ext.png') -64px -9px no-repeat;
     z-index: 2;
 }
 
@@ -636,22 +636,22 @@
 }
 
 .mobile-app-menu .icon-index {
-  background-image: url('/local/templates/aspro_next_custom/images/icon-sale.svg');
+  background-image: url('../images/icon-sale.svg');
 }
 .mobile-app-menu .icon-catalog {
-  background-image: url('/local/templates/aspro_next_custom/images/icon-catalog.svg');  
+  background-image: url('../images/icon-catalog.svg');  
 }
 .mobile-app-menu .icon-basket {
-  background-image: url('/local/templates/aspro_next_custom/images/icon-basket.svg');  
+  background-image: url('../images/icon-basket.svg');  
 }
 .mobile-app-menu .icon-orders {
-  background-image: url('/local/templates/aspro_next_custom/images/icon-orders.svg');  
+  background-image: url('../images/icon-orders.svg');  
 }
 .mobile-app-menu .icon-profile {
-  background-image: url('/local/templates/aspro_next_custom/images/icon-profile.svg');  
+  background-image: url('../images/icon-profile.svg');  
 }
 .mobile-app-menu .icon-barcode {
-    background-image: url('/local/templates/aspro_next_custom/images/icon-barcode.svg');  
+    background-image: url('../images/icon-barcode.svg');  
 }
 
 .mobile-app-menu .icon a {
@@ -844,6 +844,22 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.filter_opener.active::before {
+    content: '';
+    display:block;
+    border-radius: 50%;
+    width: 6px;
+    height: 6px;
+    background: red;
+    position: absolute;
+    right: 4px;
+    top: 4px;
+}
+
+.filter_opener.active {
+    position: relative;
 }
 
 @media (max-width: 1370px) {
