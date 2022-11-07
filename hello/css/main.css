@@ -270,6 +270,14 @@ body {
     text-decoration: none;
     color: #174c20;
     box-shadow: 0px 3px 5px rgba(0,0,0, 0.2);
+    border: unset;
+    max-width: unset;
+    -webkit-appearance: none;
+    font-family: 'Montserrat', Helvetica, sans-serif;
+    opacity: 1;
+    width: 90%;
+    margin: 0 auto;
+    cursor: pointer;
 }
 
 .btn:active, .btn:focus, .btn:hover {
@@ -281,17 +289,28 @@ body {
     background-color: #20cd43;
     font-weight: 500;
     border-radius: 40px;
-    font-size: 17px;
     text-shadow: 0px 1px rgb(0 0 0 / 50%);
-    line-height: 18px;
     color: white;
+    padding: 14px 20px;
+}
+
+.btn.btn-default {
+    background-color: #20cd43;
+    font-weight: 500;
+    border-radius: 40px;
+    text-shadow: 0px 1px rgb(0 0 0 / 50%);
+    color: white;
+    padding: 14px 20px;
+}
+
+.btn.btn-default.white {
+    display: none;
 }
 
 .btn.btn-secondary {
     color: white;
     padding: 14px 20px;
     text-shadow: 0px -1px rgba(0,0,0,0.5);
-    max-width: 93%;
     margin: 0 auto 15px auto;
     border-radius: 25px;
     box-shadow: 0px 3px 5px rgba(0,0,0, 0.1);
@@ -329,7 +348,79 @@ hr {
     margin-top: 35px;
 }
 
-.hero-text {
+h1 {
     font-weight: 500;
-    font-size: 19px;
+    font-size: 21px;
+}
+
+h2 {
+    margin-top: 40px;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+img {
+    max-width: 100%;
+}
+
+.form_footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0px;
+    flex-wrap: wrap;
+}
+
+.form_footer {
+}
+
+.form-control {
+    margin: 10px 0px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: 14px;
+}
+
+.form-control label {
+    padding-right: 10px;
+}
+
+.star {
+    color: red;
+    font-size: 12px;
+}
+
+.form-control select[multiple] {
+    margin-top: 10px;
+    width: 100%;
+}
+
+.form-control select[multiple] option {
+    padding: 3px 5px;
+}
+
+input[type=text], input[type=tel], input[type=email] {
+    padding: 5px 10px;
+    border-color: #afafaf;
+    border-width: 1px;
+    border-radius: 4px;
+    border-style: solid;
+}
+
+.form_result.success {
+    background: #daf7de;
+    padding: 10px;
+    font-size: 10px;
+    margin: 20px 0px;
+    border-radius: 4px;
+}
+
+#licenses_inline + label {
+    font-size: 10px;
+}
+
+.licence_block {
+    flex-basis: 100%;
+    width: 100%;
+    margin-bottom: 20px;
 }

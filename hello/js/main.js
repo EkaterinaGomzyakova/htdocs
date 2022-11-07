@@ -1,3 +1,5 @@
+var arNextOptions = {};
+
 function initAccordion() {
     $(".accordion-title").click(function() {
         var accordion = $(this).parents(".accordion");
@@ -22,4 +24,5 @@ function initAccordion() {
 }
 $(document).ready(function() {
     initAccordion();
+    BX.message.JS_REQUIRED_LICENSES = '';
 });
