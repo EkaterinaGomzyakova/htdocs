@@ -3625,7 +3625,7 @@ ul.tabs li.stretch {
 		margin-bottom: 0;
 	}
 
-	body .catalog_detail .item_main_info .item_slider .thumbs, body .catalog_detail .right_info .info_block, body .catalog_detail .right_info hr, body .catalog_detail .right_info hr.separator {
+	body .catalog_detail .right_info hr, body .catalog_detail .right_info hr.separator {
 		display: none;
 	}
 
