@@ -22,37 +22,45 @@ while($arSkinType = $rsElement->fetch()) {
     <script src="js/jquery-3.4.1.min.js"></script>
     <script src="js/main.js?<?=rand();?>"></script>
 
-    <? $APPLICATION->IncludeFile(SITE_DIR . "include/facebook_pixel.php"); ?>
+    <?// $APPLICATION->IncludeFile(SITE_DIR . "include/facebook_pixel.php"); ?>
 </head>
 
 <body>
     <div class="main-container">
-        <a href="/" class="logo"></a>
+        <a href="/?utm_source=hello" class="logo"></a>
         <div class="circle"></div>
-        <a href="/" class="btn btn-primary">Перейти в интернет-магазин</a>
+        <div class="text-center">
+            <p class="hero-text">Интернет-магазин косметики</p>
+            <p class="text"><a href="/?utm_source=hello">clanbeauty.ru</a></p>
+        </div>
+        <p>Привет! Мы интернет магазин уходовой косметики из Кореи, Европы, США и Тайланда. Выбираем только лучшее в свой ассортимент, делимся опытом и знаниями, бесплатно консультируем и дарим подарок в каждый заказ. Вся продукция имеет сертификаты качества.</p>
+        <a href="/?utm_source=hello" class="btn btn-primary">Перейти в интернет-магазин</a>
         
-        <a href="/offers/discount/" class="btn btn-secondary">Распродажа</a>
-        <a href="/promo/" class="btn btn-secondary">Узнать об акциях</a>
-        <a href="/offers/novelty/" class="btn btn-secondary">Новинки</a>
-        <a href="/delivery-and-payment/" class="btn btn-secondary">О доставке</a>
+        <p style="margin-top: 40px;font-size: 17px;">Это интересно</p>
+
+        <a href="/offers/discount/?utm_source=hello" class="btn btn-secondary">Распродажа</a>
+        <a href="/promo/?utm_source=hello" class="btn btn-secondary">Узнать об акциях</a>
+        <a href="/offers/novelty/?utm_source=hello" class="btn btn-secondary">Новинки</a>
+        <a href="/delivery-and-payment/?utm_source=hello" class="btn btn-secondary">О доставке</a>
         
+        <hr>
+
         <p style="margin-top: 40px;font-size: 17px;">Косметика для лица по типу кожи</p>
 
         <? foreach($arSkinTypes as $arSkinType) {?>
-            <a href="/catalog/dlya_litsa/filter/tip_koji-is-<?=$arSkinType['CODE']?>/apply/" class="btn btn-secondary"><?=$arSkinType['NAME']?></a>
+            <a href="/catalog/dlya_litsa/filter/tip_koji-is-<?=$arSkinType['CODE']?>/apply/?utm_source=hello" class="btn btn-secondary"><?=$arSkinType['NAME']?></a>
         <?} ?>
 
         <p class="heading">Instagram<br><a href="/deep-link-to-profile.php">@<?=\COption::GetOptionString("askaron.settings", "UF_INSTAGRAM_NAME");?></a></p>
         <p class="second-line">Выберите удобный для вас способ связи!</p>
         <div class="icons-list">
             <a href="https://api.whatsapp.com/send?phone=79202488898"><i class="whatsapp-icon social-icon">Whatsapp</i></a>
-            <!--a href="https://t.me/sna_il_shop"><i class="telegram-icon social-icon">Telegram</i></a-->
+            <a href="https://t.me/clanbeauty"><i class="telegram-icon social-icon">Telegram</i></a>
             <a href="https://vk.com/clanbeauty"><i class="vk-icon social-icon">Vkontakte</i></a>
             <a href="https://www.youtube.com/channel/UCwndUKFcc1AvHld6IgCILQA"><i class="youtube-icon social-icon">YouTube</i></a>
         </div>
-        <!--p class="bottom-line">или <a href="/">перейти на сайт</a></p-->
-        <div class="map">
-            <script data-skip-moving="true" type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A42ba4edcc5139e5805c2abed5942a059c56981538349bc3ca44e0d3831eb7b77&amp;width=100%25&amp;height=400&amp;lang=ru_RU&amp;scroll=false&amp;controls=[]"></script>
+        <div class="address">
+            г. Липецк, пр. Победы, 61Б
         </div>
     </div>
     <div class="container">
