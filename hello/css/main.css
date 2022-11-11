@@ -273,6 +273,7 @@ body {
     border: unset;
     max-width: unset;
     -webkit-appearance: none;
+    appearance: none;
     font-family: 'Montserrat', Helvetica, sans-serif;
     opacity: 1;
     width: 90%;
@@ -370,9 +371,6 @@ img {
     flex-wrap: wrap;
 }
 
-.form_footer {
-}
-
 .form-control {
     margin: 10px 0px;
     display: flex;
@@ -390,7 +388,7 @@ img {
     font-size: 12px;
 }
 
-.form-control select[multiple] {
+.form-control select[multiple], .form-control input, .form-control select {
     margin-top: 10px;
     width: 100%;
 }
