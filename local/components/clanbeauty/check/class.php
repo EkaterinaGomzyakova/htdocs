@@ -22,7 +22,8 @@ class Check extends CBitrixComponent
         $this->arResult["ORDERS_WITHOUT_RECEIPTS"]["NAME"] = "Заказы без чеков";
         $this->arResult["ORDERS_WITHOUT_RECEIPTS"]["VALUE"] = $this->checkOrdersWithoutReceipts();
     
-        
+        $this->arResult["ORDERS_WITHOUT_RECEIPTS"]["NAME"] = "Неопубликованные комментарии";
+        $this->arResult["ORDERS_WITHOUT_RECEIPTS"]["VALUE"] = $this->checkUnpublishedComments();
 
         $this->arResult["ARTICLES_LATE_PUBLISHING"]["NAME"] = "Статьи не публиковались больше недели";
         $this->arResult["ARTICLES_LATE_PUBLISHING"]["VALUE"] = $this->checkArticlesLong();
@@ -108,6 +109,29 @@ class Check extends CBitrixComponent
         });
 
         $this->includeComponentTemplate();
+    }
+
+    /**
+     * Получить неопублкиованные комментарии
+     * @return array
+     */
+    public static function checkUnpublishedComments() {
+        $arItems = [];
+        $dbComments = CIBlockElement::GetList(['DATE_CREATE' => 'ASC'], ['IBLOCK_ID' => REVIEWS_IBLOCK_ID, 'ACTIVE' => 'N'], false, false, ['ID', 'IBLOCK_ID', 'NAME', 'PROPERTY_OBJECT.NAME']);
+        while($arComment = $dbComments->Fetch()) {
+            $productName = '';
+            if(!empty($arComment['PROPERTY_OBJECT_NAME'])) {
+                $productName .= ' [' . $arComment['PROPERTY_OBJECT_NAME'] . ']';
+            }
+
+            $arItems[] = ['name' => $arComment['NAME'] . $productName, 'url' => CIBlock::GetAdminElementEditLink($arComment['IBLOCK_ID'], $arComment['ID'])];
+        }
+        $result = [
+            'isSuccess' => empty($arItems),
+            'items' => $arItems
+        ];
+
+        return $result;
     }
 
 
