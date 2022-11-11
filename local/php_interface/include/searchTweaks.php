@@ -13,6 +13,12 @@ class ExcludeSearchItemsFromInactiveSections
                     return $arFields;
                 }
             }
+
+            $arItem = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'ID' => $arFields['ITEM_ID']], false, false, ['ID', 'IBLOCK_ID', 'PROPERTY_VOLUME'])->Fetch();
+            if(!empty($arItem['PROPERTY_VOLUME_VALUE'])) {
+                $arFields['TITLE'] .= ' ' . $arItem['PROPERTY_VOLUME_VALUE'];
+                return $arFields;
+            }
         }
     }
 }
