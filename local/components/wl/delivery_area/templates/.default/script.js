@@ -160,11 +160,14 @@ class WLAreaDelivery {
                 </div>
             `;
             document.body.append(this.modal);
-            let suggestAdress = document.getElementById('suggestAddress');
+            let suggestAddress = document.getElementById('suggestAddress');
             this.modal.querySelector('#wl_delivery_map_confirm').addEventListener('click', () => {
                 document.getElementById('wl_delivery_area_zone').value = this.zone;
-                document.getElementById('wl_delivery_area_address').value = suggestAdress.value;
-                document.getElementById('wl_delivery_area_address_display').innerText = suggestAdress.value;
+                document.getElementById('wl_delivery_area_address').value = suggestAddress.value;
+                document.getElementById('wl_delivery_area_address_display').innerText = suggestAddress.value;
+                if(this.zone == "other") {
+                    alert('Ваш адрес находится в зоне повышенных тарифов курьерских служб, поэтому к стоимости заказа добавлена стоимость доставки');
+                }
                 BX.Sale.OrderAjaxComponent.sendRequest();
                 $(this.modal).modal('hide');
             });
