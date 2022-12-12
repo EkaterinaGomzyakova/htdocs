@@ -908,6 +908,14 @@
     color: #ffffff;
 }
 
+#headerfixed .menu-item.has_color_fill::before {
+    content: unset;
+}
+
+#headerfixed .menu-item.has_color_fill a{
+    color: #fb4b4b;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding: 0 15px
