@@ -57,7 +57,7 @@
 												<?= $arItem['PREVIEW_TEXT'] ?>
 											<? endif; ?>
 										</div>
-										<a href="<?= $arItem['DETAIL_PAGE_URL'] ?>" alt="<?= $arItem['NAME'] ?>" class="btn btn-info"><?= GetMessage("TO_ALL"); ?></a>
+										<a href="<?= $arItem['DETAIL_PAGE_URL'] ?>" title="<?= $arItem['NAME'] ?>" class="btn btn-info"><?= GetMessage("TO_ALL"); ?></a>
 									<? endif; ?>
 								</div>
 							</div>

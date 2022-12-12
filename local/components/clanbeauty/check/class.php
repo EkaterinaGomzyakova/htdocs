@@ -98,6 +98,9 @@ class Check extends CBitrixComponent
 
         $this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["NAME"] = "У всех активных разделов первого и второго уровня есть описания";
         $this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkSectionsWithoutDescription();
+
+        $this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["NAME"] = "В названии товаров нет запрещенных символов";
+        $this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkGoodsWithWrongSymbolsInName();
         
 
         usort($this->arResult, function ($a, $b) {
@@ -109,6 +112,29 @@ class Check extends CBitrixComponent
         });
 
         $this->includeComponentTemplate();
+    }
+
+    /**
+     * Активные Товары без розничных цен
+     * @return array
+     */
+    public static function checkGoodsWithWrongSymbolsInName()
+    {
+        $arItems = [];
+
+        $dbProducts = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID], false, false, ['ID', 'IBLOCK_ID', 'NAME']);
+        while ($arProduct = $dbProducts->Fetch()) {
+
+            if(!preg_match("/^[\w\p{N}&\'\’\-\,:\.\+\№\(\)\%\*\/\[\]\"\#\! ]+$/", $arProduct['NAME'])) {
+                $arItems[] = ['name' => $arProduct['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
+            }
+        }
+        $result = [
+            'isSuccess' => empty($arItems),
+            'items' => $arItems
+        ];
+
+        return $result;
     }
 
     /**

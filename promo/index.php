@@ -4,7 +4,7 @@ $APPLICATION->SetTitle("Акции и промокоды");
 ?>
 <?$APPLICATION->IncludeComponent(
 	"bitrix:news", 
-	"news", 
+	"promo", 
 	array(
 		"IBLOCK_TYPE" => "aspro_next_content",
 		"IBLOCK_ID" => "22",
@@ -16,10 +16,10 @@ $APPLICATION->SetTitle("Акции и промокоды");
 		"USE_REVIEW" => "N",
 		"USE_FILTER" => "N",
 		"FILTER_NAME" => "arRegionLink",
-		"SORT_BY1" => "ACTIVE_FROM",
-		"SORT_ORDER1" => "DESC",
-		"SORT_BY2" => "SORT",
-		"SORT_ORDER2" => "ASC",
+		"SORT_BY1" => "SORT",
+		"SORT_ORDER1" => "ASC",
+		"SORT_BY2" => "ID",
+		"SORT_ORDER2" => "DESC",
 		"CHECK_DATES" => "Y",
 		"SEF_MODE" => "Y",
 		"SEF_FOLDER" => "/promo/",
@@ -56,7 +56,6 @@ $APPLICATION->SetTitle("Акции и промокоды");
 		"BROWSER_TITLE" => "-",
 		"DETAIL_ACTIVE_DATE_FORMAT" => "j F Y",
 		"DETAIL_FIELD_CODE" => array(
-			0 => "PREVIEW_TEXT",
 			1 => "DETAIL_TEXT",
 			2 => "DETAIL_PICTURE",
 			3 => "DATE_ACTIVE_FROM",
