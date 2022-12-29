@@ -64,6 +64,7 @@ if($APPLICATION->GetCurPage() === "/" || strpos($APPLICATION->GetCurPage(), '/ca
     <? $APPLICATION->IncludeComponent('wl:popup_messages', '', ['IBLOCK_ID' => WL\IblockUtils::getIdByCode('popup_messages')], false); ?>
 <? } ?>
 
+<div id="toast-container"></div>
 </body>
 </html>
 
