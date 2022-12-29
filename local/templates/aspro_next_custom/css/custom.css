@@ -540,6 +540,7 @@
 
 .menu-item.has_color_fill {
     color: #fb4b4b;
+    display: table-cell;
 }
 
 #mobilemenu .menu ul .has_color_fill {
