@@ -46,6 +46,7 @@ $bIncludedModule = (\Bitrix\Main\Loader::includeModule("aspro.next"));?>
 	<?$APPLICATION->ShowHead();?>
 	<?$APPLICATION->AddHeadString('<script>BX.message('.CUtil::PhpToJSObject( $MESS, false ).')</script>', true);?>
 	<? $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/fastclick.js'); ?>
+	<? $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/bootstrap.toast.js'); ?>
 	<?if($bIncludedModule)
 		CNext::Start(SITE_ID);?>
 </head>

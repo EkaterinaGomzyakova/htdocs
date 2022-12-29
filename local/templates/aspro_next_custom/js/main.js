@@ -77,9 +77,6 @@ if(!funcDefined('markProductRemoveBasket')){
 		$('.counter_block[data-item='+id+']').show();
 		$('.in-subscribe[data-item='+id+']').hide();
 		$('.to-subscribe[data-item='+id+']').show();
-		// $('.wish_item[data-item='+id+']').removeClass("added");
-		// $('.wish_item[data-item='+id+'] .value:not(.added)').show();
-		// $('.wish_item[data-item='+id+'] .value.added').hide();
 	}
 }
 
@@ -89,9 +86,6 @@ if(!funcDefined('markProductAddBasket')){
 		$('.to-cart[data-item='+id+']').closest('.counter_wrapp').find('.counter_block').hide();
 		$('.to-cart[data-item='+id+']').closest('.button_block').addClass('wide');
 		$('.in-cart[data-item='+id+']').show();
-		// $('.wish_item[data-item='+id+']').removeClass("added");
-		// $('.wish_item[data-item='+id+'] .value:not(.added)').show();
-		// $('.wish_item[data-item='+id+'] .value.added').hide();
 	}
 }
 
@@ -101,9 +95,6 @@ if(!funcDefined('markProductDelay')){
 		$('.to-cart[data-item='+id+']').show();
 		$('.to-cart[data-item='+id+']').closest('.counter_wrapp').find('.counter_block').show();
 		$('.to-cart[data-item='+id+']').closest('.button_block').removeClass('wide');
-		// $('.wish_item[data-item='+id+']').addClass("added");
-		// $('.wish_item[data-item='+id+'] .value:not(.added)').hide();
-		// $('.wish_item[data-item='+id+'] .value.added').css('display','block');
 	}
 }
 
@@ -696,17 +687,7 @@ if(!funcDefined('setStatusButton')){
 						$('.in-cart[data-item='+data.BASKET[i]+']').closest('.button_block').addClass('wide');
 					}
 				}
-				// if(data.DELAY){
-				// 	for( var i in data.DELAY ){
-				// 		$('.wish_item.to[data-item='+data.DELAY[i]+']').hide();
-				// 		$('.wish_item.in[data-item='+data.DELAY[i]+']').show();
-				// 		if ($('.wish_item[data-item='+data.DELAY[i]+']').find(".value.added").length) {
-				// 			$('.wish_item[data-item='+data.DELAY[i]+']').addClass("added");
-				// 			$('.wish_item[data-item='+data.DELAY[i]+']').find(".value").hide();
-				// 			$('.wish_item[data-item='+data.DELAY[i]+']').find(".value.added").show();
-				// 		}
-				// 	}
-				// }
+
 				if(data.SUBSCRIBE){
 					for( var i in data.SUBSCRIBE ){
 						$('.to-subscribe[data-item='+data.SUBSCRIBE[i]+']').hide();
@@ -4005,9 +3986,6 @@ $(document).ready(function(){
 						th.parent().find('.in-cart').show();
 
 						addBasketCounter(item);
-						// $('.wish_item[data-item='+item+']').removeClass("added");
-						// $('.wish_item[data-item='+item+']').find(".value").show();
-						// $('.wish_item[data-item='+item+']').find(".value.added").hide();
 
 						if($("#ajax_basket").length)
 							reloadTopBasket('add', $('#ajax_basket'), 200, 5000, 'Y');
@@ -4111,9 +4089,6 @@ $(document).ready(function(){
 									th.parent().find('.in-cart').show();
 
 									addBasketCounter(item);
-									// $('.wish_item[data-item='+item+']').removeClass("added");
-									// $('.wish_item[data-item='+item+']').find(".value").show();
-									// $('.wish_item[data-item='+item+']').find(".value.added").hide();
 
 									if($("#ajax_basket").length)
 										reloadTopBasket('add', $('#ajax_basket'), 200, 5000, 'Y');
@@ -4143,9 +4118,6 @@ $(document).ready(function(){
 							th.parent().find('.in-cart').show();
 
 							addBasketCounter(item);
-							// $('.wish_item[data-item='+item+']').removeClass("added");
-							// $('.wish_item[data-item='+item+']').find(".value").show();
-							// $('.wish_item[data-item='+item+']').find(".value.added").hide();
 
 							if($("#ajax_basket").length)
 								reloadTopBasket('add', $('#ajax_basket'), 200, 5000, 'Y');
@@ -4194,7 +4166,6 @@ $(document).ready(function(){
 						$this.parent().find('.in-subscribe').show();
 						$.get(arNextOptions['SITE_DIR'] + 'ajax/item.php?item=' + item + '&subscribe_item=Y',
 							$.proxy(function(data){
-								// $('.wish_item[data-item=' + item + ']').removeClass('added');
 								getActualBasket(iblockid);
 							})
 						);
@@ -4223,7 +4194,6 @@ $(document).ready(function(){
 		);
 	})
 
-	//Новый обработчик добавления в избранное
 	$(document).on('click', '.wish_item', function(e){
 		e.preventDefault();
 		if(USER_AUTH){
@@ -4255,6 +4225,7 @@ $(document).ready(function(){
 				$.post('/ajax/wishlist.php', {action: 'add', component: 'wishlist', mode: 'ajax', id: $(this).data('item')}, function (response) {
 					if(response.success){
 						$('.js-favorites-block .count').text(response.count_items);
+						showFavoritesToast(response.text);
 					}
 				}, 'json');
 			}else if($(this).hasClass('in')){
@@ -4263,156 +4234,14 @@ $(document).ready(function(){
 				$.post('/ajax/wishlist.php', {action: 'remove', component: 'wishlist', mode: 'ajax', id: $(this).data('item')}, function (response) {
 					if(response.success){
 						$('.js-favorites-block .count').text(response.count_items);
+						showFavoritesToast(response.text);
 					}
 				}, 'json');
 			}
 		}
-
-
 	});
 
-	/* старый обработчик добавления в избранное
-	$(document).on('click', '.wish_item', function(e){
-		e.preventDefault();
-		var val = $(this).attr('data-quantity'),
-			_this = $(this),
-			offer = $(this).data('offers'),
-			iblockid = $(this).data('iblock'),
-			tmp_props=$(this).data("props"),
-			props='',
-			item = $(this).attr('data-item');
-			item2 = $(this).attr('data-item');
-
-		if(!_this.hasClass('clicked'))
-		{
-			_this.addClass('clicked');
-			if(!val) $val = 1;
-			if(offer!="Y") offer = "N";
-			if(tmp_props){
-				props=tmp_props.split(";");
-			}
-			if(!$(this).hasClass('text')){
-				if($(this).hasClass('added')){
-					$(this).hide();
-					$(this).closest('.wish_item_button').find('.to').show();
-
-					$('.like_icons').each(function(){
-						if($(this).find('.wish_item.text[data-item="'+item+'"]').length){
-							$(this).find('.wish_item.text[data-item="'+item+'"]').removeClass('added');
-							$(this).find('.wish_item.text[data-item="'+item+'"]').find('.value').show();
-							$(this).find('.wish_item.text[data-item="'+item+'"]').find('.value.added').hide();
-						}
-						if($(this).find('.wish_item_button').length){
-							$(this).find('.wish_item_button').find('.wish_item[data-item="'+item+'"]').removeClass('added');
-							$(this).find('.wish_item_button').find('.wish_item[data-item="'+item+'"]').find('.value').show();
-							$(this).find('.wish_item_button').find('.wish_item[data-item="'+item+'"]').find('.value.added').hide();
-						}
-					})
-				}
-				else{
-					$(this).hide();
-					$(this).closest('.wish_item_button').find('.in').addClass('added').show();
-
-					$('.like_icons').each(function(){
-						if($(this).find('.wish_item.text[data-item="'+item+'"]').length){
-							$(this).find('.wish_item.text[data-item="'+item+'"]').addClass('added');
-							$(this).find('.wish_item.text[data-item="'+item+'"]').find('.value').hide();
-							$(this).find('.wish_item.text[data-item="'+item+'"]').find('.value.added').css({"display":"block"})
-						}
-						if($(this).find('.wish_item_button').length){
-							$(this).find('.wish_item_button').find('.wish_item[data-item="'+item+'"]').addClass('added');
-							$(this).find('.wish_item_button').find('.wish_item[data-item="'+item+'"]').find('.value').hide();
-							$(this).find('.wish_item_button').find('.wish_item[data-item="'+item+'"]').find('.value.added').show();
-						}
-					})
-				}
-			}else{
-				if(!$(this).hasClass('added')){
-					$('.wish_item[data-item=' + item + ']').addClass('added');
-					$('.wish_item[data-item=' + item + ']').find('.value').hide();
-					$('.wish_item[data-item=' + item + ']').find('.value.added').css('display','block');
-
-					$('.like_icons').each(function(){
-						if($(this).find('.wish_item_button').length){
-							$(this).find('.wish_item_button').find('.wish_item[data-item="'+item+'"]').addClass('added');
-							$(this).find('.wish_item_button').find('.wish_item[data-item="'+item+'"]').find('.value').hide();
-							$(this).find('.wish_item_button').find('.wish_item[data-item="'+item+'"]').find('.value.added').show();
-						}
-					})
-				}else{
-					$('.wish_item[data-item=' + item + ']').removeClass('added');
-					$('.wish_item[data-item=' + item + ']').find('.value').show();
-					$('.wish_item[data-item=' + item + ']').find('.value.added').hide();
-
-					$('.like_icons').each(function(){
-						if($(this).find('.wish_item_button').length){
-							$(this).find('.wish_item_button').find('.wish_item[data-item="'+item+'"]').removeClass('added');
-							$(this).find('.wish_item_button').find('.wish_item[data-item="'+item+'"]').find('.value').show();
-							$(this).find('.wish_item_button').find('.wish_item[data-item="'+item+'"]').find('.value.added').hide();
-						}
-					})
-				}
-			}
-
-			$('.in-cart[data-item=' + item + ']').hide();
-			$('.to-cart[data-item=' + item + ']').removeClass('clicked');
-			$('.to-cart[data-item=' + item + ']').parent().removeClass('wide');
-			if(!$('.counter_block[data-item=' + item + ']').closest('.counter_wrapp').find('.to-order').length)
-			{
-				$('.to-cart[data-item=' + item + ']').show();
-				$('.counter_block[data-item=' + item + ']').show();
-			}
-			if(!$(this).closest('.module-cart').size()){
-				$.ajax({
-					type:"GET",
-					url:arNextOptions['SITE_DIR']+"ajax/item.php",
-					data:"item="+item2+"&quantity="+val+"&wish_item=Y"+"&offers="+offer+"&iblockID="+iblockid+"&props="+JSON.stringify(props),
-					dataType:"json",
-					success: function(data){
-						getActualBasket(iblockid);
-						if(data !==null){
-							if(data.MESSAGE_EXT===null)
-								data.MESSAGE_EXT='';
-							if("STATUS" in data){
-								if(data.STATUS === 'OK'){
-									if(arNextOptions['COUNTERS']['USE_BASKET_GOALS'] !== 'N'){
-										var eventdata = {goal: 'goal_wish_add', params: {id: item2}};
-										BX.onCustomEvent('onCounterGoals', [eventdata]);
-									}
-									if($("#ajax_basket").length)
-										reloadTopBasket('wish', $('#ajax_basket'), 200, 5000, 'N');
-
-									if($("#basket_line .basket_fly").length){
-										if(_this.closest('.fast_view_frame').length || window.matchMedia('(max-width: 767px)').matches || $("#basket_line .basket_fly.loaded").length)
-											basketFly('wish', 'N');
-										else
-											basketFly('wish');
-									}
-								}else{
-									showBasketError(BX.message(data.MESSAGE)+' <br/>'+data.MESSAGE_EXT, BX.message("ERROR_ADD_DELAY_ITEM"));
-								}
-							}else{
-								showBasketError(BX.message(data.MESSAGE)+' <br/>'+data.MESSAGE_EXT, BX.message("ERROR_ADD_DELAY_ITEM"));
-							}
-						}else{
-							if($("#ajax_basket").length)
-								reloadTopBasket('wish', $('#ajax_basket'), 200, 5000, 'N');
-
-							if($("#basket_line .basket_fly").length){
-								if(_this.closest('.fast_view_frame').length || window.matchMedia('(max-width: 767px)').matches || $("#basket_line .basket_fly.loaded").length)
-									basketFly('wish', 'N');
-								else
-									basketFly('wish');
-							}
-						}
-					_this.removeClass('clicked');
-					}
-				});
-			}
-		}
-
-	})
-*/
+	
 	$(document).on('click', '.compare_item', function(e){
 		e.preventDefault();
 		var item = $(this).attr('data-item');
