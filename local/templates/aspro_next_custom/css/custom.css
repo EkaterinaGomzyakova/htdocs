@@ -985,6 +985,14 @@
     right: 10px;
 }
 
+.form .form_result.success {
+    background-color: #f4fdf4;
+    padding: 15px;
+    border-radius: 4px;
+    border: 1px solid #b9ddb9;
+    color: #397e28;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding: 0 15px
