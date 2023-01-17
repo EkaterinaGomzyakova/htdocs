@@ -116,6 +116,14 @@ if(WL\SnailShop::userIsStaff())
                 'module_id'	  => 'wl.snailshop',
                 'more_url'    => Array("wl_purchase_price.php"),
             ),
+            12 => Array(
+                'sort'        => 120,
+                'text'        => "Продажи за период",
+                'title'       => "Продажи за период",
+                'url'         => 'wl_sales_for_the_period.php',
+                'module_id'	  => 'wl.snailshop',
+                'more_url'    => Array("wl_sales_for_the_period.php"),
+            ),
 		)
 	);
 
