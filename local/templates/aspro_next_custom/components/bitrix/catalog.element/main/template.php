@@ -681,7 +681,11 @@ $without_tags = trim($without_tags);
 
         <? if(empty($arResult['PROPERTIES']['GIFT_CERTIFICATE']['VALUE'])) {?>
             <div class="dolyami-wrapper">
-                <p class="heading">Можно частями: 4 платежа по <?= CurrencyFormat(ceil($arResult['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
+                <?if(!empty($arResult['OFFERS'])) {?>
+                    <p class="heading">Можно частями: 4 платежа по <?= CurrencyFormat(ceil($arResult['OFFERS'][0]['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
+                <? } else { ?>
+                    <p class="heading">Можно частями: 4 платежа по <?= CurrencyFormat(ceil($arResult['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
+                <? } ?>
                 <p class="small">При заказе от 5 000 руб. <a href="/info/dolyami/" target="_blank">Подробнее &rarr;</a></p>
             </div>
         <? } ?>
