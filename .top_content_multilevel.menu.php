@@ -28,13 +28,13 @@ $aMenuLinks = Array(
 		Array(), 
 		"" 
 	),
-		Array(
-		"Новый год", 
-		"/catalog/new_year/", 
-		Array(), 
-		Array("CLASS"=>"fa fa-tree has_color_fill"), 
-		"" 
-	),
+	// Array(
+	// 	"Новый год", 
+	// 	"/catalog/new_year/", 
+	// 	Array(), 
+	// 	Array("CLASS"=>"fa fa-tree has_color_fill"), 
+	// 	"" 
+	// ),
 	Array(
 		"Акции", 
 		"/promo/", 
