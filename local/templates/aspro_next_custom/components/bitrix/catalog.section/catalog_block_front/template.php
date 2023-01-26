@@ -185,17 +185,6 @@
                                             <div class="title"><?= GetMessage("UNTIL_AKC"); ?></div>
                                             <span class="countdown values"><span class="item"></span><span class="item"></span><span class="item"></span><span class="item"></span></span>
                                         </div>
-                                        <? if ($arQuantityData["HTML"]):?>
-                                            <div class="quantity_block">
-                                                <div class="title"><?= GetMessage("TITLE_QUANTITY_BLOCK"); ?></div>
-                                                <div class="values">
-                                                                <span class="item">
-                                                                    <span class="value"><?= $totalCount; ?></span>
-                                                                    <span class="text"><?= GetMessage("TITLE_QUANTITY"); ?></span>
-                                                                </span>
-                                                </div>
-                                            </div>
-                                        <? endif; ?>
                                     </div>
                                 <? } ?>
                             <? } ?>
