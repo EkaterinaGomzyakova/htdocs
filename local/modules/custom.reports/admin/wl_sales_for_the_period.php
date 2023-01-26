@@ -29,17 +29,17 @@ $sort_order = $_REQUEST['order'];
 $arFilterFields = array(
 	"filter_insert_date_from",
 	"filter_insert_date_to",
-	"filter_id_from",
-	"filter_id_to",
+	"filter_product_name",
+	"filter_responsible_id"
 );
 
 if($lAdmin->IsDefaultFilter())
 {
 	$filter_insert_date_from_DAYS_TO_BACK = COption::GetOptionString("sale", "order_list_date", 2);
 	$filter_insert_date_from = GetTime(time()-86400*COption::GetOptionString("sale", "order_list_date", 2));
+
+	$filter_product_name = "";
 	
-	$filter_id_from = 0;
-	$filter_id_to = 0;
 	$set_filter = "Y";
 }
 
@@ -66,25 +66,9 @@ if (strlen($filter_insert_date_to)>0)
 	$arFilter["DATE_INSERT_TO"] = Trim($filter_insert_date_to) . ' 23:59:59';
 }
 
-if (strlen($filter_id_from)>0)
-{
-	$arFilter[">=ID"] = Trim($filter_id_from);
+if(strlen($filter_responsible_id) > 0) {
+	$arFilter['RESPONSIBLE_ID'] = $filter_responsible_id;
 }
-
-if (strlen($filter_id_to)>0)
-{
-	$arFilter["<=ID"] = Trim($filter_id_to);
-}
-
-if (strlen($filter_id_from)>0)
-	$filter_id_from = Trim($filter_id_from);
-else
-	$filter_id_from = 0;
-
-if (strlen($filter_id_to)>0)
-	$filter_id_to = Trim($filter_id_to);
-else
-	$filter_id_to = 0;
 
 
 $arResult = Array();
@@ -92,9 +76,14 @@ $arResult = Array();
 $arFilter['CANCELED'] = "N";
 $arFilter['PAYED'] = "Y";
 
-$arSelectedFields = Array("ID");
-$dbOrder = CSaleOrder::GetList(Array("ID" => "DESC"), $arFilter, false, false, $arSelectedFields);
 
+$arResponsible = [];
+$rsUsers = CUser::GetList(($by = "personal_country"), ($order = "desc"), ["ACTIVE"  => "Y", "GROUPS_ID" => [1, 9, 10, 14]]);
+while($arUser = $rsUsers->fetch()){
+	$arResponsible[$arUser['ID']] = $arUser;
+}
+
+$dbOrder = CSaleOrder::GetList(Array("ID" => "DESC"), $arFilter, false, false, ["ID", "RESPONSIBLE_ID"]);
 while($arOrder = $dbOrder->Fetch())
 {
 	$basket = Bitrix\Sale\Order::load($arOrder['ID'])->getBasket();
@@ -102,6 +91,10 @@ while($arOrder = $dbOrder->Fetch())
 		$productId = $basketItem->getProductId();
 		$arElement = CIBlockElement::GetByID($productId)->fetch();
 		$imagePath = CFile::GetPath($arElement['PREVIEW_PICTURE']);
+
+		if(strlen($filter_product_name) > 0 && strpos(strtolower($basketItem->getField('NAME')), strtolower($filter_product_name)) === false) {
+			continue;
+		}
 
 		$arResult['ITEMS'][] = [
 			'ORDER_ID' => $arOrder['ID'],
@@ -113,6 +106,8 @@ while($arOrder = $dbOrder->Fetch())
 			'PRICE_FORMATED' => CurrencyFormat($basketItem->getPrice(), 'RUB'),
 			'FINAL_PRICE' => $basketItem->getFinalPrice(),
 			'FINAL_PRICE_FORMATED' => CurrencyFormat($basketItem->getFinalPrice(), 'RUB'),
+			'RESPONSIBLE' => $arResponsible[$arOrder['RESPONSIBLE_ID']]['NAME'] . " " . $arResponsible[$arOrder['RESPONSIBLE_ID']]['LAST_NAME'],
+			'RESPONSIBLE_ID' => $arOrder['RESPONSIBLE_ID'],
 		];
 	}
 }
@@ -134,6 +129,7 @@ $arHeaders = array(
 	array("id"=>"PRICE", "content"=>"Цена за шт.",  "sort"=>"PRICE", "default"=>true, "align" => "left"),
 	array("id"=>"QUANTITY", "content"=>"Кол-во",  "sort"=>"QUANTITY", "default"=>true, "align" => "left"),
 	array("id"=>"FINAL_PRICE", "content"=>"Сумма",  "sort"=>"FINAL_PRICE", "default"=>true, "align" => "left"),
+	array("id"=>"RESPONSIBLE_ID", "content"=>"Ответственный",  "sort"=>"RESPONSIBLE_ID", "default"=>true, "align" => "left"),
 );
 
 $lAdmin->AddHeaders($arHeaders);
@@ -161,6 +157,7 @@ while ($arResult = $dbResult->GetNext())
 		$row->AddViewField("PRICE", $arResult['PRICE_FORMATED']);
 		$row->AddViewField("QUANTITY", $arResult['QUANTITY']);
 		$row->AddViewField("FINAL_PRICE", $arResult['FINAL_PRICE_FORMATED']);
+		$row->AddViewField("RESPONSIBLE_ID", $arResult['RESPONSIBLE']);
 		$priceOnPage += $arResult["FINAL_PRICE"];
 	}
 	$key++;
@@ -192,8 +189,8 @@ $oFilter = new CAdminFilter(
 	$sTableID."_filter",
 	array(
 	"Дата создания заказа",
-	"Дата присвоения статуса Выполнен",
-	"ID"
+	"Наименование товара",
+	"Ответственный",
 	)
 );
 
@@ -206,20 +203,14 @@ $oFilter->Begin();
 		</td>
 	</tr>
 	<tr>
-		<td>ID заказа:</td>
+		<td>Наименование товара:</td>
 		<td>
-			<script language="JavaScript">
-				function filter_id_from_Change() {
-					if (document.find_form.filter_id_to.value.length <= 0) {
-						document.find_form.filter_id_to.value = document.find_form.filter_id_from.value;
-					}
-				}
-			</script>
-			с
-			<input type="text" name="filter_id_from" OnChange="filter_id_from_Change()" value="<?echo (IntVal($filter_id_from)>0)?IntVal($filter_id_from):""?>" size="10">
-			по
-			<input type="text" name="filter_id_to" value="<?echo (IntVal($filter_id_to)>0)?IntVal($filter_id_to):""?>" size="10">
+			<input type="text" name="filter_product_name" value="<?=$filter_product_name?>" size="40" class="adm-input">
 		</td>
+	</tr>
+	<tr>
+		<td>Ответственный</td>
+		<td><?echo FindUserID("filter_responsible_id", $filter_responsible_id, "", "find_form");?></td>
 	</tr>
 	<?
 $oFilter->Buttons(
