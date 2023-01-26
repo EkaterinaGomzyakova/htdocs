@@ -1,18 +1,21 @@
 <? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
 <? global $isShowSale, $isShowCatalogSections, $isShowCatalogElements, $isShowMiddleAdvBottomBanner, $isShowBlog, $USER; ?>
-<div class="maxwidth-theme">
 
+<div class="maxwidth-theme">
 	<div class="visible-xs mobile-search">
 		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/top_page/search.title.catalog.php"); ?>
 	</div>
 
 	<div class="move-to-catalog visible-xs visible-sm">
 		<a class="btn btn-lg btn-default" href="/catalog/">Каталог</a>
-		<a class="btn btn-lg btn-default new_year" href="/catalog/new_year/"><span class="fa fa-tree"></span> Новый год</a>
+		<a class="btn btn-lg btn-default" href="/promo/">Акции</a>
+		<?/*<a class="btn btn-lg btn-default new_year" href="/catalog/new_year/"><span class="fa fa-tree"></span> Новый год</a>*/?>
 		<a class="btn btn-lg btn-default" href="/info/brands/">Бренды</a>
 		<? /*<a class="btn btn-lg btn-default" href="/promo/">Акции</a> */?>
 	</div>
+</div>
 
+<div class="maxwidth-theme index-banner">
 	<? $APPLICATION->IncludeComponent(
 		"aspro:com.banners.next", 
 		"top_big_banners", 
@@ -50,7 +53,9 @@
 		),
 		false
 	); ?>
+</div>
 
+<div class="maxwidth-theme">
 	<div class="move-to-catalog visible-xs visible-sm">
 		<a class="btn social-btn social-btn-vk" target="_blank" href="https://vk.com/clanbeauty">VK</a>
 		<a class="btn social-btn social-btn-tg" target="_blank" href="https://t.me/clanbeauty">TG</a>

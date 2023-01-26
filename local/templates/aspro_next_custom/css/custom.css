@@ -1054,6 +1054,10 @@
 }
 
 @media (max-width: 600px) {
+    .index-banner {
+        padding: 0 !important;
+    }
+
     .sale-order-detail-order-item-td.sale-order-detail-order-item-properties {
         display: flex;
         justify-content: center;
