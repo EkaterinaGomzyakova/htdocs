@@ -90,20 +90,23 @@ while($arOrder = $dbOrder->Fetch())
 	foreach ($basket as $basketItem) {
 		$productId = $basketItem->getProductId();
 		$arElement = CIBlockElement::GetByID($productId)->fetch();
+		$arProduct = CCatalogProduct::GetByID($productId);
 		$imagePath = CFile::GetPath($arElement['PREVIEW_PICTURE']);
 
 		if(strlen($filter_product_name) > 0 && strpos(strtolower($basketItem->getField('NAME')), strtolower($filter_product_name)) === false) {
 			continue;
 		}
 
-		$arResult['ITEMS'][] = [
+		$arResult['ITEMS'][$arProduct['ID']] = [
 			'ORDER_ID' => $arOrder['ID'],
 			'PICTURE' => $imagePath,
 			'NAME' => $basketItem->getField('NAME'),
 			'URL' => CIBlock::GetAdminElementEditLink(GOODS_IBLOCK_ID, $productId),
-			'QUANTITY' => $basketItem->getQuantity(),
+			'COUNT' => $basketItem->getQuantity(),
 			'PRICE' => $basketItem->getPrice(),
 			'PRICE_FORMATED' => CurrencyFormat($basketItem->getPrice(), 'RUB'),
+			'QUANTITY' => $arProduct['QUANTITY'],
+			'QUANTITY_RESERVED' => $arProduct['QUANTITY_RESERVED'],
 			'FINAL_PRICE' => $basketItem->getFinalPrice(),
 			'FINAL_PRICE_FORMATED' => CurrencyFormat($basketItem->getFinalPrice(), 'RUB'),
 			'RESPONSIBLE' => $arResponsible[$arOrder['RESPONSIBLE_ID']]['NAME'] . " " . $arResponsible[$arOrder['RESPONSIBLE_ID']]['LAST_NAME'],
@@ -127,8 +130,10 @@ $arHeaders = array(
 	array("id"=>"PICTURE", "content"=>"Картинка",  "sort"=>"PICTURE", "default"=>true, "align" => "left"),
 	array("id"=>"NAME", "content"=>"Наименование",  "sort"=>"NAME", "default"=>true, "align" => "left"),
 	array("id"=>"PRICE", "content"=>"Цена за шт.",  "sort"=>"PRICE", "default"=>true, "align" => "left"),
-	array("id"=>"QUANTITY", "content"=>"Кол-во",  "sort"=>"QUANTITY", "default"=>true, "align" => "left"),
+	array("id"=>"COUNT", "content"=>"Кол-во",  "sort"=>"COUNT", "default"=>true, "align" => "left"),
 	array("id"=>"FINAL_PRICE", "content"=>"Сумма",  "sort"=>"FINAL_PRICE", "default"=>true, "align" => "left"),
+	array("id"=>"QUANTITY", "content"=>"Остаток",  "sort"=>"QUANTITY", "default"=>true, "align" => "left"),
+	array("id"=>"QUANTITY_RESERVED", "content"=>"Резерв",  "sort"=>"QUANTITY_RESERVED", "default"=>true, "align" => "left"),
 	array("id"=>"RESPONSIBLE_ID", "content"=>"Ответственный",  "sort"=>"RESPONSIBLE_ID", "default"=>true, "align" => "left"),
 );
 
@@ -151,12 +156,14 @@ while ($arResult = $dbResult->GetNext())
 	$row =& $lAdmin->AddRow($arResult["DATE"], $arResult);
 	if(!empty($dbResult->arResult))
 	{
-		$row->AddViewField("ORDER_ID", $arResult['ORDER_ID']);
+		$row->AddViewField("ORDER_ID", '<a href="/bitrix/admin/sale_order_view.php?ID=' . $arResult['ORDER_ID'] . '">' . $arResult['ORDER_ID'] .'</a>');
 		$row->AddViewField("PICTURE", '<img loading="lazy" style="max-width: 100px; max-height: 100px" src="' . $arResult['PICTURE'] . '"/>');
 		$row->AddViewField("NAME", '<a href="' . $arResult['URL'] . '">' . $arResult['NAME'] . '</a>');
 		$row->AddViewField("PRICE", $arResult['PRICE_FORMATED']);
-		$row->AddViewField("QUANTITY", $arResult['QUANTITY']);
+		$row->AddViewField("COUNT", $arResult['COUNT']);
 		$row->AddViewField("FINAL_PRICE", $arResult['FINAL_PRICE_FORMATED']);
+		$row->AddViewField("QUANTITY", $arResult['QUANTITY']);
+		$row->AddViewField("QUANTITY_RESERVED", $arResult['QUANTITY_RESERVED']);
 		$row->AddViewField("RESPONSIBLE_ID", $arResult['RESPONSIBLE']);
 		$priceOnPage += $arResult["FINAL_PRICE"];
 	}

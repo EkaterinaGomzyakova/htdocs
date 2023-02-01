@@ -658,14 +658,16 @@ $without_tags = trim($without_tags);
         <? endif; ?>
 
         <? if(empty($arResult['PROPERTIES']['GIFT_CERTIFICATE']['VALUE'])) {?>
-            <div class="dolyami-wrapper">
-                <?if(!empty($arResult['OFFERS'])) {?>
-                    <p class="heading">Можно частями: 4 платежа по <?= CurrencyFormat(ceil($arResult['OFFERS'][0]['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
-                <? } else { ?>
-                    <p class="heading">Можно частями: 4 платежа по <?= CurrencyFormat(ceil($arResult['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
-                <? } ?>
-                <p class="small">При заказе от 5 000 руб. <a href="/info/dolyami/" target="_blank">Подробнее &rarr;</a></p>
-            </div>
+            <a href="/info/dolyami/" target="_blank">
+                <div class="dolyami-wrapper" >
+                    <?if(!empty($arResult['OFFERS'])) {?>
+                        <p class="heading">4 платежа по <?= CurrencyFormat(ceil($arResult['OFFERS'][0]['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
+                    <? } else { ?>
+                        <p class="heading">4 платежа по <?= CurrencyFormat(ceil($arResult['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
+                    <? } ?>
+                    <p class="small">При заказе от 5 000 руб.</p>
+                </div>
+            </a>
         <? } ?>
 
         <div class="element_detail_text wrap_md">
@@ -1617,6 +1619,16 @@ $without_tags = trim($without_tags);
                         </div>
                     <? endif; ?>
                 </div>
+            </div>
+        </div>
+
+        <div class="product-detail-feedback">
+            <img src="<?= SITE_TEMPLATE_PATH?>/images/detail-feedback.svg" alt="" />
+            <p class="heading1">Нужна консультация?</p>
+            <p class="heading2">Наши специалисты ответят на любой вопрос</p>
+            <div class="messengers">
+                <a target="_blank" href="https://t.me/clanbeauty" class="messenger-icon messenger-ico-tg"></a>
+                <a target="_blank" href="https://api.whatsapp.com/send?phone=79202488898" class="messenger-icon messenger-ico-wa"></a>
             </div>
         </div>
 

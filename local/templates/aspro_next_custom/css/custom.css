@@ -624,16 +624,17 @@
     position: relative;
     width: 20%;
     flex: 0 0 auto;
-    background-size: 28px 28px;
+    background-size: 24px 24px;
     background-position: center 10px;
     background-repeat: no-repeat;
-    width: 64px;
-    height: 68px;
+    min-width: 53px;
+    width: auto;
+    height: 65px;
     font-size: 11px;
     text-decoration: none;
     font-style: normal;
     text-align: center;
-    padding-top: 41px;
+    padding-top: 35px;
 }
 
 .mobile-app-menu .icon-index {
@@ -646,6 +647,10 @@
 
 .mobile-app-menu .icon-basket {
     background-image: url('../images/icon-basket.svg');
+}
+
+.mobile-app-menu .icon-fav {
+    background-image: url('../images/icon-fav.svg');
 }
 
 .mobile-app-menu .icon-orders {
@@ -766,7 +771,9 @@
     color: black;
 }
 
-.mobile-app-menu .icon-basket .count {
+.mobile-app-menu .icon-basket .count,
+.mobile-app-menu .icon-fav .count
+{
     font-size: 11px;
     border-radius: 100%;
     text-align: center;
@@ -782,6 +789,8 @@
     box-shadow: 0 0 0 2px #fff;
     letter-spacing: -1px;
 }
+
+
 
 .wl-delivery-selected-address {
     background: #ffeeb2;
@@ -804,15 +813,24 @@
 }
 
 .dolyami-wrapper {
-    margin-bottom: 17px;
-    padding-left: 95px;
+    margin-bottom: 10px;
+    padding: 3px 34px 3px 105px;
     position: relative;
+    border-radius: 4px;
+    color: black;
 }
 
 .dolyami-wrapper .heading {
     margin-bottom: 0px;
+    margin-top: 5px;
     font-size: 13px;
     font-weight: 600;
+    line-height: 1.1em;
+}
+
+.dolyami-wrapper .small {
+  margin-bottom: 0;
+  font-size: 11px;
 }
 
 .dolyami-wrapper .rules {
@@ -825,13 +843,17 @@
     content: '';
     display: block;
     position: absolute;
-    width: 85px;
+    width: 94px;
     height: 15px;
-    background-image: url(../images/dolyami-logo.svg);
+    background-image: url(../images/dolyami-logo-white.svg);
     left: 0px;
-    top: 6px;
-    background-size: contain;
+    top: 7px;
+    background-size: 80px;
     background-repeat: no-repeat;
+    background-color: #235C4E;
+    background-position: center;
+    padding: 10px;
+    border-radius: 4px;
 }
 
 .catalog_detail .props_list .char_value p {
@@ -991,6 +1013,51 @@
     border-radius: 4px;
     border: 1px solid #b9ddb9;
     color: #397e28;
+}
+
+.product-detail-feedback img {
+    max-width: 100px;
+    margin-bottom: 20px;
+}
+
+.product-detail-feedback .heading1 {
+    font-size: 15px;
+    margin-bottom: 3px;
+}
+
+.product-detail-feedback .heading2 {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.messenger-icon {
+    background: url(/local/templates/aspro_next_custom/images/social.png) no-repeat;
+    height: 40px;
+    width: 40px;
+    display: block;
+    border-radius: 50%;
+    margin: 0px 10px;
+}
+
+.messenger-icon.messenger-ico-tg {
+    background-position: -153px -104px;
+}
+
+.messenger-icon.messenger-ico-wa {
+    background-position: -54px -104px;
+}
+
+.product-detail-feedback .messengers {
+    display: flex;
+    justify-content: center;
+}
+
+.product-detail-feedback {
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: center;
+    margin-bottom: 20px;
+    margin-top: 40px;
 }
 
 @media (max-width: 1370px) {
