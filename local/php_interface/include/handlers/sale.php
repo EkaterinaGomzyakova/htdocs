@@ -25,8 +25,12 @@ class Sale
     {
         global $USER;
         Loader::includeModule('wl.snailshop');
+
         $order = $event->getParameter("ENTITY");
         $paymentCollection = $order->getPaymentCollection();
+        $propertyCollection = $order->getPropertyCollection();
+        $shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
+
         $orderId = $order->getId();
         $request = Context::getCurrent()->getRequest();
 
@@ -34,8 +38,28 @@ class Sale
             if (!$request->isAdminSection()) {
 
                 $obUser = new CUser();
-                $obUser->Update($USER->GetID(), ['UF_CONSENT_PROCESSING' => 1]);
-                $propertyCollection = $order->getPropertyCollection();
+                $userId = $USER->GetID();
+                if($userId > 0) {
+                    $obUser->Update($userId, ['UF_CONSENT_PROCESSING' => 1]);
+
+                    $dbBuyerStatistic = \Bitrix\Sale\Internals\BuyerStatisticTable::getList([
+                        'select' => ['USER_ID'],
+                        'count_total' => true,
+                        'filter' => ['USER_ID' => $userId],
+                        'limit' => 1
+                    ]);
+
+                    $userTotalOrderCount = $dbBuyerStatistic->getCount();
+
+                    if($userTotalOrderCount == 0) {
+                        foreach ($propertyCollection as $property) {
+                            if ($property->getField('CODE') == "IS_FIRST_ORDER") {
+                                $property->setValue('Y');
+                            }
+                        }
+                    }
+                }
+                
                 foreach ($propertyCollection as $property) {
                     if ($property->getField('CODE') == "ORDER_CREATED_BY_BUYER") {
                         $property->setValue('Y');
@@ -49,7 +73,6 @@ class Sale
             }
 
             
-            $shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
             if ($order->getField('STATUS_ID') == "F") {
                 foreach ($paymentCollection as $payment) {
                     $payment->setPaid("Y");

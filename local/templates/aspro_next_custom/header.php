@@ -87,7 +87,7 @@ $bIncludedModule = (\Bitrix\Main\Loader::includeModule("aspro.next"));?>
 				$dbBuyerStatistic = \Bitrix\Sale\Internals\BuyerStatisticTable::getList([
 					'select' => ['USER_ID'],
 					'count_total' => true,
-					'filter' => ['USER_ID' => 1],
+					'filter' => ['USER_ID' => $userId],
 					'limit' => 1
 				]);
 				$userTotalOrderCount = $dbBuyerStatistic->getCount();
