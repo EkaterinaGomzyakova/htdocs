@@ -12,6 +12,11 @@
         let formData = $('[name^=form_' + target + ']').serialize();
         location.href = '/local/admin/generateStickers.php?' + formData;
     }
+
+    function generateStickerWithPriceUrl(target) {
+        let formData = $('[name^=form_' + target + ']').serialize();
+        location.href = '/local/admin/generateStickersWithPrice.php?' + formData;
+    }
 </script>
 
 <? if (!$USER->isAdmin() && SITE_ID == "ru") { ?>
