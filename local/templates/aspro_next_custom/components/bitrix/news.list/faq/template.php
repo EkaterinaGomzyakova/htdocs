@@ -22,7 +22,7 @@
 				</ul>
 		<?endif;?>
 
-				<div class="<?=($arParams['SHOW_TABS'] == 'Y' ? 'tab-content' : 'group-content')?>" itemscope itemtype="https://schema.org/QAPage">
+				<div class="<?=($arParams['SHOW_TABS'] == 'Y' ? 'tab-content' : 'group-content')?>" itemscope itemtype="https://schema.org/FAQPage">
 					<?// group elements by sections?>
 					<?foreach($arResult['SECTIONS'] as $SID => $arSection):?>
 						<?
@@ -222,6 +222,7 @@
 									<?elseif($arParams['VIEW_TYPE'] == 'accordion'):?>
 										<div class="accordion-type-1">
 											<div class="item<?=($bImage ? '' : ' wti')?>" id="<?=$this->GetEditAreaId($arItem['ID'])?>" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+												<span itemprop="answerCount" style="display: none;">1</span>
 												<div class="accordion-head accordion-close" data-toggle="collapse" data-parent="#accordion<?=$arSection['ID']?>" href="#accordion<?=$arItem['ID']?>_<?=$arSection['ID']?>">
 													<span itemprop="name"><?=$arItem['NAME']?><i class="fa fa-angle-down"></i></span>
 													<?if(in_array('PAY', $arParams['PROPERTY_CODE'])):?>

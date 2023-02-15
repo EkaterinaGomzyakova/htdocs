@@ -22,7 +22,7 @@
 	<?endif;?>
 	<div class="head-block<?=($arResult['GALLERY'] ? '' : ' wti')?>">
 		<div class="row">
-			<?if($arResult['GALLERY']):?>
+			<?if(count($arResult['GALLERY']) > 1) {?>
 				<div class="col-md-7 col-sm-7">
 					<div class="inner">
 						<div class="flexslider color-controls dark show-nav-controls bigs top_slider" data-slice="Y" data-plugin-options='{"animation": "slide", "directionNav": true, "controlNav" :true, "animationLoop": true, "slideshow": false}'>
@@ -40,7 +40,13 @@
 						</div>
 					</div>
 				</div>
-			<?endif;?>
+			<? } else {?>
+				<div class="col-xs-12 col-sm-7 col-md-5">
+					<div class="inner">
+						<img src="<?=$arResult['GALLERY'][0]['PREVIEW']['src']?>" class="img-responsive inline" title="<?=$$arResult['GALLERY'][0]['TITLE']?>" alt="<?=$arResult['GALLERY'][0]['ALT']?>" itemprop="image" />
+					</div>
+				</div>
+			<? } ?>
 			<div class="<?=($arResult['GALLERY'] ? 'col-md-5 col-sm-5' : 'col-md-12 col-sm-12');?>">
 				<div class="info" itemprop="offers" itemscope itemtype="http://schema.org/Offer">
 					<?if(isset($arResult['PROPERTIES']['TASK_PROJECT']) && $arResult['PROPERTIES']['TASK_PROJECT']['~VALUE']['TEXT']):?>
