@@ -10,13 +10,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link rel="stylesheet" href="css/normalize.css">
-    <link rel="stylesheet" href="css/fancybox.min.css">
-    <link rel="stylesheet" href="css/main.css?<?=rand();?>">
+    <link rel="stylesheet" href="css/main.css?<?= rand(); ?>">
+
     <script src="js/jquery-3.4.1.min.js"></script>
-    <script src="js/fancybox.min.js"></script>
-    <script src="js/main.js?<?=rand();?>"></script>
-    <?$APPLICATION->ShowHead();?>
-    <?// $APPLICATION->IncludeFile(SITE_DIR . "include/facebook_pixel.php"); ?>
+    <script src="js/main.js?<?= rand(); ?>"></script>
+    <? $APPLICATION->ShowHead(); ?>
     <?
     CModule::IncludeModule("aspro.next");
     CNext::SetJSOptions();
@@ -25,53 +23,183 @@
 
 <body>
     <div class="main-container">
-        <a href="/?utm_source=hello" class="logo"></a>
-        <div class="circle"></div>
-        <div class="text-center">
-            <h1>Интернет-магазин косметики</h1>
-            <p class="text"><a href="/?utm_source=hello">clanbeauty.ru</a></p>
+        <div class="container">
+            <a href="/?utm_source=hello" class="logo"></a>
+            <?//<i class="icon icon-star"></i>?>
+            <h1 class="text-center">О нас</h1>
+            <p class="text-center">Привет! Мы — интернет-магазин косметики из Кореи, США и Европы. Мы помогаем подобрать лучший уход для кожи на консультациях и стать еще прекраснее!</p>
+            <a href="/?utm_source=hello" class="btn btn-white">Записаться на консультацию</a>
+
+            <div class="socials">
+                <p>Пишите нам прямо сейчас в удобный мессенджер</p>
+                <a class="social-icon" href="https://t.me/clanbeauty">
+                    <i class="icon tg-icon"></i>
+                    <span>Telegram</span>
+                </a>
+                <a class="social-icon" href="https://api.whatsapp.com/send?phone=79202488898">
+                    <i class="icon wa-icon"></i>
+                    <span>Whatsapp</span>
+                </a>
+                <a class="social-icon" href="https://vk.com/clanbeauty">
+                    <i class="icon vk-icon"></i>
+                    <span>Vkontakte</span>
+                </a>
+            </div>
+
+            <a href="/?utm_source=hello" class="btn btn-green">Перейти на сайт</a>
+            <a href="#" class="btn btn-white" onclick="$('.features').slideDown(); return false;">Как сэкономить в ClanBeauty?</a>
+
+            <ul class="features" style="display: none;">
+                <li>Используйте <strong>промокод FIRST</strong>, чтобы получить <strong>скидку -5% на первый заказ</strong></li>
+                <li>У нас действует накопительная система скидок от 3% до 10%</li>
+                <li>Кешбек beauty-баллами — можно оплатить до 5% от стоимости заказа</li>
+                <li>Оплата Долями — сервис оплаты покупок частями</li>
+            </ul>
+
+            <div class="button-line">
+                <a href="#" class="btn btn-green btn-with-icon btn-with-icon-percent">Распродажа</a>
+                <a href="#" class="btn btn-green btn-with-icon btn-with-icon-new">Новинки</a>
+            </div>
+
+            <div class="subscribe">
+                <p>Подписывайтесь на нас в социальных сетях, чтобы быть в курсе последних акций и промокодов на скидку, а также получать полезную информацию об уходе за собой и смотреть обзоры на средства!</p>
+                <div class="subscribe-buttons">
+                    <div class="subscribe-buttons-item">
+                        <a href="https://t.me/clanbeauty">Мы в Telegram</a> <i class="icon tg-icon"></i>
+                    </div>
+                    <div class="subscribe-buttons-item">
+                        <a href="https://vk.com/clanbeauty">Мы в Вконтакте</a> <i class="icon vk-icon"></i>
+                    </div>
+                </div>
+            </div>
         </div>
-        <p>Привет! Мы интернет магазин уходовой косметики из Кореи, Европы, США и Тайланда. Выбираем только лучшее в свой ассортимент, делимся опытом и знаниями, бесплатно консультируем и дарим подарок в каждый заказ. Вся продукция имеет сертификаты качества.</p>
-        <a href="/?utm_source=hello" class="btn btn-primary">Перейти на сайт</a>
-        
-        <hr>
-        
-        <h2>Это интересно</h2>
 
-        <a href="/offers/discount/?utm_source=hello" class="btn btn-secondary">Распродажа</a>
-        <a href="/promo/?utm_source=hello" class="btn btn-secondary">Узнать об акциях</a>
-        <a href="/offers/novelty/?utm_source=hello" class="btn btn-secondary">Новинки</a>
-        <a href="/delivery-and-payment/?utm_source=hello" class="btn btn-secondary">О доставке</a>
-        
-        <hr>
+        <div class="marta8">
+            <a class="btn btn-white" href="/catalog/gift-certificates/?utm_source=hello">Купить сертификат</a>
+            <a class="btn btn-white" href="/catalog/8_marta/?utm_source=hello">Купить подарки</a>
+            <div class="marta8-bottom">
+                <p>Мы также принимаем заказы на <i>корпоративные подарки</i> и подарочные сертификаты. При покупке оптом порадуем красивой скидкой. Заказы принимаем онлайн и офлайн.</p>
+            </div>
+        </div>
 
-        <?/*
-        <?
-        CModule::IncludeModule("iblock");
-        $rsElement = CIBlockElement::GetList([], ["ACTIVE" => "Y", "IBLOCK_ID" => 27], false, false, ["CODE", "NAME"]);
-        $arSkinTypes = [];
-        while($arSkinType = $rsElement->fetch()) {
-            $arSkinTypes[] = $arSkinType;
-        }
-        ?>
+        <div class="davines-top">
+            <a href="/info/brands/davines/">
+                <i class="davines-logo"></i>
+            </a>
+            <img src="img/davines-banki.png" alt="davines">
+            <h2 class="text-center">Салонный уход для волос теперь доступен в Clanbeauty</h2>
 
-        <p style="margin-top: 40px;font-size: 17px;">Косметика для лица по типу кожи</p>
+            <a class="btn btn-white" href="#" onclick="scrollToDavinesForm();">Записаться</a>
+            <a class="btn btn-white" href="#" onclick="$('.davines-wrapper').slideDown(); return false;">Подробнее</a>
+        </div>
 
-        <? foreach($arSkinTypes as $arSkinType) {?>
-            <a href="/catalog/dlya_litsa/filter/tip_koji-is-<?=$arSkinType['CODE']?>/apply/?utm_source=hello" class="btn btn-secondary"><?=$arSkinType['NAME']?></a>
-        <?} ?>
-        */?>
-        <h2>Уход Davines</h2>
+        <div class="davines-wrapper" style="display: none;">
+            <p class="davines-text">Наш мастер предварительно проанализирует состояние волос и вы сможете подобрать именно ту процедуру, которая будет максимально актуальна и даст нужный результат.
+                <br><br>
+                Сама процедура — это максимум расслабления, комфорта и релакса. Только представьте: приглушенный свет, тихая музыка, массаж головы и аромат средств Davines.
+                <br><br>
+                Настоящий SPA для ваших волос.
+            </p>
 
-        <img src="img/davines.jpg" alt="Davines" />
-        <p>Для наших покупателей из города Липецка есть возможность воспользоваться салонной процедурой.</p>
-        <a data-fancybox="gallery" href="img/davines-price.png" class="btn btn-secondary">Прайс-лист</a>
-        <a href="#" class="btn btn-primary" onclick="$('.davines_form_content').slideDown(); return false;">Записаться на уход</a>
+            <h2>Уходы</h2>
+            <ol class="davines-services">
+                <li>
+                    <p class="davines-services-heading"><strong>Абсолютная красота волос</strong></p>
+                    <p>Уход, направленный на <strong>Максимальное питание и увлажнение волос</strong>. Основной компонент средств — масло аннато, богатое бета-кератином. Даёт потрясающий эффект — волосы напитанные, более густые и плотные, но максимально шелковистые и без потери объема. Мягкие на ощупь и с красивейшим блеском и зеркальной гладкостью.</p>
+                </li>
+                <li>
+                    <p class="davines-services-heading"><strong>Кератиновое чудо</strong></p>
+                    <p>Глубокое восстановление структуры волоса, реконструкция стержня волоса и предотвращение ломкости. <strong>Новая жизнь даже для очень поврежденных, сухих и тусклых волос</strong>. Рекомендуется сделать курс из 2-6 процедур.</p>
+                </li>
+                <li>
+                    <p class="davines-services-heading"><strong>Уплотнение и объем</strong></p>
+                    <p>Объем, плотность и густота без утяжеления для всех типов волос. Рассыпчатые, здоровые, эластичные волосы. Формула средств содержит фитоактивы сливы, которые тонизируют кожу головы и борются с клеточным старением.
+                        <br><br>
+                        Уход <strong>идеально подойдет</strong> всем типам волос, особенно <strong>тонким и сухим</strong>, нуждающимся в уплотнении и дополнительной густоте. Для тех кто любит эффект «густой шапки волос», плотности — это для вас!
+                    </p>
+                </li>
+                <li>
+                    <p class="davines-services-heading"><strong>Идеальный блонд</strong></p>
+                    <p>
+                        Мультифункциональный подход за уходом блонд — легко и быстро отвечает на все запросы осветленных и блонд волос, для теплых, холодных и естественных оттенков.
+                        <br><br>
+                        Мгновенный косметический эффект — <strong>питание, увлажнение, эластичность и блеск волос</strong>. Даёт защитное и восстанавливающее действие от сухости, ломкости и тусколости волос. И, конечно же, предотвращенает появление нежелательных оттенков и усиливает сияние.
+                    </p>
+                </li>
+                <li>
+                    <p class="davines-services-heading"><strong>Мультимаскинг</strong></p>
+                    <p>
+                        <strong>Инновационная процедура для ваших волос</strong>. Комбинация нескольких масок на разных участках: кожа головы, длина и кончики. Разноцелевое действие во время одной процедуры.
+                    </p>
+                </li>
+            </ol>
+
+            <div class="davines-price">
+                <h2>Прайс</h2>
+                <table>
+                    <tr>
+                        <td>Услуги</td>
+                        <td>Короткие</td>
+                        <td>Средние</td>
+                        <td>Длинные</td>
+                    </tr>
+                    <tr>
+                        <td>Абсолютная красота волос</td>
+                        <td>990</td>
+                        <td>1490</td>
+                        <td>1990</td>
+                    </tr>
+                    <tr>
+                        <td>Абсолютная красота волос INTENSE</td>
+                        <td>1390</td>
+                        <td>1790</td>
+                        <td>2290</td>
+                    </tr>
+                    <tr>
+                        <td>Кератиновое чудо</td>
+                        <td>1490</td>
+                        <td>2190</td>
+                        <td>2850</td>
+                    </tr>
+                    <tr>
+                        <td>Кератиновое чудо INTENSE</td>
+                        <td>1790</td>
+                        <td>2590</td>
+                        <td>3190</td>
+                    </tr>
+                    <tr>
+                        <td>Кератиновое чудо MORE INTENSE</td>
+                        <td>2190</td>
+                        <td>3090</td>
+                        <td>3990</td>
+                    </tr>
+                    <tr>
+                        <td>Уплотнение и объем REPLUMPING</td>
+                        <td>990</td>
+                        <td>1590</td>
+                        <td>1790</td>
+                    </tr>
+                    <tr>
+                        <td>Мультимаскинг</td>
+                        <td>890</td>
+                        <td>990</td>
+                        <td>1090</td>
+                    </tr>
+                </table>
+
+                <p>В финале получаем классную лёгкую укладку и потрясающе красивые волосы!</p>
+                <p><strong>Хотите записаться на уход для волос Davines?</strong></p>
+                <p>Заполняйте форму и мы свяжемся с Вами, чтобы подобрать удобную дату и время.</p>
+                <i class="icon icon-price-arrow"></i>
+                <a href="#" class="btn btn-white" onclick="$('.davines_form_content').slideDown(); return false;">Записаться на уход для волос</a>
+            </div>
+        </div>
+
         <div class="davines_form_content" style="display:none;">
             <? $APPLICATION->IncludeComponent(
                 "bitrix:form.result.new",
                 "inline",
-                Array(
+                array(
                     "AJAX_MODE" => "Y",
                     "AJAX_OPTION_HISTORY" => "N",
                     "AJAX_OPTION_JUMP" => "N",
@@ -87,7 +215,7 @@
                     "SHOW_LICENCE" => "Y",
                     "SUCCESS_URL" => "?send=ok",
                     "USE_EXTENDED_ERRORS" => "Y",
-                    "VARIABLE_ALIASES" => Array(
+                    "VARIABLE_ALIASES" => array(
                         "RESULT_ID" => "RESULT_ID",
                         "WEB_FORM_ID" => "WEB_FORM_ID"
                     ),
@@ -95,72 +223,105 @@
                 )
             ); ?>
         </div>
-        <hr>
 
-        <p class="heading">Instagram<br><a href="/deep-link-to-profile.php">@<?=\COption::GetOptionString("askaron.settings", "UF_INSTAGRAM_NAME");?></a></p>
-        <p class="second-line">Выберите удобный для вас способ связи!</p>
-        <div class="icons-list">
-            <a href="https://api.whatsapp.com/send?phone=79202488898"><i class="whatsapp-icon social-icon">Whatsapp</i></a>
-            <a href="https://t.me/clanbeauty"><i class="telegram-icon social-icon">Telegram</i></a>
-            <a href="https://vk.com/clanbeauty"><i class="vk-icon social-icon">Vkontakte</i></a>
-            <? //<a href="https://www.youtube.com/channel/UCwndUKFcc1AvHld6IgCILQA"><i class="youtube-icon social-icon">YouTube</i></a> ?>
-        </div>
-        <div class="address">
-            г. Липецк, пр. Победы, 61Б
-        </div>
-    </div>
-    <div class="container">
-        <div class="accordion">
-            <div class="accordion-title">Книги</div>
-            <div class="accordion-body">
-                <div class="accordion-body-wrap">
-                    <ol>
-                        <li>Уитни Боу «Моя неидеальная кожа»</li>
-                        <li>Анжали Махто «Библия ухода за кожей»</li>
-                        <li>Яна Дубцова, Тийна Орасмяэ-Медер «Бьюти мифы»</li>
-                        <li>Джозеф Меркола «Клетка на диете»</li>
-                        <li>Джулия Эндерм «Мой очаровательный кишечник»</li>
-                        <li>Джастин Сонненбург «здоровый кишечник»</li>
-                        <li>Лоретта Грациано «Гормоны счастья»</li>
-                        <li>Шарлота Чо «Корейские секреты красоты»</li>
-                    </ol>
+        <div class="questions">
+            <h2 class="text-center">Вопросы</h2>
+            <div class="questions-question">
+                <a class="questions-ask">Как сделать заказ?</a>
+                <div class="question-answer">Вы можете сделать заказ самостоятельно на сайте или написать нам в любой из мессенджеров или соцсеть. Мы поможем оформить заказ.</div>
+            </div>
+            <div class="questions-question">
+                <a class="questions-ask">Как оплатить заказ?</a>
+                <div class="question-answer">Вы можете оплатить заказ банковской картой на сайте, банковской картой или наличными в магазине или воспользоваться сервисом оплаты Долями.</div>
+            </div>
+            <div class="questions-question">
+                <a class="questions-ask">Когда я получу свой заказ?</a>
+                <div class="question-answer">
+                    Срок получения заказа зависят от способ доставки.
+                    <ul>
+                        <li>Курьером по Липецку — в день заказ или на следующий день <small>(в период продаж сроки доставки могут увеличиться)</small></li>
+                        <li>Доставка до пункта самовывоза СДЭК, Boxberry или Почта России обычно занимает 2-3 дня по ЦФО и 4-6 по России</li>
+                        <li>Также вы можете забрать свой заказ из нашего магазина по адресу г. Липецк, пр. Победы, 61 Б</li>
+                    </ul>
+                    </p>
                 </div>
             </div>
+            <div class="questions-question">
+                <a class="questions-ask">У вас оригинальная продукция?</a>
+                <div class="question-answer">Да, продукция полностью оригинальна и сертифицирована</div>
+            </div>
         </div>
-        <a class="main-button" href="https://cosmetology-info.ru/test/Opredelenie-tipa-kozhi/" target="_blank">Тест «Тип вашей кожи»</a>
-    </div>
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-        (function(d, w, c) {
-            (w[c] = w[c] || []).push(function() {
-                try {
-                    w.yaCounter48394271 = new Ya.Metrika({
-                        id: 48394271,
-                        clickmap: true,
-                        trackLinks: true,
-                        accurateTrackBounce: true
-                    });
-                } catch (e) {}
-            });
-            var n = d.getElementsByTagName("script")[0],
-                s = d.createElement("script"),
-                f = function() {
-                    n.parentNode.insertBefore(s, n);
-                };
-            s.type = "text/javascript";
-            s.async = true;
-            s.src = "https://mc.yandex.ru/metrika/watch.js";
-            if (w.opera == "[object Opera]") {
-                d.addEventListener("DOMContentLoaded", f, false);
-            } else {
-                f();
-            }
-        })(document, window, "yandex_metrika_callbacks");
-    </script>
-    <!-- /Yandex.Metrika counter -->
-    <!-- VK Retargeting -->
-    <script type="text/javascript">!function(){var t=document.createElement("script");t.async=!0,t.src="https://vk.com/js/api/openapi.js?162",t.onload=function(){VK.Retargeting.Init("VK-RTRG-438992-dSBIT"),VK.Retargeting.Hit()},document.head.appendChild(t)}();</script><noscript><img src="https://vk.com/rtrg?p=VK-RTRG-438992-dSBIT" style="position:fixed; left:-999px;" alt=""/></noscript>
-    <!-- /VK Retargeting -->
+
+
+        <div class="socials">
+            <h2 class="text-center">Остались вопросы? Напишите нам!</h2>
+            <a class="social-icon" href="https://t.me/clanbeauty">
+                <i class="icon tg-icon"></i>
+                <span>Telegram</span>
+            </a>
+            <a class="social-icon" href="https://api.whatsapp.com/send?phone=79202488898">
+                <i class="icon wa-icon"></i>
+                <span>Whatsapp</span>
+            </a>
+            <a class="social-icon" href="https://vk.com/clanbeauty">
+                <i class="icon vk-icon"></i>
+                <span>Vkontakte</span>
+            </a>
+        </div>
+
+        <div class="working-hours">
+            <p>Режим работы:</p>
+            <p>Ежедневно с 10:00 до 20:00</p>
+
+            <div class="button-line">
+                <a href="#">Мы в Telegram</a>
+                <a href="#">Мы Вконтакте</a>
+            </div>
+
+            <div class="address">
+                <p>г. Липецк, пр. Победы, 61 Б</p>
+                <p><a href="tel:+79202488898">+7 920 248 88 98</a></p>
+                <p><a href="mailto:sales@clanbeauty.ru">sales@clanbeauty.ru</a></p>
+            </div>
+
+            <div class="legals">
+                ИП Ануфриева Ирина Сергеевна
+                <br>
+                ИНН: 482614116612, ОГРНИП: 320482700034770 от 09.09.2020
+                <br>
+                Адрес осуществления деятельности: г. Липецк, пр. Победы, 61 Б
+            </div>
+        </div>
+
+        <!-- Yandex.Metrika counter -->
+        <script type="text/javascript">
+            (function(d, w, c) {
+                (w[c] = w[c] || []).push(function() {
+                    try {
+                        w.yaCounter48394271 = new Ya.Metrika({
+                            id: 48394271,
+                            clickmap: true,
+                            trackLinks: true,
+                            accurateTrackBounce: true
+                        });
+                    } catch (e) {}
+                });
+                var n = d.getElementsByTagName("script")[0],
+                    s = d.createElement("script"),
+                    f = function() {
+                        n.parentNode.insertBefore(s, n);
+                    };
+                s.type = "text/javascript";
+                s.async = true;
+                s.src = "https://mc.yandex.ru/metrika/watch.js";
+                if (w.opera == "[object Opera]") {
+                    d.addEventListener("DOMContentLoaded", f, false);
+                } else {
+                    f();
+                }
+            })(document, window, "yandex_metrika_callbacks");
+        </script>
+        <!-- /Yandex.Metrika counter -->
 </body>
 
 </html>
