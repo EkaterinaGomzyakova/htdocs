@@ -39,13 +39,13 @@ class DisableCumulativeDiscounts {
                 }
             }
 
-            if($product['IBLOCK_SECTION_ID'] == NEW_YEAR_SECTION_ID) {
-                foreach($arResult as $key => $arDiscount) {
-                    if($arDiscount['XML_ID'] == "CUMULATIVE_DISCOUNT") {
-                        unset($arResult[$key]);
-                    }
-                }
-            }
+            // if($product['IBLOCK_SECTION_ID'] == NEW_YEAR_SECTION_ID) {
+            //     foreach($arResult as $key => $arDiscount) {
+            //         if($arDiscount['XML_ID'] == "CUMULATIVE_DISCOUNT") {
+            //             unset($arResult[$key]);
+            //         }
+            //     }
+            // }
         }
     }
 
