@@ -34,7 +34,7 @@ p {
 
 body {
     background-size: cover;
-    background-position: center;
+    background-position: center top;
     background-attachment: fixed;
     background-image: url('../img/bg.jpg');
     font-family: 'OpenSans', sans-serif;
@@ -165,14 +165,14 @@ h1 {
 }
 
 .icon.wa-icon {
-    background: url(../img/wa-icon.svg);
+    background-image: url(../img/wa-icon.svg);
     width: 60px;
     height: 60px;
     margin: 0 auto;
 }
 
 .icon.vk-icon {
-    background: url(../img/vk-icon.svg);
+    background-image: url(../img/vk-icon.svg);
     width: 60px;
     height: 60px;
     margin: 0 auto;
@@ -215,7 +215,7 @@ h1 {
 }
 
 .btn.btn-green.btn-with-icon-new {
-    background: #e9a100;
+    background: #fb4c74;
     border-color: #fb4c74;
 }
 
@@ -247,7 +247,7 @@ h1 {
 }
 
 .subscribe p {
-    padding: 40px 20px;
+    padding: 20px;
     margin: 0;
     border: 2px solid #295C52;
     border-bottom: unset;
@@ -276,13 +276,13 @@ h1 {
     font-family: 'Cormorant', serif;
     font-weight: 600;
     flex-grow: 1;
+    display: flex;
 }
 
 .subscribe-buttons-item .icon.tg-icon {
     width: 32px;
     height: 32px;
-    flex-basis: 32px;
-    flex-shrink: 0;
+    flex: 0 0 32px;
     margin: 0px 10px;
 }
 
@@ -497,7 +497,8 @@ input[type=text], input[type=tel], select {
     padding: 5px 5px;
     border-radius: 0px;
     border: unset;
-    flex: 0 1;
+    flex: 1 0;
+    margin-left: 10px;
 }
 
 .davines_form_content {

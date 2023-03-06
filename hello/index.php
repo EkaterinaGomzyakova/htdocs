@@ -6,8 +6,12 @@
     <meta charset="windows-1251">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <title>Добро пожаловать в Бьюти-семью! Clanbeauty.ru</title>
-    <meta name="description" content="">
+    <meta name="description" content="Интернет-магазин косметики из Кореи, США и Европы. Корейская косметика.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#295C4F" />
+    <meta name="format-detection" content="telephone=no">
+
+
 
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/main.css?<?= rand(); ?>">
@@ -27,12 +31,12 @@
             <a href="/?utm_source=hello" class="logo"></a>
             <?//<i class="icon icon-star"></i>?>
             <h1 class="text-center">О нас</h1>
-            <p class="text-center">Привет! Мы — интернет-магазин косметики из Кореи, США и Европы. Мы помогаем подобрать лучший уход для кожи на консультациях и стать еще прекраснее!</p>
-            <a href="/?utm_source=hello" class="btn btn-white">Записаться на консультацию</a>
+            <p class="text-center">Привет! Мы — интернет-магазин косметики из Кореи, США и Европы. Мы помогаем подобрать лучший уход для кожи на консультациях и стать еще прекраснее! Доставка по всей России.</p>
+            <a href="#" class="btn btn-white" onclick="$('.socials').slideDown(); return false;" style="margin-bottom: 30px;">Записаться на консультацию</a>
 
-            <div class="socials">
+            <div class="socials" style="display: none;">
                 <p>Пишите нам прямо сейчас в удобный мессенджер</p>
-                <a class="social-icon" href="https://t.me/clanbeauty">
+                <a class="social-icon" href="https://t.me/CLAN_BEAUTY">
                     <i class="icon tg-icon"></i>
                     <span>Telegram</span>
                 </a>
@@ -57,18 +61,18 @@
             </ul>
 
             <div class="button-line">
-                <a href="#" class="btn btn-green btn-with-icon btn-with-icon-percent">Распродажа</a>
-                <a href="#" class="btn btn-green btn-with-icon btn-with-icon-new">Новинки</a>
+                <a href="/offers/discount/?utm_source=hello" class="btn btn-green btn-with-icon btn-with-icon-percent">Распродажа</a>
+                <a href="/offers/novelty/?utm_source=hello" class="btn btn-green btn-with-icon btn-with-icon-new">Новинки</a>
             </div>
 
             <div class="subscribe">
                 <p>Подписывайтесь на нас в социальных сетях, чтобы быть в курсе последних акций и промокодов на скидку, а также получать полезную информацию об уходе за собой и смотреть обзоры на средства!</p>
                 <div class="subscribe-buttons">
                     <div class="subscribe-buttons-item">
-                        <a href="https://t.me/clanbeauty">Мы в Telegram</a> <i class="icon tg-icon"></i>
+                        <a href="https://t.me/clanbeauty">Мы в Telegram <i class="icon tg-icon"></i></a>
                     </div>
                     <div class="subscribe-buttons-item">
-                        <a href="https://vk.com/clanbeauty">Мы в Вконтакте</a> <i class="icon vk-icon"></i>
+                        <a href="https://vk.com/clanbeauty">Мы в Вконтакте <i class="icon vk-icon"></a></i>
                     </div>
                 </div>
             </div>
@@ -83,7 +87,7 @@
         </div>
 
         <div class="davines-top">
-            <a href="/info/brands/davines/">
+            <a href="/info/brands/davines/?utm_source=hello">
                 <i class="davines-logo"></i>
             </a>
             <img src="img/davines-banki.png" alt="davines">
@@ -255,7 +259,7 @@
 
         <div class="socials">
             <h2 class="text-center">Остались вопросы? Напишите нам!</h2>
-            <a class="social-icon" href="https://t.me/clanbeauty">
+            <a class="social-icon" href="https://t.me/CLAN_BEAUTY">
                 <i class="icon tg-icon"></i>
                 <span>Telegram</span>
             </a>
@@ -274,8 +278,8 @@
             <p>Ежедневно с 10:00 до 20:00</p>
 
             <div class="button-line">
-                <a href="#">Мы в Telegram</a>
-                <a href="#">Мы Вконтакте</a>
+                <a href="https://t.me/clanbeauty">Мы в Telegram</a>
+                <a href="https://vk.com/clanbeauty">Мы Вконтакте</a>
             </div>
 
             <div class="address">
