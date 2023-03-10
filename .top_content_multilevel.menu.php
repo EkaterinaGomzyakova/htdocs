@@ -21,13 +21,6 @@ $aMenuLinks = Array(
 		Array(), 
 		"" 
 	),
-	// Array(
-	// 	"Новый год", 
-	// 	"/catalog/new_year/", 
-	// 	Array(), 
-	// 	Array("CLASS"=>"fa fa-tree has_color_fill"), 
-	// 	"" 
-	// ),
 	Array(
 		"Акции", 
 		"/promo/", 
@@ -35,13 +28,20 @@ $aMenuLinks = Array(
 		Array("CLASS"=>"fa fa-star"), 
 		"" 
 	),
-	Array(
-		"8 марта", 
-		"/catalog/8_marta/", 
-		Array(), 
-		Array("CLASS"=>"fa fa-heart has_color_fill"), 
-		"" 
-	),
+	// Array(
+	// 	"Новый год", 
+	// 	"/catalog/new_year/", 
+	// 	Array(), 
+	// 	Array("CLASS"=>"fa fa-tree has_color_fill"), 
+	// 	"" 
+	// ),
+	// Array(
+	// 	"8 марта", 
+	// 	"/catalog/8_marta/", 
+	// 	Array(), 
+	// 	Array("CLASS"=>"fa fa-heart has_color_fill"), 
+	// 	"" 
+	// ),
 	Array(
 		"Подарочные сертификаты", 
 		"/catalog/gift-certificates/", 
