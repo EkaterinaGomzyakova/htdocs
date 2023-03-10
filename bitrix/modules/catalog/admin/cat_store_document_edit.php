@@ -501,6 +501,13 @@ $arHeaders = array(
 		"default" => true
 	),
 );
+/* WL Custom */
+$arHeaders[] = array(
+	"id" => "NUMBER",
+	"content" =>"¹",
+	"default" => true
+);
+/* end WL Custom */
 if ((string)Option::get('iblock', 'show_xml_id') == 'Y')
 {
 	$arHeaders[] = array(
@@ -616,6 +623,8 @@ if(is_array($arResult["ELEMENT"]))
         }
     }
 
+
+	$i = 1;
 	foreach($arResult["ELEMENT"] as $code => $value)
 	{
 		$storesTo = $storesFrom = '';
@@ -648,7 +657,16 @@ if(is_array($arResult["ELEMENT"]))
 			$storesTo .= '<option'.$selectedTo.'value="'.$val['ID'].'">'.$store.'</option>';
 			$storesFrom .= '<option'.$selectedFrom.'value="'.$val['ID'].'">'.$store.'</option>';
 		}
+
+		
+
 		$arRows[$arRes['ID']] = $row =& $lAdmin->AddRow($arRes['ID']);
+
+		/* WL Custom */
+		$row->AddViewField("NUMBER", $i);
+		$i++;
+		/* end WL Custom */
+
 		$row->AddViewField("IMAGE", CFile::ShowImage($value['DETAIL_PICTURE'], 80, 80, "border=0", "", true));
 		if ($value['EDIT_PAGE_URL'])
 		{
