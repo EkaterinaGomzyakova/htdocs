@@ -78,6 +78,7 @@
             </div>
         </div>
 
+        <? /*
         <div class="marta8">
             <a class="btn btn-white" href="/catalog/gift-certificates/?utm_source=hello">Купить сертификат</a>
             <a class="btn btn-white" href="/catalog/8_marta/?utm_source=hello">Купить подарки</a>
@@ -85,6 +86,7 @@
                 <p>Мы также принимаем заказы на <i>корпоративные подарки</i> и подарочные сертификаты. При покупке оптом порадуем красивой скидкой. Заказы принимаем онлайн и офлайн.</p>
             </div>
         </div>
+        */?>
 
         <div class="davines-top">
             <a href="/info/brands/davines/?utm_source=hello">
@@ -216,6 +218,7 @@
                     "IGNORE_CUSTOM_TEMPLATE" => "N",
                     "LIST_URL" => "",
                     "SEF_MODE" => "N",
+                    "HIDE_SUCCESS" => "Y",
                     "SHOW_LICENCE" => "Y",
                     "SUCCESS_URL" => "?send=ok",
                     "USE_EXTENDED_ERRORS" => "Y",
