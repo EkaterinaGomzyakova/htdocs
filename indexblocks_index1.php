@@ -1,5 +1,8 @@
 <? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
-<? global $isShowSale, $isShowCatalogSections, $isShowCatalogElements, $isShowMiddleAdvBottomBanner, $isShowBlog, $USER; ?>
+<?
+global $isShowSale, $isShowCatalogSections, $isShowCatalogElements, $isShowMiddleAdvBottomBanner, $isShowBlog, $USER;
+CModule::IncludeModule("wl.snailshop");
+?>
 
 <div class="maxwidth-theme">
 	<div class="visible-xs mobile-search">
@@ -16,6 +19,15 @@
 </div>
 
 <div class="maxwidth-theme index-banner">
+	<? $APPLICATION->IncludeComponent(
+		"clanbeauty:roulete", 
+		"", 
+		[
+			"IBLOCK_ID" => WL\Iblock::getIblockIDByCode("roulete"),
+		],
+		false
+	); ?>
+
 	<? $APPLICATION->IncludeComponent(
 		"aspro:com.banners.next", 
 		"top_big_banners", 
