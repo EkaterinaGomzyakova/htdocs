@@ -15,6 +15,9 @@ function MyOnAdminListDisplay(&$oAdminList)
             $arActions['printSticker'] = [
                 "action" => "generateStickerUrl('tbl_iblock_list')",
             ];
+            $arActions['printStickerWithPrice'] = [
+                "action" => "generateStickerWithPriceUrl('tbl_iblock_list')",
+            ];
         }
 
         if(strpos($oAdminList->table_id, "tbl_iblock_element") === 0) {
@@ -22,11 +25,17 @@ function MyOnAdminListDisplay(&$oAdminList)
             $arActions['printSticker'] = [
                 "action" => "generateStickerUrl('tbl_iblock_element')",
             ];
+            $arActions['printStickerWithPrice'] = [
+                "action" => "generateStickerWithPriceUrl('tbl_iblock_element')",
+            ];
         }
 
         if(!empty($arActions)) {
             $arActions['printSticker']["name"] = "[ClanBeauty] Печать этикеток";
             $arActions['printSticker']["value"] = "printSticker";
+
+            $arActions['printStickerWithPrice']["name"] = "[ClanBeauty] Печать этикеток с ценой";
+            $arActions['printStickerWithPrice']["value"] = "printStickerWithPrice";
 
             $oAdminList->AddGroupActionTable($arActions);
         }

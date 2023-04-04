@@ -1,1 +1,1 @@
-<img loading="lazy" alt="ClanBeauty: Интернет-магазин косметики в Липецке" src="/upload/square-light-logo.svg" title="ClanBeauty: Интернет-магазин косметики">
+<img loading="lazy" alt="ClanBeauty: косметика онлайн" src="/upload/square-light-logo.svg" title="ClanBeauty: косметика онлайн">

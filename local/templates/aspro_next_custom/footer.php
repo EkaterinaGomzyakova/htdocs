@@ -57,6 +57,14 @@ CNext::showFooterBasket(); ?>
         echo "localStorage.setItem('user_auth', false)";
     }?>
 </script>
+<? global $APPLICATION;
+if($APPLICATION->GetCurPage() === "/" || strpos($APPLICATION->GetCurPage(), '/catalog/') === 0) {
+?>
+    <? CModule::IncludeModule("wl.snailshop");?>
+    <? $APPLICATION->IncludeComponent('wl:popup_messages', '', ['IBLOCK_ID' => WL\IblockUtils::getIdByCode('popup_messages')], false); ?>
+<? } ?>
+
+<div id="toast-container"></div>
 </body>
 </html>
 

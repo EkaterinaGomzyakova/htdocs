@@ -1735,8 +1735,6 @@ ul.tabs li.stretch {
 		}
 
 		.top_big_banners>.row>div {
-			padding-left: 15px;
-			padding-right: 15px;
 			margin: 0px;
 		}
 
@@ -3625,7 +3623,7 @@ ul.tabs li.stretch {
 		margin-bottom: 0;
 	}
 
-	body .catalog_detail .item_main_info .item_slider .thumbs, body .catalog_detail .right_info .info_block, body .catalog_detail .right_info hr, body .catalog_detail .right_info hr.separator {
+	body .catalog_detail .right_info hr, body .catalog_detail .right_info hr.separator {
 		display: none;
 	}
 
@@ -5343,9 +5341,7 @@ ul.tabs li.stretch {
 
 	.top_slider_wrapp .flexslider .slides>li, .top_slider_wrapp .flexslider .slides>li, .top_slider_wrapp .flexslider .slides>li td,
 	.top_slider_wrapp .flexslider .slides>li td, .top_slider_wrapp .flexslider, .top_slider_wrapp .flexslider {
-		min-height: 230px;
 		max-width: 100%;
-		height: 230px;
 	}
 
 	body .top_slider_wrapp .flexslider .slides>li {

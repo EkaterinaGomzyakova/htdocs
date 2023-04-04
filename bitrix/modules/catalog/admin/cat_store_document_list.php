@@ -1,5 +1,6 @@
 <?
 use Bitrix\Catalog;
+use WL\SnailShop;
 
 require_once($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_admin_before.php");
 require_once($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/catalog/prolog.php");
@@ -120,11 +121,6 @@ $arSiteMenu = array();
 $listDocType = Catalog\StoreDocumentTable::getTypeList(true);
 foreach ($listDocType as $type => $title)
 {
-	//WL custom
-	if(!$USER->isAdmin() && $type == "D") {
-		continue;
-	}
-	//WL custom end
 	$addUrl = $selfFolderUrl."cat_store_document_edit.php?lang=".LANGUAGE_ID."&DOCUMENT_TYPE=".$type."";
 	$addUrl = $adminSidePanelHelper->editUrlToPublicPage($addUrl);
 	if ($publicMode)

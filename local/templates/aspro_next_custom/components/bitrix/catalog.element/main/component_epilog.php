@@ -69,6 +69,7 @@ use Bitrix\Main\ModuleManager;
                     "AJAX_OPTION_STYLE" => "Y",
                     "AJAX_OPTION_HISTORY" => "N",
                     "SHOW_LICENCE" => CNext::GetFrontParametrValue('SHOW_LICENCE'),
+                    "HIDE_SUCCESS" => "Y",
                 )
             ); ?>
         </div>

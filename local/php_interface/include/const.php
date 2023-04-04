@@ -15,7 +15,6 @@ define("CATALOG_HIT_VALUE_ID", 98);  //ID значения свойства Наши предложения->Хи
 
 define("GIFT_CERTIFICATE_PRODUCT_ID", 1217);
 define("GIFT_PACKAGE_PRODUCT_ID", 1343);
-define("NEW_YEAR_SECTION_ID", 171);
 
 define('DELIVERY_PICKUP_ID', 3);
 

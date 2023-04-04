@@ -240,9 +240,9 @@
 				<?endif;?>
 			<?endif;?>
 <?if($itemsCnt):?>
-			<?if('Y' == $arParams['USE_FILTER']):?>
+			<?if('Y' == $arParams['USE_FILTER']) {?>
 				<div class="adaptive_filter">
-					<a class="filter_opener<?=($_REQUEST["set_filter"] == "y" ? " active" : "")?>"><i></i><span><?=GetMessage("CATALOG_SMART_FILTER_TITLE")?></span></a>
+					<a class="filter_opener<?=(($_REQUEST["set_filter"] == "y" || !empty($GLOBALS[$arParams['FILTER_NAME']]))? " active" : "")?>"><i></i><span><?=GetMessage("CATALOG_SMART_FILTER_TITLE")?></span></a>
 				</div>
 				<script type="text/javascript">
 				checkTopFilter();
@@ -251,7 +251,7 @@
 					$(".bx_filter_vertical, .bx_filter").slideToggle(333);
 				});
 				</script>
-			<?endif;?>
+			<? } ?>
 
 			<?if($isAjax=="N"){
 				$frame = new \Bitrix\Main\Page\FrameHelper("viewtype-block");

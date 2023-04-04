@@ -2917,14 +2917,6 @@ body .left_block .left_menu li.exit a:before {
     background-position: -1px -61px
 }
 
-.filter_opener.active i {
-    background-position: 2px -288px
-}
-
-.filter_opener.opened.active i, .filter_opener.active:hover i {
-    background-position: -102px -288px
-}
-
 .block .catalog_block .catalog_item_wrapp:hover, .block .catalog_block .catalog_item_wrapp.hover {
     z-index: 60
 }
@@ -12919,7 +12911,7 @@ body .logo_and_menu-row .wrap_icon.inner-table-block .basket-link.delay, body .l
     margin: 0 auto;
     display: inline-block;
     vertical-align: top;
-    border-radius: 2px;
+    border-radius: 4px;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     -khtml-user-select: none;
@@ -15358,7 +15350,8 @@ hr.bottoms {
 }
 
 .cost.prices .price {
-    margin-bottom: 8px
+    margin-bottom: 8px;
+    line-height: 20px;
 }
 
 .module-cart .cost.prices .price {
@@ -18599,7 +18592,7 @@ body .catalog_section_list .item_block {
 .catalog_section_list .section_item {
     line-height: 20px;
     font-size: 12px;
-    padding: 30px;
+    padding: 20px;
     zoom: 1;
     vertical-align: top;
     border: 1px solid #f2f2f2;
@@ -18647,7 +18640,12 @@ body .catalog_section_list .item_block {
 
 .catalog_section_list .section_item li.sect {
     padding: 0 8px 0 0;
-    margin: 0
+    margin: 0;
+    display: inline-block;
+    border: 1px solid #235C4E;
+    padding: 5px 10px;
+    margin: 3px;
+    border-radius: 3px;
 }
 
 .catalog_section_list .section_item li.collapsed {
@@ -21155,7 +21153,6 @@ div[id^="smartFilterDropDown"] .popup-window-top-row, div[id^="smartFilterDropDo
 }
 
 .catalog_block .view_sale_block {
-    width: 178px;
     margin-left: auto;
     margin-right: auto
 }
@@ -24478,7 +24475,6 @@ body .group-content .tab-pane:first-of-type h3 {
 
 .projects-blocks {
     border: 1px solid #f5f5f5;
-    padding: 50px;
     margin: 0 0 47px
 }
 
@@ -24490,7 +24486,8 @@ body .group-content .tab-pane:first-of-type h3 {
     max-height: 456px;
     text-align: center;
     display: block;
-    opacity: 0
+    opacity: 0;
+    max-width: 450px;
 }
 
 .projects-blocks .head-block .inner .item img {

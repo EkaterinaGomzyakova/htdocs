@@ -19,7 +19,9 @@ if($arParams["DISPLAY_PICTURE"] != "N"){
 	<?
 		global $arTheme;
         $GLOBALS['arBrandFilter']['PROPERTY_BRAND'] = $arResult['ID'];
-        $GLOBALS['arBrandFilter']['!SECTION_ID'] = 167;
+        $GLOBALS['arBrandFilter']['!SECTION_ID'] = 167; //Пробники
+        $GLOBALS['arBrandFilter']['!SECTION_ID'] = 152; //Архив
+        $GLOBALS['arBrandFilter']['!SECTION_ID'] = false; //корень Каталога
 	?>
     <? $APPLICATION->IncludeComponent(
 		"bitrix:catalog.section", 

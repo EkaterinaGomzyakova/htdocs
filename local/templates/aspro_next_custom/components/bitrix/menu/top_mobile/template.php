@@ -15,7 +15,7 @@
 					</a>
 					<?if($bParent):?>
 						<ul class="dropdown">
-							<li class="menu_back"><a href="" class="dark-color" rel="nofollow"><i class="svg svg-arrow-right"></i><?=GetMessage('NEXT_T_MENU_BACK')?></a></li>
+							<li class="menu_back"><a href="#" class="dark-color" rel="nofollow"><i class="svg svg-arrow-right"></i><?=GetMessage('NEXT_T_MENU_BACK')?></a></li>
 							<li class="menu_title"><a href="<?=$arItem['LINK'];?>"><?=$arItem['TEXT']?></a></li>
 							<?foreach($arItem['CHILD'] as $arSubItem):?>
 								<?$bShowChilds = $arParams['MAX_LEVEL'] > 2;?>
@@ -32,7 +32,7 @@
 									</a>
 									<?if($bParent):?>
 										<ul class="dropdown">
-											<li class="menu_back"><a href="" class="dark-color" rel="nofollow"><i class="svg svg-arrow-right"></i><?=GetMessage('NEXT_T_MENU_BACK')?></a></li>
+											<li class="menu_back"><a href="#" class="dark-color" rel="nofollow"><i class="svg svg-arrow-right"></i><?=GetMessage('NEXT_T_MENU_BACK')?></a></li>
 											<li class="menu_title"><a href="<?=$arSubItem['LINK'];?>"><?=$arSubItem['TEXT']?></a></li>
 											<?foreach($arSubItem["CHILD"] as $arSubSubItem):?>
 												<?$bShowChilds = $arParams['MAX_LEVEL'] > 3;?>
@@ -49,7 +49,7 @@
 													</a>
 													<?if($bParent):?>
 														<ul class="dropdown">
-															<li class="menu_back"><a href="" class="dark-color" rel="nofollow"><i class="svg svg-arrow-right"></i><?=GetMessage('NEXT_T_MENU_BACK')?></a></li>
+															<li class="menu_back"><a href="#" class="dark-color" rel="nofollow"><i class="svg svg-arrow-right"></i><?=GetMessage('NEXT_T_MENU_BACK')?></a></li>
 															<li class="menu_title"><a href="<?=$arSubSubItem['LINK'];?>"><?=$arSubSubItem['TEXT']?></a></li>
 															<?foreach($arSubSubItem["CHILD"] as $arSubSubSubItem):?>
 																<li <?=($arSubSubSubItem['SELECTED'] ? ' class="selected"' : '')?>>

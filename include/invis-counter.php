@@ -3,7 +3,7 @@ $arCounters = [];
 
 $arCounters['yandex-metrika'] = '(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)}; m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}) (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym"); ym(48394271, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true, ecommerce:"dataLayer" }); ';
 
-$arCounters['vk-retargeting'] = '!function(){var t=document.createElement("script");t.async=!0,t.src="https://vk.com/js/api/openapi.js?169",t.onload=function(){VK.Retargeting.Init("VK-RTRG-1333576-3HV6Z"),VK.Retargeting.Hit()},document.head.appendChild(t)}();';
+//$arCounters['vk-retargeting'] = '!function(){var t=document.createElement("script");t.async=!0,t.src="https://vk.com/js/api/openapi.js?169",t.onload=function(){VK.Retargeting.Init("VK-RTRG-1333576-3HV6Z"),VK.Retargeting.Hit()},document.head.appendChild(t)}();';
 
 
 

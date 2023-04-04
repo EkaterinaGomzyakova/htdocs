@@ -12,7 +12,13 @@ if($bAjaxMode)
 	<?
 	$arIncludeParams = ($bAjaxMode ? $_POST["AJAX_PARAMS"] : $arParamsTmp);
 	$arGlobalFilter = ($bAjaxMode ? unserialize(urldecode($_POST["GLOBAL_FILTER"])) : array());
-	$arComponentParams = unserialize(urldecode($arIncludeParams));
+
+	if($bAjaxMode) {
+		$arComponentParams = $arIncludeParams;
+	} else {
+		$arComponentParams = \Bitrix\Main\Web\Json::decode($arParamsTmp);
+	}
+
 	?>
 	
 	<?

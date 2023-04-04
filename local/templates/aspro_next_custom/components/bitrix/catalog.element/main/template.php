@@ -518,17 +518,6 @@ $without_tags = trim($without_tags);
                             <div class="title"><?= GetMessage("UNTIL_AKC"); ?></div>
                             <span class="countdown values"><span class="item"></span><span class="item"></span><span class="item"></span><span class="item"></span></span>
                         </div>
-                        <? if ($arQuantityData["HTML"]) { ?>
-                            <div class="quantity_block">
-                                <div class="title"><?= GetMessage("TITLE_QUANTITY_BLOCK"); ?></div>
-                                <div class="values">
-                                                    <span class="item">
-                                                        <span class="value" <?= ((count($arResult["OFFERS"]) > 0 && $arParams["TYPE_SKU"] == 'TYPE_1') ? 'style="opacity:0;"' : '') ?>><?= $totalCount; ?></span>
-                                                        <span class="text"><?= GetMessage("TITLE_QUANTITY"); ?></span>
-                                                    </span>
-                                </div>
-                            </div>
-                        <? } ?>
                     </div>
                 <? } ?>
                 <? else: ?>
@@ -554,17 +543,6 @@ $without_tags = trim($without_tags);
                             <div class="title"><?= GetMessage("UNTIL_AKC"); ?></div>
                             <span class="countdown countdown_<?= $arResult["ID"] ?> values"></span>
                         </div>
-                        <? if ($arQuantityData["HTML"]): ?>
-                            <div class="quantity_block">
-                                <div class="title"><?= GetMessage("TITLE_QUANTITY_BLOCK"); ?></div>
-                                <div class="values">
-											<span class="item">
-												<span class="value"><?= $totalCount; ?></span>
-												<span class="text"><?= GetMessage("TITLE_QUANTITY"); ?></span>
-											</span>
-                                </div>
-                            </div>
-                        <? endif; ?>
                     </div>
                 <? endif; ?>
                 <? } ?>
@@ -679,10 +657,18 @@ $without_tags = trim($without_tags);
             </div>
         <? endif; ?>
 
-        <div class="dolyami-wrapper">
-            <p class="heading">Можно частями: 4 платежа по <?= CurrencyFormat(ceil($arResult['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
-            <p class="small">При заказе от 5 000 руб. <a href="/info/dolyami/" target="_blank">Подробнее &rarr;</a></p>
-        </div>
+        <? if(empty($arResult['PROPERTIES']['GIFT_CERTIFICATE']['VALUE'])) {?>
+            <a href="/info/dolyami/" target="_blank">
+                <div class="dolyami-wrapper" >
+                    <?if(!empty($arResult['OFFERS'])) {?>
+                        <p class="heading">4 платежа по <?= CurrencyFormat(ceil($arResult['OFFERS'][0]['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
+                    <? } else { ?>
+                        <p class="heading">4 платежа по <?= CurrencyFormat(ceil($arResult['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
+                    <? } ?>
+                    <p class="small">При заказе от 5 000 руб.</p>
+                </div>
+            </a>
+        <? } ?>
 
         <div class="element_detail_text wrap_md">
             <?if(!$USER->IsAuthorized()):?><div class="price_txt">Войдите в свой профиль, чтобы получать бьюти-баллы.</div><?endif;?>
@@ -1633,6 +1619,16 @@ $without_tags = trim($without_tags);
                         </div>
                     <? endif; ?>
                 </div>
+            </div>
+        </div>
+
+        <div class="product-detail-feedback">
+            <img src="<?= SITE_TEMPLATE_PATH?>/images/detail-feedback.svg" alt="" />
+            <p class="heading1">Нужна консультация?</p>
+            <p class="heading2">Наши специалисты ответят на любой вопрос</p>
+            <div class="messengers">
+                <a target="_blank" href="https://t.me/clanbeauty" class="messenger-icon messenger-ico-tg"></a>
+                <a target="_blank" href="https://api.whatsapp.com/send?phone=79202488898" class="messenger-icon messenger-ico-wa"></a>
             </div>
         </div>
 

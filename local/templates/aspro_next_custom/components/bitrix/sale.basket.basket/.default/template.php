@@ -264,13 +264,15 @@ if (empty($arResult['ERROR_MESSAGE']))
 		)
 		{
 			?>
+			
+			<div class="row" id="wl-basket-discount-advice"></div>
+
 			<div class="row">
 				<div class="col-xs-12" data-entity="basket-total-block"></div>
 			</div>
 			<?
 		}
 		?>
-		<div class="row" id="wl-basket-discount-advice"></div>
 	</div>
 	<?
 	if (!empty($arResult['CURRENCIES']) && Main\Loader::includeModule('currency'))

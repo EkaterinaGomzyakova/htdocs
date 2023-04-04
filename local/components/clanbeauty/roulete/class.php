@@ -82,7 +82,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
         global $USER;
         $request = \Bitrix\Main\Application::getInstance()->getContext()->getRequest();
         $isRouleteActiveByCookie = ($request->getCookieRaw($this->cookieName) == false);
-        $isRouleteActiveByOption = \COption::GetOptionString("wl.snailshop", "roulete_is_active", false);
+        $isRouleteActiveByOption = \COption::GetOptionString("wl.snailshop", "roulete_is_active", "N");
 
         CModule::IncludeModule("iblock");
         $isPrizesEnough = false;
@@ -95,7 +95,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
             }
         }
 
-        return ($isRouleteActiveByCookie && $isRouleteActiveByOption && $USER->isAuthorized() && $isPrizesEnough);
+        return ($isRouleteActiveByCookie && $isRouleteActiveByOption === "Y" && $USER->isAuthorized() && $isPrizesEnough);
     }
 
     private function getPrizes()

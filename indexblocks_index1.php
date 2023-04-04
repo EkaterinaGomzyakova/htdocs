@@ -3,18 +3,22 @@
 global $isShowSale, $isShowCatalogSections, $isShowCatalogElements, $isShowMiddleAdvBottomBanner, $isShowBlog, $USER;
 CModule::IncludeModule("wl.snailshop");
 ?>
-<div class="maxwidth-theme">
 
+<div class="maxwidth-theme">
 	<div class="visible-xs mobile-search">
 		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/top_page/search.title.catalog.php"); ?>
 	</div>
 
 	<div class="move-to-catalog visible-xs visible-sm">
 		<a class="btn btn-lg btn-default" href="/catalog/">Каталог</a>
-		<a class="btn btn-lg btn-default" href="/info/brands/">Бренды</a>
 		<a class="btn btn-lg btn-default" href="/promo/">Акции</a>
+		<?/*<a class="btn btn-lg btn-default new_year" href="/catalog/new_year/"><span class="fa fa-tree"></span> Новый год</a>*/?>
+		<a class="btn btn-lg btn-default" href="/info/brands/">Бренды</a>
+		<? /*<a class="btn btn-lg btn-default" href="/promo/">Акции</a> */?>
 	</div>
+</div>
 
+<div class="maxwidth-theme index-banner">
 	<? $APPLICATION->IncludeComponent(
 		"clanbeauty:roulete", 
 		"", 
@@ -61,11 +65,13 @@ CModule::IncludeModule("wl.snailshop");
 		),
 		false
 	); ?>
+</div>
 
+<div class="maxwidth-theme">
 	<div class="move-to-catalog visible-xs visible-sm">
 		<a class="btn social-btn social-btn-vk" target="_blank" href="https://vk.com/clanbeauty">VK</a>
 		<a class="btn social-btn social-btn-tg" target="_blank" href="https://t.me/clanbeauty">TG</a>
-		<a class="btn social-btn social-btn-ig" target="_blank" href="https://instagram.com/clanbeauty.ru">Inst</a>
+		<a class="btn social-btn social-btn-ig" target="_blank" href="https://instagram.com/clanbeauty.ru/">Inst</a>
 		<a class="btn social-btn social-btn-wa" target="_blank" href="https://api.whatsapp.com/send?phone=79202488898">WA</a>
 	</div>
 </div>
@@ -135,6 +141,7 @@ CModule::IncludeModule("wl.snailshop");
 <hr>
 <? if ($isShowCatalogSections || $isShowCatalogElements || $isShowMiddleAdvBottomBanner) : ?>
 	<div class="maxwidth-theme">
+		<h1>Косметика</h1>	
 		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/mainpage/comp_catalog_hit.php"); ?>
 		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/mainpage/comp_adv_middle.php"); ?>
 	</div>
@@ -146,7 +153,7 @@ CModule::IncludeModule("wl.snailshop");
 
 		<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_catalog_sections.php"); ?>
 
-		<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_news_akc.php"); ?>
+		<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_articles.php"); ?>
 	</div>
 <? endif; ?>
 

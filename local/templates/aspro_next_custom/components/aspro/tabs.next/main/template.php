@@ -13,7 +13,10 @@ $this->setFrameMode(true);
 		$col=3;
 	if($arResult["SHOW_SLIDER_PROP"]){?>
 		<div class="tab_slider_wrapp specials <?=$class_block;?> best_block clearfix" itemscope itemtype="http://schema.org/WebPage">
-			<?$arParams['SET_TITLE'] = 'N';$arParamsTmp = urlencode(serialize($arParams));?>
+			<?
+			$arParams['SET_TITLE'] = 'N';
+			$arParamsTmp = \Bitrix\Main\Web\Json::encode($arParams);
+			?>
 			<span class='request-data' data-value='<?=$arParamsTmp?>'></span>
 			<div class="top_blocks">
 				<?if($arParams["NAME_BLOCK"]):?>
