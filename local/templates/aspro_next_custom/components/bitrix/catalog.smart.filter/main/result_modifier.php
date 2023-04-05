@@ -11,10 +11,6 @@ foreach($arResult["ITEMS"] as $key => $arItem)
 	}
 }
 
-if(($arResult['SEF_SET_FILTER_URL'] === $arResult['SEF_DEL_FILTER_URL']) && ($_REQUEST['ajax'] == false) && $GLOBALS['IS_FILTER_APPLIED']) {
-	CHTTP::SetStatus("404 Not Found"); 
-}
-
 foreach($arResult['ITEMS'] as $key => $arItem) {
 	usort($arResult['ITEMS'][$key]['VALUES'], function($a, $b) {
 		return strnatcmp($a['VALUE'], $b['VALUE']);

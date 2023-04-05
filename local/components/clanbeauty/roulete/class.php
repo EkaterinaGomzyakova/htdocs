@@ -80,18 +80,23 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
     private function isRouleteActive()
     {
         global $USER;
-        $request = \Bitrix\Main\Application::getInstance()->getContext()->getRequest();
-        $isRouleteActiveByCookie = ($request->getCookieRaw($this->cookieName) == false);
         $isRouleteActiveByOption = \COption::GetOptionString("wl.snailshop", "roulete_is_active", "N");
-
-        CModule::IncludeModule("iblock");
+        $isRouleteActiveByCookie = false;
         $isPrizesEnough = false;
-        $dbPrizes = \CIBlockElement::GetList([], ['IBLOCK_ID' => $this->arParams['IBLOCK_ID'], 'ACTIVE' => 'Y', '!CODE' => "no-prize"]);
-        while($obPrize = $dbPrizes->GetNextElement()) {
-            $arPrize = [];
-            $arPrize['PROPERTIES'] = $obPrize->GetProperties();
-            if(count($arPrize['PROPERTIES']['WINNERS']['VALUE']) < $arPrize['PROPERTIES']['COUNT_PRODUCTS']['VALUE']) {
-                $isPrizesEnough = true;
+
+        
+        if($isRouleteActiveByOption === "Y") {
+            $request = \Bitrix\Main\Application::getInstance()->getContext()->getRequest();
+            $isRouleteActiveByCookie = ($request->getCookieRaw($this->cookieName) == false);
+
+            CModule::IncludeModule("iblock");
+            $dbPrizes = \CIBlockElement::GetList([], ['IBLOCK_ID' => $this->arParams['IBLOCK_ID'], 'ACTIVE' => 'Y', '!CODE' => "no-prize"]);
+            while($obPrize = $dbPrizes->GetNextElement()) {
+                $arPrize = [];
+                $arPrize['PROPERTIES'] = $obPrize->GetProperties();
+                if(count($arPrize['PROPERTIES']['WINNERS']['VALUE']) < $arPrize['PROPERTIES']['COUNT_PRODUCTS']['VALUE']) {
+                    $isPrizesEnough = true;
+                }
             }
         }
 
