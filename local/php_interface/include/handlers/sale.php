@@ -12,6 +12,8 @@ use CUser;
 use Exception;
 use WL\Order;
 use WL\SnailShop;
+use Bitrix\Main\Diag;
+use Bitrix\Sale;
 
 class Sale
 {
@@ -126,5 +128,14 @@ class Sale
 
         //Отправка купона при покупке сертификата
         Order::sendCoupon($order);
+    }
+
+    public static function OnSaleStatusOrder($ID, $arFields) {
+        Diag\Debug::dumpToFile($ID, $varName = "ID", $fileName = "dump.log");
+        Diag\Debug::dumpToFile($arFields, $varName = "arFields", $fileName = "dump.log");
+
+        if ($arFields == "F") {
+            $order = Sale\Order::load($ID);
+        }
     }
 }

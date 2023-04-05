@@ -85,6 +85,12 @@ EventManager::getInstance()->addEventHandler(
 
 EventManager::getInstance()->addEventHandler(
     'sale',
+    'OnSaleStatusOrder',
+    '\WL\Handlers\Sale::OnSaleStatusOrder'
+);
+
+EventManager::getInstance()->addEventHandler(
+    'sale',
     'OnSaleOrderBeforeSaved',
     '\WL\Handlers\Sale::OnSaleOrderBeforeSaved'
 );
@@ -117,6 +123,12 @@ EventManager::getInstance()->addEventHandler(
     'iblock',
     'OnAfterIBlockElementAdd',
     ['Clanbeauty\IblockHandlers', 'OnAfterIBlockElementAdd']
+);
+
+EventManager::getInstance()->addEventHandler(
+    'main',
+    'OnAfterUserAdd',
+    '\WL\UserHandlers::OnAfterUserAdd'
 );
 
 EventManager::getInstance()->addEventHandler('catalog', '\Bitrix\Catalog\Price::OnAfterAdd', [WL\Handlers\Catalog::class, 'onPriceUpdate']);

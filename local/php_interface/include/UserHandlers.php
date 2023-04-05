@@ -3,6 +3,10 @@
 
 namespace WL;
 
+use Bitrix\Main\Config\Option;
+use Bitrix\Main\Diag;
+use CSaleDiscount;
+
 class UserHandlers
 {
     public static function OnBeforeUserRegister(&$arFields)
@@ -48,6 +52,70 @@ class UserHandlers
                     "CONFIRMED" => $confirmed,
                     "OTP_SECRET" => uniqid()
                 ));
+            }
+        }
+    }
+
+    public static function OnAfterUserAdd(&$arFields)
+    {
+        $referalActive = Option::get('wl.snailshop', 'referal_is_active');
+        $referalXmlIDBasketRule = Option::get('wl.snailshop', 'referal_xml_id_basket_rule');
+        $referalMinimumOrderAmount = Option::get('wl.snailshop', 'referal_minimum_order_amount');
+        $referalNumberPoints = Option::get('wl.snailshop', 'referal_number_points');
+
+        Diag\Debug::dumpToFile($referalActive, $varName = "referalActive", $fileName = "dump.log");
+        Diag\Debug::dumpToFile($referalXmlIDBasketRule, $varName = "referalXmlIDBasketRule", $fileName = "dump.log");
+        Diag\Debug::dumpToFile($referalMinimumOrderAmount, $varName = "referalMinimumOrderAmount", $fileName = "dump.log");
+        Diag\Debug::dumpToFile($referalNumberPoints, $varName = "referalNumberPoints", $fileName = "dump.log");
+
+        Diag\Debug::dumpToFile($arFields["ID"], $varName = "", $fileName = "dump.log");
+
+
+        if (!empty($arFields["ID"]) && $referalActive == "Y" && !empty($referalXmlIDBasketRule)) {
+
+            //получение id правила корзины по его xml_id
+
+            $dbResultBasketRules = CSaleDiscount::GetList(
+                ["SORT" => "ASC"],
+                [
+                    "XML_ID" => $referalXmlIDBasketRule
+                ],
+                false,
+                false,
+                ["ID"]
+            );
+
+            if ($arResultBasketRule = $dbResultBasketRules->Fetch()) {
+                $idReferalBasketRule = $arResultBasketRule["ID"];
+            }
+
+            //создаем купон для нового зарегистрированного пользователя
+            if ($idReferalBasketRule) {
+                try {
+                    $fields['COUNT'] = 1;
+                    $coupon = 'REF-' . $arFields["ID"];
+
+                    $fields['COUPON'] = array(
+                        'DISCOUNT_ID' => $idReferalBasketRule,
+                        'ACTIVE_FROM' => null,
+                        'ACTIVE_TO' => null,
+                        'TYPE' => \Bitrix\Sale\Internals\DiscountCouponTable::TYPE_MULTI_ORDER,
+                        'MAX_USE' => 0,
+                        "COUPON" => $coupon,
+                    );
+                    $couponsResult = \Bitrix\Sale\Internals\DiscountCouponTable::add(
+                        $fields['COUPON'],
+                        $fields['COUNT']
+                    );
+
+                    //отладка
+                    if (!$couponsResult->isSuccess()) {
+                        $errors = $couponsResult->getErrorMessages();
+                    } else {
+                    }
+                }catch (\Exception $exception){
+
+                }
             }
         }
     }
