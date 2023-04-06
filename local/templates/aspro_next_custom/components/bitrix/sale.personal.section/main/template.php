@@ -117,6 +117,15 @@ else
 	?>
 	
 	<div class="personal_wrapper">
+        <? if ($arResult["REFERAL_COUPON"]) { ?>
+            <div class="referral-program-wrapper">
+                <h3 class="referral-program-title">Реферальная программа</h3>
+                <div class="referral-program-wrapper-flex">
+                    <div class="referral-program-title"><p>Ваш купон реферальной программы:</p></div>
+                    <div class="referral-program-title"><strong><?= $arResult["REFERAL_COUPON"] ?></strong></div>
+                </div>
+            </div>
+        <? } ?>
 		<div class="row sale-personal-section-row-flex">
 			<?
 			foreach ($availablePages as $blockElement)
