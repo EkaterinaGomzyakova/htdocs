@@ -29,45 +29,45 @@ class BX5809referralprogram20230404150318 extends Version
             $idReferalBasketRule = $arResultBasketRule["ID"];
         }
 
-        //получаем список ID активных пользователей
-        $dbResultUsers = CUser::GetList(($by="active"), ($order="asc"), ["ACTIVE" => "Y"]);
-
-        $resultListUsersId = [];
-
-        while ($arResultUser = $dbResultUsers->Fetch()) {
-            $resultListUsersId[] = $arResultUser["ID"];
-        }
-
-        //создаем купоны для всех активных пользователей
-        foreach ($resultListUsersId as $arItem) {
-            try {
-                $fields['COUNT'] = 1;
-                $coupon = 'REF-' . $arItem;
-
-                $fields['COUPON'] = array(
-                    'DISCOUNT_ID' => $idReferalBasketRule,
-                    'ACTIVE_FROM' => null,
-                    'ACTIVE_TO' => null,
-                    'TYPE' => \Bitrix\Sale\Internals\DiscountCouponTable::TYPE_MULTI_ORDER,
-                    'MAX_USE' => 0,
-                    "COUPON" => $coupon,
-                );
-                $couponsResult = \Bitrix\Sale\Internals\DiscountCouponTable::add(
-                    $fields['COUPON'],
-                    $fields['COUNT']
+        try {
+            if ($idReferalBasketRule > 0) {
+                //получаем список ID активных пользователей
+                $dbResultUsers = \Bitrix\Main\UserTable::getList(
+                    [
+                        'select' => ['ID'],
+                    ]
                 );
 
-                //отладка
-                if (!$couponsResult->isSuccess()){
-                    $errors = $couponsResult->getErrorMessages();
-                }else{
+                $resultListUsersId = [];
+
+                while ($arResultUser = $dbResultUsers->Fetch()) {
+                    $resultListUsersId[] = $arResultUser["ID"];
                 }
-            }catch (\Exception $exception){
 
+                //создаем купоны для всех активных пользователей
+                foreach ($resultListUsersId as $userId) {
+                    try {
+                        $fields['COUNT'] = 1;
+                        $coupon = 'REF-' . $userId;
+
+                        $fields['COUPON'] = [
+                            'DISCOUNT_ID' => $idReferalBasketRule,
+                            'ACTIVE_FROM' => null,
+                            'ACTIVE_TO' => null,
+                            'TYPE' => \Bitrix\Sale\Internals\DiscountCouponTable::TYPE_MULTI_ORDER,
+                            'MAX_USE' => 0,
+                            "COUPON" => $coupon,
+                        ];
+                        $couponsResult = \Bitrix\Sale\Internals\DiscountCouponTable::add(
+                            $fields['COUPON'],
+                            $fields['COUNT']
+                        );
+                    } catch (\Exception $exception) {
+                    }
+                }
             }
-
+        } catch (\Exception $exception) {
         }
-
     }
 
     public function down()

@@ -8,10 +8,9 @@ $referalMinimumOrderAmount = Option::get('wl.snailshop', 'referal_minimum_order_
 $referalNumberPoints = Option::get('wl.snailshop', 'referal_number_points');
 
 global $USER;
-$USER->GetID();
 $coupon = 'REF-' . $USER->GetID();
 $existCoupon = Bitrix\Sale\DiscountCouponsManager::isExist($coupon);
 
-if ($referalActive && $existCoupon) {
+if (($referalActive === "Y") && $existCoupon) {
     $arResult["REFERAL_COUPON"] = $coupon;
 }

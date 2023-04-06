@@ -132,15 +132,16 @@ class Sale
         Order::sendCoupon($order);
     }
 
-    public static function OnSaleStatusOrder($ID, $arFields) {
-        if ($arFields == "F") {
+    public static function OnSaleStatusOrder($orderID, $statusID) {
+        if ($statusID == "F") {
             $referalActive = Option::get('wl.snailshop', 'referal_is_active');
+            $referalXmlIDBasketRule = Option::get('wl.snailshop', 'referal_xml_id_basket_rule');
 
-            if ($referalActive) {
+            if ($referalActive === "Y") {
                 $dbResultBasketRules = CSaleDiscount::GetList(
                     ["SORT" => "ASC"],
                     [
-                        "XML_ID" => "referal_discount",
+                        "XML_ID" => $referalXmlIDBasketRule,
                     ],
                     false,
                     false,
@@ -151,9 +152,8 @@ class Sale
                     $idReferalBasketRule = $arResultBasketRule["ID"];
                 }
 
-                $order = BitrixSale\Order::load($ID);
-                $paymentCollection = $order->getPaymentCollection();
-                $orderPaidSum = $paymentCollection->getPaidSum();
+                $order = BitrixSale\Order::load($orderID);
+                $orderPaidSum = $order->getSumPaid();
 
                 $discountData = $order->getDiscount()->getApplyResult();
                 $referalNumberPoints = Option::get('wl.snailshop', 'referal_number_points');
@@ -161,15 +161,16 @@ class Sale
 
                 if ($orderPaidSum >= $referalMinimumOrderAmount) {
                     foreach ($discountData['COUPON_LIST'] as $coupon) {
-                        if ($coupon['DATA']['DISCOUNT_ID'] = $idReferalBasketRule) {
+                        if ($coupon['DATA']['DISCOUNT_ID'] == $idReferalBasketRule) {
+                            $descriptionForUpdateAccount = 'Начисление бонусных по купону ' . $coupon['DATA']['COUPON'];
                             $IDUserForBonus = substr($coupon['DATA']['COUPON'], 4);
 
                             CSaleUserAccount::UpdateAccount(
                                 $IDUserForBonus,
                                 $referalNumberPoints,
                                 "RUB",
-                                "REFFERAL",
-                                $ID
+                                $descriptionForUpdateAccount,
+                                $orderID
                             );
                         }
                     }

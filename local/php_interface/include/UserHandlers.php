@@ -60,7 +60,7 @@ class UserHandlers
         $referalActive = Option::get('wl.snailshop', 'referal_is_active');
         $referalXmlIDBasketRule = Option::get('wl.snailshop', 'referal_xml_id_basket_rule');
 
-        if (!empty($arFields["ID"]) && $referalActive == "Y" && !empty($referalXmlIDBasketRule)) {
+        if ($referalActive === "Y" && !empty($referalXmlIDBasketRule)) {
             //получение id правила корзины по его xml_id
 
             $dbResultBasketRules = CSaleDiscount::GetList(
@@ -80,6 +80,7 @@ class UserHandlers
             //создаем купон для нового зарегистрированного пользователя
             if ($idReferalBasketRule) {
                 try {
+                    $fields = [];
                     $fields['COUNT'] = 1;
                     $coupon = 'REF-' . $arFields["ID"];
 
@@ -95,12 +96,6 @@ class UserHandlers
                         $fields['COUPON'],
                         $fields['COUNT']
                     );
-
-                    //отладка
-                    if (!$couponsResult->isSuccess()) {
-                        $errors = $couponsResult->getErrorMessages();
-                    } else {
-                    }
                 } catch (\Exception $exception) {
                 }
             }
