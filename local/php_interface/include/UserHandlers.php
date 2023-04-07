@@ -3,6 +3,9 @@
 
 namespace WL;
 
+use Bitrix\Main\Config\Option;
+use CSaleDiscount;
+
 class UserHandlers
 {
     public static function OnBeforeUserRegister(&$arFields)
@@ -48,6 +51,54 @@ class UserHandlers
                     "CONFIRMED" => $confirmed,
                     "OTP_SECRET" => uniqid()
                 ));
+            }
+        }
+    }
+
+    public static function OnAfterUserAdd(&$arFields)
+    {
+        $referalActive = Option::get('wl.snailshop', 'referal_is_active');
+        $referalXmlIDBasketRule = Option::get('wl.snailshop', 'referal_xml_id_basket_rule');
+
+        if ($referalActive === "Y" && !empty($referalXmlIDBasketRule)) {
+            //получение id правила корзины по его xml_id
+
+            $dbResultBasketRules = CSaleDiscount::GetList(
+                ["SORT" => "ASC"],
+                [
+                    "XML_ID" => $referalXmlIDBasketRule,
+                    "ACTIVE" => "Y",
+                ],
+                false,
+                false,
+                ["ID"]
+            );
+
+            if ($arResultBasketRule = $dbResultBasketRules->Fetch()) {
+                $idReferalBasketRule = $arResultBasketRule["ID"];
+            }
+
+            //создаем купон для нового зарегистрированного пользователя
+            if ($idReferalBasketRule) {
+                try {
+                    $fields = [];
+                    $fields['COUNT'] = 1;
+                    $coupon = 'REF-' . $arFields["ID"];
+
+                    $fields['COUPON'] = [
+                        'DISCOUNT_ID' => $idReferalBasketRule,
+                        'ACTIVE_FROM' => null,
+                        'ACTIVE_TO' => null,
+                        'TYPE' => \Bitrix\Sale\Internals\DiscountCouponTable::TYPE_MULTI_ORDER,
+                        'MAX_USE' => 0,
+                        "COUPON" => $coupon,
+                    ];
+                    $couponsResult = \Bitrix\Sale\Internals\DiscountCouponTable::add(
+                        $fields['COUPON'],
+                        $fields['COUNT']
+                    );
+                } catch (\Exception $exception) {
+                }
             }
         }
     }

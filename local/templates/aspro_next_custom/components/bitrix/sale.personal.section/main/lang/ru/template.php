@@ -13,3 +13,5 @@ $MESS["SPS_TITLE_MAIN"] = "Персональный раздел";
 $MESS["SPS_WISHLIST"] = "Избранное";
 $MESS["SPS_MY_REVIEWS"] = "Мои отзывы";
 $MESS['SPS_MY_PRODUCTS'] = "Мои покупки";
+$MESS['REFERRAL-PROGRAM'] = 'Реферальная программа';
+$MESS['REFERRAL-PROGRAM-TITLE'] = 'Ваш купон реферальной программы:';

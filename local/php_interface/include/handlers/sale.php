@@ -3,15 +3,19 @@
 namespace WL\Handlers;
 
 use Bitrix\Main\Application;
+use Bitrix\Main\Config\Option;
 use Bitrix\Main\Context;
 use Bitrix\Main\Event;
 use Bitrix\Main\EventResult;
 use Bitrix\Main\Loader;
 use Bitrix\Main\Web\Cookie;
+use CSaleDiscount;
+use CSaleUserAccount;
 use CUser;
 use Exception;
 use WL\Order;
 use WL\SnailShop;
+use Bitrix\Sale as BitrixSale;
 
 class Sale
 {
@@ -126,5 +130,57 @@ class Sale
 
         //Отправка купона при покупке сертификата
         Order::sendCoupon($order);
+    }
+
+    public static function OnSaleStatusOrder($orderID, $statusID) {
+        if ($statusID == "F") {
+            $referalActive = Option::get('wl.snailshop', 'referal_is_active');
+            $referalXmlIDBasketRule = Option::get('wl.snailshop', 'referal_xml_id_basket_rule');
+
+            if ($referalActive === "Y" && !empty($referalXmlIDBasketRule)) {
+                $dbResultBasketRules = CSaleDiscount::GetList(
+                    ["SORT" => "ASC"],
+                    [
+                        "XML_ID" => $referalXmlIDBasketRule,
+                        "ACTIVE" => "Y",
+                    ],
+                    false,
+                    false,
+                    ["ID"]
+                );
+
+                if ($arResultBasketRule = $dbResultBasketRules->Fetch()) {
+                    $idReferalBasketRule = $arResultBasketRule["ID"];
+                }
+                if ($idReferalBasketRule > 0) {
+                    $order = BitrixSale\Order::load($orderID);
+                    $orderPaidSum = $order->getSumPaid();
+
+                    $discountData = $order->getDiscount()->getApplyResult();
+                    $referalNumberPoints = Option::get('wl.snailshop', 'referal_number_points');
+                    $referalMinimumOrderAmount = Option::get('wl.snailshop', 'referal_minimum_order_amount');
+
+                    if ($orderPaidSum >= $referalMinimumOrderAmount) {
+                        foreach ($discountData['COUPON_LIST'] as $coupon) {
+                            if ($coupon['DATA']['DISCOUNT_ID'] == $idReferalBasketRule) {
+                                $descriptionForUpdateAccount = 'Начисление бонусных по купону ' . $coupon['DATA']['COUPON'];
+                                $couponPrefix = '';
+                                $userId = 0;
+                                list($couponPrefix, $userId) = explode("-", $coupon['DATA']['COUPON']);
+                                if($couponPrefix == "REF" && intval($userId) > 0) {
+                                    CSaleUserAccount::UpdateAccount(
+                                        $userId,
+                                        $referalNumberPoints,
+                                        "RUB",
+                                        $descriptionForUpdateAccount,
+                                        $orderID
+                                    );
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
