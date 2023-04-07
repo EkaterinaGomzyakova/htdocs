@@ -67,6 +67,7 @@ class UserHandlers
                 ["SORT" => "ASC"],
                 [
                     "XML_ID" => $referalXmlIDBasketRule,
+                    "ACTIVE" => "Y",
                 ],
                 false,
                 false,
