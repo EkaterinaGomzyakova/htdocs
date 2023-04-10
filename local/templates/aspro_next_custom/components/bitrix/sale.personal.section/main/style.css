@@ -25,10 +25,19 @@
 
 .referral-program-title p {
 	margin-right: 10px;
+	margin-bottom: 0px;
 }
 
 .referral-program-wrapper {
-	margin: 50px 0 30px;
+	display: inline-block;
+	border-radius: 5px;
+	background: #e2f5f9;
+	padding: 20px;
+	margin-bottom: 10px;
+}
+
+.referral-program-title {
+    margin-top: 0;
 }
 
 .sale-personal-section-index-block.bx-theme-green{
