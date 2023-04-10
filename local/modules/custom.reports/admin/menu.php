@@ -52,7 +52,15 @@ if(WL\SnailShop::userIsStaff())
 				'module_id'	  => 'custom.reports',
 				'more_url'    => Array("wl_orders_salary.php"),
 			),
-			4 => Array(
+            4 => Array(
+				'sort'        => 100,
+				'text'        => "Продажи сотрудников за период (2023)",
+				'title'       => "Продажи сотрудников за период (2023)",
+				'url'         => 'wl_orders_salary_2023.php' . $salary_filter,
+				'module_id'	  => 'custom.reports',
+				'more_url'    => Array("wl_orders_salary.php"),
+			),
+			5 => Array(
 				'sort'        => 100,
 				'text'        => "Способы оплаты за период",
 				'title'       => "Способы оплаты за период",
@@ -60,7 +68,7 @@ if(WL\SnailShop::userIsStaff())
 				'module_id'	  => 'custom.reports',
 				'more_url'    => Array("wl_payments.php"),
 			),
-            5 => Array(
+            6 => Array(
 				'sort'        => 100,
 				'text'        => "Способы доставки за период",
 				'title'       => "Способы доставки за период",
@@ -68,7 +76,7 @@ if(WL\SnailShop::userIsStaff())
 				'module_id'	  => 'custom.reports',
 				'more_url'    => Array("wl_deliveries.php"),
 			),
-            6 => Array(
+            7 => Array(
                 'sort'        => 100,
                 'text'        => "Инвентаризация",
                 'title'       => "Инвентаризация",
@@ -76,7 +84,7 @@ if(WL\SnailShop::userIsStaff())
                 'module_id'	  => 'custom.reports',
                 'more_url'    => Array("wl_inventorisation.php"),
             ),
-            7 => Array(
+            8 => Array(
                 'sort'        => 100,
                 'text'        => "Отчет по предельному количеству товара",
                 'title'       => "Отчет по предельному количеству товара",
@@ -84,7 +92,7 @@ if(WL\SnailShop::userIsStaff())
                 'module_id'	  => 'custom.reports',
                 'more_url'    => Array("wl_maximum_quantity_goods.php"),
             ),
-			8 => Array(
+			9 => Array(
                 'sort'        => 100,
                 'text'        => "Накопительные скидки покупателей",
                 'title'       => "Накопительные скидки покупателей",
@@ -92,7 +100,7 @@ if(WL\SnailShop::userIsStaff())
                 'module_id'	  => 'custom.reports',
                 'more_url'    => Array("wl_user_cumulative_discounts.php"),
             ),
-			9 => Array(
+			10 => Array(
                 'sort'        => 100,
                 'text'        => "Самые комментируемые товары",
                 'title'       => "Самые комментируемые товары",
@@ -100,7 +108,7 @@ if(WL\SnailShop::userIsStaff())
                 'module_id'	  => 'custom.reports',
                 'more_url'    => Array("wl_most_commented_products.php"),
             ),
-            10 => Array(
+            11 => Array(
                 'sort'        => 110,
                 'text'        => "История цен",
                 'title'       => "История цен",
@@ -108,7 +116,7 @@ if(WL\SnailShop::userIsStaff())
                 'module_id'	  => 'wl.snailshop',
                 'more_url'    => Array("wl_history_price.php"),
             ),
-            11 => Array(
+            12 => Array(
                 'sort'        => 120,
                 'text'        => "Установка розничных цен",
                 'title'       => "Установка розничных цен",
@@ -116,7 +124,7 @@ if(WL\SnailShop::userIsStaff())
                 'module_id'	  => 'wl.snailshop',
                 'more_url'    => Array("wl_purchase_price.php"),
             ),
-            12 => Array(
+            13 => Array(
                 'sort'        => 120,
                 'text'        => "Продажи за период",
                 'title'       => "Продажи за период",
