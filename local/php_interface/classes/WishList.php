@@ -63,7 +63,10 @@ class WishList
             }
             $rows = CIBlockElement::GetList([], $filter, false, false, ['ID', 'PROPERTY_PRODUCT_ID']);
             while ($row = $rows->fetch()) {
-                $result[] = $row['PROPERTY_PRODUCT_ID_VALUE'];
+                $arProduct = CIBlockElement::GetList([], ['ID' => $row['PROPERTY_PRODUCT_ID_VALUE'], 'ACTIVE' => 'Y', 'IBLOCK_ID' => GOODS_IBLOCK_ID], false, false, ['ID'])->Fetch();
+                if(is_array($arProduct) && $arProduct['ID'] > 0) {
+                    $result[] = $row['PROPERTY_PRODUCT_ID_VALUE'];
+                }
             }
         }
 

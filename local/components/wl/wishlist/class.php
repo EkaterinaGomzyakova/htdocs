@@ -61,8 +61,18 @@ class WishList extends CBitrixComponent
         if(!$USER->isAuthorized()) {
             return 0;
         } else {
-            $rows = CIBlockElement::GetList([], ['IBLOCK_ID' => FAVORITES_IBLOCK_ID, 'PROPERTY_USER_ID' => $USER->GetID()], false, false, ['ID']);
-            return $rows->result->num_rows;
+            $rows = CIBlockElement::GetList([], ['IBLOCK_ID' => FAVORITES_IBLOCK_ID, 'PROPERTY_USER_ID' => $USER->GetID()], false, false, ['ID', 'PROPERTY_PRODUCT_ID']);
+
+            $arProducts = [];
+            while($arFav = $rows->Fetch()) {
+                $arProduct = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'ACTIVE' => 'Y', 'ID' => $arFav['PROPERTY_PRODUCT_ID_VALUE']], false, false, ['ID'])->Fetch();
+
+                if(is_array($arProduct) && $arProduct['ID'] > 0) {
+                    $arProducts[] = $arProduct;
+                }
+            }
+
+            return count($arProducts);
         }
     }
 
