@@ -132,6 +132,14 @@ if(WL\SnailShop::userIsStaff())
                 'module_id'	  => 'wl.snailshop',
                 'more_url'    => Array("wl_sales_for_the_period.php"),
             ),
+            14 => Array(
+                'sort'        => 120,
+                'text'        => "[Рулетка] Список победителей",
+                'title'       => "[Рулетка] Список победителей",
+                'url'         => 'wl_roulete_winners.php',
+                'module_id'	  => 'wl.snailshop',
+                'more_url'    => Array("wl_roulete_winners.php"),
+            ),
 		)
 	);
 
