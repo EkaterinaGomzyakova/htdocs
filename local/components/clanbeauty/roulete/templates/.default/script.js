@@ -2,19 +2,26 @@ class Roulete {
 	chart = {};
 	pieSeries = {};
 	signedParameters = '';
+	agreementCheckbox = document.querySelector('.roulete-form #roulete_agreement');
 
 	constructor(signedParameters) {
 		this.signedParameters = signedParameters;
 	}
 
 	closeWindow() {
-		BX.setCookie("roulete_disabled", "true", { expires: 3600, path: '/' });
+		BX.setCookie("roulete_disabled", "true", { expires: 60, path: '/' });
 		$('.roulete-container').hide();
 	}
 
 	roll() {
+		if(!this.agreementCheckbox.checkValidity()) {
+			this.agreementCheckbox.reportValidity();
+			return false;
+		}
+
 		$('.btn-roulete').hide();
 		$('#roulete-message').show();
+		
 
 		BX.ajax.runComponentAction("clanbeauty:roulete", 'getRouleteResult', {
 			mode: 'class',
@@ -39,8 +46,9 @@ class Roulete {
 
 		if(wonSlice) {
 			let angle = wonSlice.startAngle + (wonSlice.arc / 2) + 90;
+			angle += this.randomIntFromInterval(-20, 20);
 			angle += 360 * 10; //360 deg * 10 turns
-			$('#roulete-circle').css('transform', 'rotate(-' + angle + 'deg)'); 
+			$('#roulete-circle').css('transform', 'rotate(' + angle + 'deg)'); 
 		}
 	}
 
@@ -49,26 +57,51 @@ class Roulete {
 	}
 
 	initChart(prizes) {
+		am4core.options.classNamePrefix = "clanRoulete-";
+
+		am4core.options.autoSetClassName = true;
+
 		this.chart = am4core.create("roulete-circle", am4charts.PieChart);
+		this.chart.radius = am4core.percent(100);
+		
+		this.chart.logo.disabled = true;
 		this.chart.data = prizes;
 
 		this.pieSeries = this.chart.series.push(new am4charts.PieSeries());
-		this.pieSeries.dataFields.value = "probability";
+		this.pieSeries.dataFields.value = 'size';
 		this.pieSeries.dataFields.category = "name";
 		this.pieSeries.dataFields.id = "id";
 
-		this.chart.logo.disabled = true;
 		this.pieSeries.tooltip.disabled = true;
 		this.pieSeries.tooltip.opacity = 1;
 		this.pieSeries.ticks.template.disabled = true;
 		this.pieSeries.alignLabels = false;
-		this.pieSeries.labels.template.text = "{name}";
+		this.pieSeries.labels.template.fontsize = 14;
 		this.pieSeries.labels.template.radius = am4core.percent(-90);
-		this.pieSeries.labels.template.fill = am4core.color("white");
+		this.pieSeries.labels.template.fill = "text_color";
 		this.pieSeries.labels.template.relativeRotation = 90;
+		this.pieSeries.labels.template.maxWidth = 150;
+
 		let slice = this.pieSeries.slices.template;
 		slice.propertyFields.fill = "color";
 		slice.states.getKey("hover").properties.scale = 1;
 		slice.states.getKey("active").properties.shiftRadius = 0;
+
+		this.chart.events.on('ready', () => {
+			this.pieSeries.labels.each((el) => {
+				let image = el.createChild(am4core.Image);
+				image.href = el.dataItem.dataContext.image;
+				image.height = 64;
+				image.width = 64;
+
+				el.html = `<p>${el.dataItem.dataContext.name}</p><img src='${el.dataItem.dataContext.image}'/>`;
+			});
+			document.querySelector('.roulete-container').style = "display: block";
+		});
+		
+	}
+
+	randomIntFromInterval(min, max) { // min and max included 
+		return Math.floor(Math.random() * (max - min + 1) + min)
 	}
 }

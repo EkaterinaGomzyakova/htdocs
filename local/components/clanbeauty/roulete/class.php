@@ -2,14 +2,8 @@
 
 namespace Clanbeauty;
 
-use CIBlockElement;
 use CModule;
-use CCatalogProduct;
-use CSite;
-use CSaleOrder;
-use CIBlockSection;
 use CBitrixComponent;
-use CIBlock;
 
 
 class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\Controllerable
@@ -19,7 +13,6 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
     public function executeComponent()
     {
         if ($this->isRouleteActive()) {
-
             $this->prepareData();
 
             if (!empty($this->arResult['ORDER_ID']) && count($this->arResult['PRIZES']['ITEMS'])) {
@@ -57,19 +50,30 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
             }
             $arTotalWinnersOrdersList = array_merge($arTotalWinnersOrdersList, $arPrize['PROPERTIES']['WINNERS']['VALUE']);
         }
-        if (!empty($arTotalWinnersOrdersList) && !empty($arOrdersByUser)) {
+
+        if (!empty($arOrdersByUser)) {
             $availableOrder = $this->getAvailableOrder($arOrdersByUser, $arTotalWinnersOrdersList);
         } else {
             return false;
         }
 
-        if (intval($availableOrder) > 0) {
-            $this->arResult['ORDER_ID'] = $availableOrder;
+        if (count($availableOrder) > 0) {
+            $this->arResult['ORDER_ID'] = $availableOrder[0];
+            $this->arResult['ORDERS_TOTAL_COUNT'] = count($availableOrder);
 
             $jsChartData = [];
             foreach ($arPrizes as $arPrize) {
                 $color = $arPrize['PROPERTIES']['COLOR']['VALUE'] ? "#" . $arPrize['PROPERTIES']['COLOR']['VALUE'] : "#F1D302";
-                $jsChartData[] = ['name' => $arPrize['NAME'], 'probability' => $arPrize['PROPERTIES']['PROBABILITY']['VALUE'], 'id' => $arPrize['ID'], 'code' => $arPrize['CODE'], 'color' => $color];
+                $textColor = $arPrize['PROPERTIES']['TEXT_COLOR']['VALUE'] ? "#" . $arPrize['PROPERTIES']['TEXT_COLOR']['VALUE'] : "#000";
+                $image = \CFile::ResizeImageGet($arPrize['PREVIEW_PICTURE'], ['width' => 200, 'height' => 200], BX_RESIZE_IMAGE_PROPORTIONAL_ALT);
+                $jsChartData[] = [
+                    'name' => $arPrize['NAME'],
+                    'id' => $arPrize['ID'],
+                    'color' => $color,
+                    'text_color' => $textColor,
+                    'size' => 100,
+                    'image' => $image['src']
+                ];
             }
 
             $this->arResult['PRIZES']['ITEMS'] = $arPrizes;
@@ -90,7 +94,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
             $isRouleteActiveByCookie = ($request->getCookieRaw($this->cookieName) == false);
 
             CModule::IncludeModule("iblock");
-            $dbPrizes = \CIBlockElement::GetList([], ['IBLOCK_ID' => $this->arParams['IBLOCK_ID'], 'ACTIVE' => 'Y', '!CODE' => "no-prize"]);
+            $dbPrizes = \CIBlockElement::GetList([], ['IBLOCK_ID' => $this->arParams['IBLOCK_ID'], 'ACTIVE' => 'Y']);
             while($obPrize = $dbPrizes->GetNextElement()) {
                 $arPrize = [];
                 $arPrize['PROPERTIES'] = $obPrize->GetProperties();
@@ -99,8 +103,10 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
                 }
             }
         }
+        
+        return ($USER->GetID() == 1);
 
-        return ($isRouleteActiveByCookie && $isRouleteActiveByOption === "Y" && $USER->isAuthorized() && $isPrizesEnough);
+        //return ($isRouleteActiveByCookie && $isRouleteActiveByOption === "Y" && $USER->isAuthorized() && $isPrizesEnough);
     }
 
     private function getPrizes()
@@ -108,15 +114,10 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
         CModule::IncludeModule("iblock");
 
         $arPrizes = [];
-        $dbPrizes = \CIBlockElement::GetList(['SORT' => 'ASC'], ['IBLOCK_ID' => $this->arParams['IBLOCK_ID'], 'ACTIVE' => 'Y']);
+        $dbPrizes = \CIBlockElement::GetList(['SORT' => 'ASC'], ['IBLOCK_ID' => $this->arParams['IBLOCK_ID'], 'ACTIVE' => 'Y', 'ACTIVE_DATE' => 'Y']);
         while ($obPrize = $dbPrizes->GetNextElement()) {
             $arPrize = $obPrize->GetFields();
             $arPrize['PROPERTIES'] = $obPrize->GetProperties();
-
-            if ($arPrize['PROPERTIES']['COUNT_PRODUCTS']['VALUE'] == count($arPrize['PROPERTIES']['WINNERS']['VALUE'])) {
-                continue;
-            }
-
             $arPrizes[$arPrize['ID']] = $arPrize;
         }
 
@@ -128,7 +129,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
         CModule::IncludeModule("sale");
 
         $arUserOrders = [];
-        $dbOrders = \CSaleOrder::GetList([], ['USER_ID' => $userId, '>=DATE_INSERT' => $dateFrom, 'STATUS' => 'F', 'PAYED' => 'Y', '>=SUM_PAID' => $sumFrom], false, false, ['ID']);
+        $dbOrders = \CSaleOrder::GetList([], ['USER_ID' => $userId, '>=DATE_INSERT' => $dateFrom, 'PAYED' => 'Y', '>=SUM_PAID' => $sumFrom], false, false, ['ID']);
         while ($arOrder = $dbOrders->Fetch()) {
             $arUserOrders[] = $arOrder['ID'];
         }
@@ -145,53 +146,55 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
             }
         }
 
-        $availableOrder = false;
-        if (!empty($arAvaliableUserOrder)) {
-            $availableOrder = current($arAvaliableUserOrder);
-        }
-
-        return $availableOrder;
+        return $arAvaliableUserOrder;
     }
 
     private function chooseAndSavePrize()
     {
         $chosenPrize = [];
         $probabilitySum = 0;
-        foreach ($this->arResult['PRIZES']['JS_DATA'] as $key => $arPrize) {
-            $this->arResult['PRIZES']['JS_DATA'][$key]['PROBABILITY_FROM'] = $probabilitySum;
-            $probabilitySum += $arPrize['probability'];
-            $this->arResult['PRIZES']['JS_DATA'][$key]['PROBABILITY_TO'] = $probabilitySum;
+        foreach ($this->arResult['PRIZES']['ITEMS'] as $key => $arPrize) {
+            $this->arResult['PRIZES']['ITEMS'][$key]['PROBABILITY_FROM'] = $probabilitySum;
+            $probabilitySum += intval($arPrize['PROPERTIES']['PROBABILITY']['VALUE']);
+            $this->arResult['PRIZES']['ITEMS'][$key]['PROBABILITY_TO'] = $probabilitySum;
         }
 
-        $rand = mt_rand(1, $probabilitySum);
-        foreach ($this->arResult['PRIZES']['JS_DATA'] as $arPrize) {
-            if ($rand > $arPrize['PROBABILITY_FROM'] && $rand <= $arPrize['PROBABILITY_TO']) {
-                $chosenPrize = $arPrize;
+        $prizeFound = false;
+        while(!$prizeFound) {
+            $rand = mt_rand(1, $probabilitySum);
+            foreach ($this->arResult['PRIZES']['ITEMS'] as $arPrize) {
+                if ($rand > $arPrize['PROBABILITY_FROM'] && $rand <= $arPrize['PROBABILITY_TO'] && intval($arPrize['PROPERTIES']['COUNT_PRODUCTS']['VALUE']) > 0) {
+                    $chosenPrize = $arPrize;
+                    $prizeFound = true;
+                }
             }
         }
 
-        if (intval($chosenPrize['id']) > 0) {
-            CModule::IncludeModule("iblock");
-            $obChosenPrize = \CIBlockElement::GetList(
-                [],
+        if (intval($chosenPrize['ID']) > 0) {
+            $arWinnerOrders = [];
+            foreach($chosenPrize['PROPERTIES']['WINNERS']['VALUE'] as $key => $value) {
+                $arWinnerOrders[] = [
+                    'VALUE' => $value,
+                    'DESCRIPTION' => $chosenPrize['PROPERTIES']['WINNERS']['DESCRIPTION'][$key]
+                ];
+            }
+            $arWinnerOrders[] = [
+                'VALUE' => $this->arResult['ORDER_ID'],
+                'DESCRIPTION' => date('d.m.Y H:i:s')
+            ];
+
+            \CIBlockElement::SetPropertyValuesEx(
+                $chosenPrize['ID'], $this->arParams['IBLOCK_ID'],
                 [
-                    'ID' => $chosenPrize['id'],
-                    'IBLOCK_ID' => $this->arParams['IBLOCK_ID'],
-                ],
-                false,
-                false,
-                ['ID', 'IBLOCK_ID']
-            )->GetNextElement();
+                    'WINNERS' => $arWinnerOrders,
+                    'COUNT_PRODUCTS' => intval($chosenPrize['PROPERTIES']['COUNT_PRODUCTS']['VALUE']) - 1
+                ]
+            );
 
-
-            $arChosenPrize = $obChosenPrize->GetFields();
-
-            $arChosenPrize['PROPERTIES'] = $obChosenPrize->GetProperties();
-            $arChosenPrize['PROPERTIES']['WINNERS']['VALUE'][] = $this->arResult['ORDER_ID'];
-            \CIBlockElement::SetPropertyValuesEx($arChosenPrize['ID'], $this->arParams['IBLOCK_ID'], ['WINNERS' => $arChosenPrize['PROPERTIES']['WINNERS']['VALUE']]);
+            return $chosenPrize;
         }
 
-        return $chosenPrize;
+        return false;
     }
 
     /**
@@ -211,21 +214,12 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
             $this->prepareData();
 
             if (!empty($this->arResult['ORDER_ID'])) {
-                if (count($this->arResult['PRIZES']['ITEMS'])) {
-                    $arPrize = $this->chooseAndSavePrize();
+                $arPrize = $this->chooseAndSavePrize();
 
-                    $arMessage['id'] = $arPrize['id'];
-
-                    if ($arPrize['code'] == "no-prize") {
-                        $arMessage['status'] = "lose";
-                        $arMessage['message'] = "К сожалению, вы ничего не выиграли";
-                    } else {
-                        $arMessage['status'] = "win";
-                        $arMessage['message'] = "Вы выиграли '" . $arPrize['name'] . "'<br><small>Мы свяжемся с вами в ближайшее время.</small>";
-                    }
-                } else {
-                    $arMessage['status'] = "no-prizes";
-                    $arMessage['message'] = "К сожалению, призы закончились";
+                if(!empty($arPrize)) {
+                    $arMessage['id'] = $arPrize['ID'];
+                    $arMessage['status'] = "win";
+                    $arMessage['message'] = "Вы выиграли '" . $arPrize['NAME'] . "'<br><small>Мы свяжемся с вами в ближайшее время.</small>";
                 }
             } else {
                 $arMessage['status'] = "no-orders";
