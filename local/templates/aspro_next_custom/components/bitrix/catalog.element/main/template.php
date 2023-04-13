@@ -1,4 +1,6 @@
-<? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
+<? use Bitrix\Main\Localization\Loc;
+
+if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
 <div class="basket_props_block" id="bx_basket_div_<?= $arResult["ID"]; ?>" style="display: none;">
     <? if (!empty($arResult['PRODUCT_PROPERTIES_FILL'])) {
         foreach ($arResult['PRODUCT_PROPERTIES_FILL'] as $propID => $propInfo) {
@@ -561,6 +563,15 @@ $without_tags = trim($without_tags);
                         </div>
                     <? endif; ?>
                 </div>
+                <? if ($arResult["COUNT_PRODUCT_IN_BASKET"]["BASKET_COUNT"]) { ?>
+                    <div class="count-product-baskets-wrapper">
+                        <div class="count-product-baskets">
+                            <span><?= Loc::getMessage('COUNT_PRODUCT_IN_BASKET') ?> </span>
+                            <span><?= $arResult["COUNT_PRODUCT_IN_BASKET"]["BASKET_COUNT"] ?></span>
+                            <span><?= Loc::getMessage('COUNT_PRODUCT_IN_BASKET_SECOND') ?></span>
+                        </div>
+                    </div>
+                <? } ?>
             </div>
             <div class="buy_block">
                 <? if ($arResult["OFFERS"] && $showCustomOffer) { ?>
