@@ -8,7 +8,7 @@ class Basket
 {
     public static function countProductInBaskets($productID)
     {
-        $CountProduct = Sale\Internals\BasketTable::getList(
+        $countProduct = Sale\Internals\BasketTable::getList(
             [
                 'filter' => [
                     'PRODUCT_ID' => $productID,
@@ -20,6 +20,6 @@ class Basket
                 ],
             ]
         )->fetch();
-        return $CountProduct;
+        return $countProduct['BASKET_COUNT'];
     }
 }

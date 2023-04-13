@@ -571,9 +571,9 @@ $without_tags = trim($without_tags);
                         <?= Loc::getMessage('COUNT_PRODUCT_IN_BASKET') ?>
                         <?
                         $countDeclension = new Declension('человек', 'человека', 'человек');
-                        $declension = $countDeclension->get($arResult["COUNT_PRODUCT_IN_BASKET"]["BASKET_COUNT"]);
+                        $declension = $countDeclension->get($arResult["COUNT_PRODUCT_IN_BASKET"]);
                         ?>
-                        <?= $arResult["COUNT_PRODUCT_IN_BASKET"]["BASKET_COUNT"] . " " . $declension?>
+                        <?= $arResult["COUNT_PRODUCT_IN_BASKET"] . " " . $declension?>
                     </div>
                 <? } ?>
             </div>
