@@ -98,5 +98,4 @@ $MESS['TOOLTIP_WISHIST'] = 'Войдите или зарегистрируйтесь, чтобы добавлять товар
 
 $MESS['ALL_BRAND_PRODUCTS_TEXT'] = "(все товары бренда)";
 $MESS['COUNT_PRODUCT_IN_BASKET'] = 'В корзине у ';
-$MESS['COUNT_PRODUCT_IN_BASKET_SECOND'] = ' человек';
 ?>

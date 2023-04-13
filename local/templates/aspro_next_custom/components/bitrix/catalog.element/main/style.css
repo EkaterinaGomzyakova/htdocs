@@ -17,6 +17,6 @@
     display: block;
     width: 15px;
     height: 15px;
-    background: url(/local/templates/aspro_next_custom/components/bitrix/catalog.element/main/./images/cart.svg) center no-repeat;
+    background: url(./images/cart.svg) center no-repeat;
     margin-right: 6px;
 }

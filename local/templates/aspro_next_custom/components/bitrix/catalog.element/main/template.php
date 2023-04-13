@@ -1,4 +1,7 @@
-<? use Bitrix\Main\Localization\Loc;
+<?
+
+use Bitrix\Main\Localization\Loc;
+use Bitrix\Main\Grid\Declension;
 
 if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
 <div class="basket_props_block" id="bx_basket_div_<?= $arResult["ID"]; ?>" style="display: none;">
@@ -563,13 +566,14 @@ $without_tags = trim($without_tags);
                         </div>
                     <? endif; ?>
                 </div>
-                <? if ($arResult["COUNT_PRODUCT_IN_BASKET"]["BASKET_COUNT"]) { ?>
+                <? if ($arResult["COUNT_PRODUCT_IN_BASKET"]) { ?>
                     <div class="count-product-baskets-wrapper">
-                        <div class="count-product-baskets">
-                            <span><?= Loc::getMessage('COUNT_PRODUCT_IN_BASKET') ?> </span>
-                            <span><?= $arResult["COUNT_PRODUCT_IN_BASKET"]["BASKET_COUNT"] ?></span>
-                            <span><?= Loc::getMessage('COUNT_PRODUCT_IN_BASKET_SECOND') ?></span>
-                        </div>
+                        <?= Loc::getMessage('COUNT_PRODUCT_IN_BASKET') ?>
+                        <?
+                        $countDeclension = new Declension('человек', 'человека', 'человек');
+                        $declension = $countDeclension->get($arResult["COUNT_PRODUCT_IN_BASKET"]["BASKET_COUNT"]);
+                        ?>
+                        <?= $arResult["COUNT_PRODUCT_IN_BASKET"]["BASKET_COUNT"] . " " . $declension?>
                     </div>
                 <? } ?>
             </div>
