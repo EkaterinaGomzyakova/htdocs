@@ -1056,3 +1056,9 @@ if (!empty($arResult['JS_OFFERS'])) {
 	}
 	unset($jsOffer);
 }
+
+$arResult["COUNT_PRODUCT_IN_BASKET"] = 0;
+
+if ($arResult["PRODUCT"]["QUANTITY"] > 0) {
+    $arResult["COUNT_PRODUCT_IN_BASKET"] = WL\Basket::countProductInBaskets($arResult["ID"]);
+}

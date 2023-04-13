@@ -5,3 +5,18 @@
     height: auto;
     line-height: 1.5;
 }
+
+.count-product-baskets-wrapper {
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+}
+
+.count-product-baskets-wrapper:before {
+    content: '';
+    display: block;
+    width: 15px;
+    height: 15px;
+    background: url(./images/cart.svg) center no-repeat;
+    margin-right: 6px;
+}

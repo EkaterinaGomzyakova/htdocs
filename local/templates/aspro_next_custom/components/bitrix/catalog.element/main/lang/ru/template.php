@@ -97,4 +97,5 @@ $MESS['S_ORDER_SERVISE'] = 'Заказать услугу';
 $MESS['TOOLTIP_WISHIST'] = 'Войдите или зарегистрируйтесь, чтобы добавлять товары в избранное';
 
 $MESS['ALL_BRAND_PRODUCTS_TEXT'] = "(все товары бренда)";
+$MESS['COUNT_PRODUCT_IN_BASKET'] = 'В корзине у ';
 ?>

@@ -8,6 +8,7 @@ Bitrix\Main\Loader::registerAutoLoadClasses(null, [
     'WL\Handlers\Main' => '/local/php_interface/include/handlers/main.php',
     'WL\Agents' => '/local/php_interface/include/Agents.php',
     'WL\WishList' => '/local/php_interface/classes/WishList.php',
+    'WL\Basket' => '/local/php_interface/include/Basket.php',
     'Clanbeauty\Tools' => '/local/php_interface/classes/Tools.php',
     'Clanbeauty\Properties\BasketRule' => '/local/php_interface/custom_properties/BasketRule.php',
 
