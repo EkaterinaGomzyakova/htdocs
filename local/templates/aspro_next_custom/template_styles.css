@@ -2927,7 +2927,6 @@ body .left_block .left_menu li.exit a:before {
 
 .block .catalog_block .catalog_item_wrapp .catalog_item {
     box-shadow: 0 0 0 1px #F2F2F2 inset;
-    margin: 0 -1px 0 0
 }
 
 .catalog_block .catalog_item_wrapp {
@@ -2951,11 +2950,11 @@ body .left_block .left_menu li.exit a:before {
     -o-box-sizing: border-box;
     -webkit-box-sizing: border-box;
     white-space: normal;
-    margin: 5px;
     padding: 5px 10px 10px 10px;
     border: 1px solid #285B4D;
     border-radius: 16px;
     background: #fff5e8;
+    margin: 5px;
 }
 
 .catalog_block .catalog_item:hover {
@@ -7031,7 +7030,7 @@ table.title-search-result .price, .card_popup_frame.popup .total_wrapp, .module_
 }
 
 .display_list .list_item .props_list td, .smartfilter, .smartfilter input, .catalog_detail .stock_board .txt, .index_bottom .info_column .about_column, .header-cart-block .cart .summ, .header-cart-block .cart .delay_link {
-    color: #666
+    color: #3a3a3a;
 }
 
 .show_number, .show_number *, .module-cart [data-id="total_buttons"] .description, .catalog_detail .bx_item_set_hor_container_big .total_wrapp .total_title, .display_list .availability-row .value {
@@ -14629,10 +14628,6 @@ body .flexslider li, body .flex-direction-nav li {
     margin: 0
 }
 
-.section_block .sections_wrapper .list .item {
-    margin: 0 0 -1px -1px
-}
-
 .specials_slider_wrapp, .tab_slider_wrapp, .specials.tab_slider_wrapp {
     padding: 0;
     clear: both
@@ -14767,11 +14762,6 @@ body .container .bottom_slider.tab_slider_wrapp .tabs>li {
     padding: 0;
     float: none;
     margin: 0 0 -1px -1px
-}
-
-body .tabs_slider .catalog_item {
-    margin: 5px;
-    overflow: visible
 }
 
 .catalog_item .inner_wrap {
@@ -18720,10 +18710,11 @@ body .catalog_section_list .item_block {
 
 .bx_filter .bx_filter_section {
     border: 1px solid #f2f2f2;
-    background: #f9f9f9;
+    background: white;
     border-radius: 2px;
     position: relative;
-    margin: 0 0 27px
+    margin: 0 0 27px;
+    border-radius: 16px;
 }
 
 .bx_filter_param_label.disabled {
@@ -18757,7 +18748,7 @@ body .catalog_section_list .item_block {
     cursor: pointer;
     position: relative;
     padding: 0 35px 0 0;
-    color: #333
+    color: #3a3a3a;
 }
 
 .bx_filter .title .bx_filter_parameters_box_title {
