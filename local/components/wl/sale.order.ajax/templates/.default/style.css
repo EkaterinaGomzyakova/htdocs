@@ -9,23 +9,9 @@
     -moz-transition: border-color .3s ease;
     -o-transition: border-color .3s ease;
     transition: border-color .3s ease;
-    border: 1px solid #e8e9eb;
 }
 
-.bx-soa-section.bx-step-completed {
-    border: 1px solid #83CB1B;
-}
 
-/*.bx-soa-section.bx-step-completed .bx-soa-section-title:before {*/
-/*content: " ";*/
-/*display: inline-block;*/
-/*width: 18px;*/
-/*margin:2px 10px 1px 0;*/
-/*line-height: 20px;*/
-/*height: 18px;*/
-/*background: url(images/sprite.png) no-repeat center 0;*/
-/*vertical-align: middle;*/
-/*}*/
 .bx-soa-section-title-count {
     display: inline-block;
     min-width: 17px;
@@ -120,16 +106,9 @@
     background-position: center -20px;
 }
 
-/*.bx-soa-section.bx-step-error .bx-soa-section-title:before {background: url(images/sprite.png) no-repeat center -18px;}*/
-
-
-.bx-soa-section.bx-selected {
-    border: 1px solid #91cedc;
-}
-
 .bx-soa-section-title-container {
     overflow: hidden;
-    background: #f2f5f7;
+    background: white;
     padding: 7px 0;
     font-size: 14px;
 }
@@ -785,7 +764,6 @@
 }
 
 .bx-soa-cart-total {
-    border: 1px solid #e8e9eb;
     border-radius: 3px;
     padding: 20px;
     -webkit-transition: opacity .2s ease;
@@ -1319,7 +1297,7 @@
 }
 
 .bx-soa-pp-desc-container .bx-soa-pp-company {
-    background: #f8fafc;
+    background: white;
     border: 1px solid #d5dadc;
     padding: 7px 15px;
 }
@@ -1442,7 +1420,6 @@ ul.bx-soa-pp-list li {
     right: -2px;
     bottom: -2px;
     border-radius: 1px;
-    background: rgba(0, 0, 0, .5);
 }
 
 .bx-soa-pp-field .form-control {
@@ -2298,4 +2275,9 @@ label[data-bx-user-consent] input {
     background: url(/local/templates/aspro_next_custom/images/svg/bonus-icon.svg) no-repeat center;
     background-size: contain;
     margin-left: 5px;
+}
+
+#bx-soa-order .bx-step-completed .bx-soa-pp-company-selected {
+    position: relative;
+    margin-left: 25px;
 }
