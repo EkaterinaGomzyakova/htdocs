@@ -23103,7 +23103,8 @@ div.reviews-code-box ol li {
     vertical-align: middle;
     display: block;
     position: relative;
-    overflow: hidden
+    overflow: hidden;
+    border-radius: 10px;
 }
 
 .item-views.table-elements .item .image img {
