@@ -1,4 +1,4 @@
-body{width:100%;position:relative;margin:0 auto;padding:0;color:#555;}
+body{width:100%;position:relative;margin:0 auto;padding:0;color: #3a3a3a;}
 button, input[type='submit'], input[type='button'], .basket_button, .basket_button span {text-transform:none;box-sizing:border-box;-moz-box-sizing:border-box;-o-box-sizing:border-box;-webkit-box-sizing:border-box;outline:none;}
 h1{color: #383838;font-size: 36px;font-weight:bold;line-height: 38px;padding-bottom: 25px;}
 h1.shifted{padding-right:200px;}
