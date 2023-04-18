@@ -48,7 +48,7 @@ foreach ($this->basketItems as $row)
 		'SUM_DISCOUNT_PRICE_FORMATED' => $row['SUM_DISCOUNT_PRICE_FORMATED'],
 		'MEASURE_RATIO' => isset($row['MEASURE_RATIO']) ? $row['MEASURE_RATIO'] : 1,
 		'MEASURE_TEXT' => $row['MEASURE_TEXT'],
-		'AVAILABLE_QUANTITY' => $row['AVAILABLE_QUANTITY'],
+		'AVAILABLE_QUANTITY' => CNext::GetTotalCount(['ID' => $row['PRODUCT_ID']], ['STORES' => ['1']]),
 		'CHECK_MAX_QUANTITY' => $row['CHECK_MAX_QUANTITY'],
 		'MODULE' => $row['MODULE'],
 		'PRODUCT_PROVIDER_CLASS' => $row['PRODUCT_PROVIDER_CLASS'],

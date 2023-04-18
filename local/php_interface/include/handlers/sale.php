@@ -38,6 +38,8 @@ class Sale
         $orderId = $order->getId();
         $request = Context::getCurrent()->getRequest();
 
+        $userStoreId = SnailShop::getUserStoreId();
+
         if ($orderId == 0) {
             if (!$request->isAdminSection()) {
 
@@ -83,6 +85,16 @@ class Sale
                 }
 
                 foreach ($shipmentCollection as $shipment) {
+                    if($userStoreId != 1) {
+                        $shipmentItemCollection = $shipment->getShipmentItemCollection();
+                        foreach($shipmentItemCollection as $shipmentItem) {	
+                            $storeItemCollection = $shipmentItem->getShipmentItemStoreCollection();
+                            foreach($storeItemCollection as $storeItem) {
+                                $storeItem->setField('STORE_ID', $userStoreId);
+                            }
+                        }
+                    }
+
                     $shipment->setField('DEDUCTED', 'Y');
                 }
             }
