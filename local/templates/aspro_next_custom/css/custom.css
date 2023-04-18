@@ -243,9 +243,10 @@
 }
 
 .basket-coupon-block-field input[type="text"] {
-    background-color: #fff7ec;
+    background-color: white;
     font-weight: bold;
-    color: #285b4d
+    color: #285b4d;
+    border-radius: 15px;
 }
 
 .basket-item-property-custom-value[data-column-property-code="DISCOUNT"], .discount-highlight {
@@ -283,20 +284,19 @@
 
 .basket-item-price-difference {
     background: #ffd02e;
-    color: black;
+    color: #3a3a3a;
     border-radius: 3px;
 }
 
 .basket-coupon-block-total-price-difference {
     background: #ffd02e;
-    color: black;
-    font-weight: 600;
+    color: #3a3a3a;
     padding: 6px 10px;
     border-radius: 3px;
+    font-weight: 600;
 }
 
 .brand-title {
-    color: #666;
     font-size: 12px;
 }
 
@@ -561,10 +561,6 @@
     max-width: 650px;
 }
 
-#bx-soa-order .bx-step-completed .bx-soa-pp-company-selected {
-    position: relative;
-}
-
 #bx-soa-order .bx-step-completed .bx-soa-pp-company-selected:before {
     content: "";
     position: absolute;
@@ -687,6 +683,7 @@
     background-size: 16px;
     background-repeat: no-repeat;
     background-position: left 10px center;
+    border-radius: 50px;
 }
 
 .social-btn-wa {
@@ -898,7 +895,7 @@
     margin-top: 10px;
 }
 
-#mobilemenu .menu ul>li a[title="Новый Год"] {
+#mobilemenu .menu ul>li a[title="????? ???"] {
     color: red;
 }
 
@@ -914,7 +911,7 @@
     color: red !important;
 }
 
-#mobilemenu .menu ul>li a[title="Новый Год"]::before {
+#mobilemenu .menu ul>li a[title="????? ???"]::before {
     content: "\f1bb";
     display: inline-block;
     font: normal normal normal 14px/1 FontAwesome;
@@ -1094,6 +1091,7 @@
 
     input[type="text"].basket-item-amount-filed {
         width: 50px;
+        border: unset;
     }
 
     .personal-account {

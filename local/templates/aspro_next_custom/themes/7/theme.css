@@ -428,7 +428,7 @@ a.wish_item.added i {
 }
 
 ul.menu li a {
-    color: #000;
+    color: #3a3a3a;
 }
 
 .catalog_menu ul.menu li a {
@@ -751,6 +751,7 @@ h4:hover .opener_icon,
     background-color: #285b4d;
     border-color: #285b4d;
     color: #ffffff;
+    border-radius: 50px;
 }
 
 .btn.btn-default:hover
