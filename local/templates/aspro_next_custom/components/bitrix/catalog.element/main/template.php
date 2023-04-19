@@ -258,31 +258,69 @@ $without_tags = trim($without_tags);
                         $bMagnifier = ($viewImgType == "MAGNIFIER"); ?>
                         <ul>
                             <? foreach ($arResult["MORE_PHOTO"] as $i => $arImage) {
-                                if ($i && $bMagnifier):?>
-                                    <? continue; ?>
-                                <? endif; ?>
-                                <? $isEmpty = ($arImage["SMALL"]["src"] ? false : true); ?>
-                                <?
-                                $alt = $arImage["ALT"];
-                                $title = $arImage["TITLE"];
-                                ?>
-                                <li id="photo-<?= $i ?>" <?= (!$i ? 'class="current"' : 'style="display: none;"') ?>>
-                                    <? if (!$isEmpty) {
-                                        ?>
-                                        <a href="<?= ($viewImgType == "POPUP" ? $arImage["BIG"]["src"] : "javascript:void(0)"); ?>" <?= ($bIsOneImage ? '' : 'data-fancybox-group="item_slider"') ?>
-                                           class="<?= ($viewImgType == "POPUP" ? "popup_link fancy" : "line_link"); ?>" title="<?= $title; ?>">
-                                            <img src="<?= $arImage["SMALL"]["src"] ?>" <?= ($viewImgType == "MAGNIFIER" ? "class='zoom_picture'" : ""); ?> <?= ($viewImgType == "MAGNIFIER" ? 'xoriginal="' . $arImage["BIG"]["src"] . '" xpreview="' . $arImage["THUMB"]["src"] . '"' : ""); ?>
-                                                 alt="<?= $alt; ?>" title="<?= $title; ?>"<?= (!$i ? ' itemprop="image"' : '') ?>/>
-                                            <div class="zoom"></div>
-                                        </a>
+                                switch ($arImage["TYPE"]) {
+                                    case "image":
+                                        if ($i && $bMagnifier) {?>
+                                            <? continue; ?>
+                                        <? } ?>
+                                        <? $isEmpty = ($arImage["SMALL"]["src"] ? false : true); ?>
                                         <?
-                                    } else {
+                                        $alt = $arImage["ALT"];
+                                        $title = $arImage["TITLE"];
                                         ?>
-                                        <img src="<?= $arImage["SRC"] ?>" alt="<?= $alt; ?>" title="<?= $title; ?>"/>
+                                        <li id="photo-<?= $i ?>" <?= (!$i ? 'class="current"' : 'style="display: none;"') ?>>
+                                            <? if (!$isEmpty) {
+                                                ?>
+                                                <a href="<?= ($viewImgType == "POPUP" ? $arImage["BIG"]["src"] : "javascript:void(0)"); ?>" <?= ($bIsOneImage ? '' : 'data-fancybox-group="item_slider"') ?>
+                                                   class="<?= ($viewImgType == "POPUP" ? "popup_link fancy" : "line_link"); ?>" title="<?= $title; ?>">
+                                                    <img src="<?= $arImage["SMALL"]["src"] ?>" <?= ($viewImgType == "MAGNIFIER" ? "class='zoom_picture'" : ""); ?> <?= ($viewImgType == "MAGNIFIER" ? 'xoriginal="' . $arImage["BIG"]["src"] . '" xpreview="' . $arImage["THUMB"]["src"] . '"' : ""); ?>
+                                                         alt="<?= $alt; ?>" title="<?= $title; ?>"<?= (!$i ? ' itemprop="image"' : '') ?>/>
+                                                    <div class="zoom"></div>
+                                                </a>
+                                                <?
+                                            } else {
+                                                ?>
+                                                <img src="<?= $arImage["SRC"] ?>" alt="<?= $alt; ?>" title="<?= $title; ?>"/>
+                                                <?
+                                            } ?>
+                                        </li>
                                         <?
-                                    } ?>
-                                </li>
-                                <?
+	                                    break;
+	                                case "video_youtube":
+		                                $isEmpty = ($arImage["SMALL"]["src"] ? false : true);
+		                                ?>
+                                        <li id="photo-<?= $i ?>" <?= (!$i ? 'class="current"' : 'style="display: none;"') ?>>
+			                                <? if (!$isEmpty) { ?>
+                                                <iframe
+                                                        width="100%"
+                                                        height="100%"
+                                                        src="https://www.youtube-nocookie.com/embed/<?=$arImage["CODE"]?>?controls=0"
+                                                        title="Video player"
+                                                        frameborder="0"
+                                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                        allowfullscreen>
+                                                </iframe>
+			                                <? } else { ?>
+                                                <img src="<?= $arImage["SRC"] ?>" alt="" title=""/>
+			                                <? } ?>
+                                        </li>
+	                                <?
+		                                break;
+	                                case "video":
+		                                ?>
+                                        <li id="photo-<?= $i ?>" <?= (!$i ? 'class="current"' : 'style="display: none;"') ?>>
+                                            <video
+                                                    src="<?=$arImage["URL"]?>"
+                                                    controls
+                                                    playsinline
+                                                    autoplay>
+                                                <source src="<?=$arImage["URL"]?>" type="video/mp4">
+                                                Не удалось воспроизвести видео
+                                            </video>
+                                        </li>
+	                                <?
+                                        break;
+                                }
                             } ?>
                         </ul>
                         <?
@@ -297,12 +335,31 @@ $without_tags = trim($without_tags);
                          data-plugin-options='{"animation": "slide", "selector": ".slides_block > li", "directionNav": true, "itemMargin":10, "itemWidth": 54, "controlsContainer": ".thumbs_navigation", "controlNav" :false, "animationLoop": true, "slideshow": false}'
                          style="max-width:<?= ceil(((count($arResult['MORE_PHOTO']) <= 4 ? count($arResult['MORE_PHOTO']) : 4) * 64) - 10) ?>px;">
                         <ul class="slides_block" id="thumbs">
-                            <? foreach ($arResult["MORE_PHOTO"] as $i => $arImage): ?>
-                                <li <?= (!$i ? 'class="current"' : '') ?> data-big_img="<?= $arImage["BIG"]["src"] ?>" data-small_img="<?= $arImage["SMALL"]["src"] ?>">
-                                    <span><img class="xzoom-gallery" width="50" xpreview="<?= $arImage["THUMB"]["src"]; ?>" src="<?= $arImage["THUMB"]["src"] ?>"
-                                               alt="<?= $arImage["ALT"]; ?>" title="<?= $arImage["TITLE"]; ?>"/></span>
-                                </li>
-                            <? endforeach; ?>
+                            <? foreach ($arResult["MORE_PHOTO"] as $i => $arImage) { ?>
+                                <? switch ($arImage["TYPE"]) {
+                                    case "image":
+                                    ?>
+                                        <li <?= (!$i ? 'class="current"' : '') ?> data-big_img="<?= $arImage["BIG"]["src"] ?>" data-small_img="<?= $arImage["SMALL"]["src"] ?>">
+                                            <span><img class="xzoom-gallery" width="50" xpreview="<?= $arImage["THUMB"]["src"]; ?>" src="<?= $arImage["THUMB"]["src"] ?>"
+                                                       alt="<?= $arImage["ALT"]; ?>" title="<?= $arImage["TITLE"]; ?>"/></span>
+                                        </li>
+                                    <? break;
+                                    case "video_youtube":
+                                        ?>
+                                        <li <?= (!$i ? 'class="current"' : '') ?> data-big_img="<?= $arImage["BIG"]["src"] ?>" data-small_img="<?= $arImage["SMALL"]["src"] ?>">
+                                            <span><img class="xzoom-gallery" width="50" xpreview="<?= $arImage["THUMB"]["src"]; ?>" src="<?= $arImage["THUMB"]["src"] ?>"
+                                               alt="" title=""/></span>
+                                        </li>
+                                    <? break;
+                                    case "video":
+                                        ?>
+                                        <li <?= (!$i ? 'class="current"' : '') ?>>
+                                            <span><img class="xzoom-gallery" width="50" xpreview="" src=""
+                                                       alt="" title=""/></span>
+                                        </li>
+                                <?  break;
+                                } ?>
+                            <? } ?>
                         </ul>
                         <span class="thumbs_navigation custom_flex"></span>
                     </div>
@@ -342,27 +399,67 @@ $without_tags = trim($without_tags);
                 <ul class="slides">
                     <? if ($arResult["MORE_PHOTO"]) {
                         foreach ($arResult["MORE_PHOTO"] as $i => $arImage) {
-                            ?>
-                            <? $isEmpty = ($arImage["SMALL"]["src"] ? false : true); ?>
-                            <li id="mphoto-<?= $i ?>" <?= (!$i ? 'class="current"' : 'style="display: none;"') ?>>
-                                <?
-                                $alt = $arImage["ALT"];
-                                $title = $arImage["TITLE"];
-                                ?>
-                                <? if (!$isEmpty) {
-                                    ?>
-                                    <a href="<?= $arImage["BIG"]["src"] ?>" data-fancybox-group="item_slider_flex" class="fancy" title="<?= $title; ?>">
-                                        <img src="<?= $arImage["SMALL"]["src"] ?>" alt="<?= $alt; ?>" title="<?= $title; ?>"/>
-                                        <div class="zoom"></div>
-                                    </a>
-                                    <?
-                                } else {
-                                    ?>
-                                    <img src="<?= $arImage["SRC"]; ?>" alt="<?= $alt; ?>" title="<?= $title; ?>"/>
-                                    <?
-                                } ?>
-                            </li>
-                            <?
+	                        switch ($arImage["TYPE"]) {
+		                        case "image":
+			                        if ($i && $bMagnifier):?>
+				                        <? continue; ?>
+			                        <? endif; ?>
+			                        <? $isEmpty = ($arImage["SMALL"]["src"] ? false : true); ?>
+			                        <?
+			                        $alt = $arImage["ALT"];
+			                        $title = $arImage["TITLE"];
+			                        ?>
+                                    <li id="mphoto-<?= $i ?>" <?= (!$i ? 'class="current"' : 'style="display: none;"') ?>>
+				                        <? if (!$isEmpty) {
+					                        ?>
+                                            <a href="<?= $arImage["BIG"]["src"] ?>" data-fancybox-group="item_slider_flex" class="fancy" title="<?= $title; ?>">
+                                                <img src="<?= $arImage["SMALL"]["src"] ?>" alt="<?= $alt; ?>" title="<?= $title; ?>"/>
+                                                <div class="zoom"></div>
+                                            </a>
+					                        <?
+				                        } else {
+					                        ?>
+                                            <img src="<?= $arImage["SRC"] ?>" alt="<?= $alt; ?>" title="<?= $title; ?>"/>
+					                        <?
+				                        } ?>
+                                    </li>
+			                        <?
+			                        break;
+		                        case "video_youtube":
+			                        $isEmpty = ($arImage["SMALL"]["src"] ? false : true);
+			                        ?>
+                                    <li id="photo-<?= $i ?>" <?= (!$i ? 'class="current"' : 'style="display: none;"') ?>>
+				                        <? if (!$isEmpty) { ?>
+                                            <iframe
+                                                    width="100%"
+                                                    height="100%"
+                                                    src="https://www.youtube-nocookie.com/embed/<?=$arImage["CODE"]?>?controls=0"
+                                                    title="Video player"
+                                                    frameborder="0"
+                                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                    allowfullscreen>
+                                            </iframe>
+				                        <? } else { ?>
+                                            <img src="<?= $arImage["SRC"] ?>" alt="" title=""/>
+				                        <? } ?>
+                                    </li>
+			                        <?
+			                        break;
+		                        case "video":
+			                        ?>
+                                    <li id="photo-<?= $i ?>" <?= (!$i ? 'class="current"' : 'style="display: none;"') ?>>
+                                        <video src="<?=$arImage["URL"]?>"
+                                               controls
+                                               playsinline
+                                               autoplay>
+                                            <source src="<?=$arImage["URL"]?>" type="video/mp4">
+                                            Sorry, your browser doesn't support embedded videos,
+                                            but don't worry, you can <a href="<?=$arImage["URL"]?>">download it</a>
+                                            and watch it with your favorite video player!
+                                        </video>
+                                    </li>
+		                        <?
+	                        }
                         }
                     } ?>
                 </ul>
