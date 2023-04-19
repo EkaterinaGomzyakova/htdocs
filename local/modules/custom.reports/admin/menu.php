@@ -140,6 +140,14 @@ if(WL\SnailShop::userIsStaff())
                 'module_id'	  => 'wl.snailshop',
                 'more_url'    => Array("wl_roulete_winners.php"),
             ),
+            15 => Array(
+                'sort'        => 120,
+                'text'        => "Средний чек и кол-во товара за период",
+                'title'       => "Продажи за период",
+                'url'         => 'wl_median_check_for_the_period.php',
+                'module_id'	  => 'wl.snailshop',
+                'more_url'    => Array("wl_median_check_for_the_period.php"),
+            ),
 		)
 	);
 

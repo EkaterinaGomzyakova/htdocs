@@ -96,19 +96,16 @@ while($arOrder = $dbOrder->Fetch())
 		if(strlen($filter_product_name) > 0 && strpos(strtolower($basketItem->getField('NAME')), strtolower($filter_product_name)) === false) {
 			continue;
 		}
-
 		$arResult['ITEMS'][$arProduct['ID']] = [
 			'ORDER_ID' => $arOrder['ID'],
 			'PICTURE' => $imagePath,
 			'NAME' => $basketItem->getField('NAME'),
 			'URL' => CIBlock::GetAdminElementEditLink(GOODS_IBLOCK_ID, $productId),
-			'COUNT' => $basketItem->getQuantity(),
+			'COUNT' => $arResult['ITEMS'][$arProduct['ID']]['COUNT'] + $basketItem->getQuantity(),
 			'PRICE' => $basketItem->getPrice(),
 			'PRICE_FORMATED' => CurrencyFormat($basketItem->getPrice(), 'RUB'),
 			'QUANTITY' => $arProduct['QUANTITY'],
 			'QUANTITY_RESERVED' => $arProduct['QUANTITY_RESERVED'],
-			'FINAL_PRICE' => $basketItem->getFinalPrice(),
-			'FINAL_PRICE_FORMATED' => CurrencyFormat($basketItem->getFinalPrice(), 'RUB'),
 			'RESPONSIBLE' => $arResponsible[$arOrder['RESPONSIBLE_ID']]['NAME'] . " " . $arResponsible[$arOrder['RESPONSIBLE_ID']]['LAST_NAME'],
 			'RESPONSIBLE_ID' => $arOrder['RESPONSIBLE_ID'],
 		];
@@ -161,11 +158,11 @@ while ($arResult = $dbResult->GetNext())
 		$row->AddViewField("NAME", '<a href="' . $arResult['URL'] . '">' . $arResult['NAME'] . '</a>');
 		$row->AddViewField("PRICE", $arResult['PRICE_FORMATED']);
 		$row->AddViewField("COUNT", $arResult['COUNT']);
-		$row->AddViewField("FINAL_PRICE", $arResult['FINAL_PRICE_FORMATED']);
+		$row->AddViewField("FINAL_PRICE", CurrencyFormat($arResult['COUNT'] * $arResult['PRICE'], 'RUB'));
 		$row->AddViewField("QUANTITY", $arResult['QUANTITY']);
 		$row->AddViewField("QUANTITY_RESERVED", $arResult['QUANTITY_RESERVED']);
 		$row->AddViewField("RESPONSIBLE_ID", $arResult['RESPONSIBLE']);
-		$priceOnPage += $arResult["FINAL_PRICE"];
+		$priceOnPage += $arResult['COUNT'] * $arResult['PRICE'];
 	}
 	$key++;
 }
@@ -238,11 +235,11 @@ CAdminMessage::ShowNote("Сумма товаров в выборке: " . CurrencyFormat($priceOnPag
 ?>
 <script>
 	document.body.addEventListener('DOMSubtreeModified', function(e) {
-
-		if (e.target.id == "tbl_coupons_orders_result_div") {
+		if (e.target.id == "<?= $sTableID?>_result_div") {
 			var element = document.getElementsByClassName('adm-info-message-title');
-			var items = document.querySelectorAll('.adm-list-table-row > td:nth-child(4)');
+			var items = document.querySelectorAll('.adm-list-table-row > td:nth-child(6)');
 			var sum = 0.0;
+			
 			for (var i = 0; i < items.length; i++) {
 				sum += parseFloat(items[i].innerHTML.replace(" руб.", "").replace(" ", ""));
 				console.log(sum);
