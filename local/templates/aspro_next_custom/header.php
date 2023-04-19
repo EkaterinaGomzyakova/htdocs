@@ -1,11 +1,12 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();?>
-<?if($GET["debug"] == "y")
-	error_reporting(E_ERROR | E_PARSE);
+
+<?
 IncludeTemplateLangFile(__FILE__);
 global $APPLICATION, $arRegion, $arSite, $arTheme;
 $arSite = CSite::GetByID(SITE_ID)->Fetch();
 $htmlClass = ($_REQUEST && isset($_REQUEST['print']) ? 'print' : false);
-$bIncludedModule = (\Bitrix\Main\Loader::includeModule("aspro.next"));?>
+\Bitrix\Main\Loader::includeModule("aspro.next");
+?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="<?=LANGUAGE_ID?>" lang="<?=LANGUAGE_ID?>" <?=($htmlClass ? 'class="'.$htmlClass.'"' : '')?>>
 <head>
@@ -47,15 +48,10 @@ $bIncludedModule = (\Bitrix\Main\Loader::includeModule("aspro.next"));?>
 	<?$APPLICATION->AddHeadString('<script>BX.message('.CUtil::PhpToJSObject( $MESS, false ).')</script>', true);?>
 	<? $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/fastclick.js'); ?>
 	<? $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/bootstrap.toast.js'); ?>
-	<?if($bIncludedModule)
-		CNext::Start(SITE_ID);?>
+	<? CNext::Start(SITE_ID);?>
 </head>
-<body class="<?=($bIncludedModule ? "fill_bg_".strtolower(CNext::GetFrontParametrValue("SHOW_BG_BLOCK")) : "");?>" id="main">
+<body class="fill_bg_<?= strtolower(CNext::GetFrontParametrValue('SHOW_BG_BLOCK'))?>" id="main">
 	<div id="panel"><?$APPLICATION->ShowPanel();?></div>
-	<?if(!$bIncludedModule):?>
-		<?$APPLICATION->SetTitle(GetMessage("ERROR_INCLUDE_MODULE_ASPRO_NEXT_TITLE"));?>
-		<center><?$APPLICATION->IncludeFile(SITE_DIR."include/error_include_module.php");?></center></body></html><?die();?>
-	<?endif;?>
 
 	<?$arTheme = $APPLICATION->IncludeComponent("aspro:theme.next", ".default", array("COMPONENT_TEMPLATE" => ".default"), false, array("HIDE_ICONS" => "Y"));?>
 	<?include_once('defines.php');?>
