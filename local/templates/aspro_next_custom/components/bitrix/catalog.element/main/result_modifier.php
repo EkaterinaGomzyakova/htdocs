@@ -211,7 +211,6 @@ if ($productSlider) {
 				"TYPE" => "video_youtube",
 				"URL" => $arResult['PROPERTIES']['VIDEO_YOUTUBE']['VALUE'],
 				"CODE" => $videoCode,
-//				"SRC_IFRAME" => "https://www.youtube-nocookie.com/embed/$videoCode?controls=0&enablejsapi=1&playsinline=1&origin=" . SITE_SERVER_NAME,
 				"SRC_IFRAME" => "https://www.youtube-nocookie.com/embed/$videoCode?controls=0&enablejsapi=1&playsinline=1",
 				"SRC_ORIGINAL" => "https://i.ytimg.com/vi/$videoCode/maxresdefault.jpg",
 				"SRC_THUMBNAIL" => "https://i.ytimg.com/vi/$videoCode/1.jpg",
