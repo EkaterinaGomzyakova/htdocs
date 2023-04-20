@@ -3325,7 +3325,7 @@ $(document).ready(function(){
 	/* search sync */
 	$(document).on('keyup', '.search-input-div input', function(e){
 		var inputValue = $(this).val();
-		$('.search-input-div input:not(:focus').val(inputValue);
+		$('.search-input-div input:not(:focus)').val(inputValue);
 
 		if($(this).closest('#headerfixed').length)
 		{
@@ -5746,6 +5746,7 @@ BX.addCustomEvent('onWindowScroll', function(eventdata){
 });
 
 BX.addCustomEvent('onSlideInit', function(eventdata) {
+	console.log("slide init OK");
 	try{
 		ignoreResize.push(true);
 		if(eventdata){

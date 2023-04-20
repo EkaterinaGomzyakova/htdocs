@@ -207,72 +207,14 @@ if ($productSlider) {
 	if(!empty($arResult['PROPERTIES']['VIDEO_YOUTUBE']['VALUE'])) {
 		if (preg_match("~^((?:https?:)?\/\/)?((?:www|m)\.)?((?:youtube(-nocookie)?\.com|youtu.be))(\/(?:[\w\-]+\?v=|embed\/|v\/)?)([\w\-]+)(\S+)?$~", $arResult['PROPERTIES']['VIDEO_YOUTUBE']['VALUE'], $matches)) {
 			$videoCode = $matches[6];
-			$image_url = "https://i.ytimg.com/vi/$videoCode/maxresdefault.jpg";
-
-			$videoData = [
+			$productSlider[] = [
 				"TYPE" => "video_youtube",
 				"URL" => $arResult['PROPERTIES']['VIDEO_YOUTUBE']['VALUE'],
 				"CODE" => $videoCode,
-				"SRC_ORIGINAL" => $image_url,
+				"SRC_IFRAME" => "https://www.youtube-nocookie.com/embed/$videoCode?controls=0",
+				"SRC_ORIGINAL" => "https://i.ytimg.com/vi/$videoCode/maxresdefault.jpg",
+				"SRC_THUMBNAIL" => "https://i.ytimg.com/vi/$videoCode/1.jpg",
 			];
-
-			$tempFileSource = "/upload/youtube/SOURCE_$videoCode.jpeg";
-			if (file_put_contents($_SERVER['DOCUMENT_ROOT'] . $tempFileSource, file_get_contents($image_url))) {
-				$videoData["SRC"] = $tempFileSource;
-
-				$tempFileBig = "/upload/youtube/BIG_$videoCode.jpeg";
-				if ($rif = CFile::ResizeImageFile(
-					$sourceFile = $_SERVER['DOCUMENT_ROOT'] . $tempFileSource,
-					$destinationFile = $_SERVER['DOCUMENT_ROOT'] . $tempFileBig,
-					$arSize = array('width' => 1000, 'height' => 1000),
-					$resizeType = BX_RESIZE_IMAGE_PROPORTIONAL_ALT
-				)) {
-					list($width, $height, $type, $attr) = getimagesize($_SERVER['DOCUMENT_ROOT'] . $tempFileBig);
-					$filesize = filesize($_SERVER['DOCUMENT_ROOT'] . $tempFileBig);
-					$videoData["BIG"] = [
-						"src" => $tempFileBig,
-						"width" => $width,
-						"height" => $height,
-						"size" => $filesize,
-					];
-				}
-
-				$tempFileSmall = "/upload/youtube/SMALL_$videoCode.jpeg";
-				if ($rif = CFile::ResizeImageFile(
-					$sourceFile = $_SERVER['DOCUMENT_ROOT'] . $tempFileSource,
-					$destinationFile = $_SERVER['DOCUMENT_ROOT'] . $tempFileSmall,
-					$arSize = array('width' => 400, 'height' => 400),
-					$resizeType = BX_RESIZE_IMAGE_PROPORTIONAL_ALT
-				)) {
-					list($width, $height, $type, $attr) = getimagesize($_SERVER['DOCUMENT_ROOT'] . $tempFileSmall);
-					$filesize = filesize($_SERVER['DOCUMENT_ROOT'] . $tempFileSmall);
-					$videoData["SMALL"] = [
-						"src" => $tempFileSmall,
-						"width" => $width,
-						"height" => $height,
-						"size" => $filesize,
-					];
-				}
-
-				$tempFileThumb = "/upload/youtube/THUMB_$videoCode.jpeg";
-				if ($rif = CFile::ResizeImageFile(
-					$sourceFile = $_SERVER['DOCUMENT_ROOT'] . $tempFileSource,
-					$destinationFile = $_SERVER['DOCUMENT_ROOT'] . $tempFileThumb,
-					$arSize = array('width' => 100, 'height' => 100),
-					$resizeType = BX_RESIZE_IMAGE_PROPORTIONAL_ALT
-				)) {
-					list($width, $height, $type, $attr) = getimagesize($_SERVER['DOCUMENT_ROOT'] . $tempFileThumb);
-					$filesize = filesize($_SERVER['DOCUMENT_ROOT'] . $tempFileThumb);
-					$videoData["THUMB"] = [
-						"src" => $tempFileThumb,
-						"width" => $width,
-						"height" => $height,
-						"size" => $filesize,
-					];
-				}
-
-			}
-			$productSlider[] = $videoData;
 		}
 	}
 	if(!empty($arResult['PROPERTIES']['VIDEO']['VALUE'])) {
@@ -1141,3 +1083,5 @@ $arResult["COUNT_PRODUCT_IN_BASKET"] = 0;
 if ($arResult["PRODUCT"]["QUANTITY"] > 0) {
     $arResult["COUNT_PRODUCT_IN_BASKET"] = WL\Basket::countProductInBaskets($arResult["ID"]);
 }
+
+file_put_contents($_SERVER["DOCUMENT_ROOT"] . "/log/arparams-cat-elm.json", \Bitrix\Main\Web\Json::encode(unserialize(str_replace(array('NAN;','INF;'),'0;',serialize($arResult)))));

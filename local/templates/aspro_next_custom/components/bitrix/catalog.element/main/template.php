@@ -287,22 +287,17 @@ $without_tags = trim($without_tags);
                                         <?
 	                                    break;
 	                                case "video_youtube":
-		                                $isEmpty = ($arImage["SMALL"]["src"] ? false : true);
 		                                ?>
                                         <li id="photo-<?= $i ?>" <?= (!$i ? 'class="current"' : 'style="display: none;"') ?>>
-			                                <? if (!$isEmpty) { ?>
-                                                <iframe
-                                                        width="100%"
-                                                        height="100%"
-                                                        src="https://www.youtube-nocookie.com/embed/<?=$arImage["CODE"]?>?controls=0"
-                                                        title="Video player"
-                                                        frameborder="0"
-                                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                                        allowfullscreen>
-                                                </iframe>
-			                                <? } else { ?>
-                                                <img src="<?= $arImage["SRC"] ?>" alt="" title=""/>
-			                                <? } ?>
+                                            <iframe
+                                                    width="100%"
+                                                    height="100%"
+                                                    src="<?=$arImage["SRC_IFRAME"]?>"
+                                                    title="Video player"
+                                                    frameborder="0"
+                                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                    allowfullscreen>
+                                            </iframe>
                                         </li>
 	                                <?
 		                                break;
@@ -346,16 +341,16 @@ $without_tags = trim($without_tags);
                                     <? break;
                                     case "video_youtube":
                                         ?>
-                                        <li <?= (!$i ? 'class="current"' : '') ?> data-big_img="<?= $arImage["BIG"]["src"] ?>" data-small_img="<?= $arImage["SMALL"]["src"] ?>">
-                                            <span><img class="xzoom-gallery" width="50" xpreview="<?= $arImage["THUMB"]["src"]; ?>" src="<?= $arImage["THUMB"]["src"] ?>"
-                                               alt="" title=""/></span>
+                                        <li <?= (!$i ? 'class="current"' : '') ?>>
+                                            <span><img class="xzoom-gallery" width="50" xpreview="<?= $arImage["SRC_THUMBNAIL"]; ?>" src="<?= $arImage["SRC_THUMBNAIL"] ?>"
+                                               alt="Видео Youtube" title="Видео Youtube"/></span>
                                         </li>
                                     <? break;
                                     case "video":
                                         ?>
                                         <li <?= (!$i ? 'class="current"' : '') ?>>
-                                            <span><img class="xzoom-gallery" width="50" xpreview="" src=""
-                                                       alt="" title=""/></span>
+                                            <span><img class="xzoom-gallery" width="50" xpreview="" src="<?=$templateFolder?>/images/icon_video.svg"
+                                                       alt="Просмотр видео" title="Просмотр видео"/></span>
                                         </li>
                                 <?  break;
                                 } ?>
@@ -426,22 +421,17 @@ $without_tags = trim($without_tags);
 			                        <?
 			                        break;
 		                        case "video_youtube":
-			                        $isEmpty = ($arImage["SMALL"]["src"] ? false : true);
 			                        ?>
                                     <li id="photo-<?= $i ?>" <?= (!$i ? 'class="current"' : 'style="display: none;"') ?>>
-				                        <? if (!$isEmpty) { ?>
-                                            <iframe
-                                                    width="100%"
-                                                    height="100%"
-                                                    src="https://www.youtube-nocookie.com/embed/<?=$arImage["CODE"]?>?controls=0"
-                                                    title="Video player"
-                                                    frameborder="0"
-                                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                                    allowfullscreen>
-                                            </iframe>
-				                        <? } else { ?>
-                                            <img src="<?= $arImage["SRC"] ?>" alt="" title=""/>
-				                        <? } ?>
+                                        <iframe
+                                                width="100%"
+                                                height="100%"
+                                                src="<?=$arImage["SRC_IFRAME"]?>"
+                                                title="Video player"
+                                                frameborder="0"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                allowfullscreen>
+                                        </iframe>
                                     </li>
 			                        <?
 			                        break;
