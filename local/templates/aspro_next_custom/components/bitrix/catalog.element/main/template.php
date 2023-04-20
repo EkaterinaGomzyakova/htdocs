@@ -268,7 +268,7 @@ $without_tags = trim($without_tags);
                                         $alt = $arImage["ALT"];
                                         $title = $arImage["TITLE"];
                                         ?>
-                                        <li id="photo-<?= $i ?>" <?= (!$i ? 'class="current"' : 'style="display: none;"') ?>>
+                                        <li id="photo-<?= $i ?>" class="slide-image<?= (!$i ? ' current' : '') ?>"<?= ($i ? ' style="display: none;"' : '') ?>>
                                             <? if (!$isEmpty) {
                                                 ?>
                                                 <a href="<?= ($viewImgType == "POPUP" ? $arImage["BIG"]["src"] : "javascript:void(0)"); ?>" <?= ($bIsOneImage ? '' : 'data-fancybox-group="item_slider"') ?>
@@ -288,8 +288,9 @@ $without_tags = trim($without_tags);
 	                                    break;
 	                                case "video_youtube":
 		                                ?>
-                                        <li id="photo-<?= $i ?>" <?= (!$i ? 'class="current"' : 'style="display: none;"') ?>>
+                                        <li id="photo-<?= $i ?>" class="slide-youtube<?= (!$i ? ' current' : '') ?>"<?= ($i ? ' style="display: none;"' : '') ?>>
                                             <iframe
+                                                    id="youtube_<?=$arImage["CODE"]?>"
                                                     width="100%"
                                                     height="100%"
                                                     src="<?=$arImage["SRC_IFRAME"]?>"
@@ -303,12 +304,11 @@ $without_tags = trim($without_tags);
 		                                break;
 	                                case "video":
 		                                ?>
-                                        <li id="photo-<?= $i ?>" <?= (!$i ? 'class="current"' : 'style="display: none;"') ?>>
+                                        <li id="photo-<?= $i ?>" class="slide-video<?= (!$i ? ' current' : '') ?>"<?= ($i ? ' style="display: none;"' : '') ?>>
                                             <video
                                                     src="<?=$arImage["URL"]?>"
                                                     controls
-                                                    playsinline
-                                                    autoplay>
+                                                    playsinline>
                                                 <source src="<?=$arImage["URL"]?>" type="video/mp4">
                                                 Не удалось воспроизвести видео
                                             </video>
@@ -404,7 +404,7 @@ $without_tags = trim($without_tags);
 			                        $alt = $arImage["ALT"];
 			                        $title = $arImage["TITLE"];
 			                        ?>
-                                    <li id="mphoto-<?= $i ?>" <?= (!$i ? 'class="current"' : 'style="display: none;"') ?>>
+                                    <li id="mphoto-<?= $i ?>" class="slide-image<?= (!$i ? ' current' : '') ?>"<?= ($i ? ' style="display: none;"' : '') ?>>
 				                        <? if (!$isEmpty) {
 					                        ?>
                                             <a href="<?= $arImage["BIG"]["src"] ?>" data-fancybox-group="item_slider_flex" class="fancy" title="<?= $title; ?>">
@@ -422,8 +422,9 @@ $without_tags = trim($without_tags);
 			                        break;
 		                        case "video_youtube":
 			                        ?>
-                                    <li id="photo-<?= $i ?>" <?= (!$i ? 'class="current"' : 'style="display: none;"') ?>>
+                                    <li id="mphoto-<?= $i ?>" class="slide-youtube<?= (!$i ? ' current' : '') ?>"<?= ($i ? ' style="display: none;"' : '') ?>>
                                         <iframe
+                                                id="youtube_<?=$arImage["CODE"]?>"
                                                 width="100%"
                                                 height="100%"
                                                 src="<?=$arImage["SRC_IFRAME"]?>"
@@ -437,11 +438,10 @@ $without_tags = trim($without_tags);
 			                        break;
 		                        case "video":
 			                        ?>
-                                    <li id="photo-<?= $i ?>" <?= (!$i ? 'class="current"' : 'style="display: none;"') ?>>
+                                    <li id="mphoto-<?= $i ?>" class="slide-video<?= (!$i ? ' current' : '') ?>"<?= ($i ? ' style="display: none;"' : '') ?>>
                                         <video src="<?=$arImage["URL"]?>"
                                                controls
-                                               playsinline
-                                               autoplay>
+                                               playsinline>
                                             <source src="<?=$arImage["URL"]?>" type="video/mp4">
                                             Sorry, your browser doesn't support embedded videos,
                                             but don't worry, you can <a href="<?=$arImage["URL"]?>">download it</a>

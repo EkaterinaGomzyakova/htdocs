@@ -4829,6 +4829,34 @@ $(document).ready(function(){
 		console.log(response);
 	});
 
+	BX.addCustomEvent('onSelectFlexsliderThumb', function(eventdata) {
+		var test = $(eventdata.data.currentTarget);
+		if(!test.hasClass("current")) {
+			var slider = test.parents(".item_slider").find(".slides").first();
+			var targetIndex = test.parent().children().index(test) + 1;
+			var targetSlide = slider.find("li:nth-child("+targetIndex+")");
+
+			targetSlide.siblings(".slide-video").each(function() {
+				var video = $(this).find("video");
+				if (video.length) {
+					video[0].pause();
+					video[0].currentTime = 0;
+				}
+			});
+
+			if (targetSlide.hasClass("slide-video")){
+				var video = targetSlide.find("video");
+				if (video.length) {
+					video[0].currentTime = 0;
+					video[0].play();
+				}
+			}
+		}
+	})
+
+	$("#thumbs li").click(function(e) {
+		BX.onCustomEvent('onSelectFlexsliderThumb', e);
+	});
 });
 
 if(!funcDefined('setBasketStatusBtn')){
@@ -5746,7 +5774,6 @@ BX.addCustomEvent('onWindowScroll', function(eventdata){
 });
 
 BX.addCustomEvent('onSlideInit', function(eventdata) {
-	console.log("slide init OK");
 	try{
 		ignoreResize.push(true);
 		if(eventdata){
