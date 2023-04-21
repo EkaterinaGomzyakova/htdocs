@@ -8,6 +8,11 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 /** @var array $arParams */
 /** @var array $arResult */
 
+$debugLog = function (string $fileName, $myData) {
+	file_put_contents($_SERVER["DOCUMENT_ROOT"] . "/log/" . $fileName, \Bitrix\Main\Web\Json::encode(unserialize(str_replace(array('NAN;','INF;'),'0;',serialize($myData)))));
+};
+$debugLog("arparams-cat-elm.json", $arParams);
+
 $displayPreviewTextMode = array(
 	'H' => true,
 	'E' => true,
@@ -1006,7 +1011,25 @@ if (isset($arResult['DISPLAY_PROPERTIES']['BRAND'])) {
 
 /*stores product*/
 $arStores = CNextCache::CCatalogStore_GetList(array(), array("ACTIVE" => "Y"), false, false, array());
+
+$inStockStoreCount = 0;
+foreach ($arStores as $arStore) {
+	$rsStoreProducts = CCatalogStoreProduct::GetList(
+		[],
+		[
+			'PRODUCT_ID' => $arResult['ID'],
+			'STORE_ID' => $arStore['ID']
+		],
+		false,
+		false,
+		['AMOUNT']
+	);
+	if ($arStoreProducts = $rsStoreProducts->Fetch())
+		$inStockStoreCount += $arStoreProducts['AMOUNT'] > 0 ?: 0;
+}
+
 $arResult["STORES_COUNT"] = count($arStores);
+$arResult["STORES_IN_STOCK_COUNT"] = $inStockStoreCount;
 
 /*get tizers section*/
 if (is_array($arParams["SECTION_TIZER"]) && $arParams["SECTION_TIZER"]) {
@@ -1084,4 +1107,4 @@ if ($arResult["PRODUCT"]["QUANTITY"] > 0) {
     $arResult["COUNT_PRODUCT_IN_BASKET"] = WL\Basket::countProductInBaskets($arResult["ID"]);
 }
 
-file_put_contents($_SERVER["DOCUMENT_ROOT"] . "/log/arparams-cat-elm.json", \Bitrix\Main\Web\Json::encode(unserialize(str_replace(array('NAN;','INF;'),'0;',serialize($arResult)))));
+$debugLog("arresult-cat-elm.json", $arResult);

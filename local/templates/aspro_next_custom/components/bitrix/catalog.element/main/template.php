@@ -98,7 +98,10 @@ $totalCount = CNext::GetTotalCount($arResult, $arParams);
 $arQuantityData = CNext::GetQuantityArray($totalCount, $arItemIDs["ALL_ITEM_IDS"], "Y");
 
 $arParams["BASKET_ITEMS"] = ($arParams["BASKET_ITEMS"] ? $arParams["BASKET_ITEMS"] : array());
-$useStores = $arParams["USE_STORE"] == "Y" && $arResult["STORES_COUNT"] && $arQuantityData["RIGHTS"]["SHOW_QUANTITY"];
+$useStores = $arParams["USE_STORE"] == "Y"
+    && $arResult["STORES_IN_STOCK_COUNT"] >= intval($arParams["SHOW_STORES_IN_STOCK_COUNT"])
+    && $arResult["STORES_COUNT"]
+    && $arQuantityData["RIGHTS"]["SHOW_QUANTITY"];
 $showCustomOffer = (($arResult['OFFERS'] && $arParams["TYPE_SKU"] != "N") ? true : false);
 if ($showCustomOffer) {
     $templateData['JS_OBJ'] = $strObName;

@@ -402,8 +402,9 @@ $APPLICATION->SetTitle("Каталог косметики");?>
 		"SORT_REGION_PRICE" => "BASE",
 		"STIKERS_PROP" => "HIT",
 		"STORES" => array(
-			0 => "",
-			1 => "",
+			0 => "1",
+			1 => "3",
+			2 => "",
 		),
 		"STORES_FILTER" => "TITLE",
 		"STORES_FILTER_ORDER" => "SORT_ASC",
@@ -478,7 +479,7 @@ $APPLICATION->SetTitle("Каталог косметики");?>
 		"USE_REVIEW" => "Y",
 		"USE_SALE_BESTSELLERS" => "Y",
 		"USE_SHARE" => "N",
-		"USE_STORE" => "N",
+		"USE_STORE" => "Y",
 		"USE_STORE_PHONE" => "Y",
 		"USE_STORE_SCHEDULE" => "Y",
 		"VIEWED_BLOCK_TITLE" => "Ранее вы смотрели",
@@ -495,7 +496,8 @@ $APPLICATION->SetTitle("Каталог косметики");?>
 			"compare" => array(
 				"ACTION_CODE" => "action",
 			),
-		)
-	),
+		),
+		"SHOW_STORES_IN_STOCK_COUNT" => "2",
+    ),
 	false
 );?><?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
