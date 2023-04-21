@@ -8,11 +8,6 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 /** @var array $arParams */
 /** @var array $arResult */
 
-$debugLog = function (string $fileName, $myData) {
-	file_put_contents($_SERVER["DOCUMENT_ROOT"] . "/log/" . $fileName, \Bitrix\Main\Web\Json::encode(unserialize(str_replace(array('NAN;','INF;'),'0;',serialize($myData)))));
-};
-$debugLog("arparams-cat-elm.json", $arParams);
-
 $displayPreviewTextMode = array(
 	'H' => true,
 	'E' => true,
@@ -1106,5 +1101,3 @@ $arResult["COUNT_PRODUCT_IN_BASKET"] = 0;
 if ($arResult["PRODUCT"]["QUANTITY"] > 0) {
     $arResult["COUNT_PRODUCT_IN_BASKET"] = WL\Basket::countProductInBaskets($arResult["ID"]);
 }
-
-$debugLog("arresult-cat-elm.json", $arResult);
