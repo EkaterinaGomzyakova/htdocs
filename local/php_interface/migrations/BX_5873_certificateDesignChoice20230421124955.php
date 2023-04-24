@@ -8,7 +8,6 @@ class BX_5873_certificateDesignChoice20230421124955 extends Version
 
     protected $moduleVersion = "4.1.2";
 
-
     /**
      * @return bool|void
      * @throws Exceptions\HelperException
