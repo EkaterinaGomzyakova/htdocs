@@ -2,7 +2,7 @@
 
 namespace Sprint\Migration;
 
-class BX_5873_certificateDesignChoice20230421124955 extends Version
+class BX_5873_certificateDesignChoice20230420124955 extends Version
 {
     protected $description = "Миграция создания свойств 'Дизайн сертификата', 'Номинал сертификата' и связанного Хайлоадблока дизайнов";
 
