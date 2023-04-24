@@ -56,6 +56,14 @@ if($arRegion)
 	}
 }
 
+if ($arResult['VARIABLES']['ELEMENT_CODE'] == GIFT_CERTIFICATE_CODE) {
+    foreach ($arParams['OFFER_TREE_PROPS'] as $i => $prop) {
+        if (!in_array($prop, ['DESIGN', 'NOMINAL'])) {
+            unset($arParams['OFFER_TREE_PROPS'][$i]);
+        }
+    }
+}
+
 $NextSectionID = $arSection["ID"];
 if($bFastViewMode)
 	include_once('element_fast_view.php');

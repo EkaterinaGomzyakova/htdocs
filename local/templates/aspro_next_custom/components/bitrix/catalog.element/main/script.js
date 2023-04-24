@@ -1297,8 +1297,8 @@ window.JCCatalogElement.prototype.setCurrentImg = function(img, showImage)
 				$(this.obPict).attr('alt',img.ALT);
 			}
 		}
-
 	}
+
 };
 
 window.JCCatalogElement.prototype.scaleImg = function(src, dest)
@@ -2710,7 +2710,7 @@ window.JCCatalogElement.prototype.ChangeInfo = function()
 		}
 		if (0 < this.offers[index].SLIDER_COUNT)
 		{
-			this.SetMainPict(this.offers[index].ID, this.offers[index].SLIDER[0].ID);
+			this.SetMainPict(this.offers[index].ID, this.offers[index].SLIDER[$('.bx_scu li.active')[0].dataset.onevalue-1].ID);
 		}
 		else
 		{

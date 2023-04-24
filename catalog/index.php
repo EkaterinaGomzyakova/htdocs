@@ -307,7 +307,9 @@ $APPLICATION->SetTitle("Каталог косметики");?>
 		"OFFER_ADD_PICT_PROP" => "MORE_PHOTO",
 		"OFFER_HIDE_NAME_PROPS" => "N",
 		"OFFER_TREE_PROPS" => array(
-			0 => "VARIANT",
+			"VARIANT",
+            'NOMINAL',
+            'DESIGN',
 		),
         "OFFER_TREE_LIST_PROPS" => [],
 		"PAGER_BASE_LINK_ENABLE" => "N",

@@ -4,6 +4,7 @@ namespace WL;
 use Bitrix\Main\Application;
 use Bitrix\Main\Loader;
 use SnailShop\Controller\GenerateCertificate;
+use WL\Handlers\Catalog;
 
 class Order
 {
@@ -43,6 +44,7 @@ class Order
         if($order->isPaid()){
             $basket = $order->getBasket();
             $basketItems = $basket->getBasketItems();
+
             //Список продуктов
             $products = [];
             $productsIDs = [];
@@ -50,7 +52,7 @@ class Order
                 $productsIDs[] = $basketItem->getProductId();
             }
             $filter = ['ID' => $productsIDs];
-            $select = ['ID', 'PROPERTY_GIFT_CERTIFICATE', 'DETAIL_PICTURE'];
+            $select = ['ID', 'IBLOCK_ID', 'PROPERTY_GIFT_CERTIFICATE', 'DETAIL_PICTURE'];
             $rows = \CIBlockElement::GetList([], $filter, false, false, $select);
             while ($row = $rows->fetch()) {
                 $img = \CFile::GetFileArray($row['DETAIL_PICTURE']);
@@ -59,7 +61,14 @@ class Order
             }
 
             foreach ($basketItems as $basketItem) {
-                $product = $products[$basketItem->getProductId()];
+                $id = $basketItem->getProductId();
+
+                if ($products[$id]['IBLOCK_ID'] == SKU_IBLOCK_ID) {
+                    $product = Catalog::getProductBySku($id);
+                } else {
+                    $product = $products[$id];
+                }
+
                 if ($product['PROPERTY_GIFT_CERTIFICATE_VALUE'] > 0) {
                     $basketPropertyCollection = $basketItem->getPropertyCollection();
                     $props = $basketPropertyCollection->getPropertyValues();
@@ -98,19 +107,18 @@ class Order
                         \Bitrix\Main\Mail\Event::send([
                             "EVENT_NAME" => "CLAN_SEND_COUPON",
                             "LID" => "s1",
-                            "C_FIELDS" => array(
+                            "C_FIELDS" => [
                                 "USER_ID" => $user['ID'],
                                 "EMAIL" => $user['EMAIL'],
                                 "COUPON" => $coupon,
                                 "COUPONSUM" => $couponSum,
                                 "COUPON_IMG" => $product['DETAIL_PICTURE_SRC'],
-                            ),
+                            ],
                             'FILE' => [
                                 Application::getDocumentRoot().$couponFile['link']
                             ]
                         ]);
-
-                        if(!empty($user['PERSONAL_PHONE']) && file_exists($_SERVER['DOCUMENT_ROOT'].'/include/sms_templates/certificate.php')){
+                        if  (!empty($user['PERSONAL_PHONE']) && file_exists($_SERVER['DOCUMENT_ROOT'].'/include/sms_templates/certificate.php')) {
                             $template = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/include/sms_templates/certificate.php');
                             $template = str_replace('#COUPON#', $coupon, $template);
                             $template = str_replace('#COUPONSUM#', $couponSum, $template);

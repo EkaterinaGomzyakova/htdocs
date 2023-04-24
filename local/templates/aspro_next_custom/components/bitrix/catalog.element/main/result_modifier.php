@@ -2,6 +2,7 @@
 use Bitrix\Main\Type\Collection;
 use Bitrix\Currency\CurrencyTable;
 use Bitrix\Iblock;
+use WL\HL;
 
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 /** @var CBitrixComponentTemplate $this */
@@ -176,31 +177,52 @@ $arResult['CATALOG'] = false;
 if (!isset($arResult['CATALOG_SUBSCRIPTION']) || 'Y' != $arResult['CATALOG_SUBSCRIPTION'])
 	$arResult['CATALOG_SUBSCRIPTION'] = 'N';
 
-
-if ($arResult['PREVIEW_PICTURE'] && 'Y' == $arParams['ADD_DETAIL_TO_SLIDER'] && count($arResult['OFFERS']) == 0) {
-	$productSlider = CNext::getSliderForItemExt($arResult, $arParams['ADD_PICT_PROP'], 'Y' == $arParams['ADD_DETAIL_TO_SLIDER']);
-} else if (count($arResult['OFFERS']) > 0 && strlen(current($arResult['OFFERS'])['PREVIEW_PICTURE']['SRC']) > 0) {
-	$arOffer = current($arResult['OFFERS']);
-	$productSlider = array(
-		0 => $arOffer['PREVIEW_PICTURE']['SRC'],
-	);
+if ($arResult['ORIGINAL_PARAMETERS']['ELEMENT_CODE'] != GIFT_CERTIFICATE_CODE) {
+    if ($arResult['PREVIEW_PICTURE'] && 'Y' == $arParams['ADD_DETAIL_TO_SLIDER'] && count($arResult['OFFERS']) == 0) {
+        $productSlider = CNext::getSliderForItemExt($arResult, $arParams['ADD_PICT_PROP'], 'Y' == $arParams['ADD_DETAIL_TO_SLIDER']);
+    } else if (count($arResult['OFFERS']) > 0 && strlen(current($arResult['OFFERS'])['PREVIEW_PICTURE']['SRC']) > 0) {
+        $arOffer = current($arResult['OFFERS']);
+        $productSlider = [
+            0 => $arOffer['PREVIEW_PICTURE']['SRC'],
+        ];
+    } else {
+        $productSlider = [
+            0 => $arEmptyPreview
+        ];
+    }
 } else {
-	$productSlider = array(
-		0 => $arEmptyPreview
-	);
-}
+    $arItems = [];
 
+    $images = HL::table('Certificatedesigns')->filter([])->sort(['ID' => 'ASC'])->all();
+
+    foreach ($images as $item) {
+        $file = \CFile::GetFileArray($item['UF_FILE']);
+        $item['ID'] = $file['ID'];
+        $item['SRC'] = $file['SRC'];
+        $arItems[$item['UF_XML_ID']] = $item;
+    }
+
+    $arImageDesign = [];
+    foreach ($arResult['OFFERS'] as $i => $arOffer) {
+        $design = $arOffer['PROPERTIES']['DESIGN']['VALUE'];
+        if (!empty($arItems[$design]['SRC'])) {
+            $productSlider[$arItems[$design]['ID']] = [
+                'ID' => $arItems[$design]['ID']
+            ];
+        }
+    }
+}
 
 $arResult['SHOW_SLIDER'] = true;
 if ($productSlider) {
-	foreach ($productSlider as $i => $arImage) {
-		$productSlider[$i] = array_merge(
+    foreach ($productSlider as $i => $arImage) {
+        $productSlider[$i] = array_merge(
 			$arImage,
-			array(
+			[
 				"BIG" => CFile::ResizeImageGet($arImage["ID"], array("width" => 1000, "height" => 1000), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
 				"SMALL" => CFile::ResizeImageGet($arImage["ID"], array("width" => 400, "height" => 400), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
 				"THUMB" => CFile::ResizeImageGet($arImage["ID"], array("width" => 100, "height" => 100), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
-			)
+			]
 		);
 	}
 }
@@ -208,7 +230,6 @@ if ($productSlider) {
 $productSliderCount = count($productSlider);
 $arResult['MORE_PHOTO'] = $productSlider;
 $arResult['MORE_PHOTO_COUNT'] = count($productSlider);
-
 if ($arResult['MODULES']['catalog']) {
 	$arResult['CATALOG'] = true;
 	if (!isset($arResult['CATALOG_TYPE']))

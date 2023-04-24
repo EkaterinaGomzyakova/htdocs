@@ -56,4 +56,54 @@ class Catalog
             ]);
         }
     }
+
+    /**
+     * Метод получает товар по его торговому предложению
+     *
+     * @param $skuId - id торгового предложения
+     * @return array - массив полей товара
+     */
+    public static function getProductBySku($skuId, $code = GIFT_CERTIFICATE_CODE)
+    {
+        $arResult = [];
+
+        $arSku = \CIBlockElement::GetList(
+            [],
+            [
+                'IBLOCK_ID' => SKU_IBLOCK_ID,
+                'ID' => $skuId
+            ],
+            false,
+            false,
+            [
+                'ID',
+                'PROPERTY_CML2_LINK',
+            ]
+        )->Fetch();
+
+        if (!empty($arSku['PROPERTY_CML2_LINK_VALUE'])) {
+            $filter = [
+                'IBLOCK_ID' => GOODS_IBLOCK_ID,
+                'ID' => $arSku['PROPERTY_CML2_LINK_VALUE']
+            ];
+            if (!empty($filter)) {
+                $filter['CODE'] = $code;
+            }
+
+            $arProduct = \CIBlockElement::GetList(
+                [],
+                $filter,
+                false,
+                false,
+                [
+                    'ID','IBLOCK_ID', 'PROPERTY_CML2_ARTICLE', 'PROPERTY_GIFT_CERTIFICATE',
+                    'PROPERTY_MORE_PHOTO', 'PROPERTY_BRAND',
+                ]
+            )->Fetch();
+
+            $arResult = !empty($arProduct) ? $arProduct : [];
+        }
+
+        return $arResult;
+    }
 }
