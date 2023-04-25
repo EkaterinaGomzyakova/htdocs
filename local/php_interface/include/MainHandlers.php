@@ -5,6 +5,9 @@ namespace WL;
 use Bitrix\Main\Loader;
 use Bitrix\Main\Page\Asset;
 use Bitrix\Main\UserTable;
+use Bitrix\Main\Localization\Loc;
+use CCatalogStoreDocsElement;
+use CCatalogDocs;
 use CUtil;
 
 class MainHandlers
@@ -48,6 +51,66 @@ class MainHandlers
                     "TITLE" => "Согласие на обработку персональных данных",
                     "LINK_PARAM" =>  'style="color: #bf4444;"'
                 );
+            }
+        }
+    }
+
+    /**
+     * Метод проверяет есть ли непроведенные документы прихода для товара и меняет отобрежение остатка
+     *
+     * @param $arItems - массив товаров
+     * @param $mess - сообщение вывода
+     * @return void
+     */
+    public static function checkCommingSoon(array &$arItems, string $mess = '')
+    {
+        if (empty($mess)) {
+            $mess = Loc::getMessage('COMING_SOON');
+        }
+
+        $arItemsId = [0];
+
+        foreach ($arItems as $i => $arItem) {
+            $arItems[$i]['COMING_SOON'] = 'N';
+            $arItems[$i]['COMING_SOON_TEXT'] = '';
+            $arItems[$i]['COMING_SOON_HTML'] = '';
+
+            if (intval($arItem['CATALOG_QUANTITY']) === 0) {
+                $arItemsId[] = $arItem['ID'];
+            }
+        }
+
+        $res = CCatalogStoreDocsElement::getList(
+            ['ID' => 'DESC'],
+            [
+                'ELEMENT_ID' => $arItemsId,
+            ],
+            false,
+            false
+            ['*']
+        );
+        while ($arFields = $res->Fetch()) {
+            $arDocs[$arFields['DOC_ID']]['ITEMS'][$arFields['ID']] = $arFields;
+        }
+
+        $res = CCatalogDocs::getList([],
+            [
+                'ID' => array_keys($arDocs),
+                'DOC_TYPE' => 'A',
+                'STATUS' => 'N'
+            ],
+            false,
+            []
+        );
+        while ($arFields = $res->Fetch()) {
+            foreach ($arDocs[$arFields['ID']]['ITEMS'] as $arDocItem) {
+                foreach ($arItems as $i => $arItem) {
+                    if ($arDocItem['ELEMENT_ID'] == $arItem['ID']) {
+                        $arItems[$i]['COMING_SOON'] = 'Y';
+                        $arItems[$i]['COMING_SOON_TEXT'] = $mess;
+                        $arItems[$i]['COMING_SOON_HTML'] = '<div class="item-stock" ><span class="icon order"></span><span class="value">' . $mess .'</span></div>';
+                    }
+                }
             }
         }
     }

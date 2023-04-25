@@ -94,8 +94,12 @@ $arResult["strMainID"] = $this->GetEditAreaId($arResult['ID']);
 $arItemIDs = CNext::GetItemsIDs($arResult, "Y");
 $totalCount = CNext::GetTotalCount($arResult, $arParams);
 
-
 $arQuantityData = CNext::GetQuantityArray($totalCount, $arItemIDs["ALL_ITEM_IDS"], "Y");
+
+if ($arResult['COMING_SOON'] == 'Y') {
+    $arQuantityData['TEXT'] = $arResult['COMING_SOON_TEXT'];
+    $arQuantityData['HTML'] = $arResult['COMING_SOON_HTML'];
+}
 
 $arParams["BASKET_ITEMS"] = ($arParams["BASKET_ITEMS"] ? $arParams["BASKET_ITEMS"] : array());
 $useStores = $arParams["USE_STORE"] == "Y" && $arResult["STORES_COUNT"] && $arQuantityData["RIGHTS"]["SHOW_QUANTITY"];

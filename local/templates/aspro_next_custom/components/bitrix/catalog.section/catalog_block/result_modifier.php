@@ -1,6 +1,7 @@
 <?
 use Bitrix\Main\Type\Collection;
 use Bitrix\Currency\CurrencyTable;
+use WL\MainHandlers;
 
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED!==true) die();
 /** @var CBitrixComponentTemplate $this */
@@ -40,8 +41,6 @@ if ('TYPE_1' == $arParams['TYPE_SKU'] && $arParams['DISPLAY_TYPE'] !='table' ){
 }else{
 	$arParams['OFFER_TREE_PROPS'] = array();
 }
-
-
 
 if (!empty($arResult['ITEMS'])){
 	$arConvertParams = array();
@@ -659,8 +658,7 @@ if (!empty($arResult['ITEMS'])){
 		}
 	}
 
-
-
+	MainHandlers::checkCommingSoon($arResult['ITEMS']);
 }
 
 $cp = $this->__component;

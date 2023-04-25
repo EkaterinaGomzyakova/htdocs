@@ -1,6 +1,7 @@
 <?
 use Bitrix\Main\Type\Collection;
 use Bitrix\Currency\CurrencyTable;
+use WL\MainHandlers;
 
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED!==true) die();
 /** @var CBitrixComponentTemplate $this */
@@ -37,8 +38,6 @@ if (empty($arParams['OFFER_TREE_PROPS']) && isset($arParams['OFFERS_CART_PROPERT
 			unset($arParams['OFFER_TREE_PROPS'][$key]);
 	}
 }
-
-
 
 if (!empty($arResult['ITEMS'])){
 	$arConvertParams = array();
@@ -533,5 +532,6 @@ if (!empty($arResult['ITEMS'])){
 			unset($currencyFormat, $currency, $currencyIterator);
 		}
 	}
-}
-?>
+
+    MainHandlers::checkCommingSoon($arResult['ITEMS']);
+}?>

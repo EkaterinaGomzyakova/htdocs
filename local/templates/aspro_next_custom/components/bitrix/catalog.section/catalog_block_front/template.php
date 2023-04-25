@@ -15,6 +15,11 @@
             $totalCount = CNext::GetTotalCount($arItem, $arParams);
             $arQuantityData = CNext::GetQuantityArray($totalCount);
 
+            if ($arItem['COMING_SOON'] == 'Y') {
+                $arQuantityData['TEXT'] = $arItem['COMING_SOON_TEXT'];
+                $arQuantityData['HTML'] = $arItem['COMING_SOON_HTML'];
+            }
+
             $item_id = $arItem["ID"];
             $strMeasure = '';
             if ($arParams["SHOW_MEASURE"] == "Y" && $arItem["CATALOG_MEASURE"]) {

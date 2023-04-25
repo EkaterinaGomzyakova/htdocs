@@ -2,6 +2,7 @@
 use Bitrix\Main\Type\Collection;
 use Bitrix\Currency\CurrencyTable;
 use Bitrix\Iblock;
+use WL\MainHandlers;
 
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 /** @var CBitrixComponentTemplate $this */
@@ -1062,3 +1063,6 @@ $arResult["COUNT_PRODUCT_IN_BASKET"] = 0;
 if ($arResult["PRODUCT"]["QUANTITY"] > 0) {
     $arResult["COUNT_PRODUCT_IN_BASKET"] = WL\Basket::countProductInBaskets($arResult["ID"]);
 }
+
+$arItem = [&$arResult];
+MainHandlers::checkCommingSoon($arItem);
