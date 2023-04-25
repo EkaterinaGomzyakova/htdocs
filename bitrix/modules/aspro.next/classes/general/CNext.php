@@ -3084,7 +3084,7 @@ class CNext{
                 'STATUS' => 'N'
             ],
             false,
-            ['ID', 'STATUS']
+            ['ID']
         );
         while ($arFields = $res->Fetch()) {
             foreach ($arElements[$arFields['ID']] as $arItem) {
