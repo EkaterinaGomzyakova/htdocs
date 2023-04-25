@@ -3055,6 +3055,52 @@ class CNext{
 		return self::CheckTypeCount($totalCount);
 	}
 
+    /**
+     * Проверяет товары, которых нет на складе, но по которым есть непроведенные документы прихода
+     *
+     * @param int $id
+     * @return array
+     */
+    private static function checkCommigSoonArrivals(int $id)
+    {
+        $arElements = [];
+        $res = CCatalogStoreDocsElement::getList(
+            ['ID' => 'DESC'],
+            [
+                'ELEMENT_ID' => $id,
+            ],
+            false,
+            false
+            ['*']
+        );
+        while ($arFields = $res->Fetch()) {
+            $arElements[$arFields['DOC_ID']]['ITEMS'][$arFields['ID']] = $arFields;
+        }
+
+        $res = CCatalogDocs::getList([],
+            [
+                'ID' => array_keys($arElements),
+                'DOC_TYPE' => 'A',
+                'STATUS' => 'N'
+            ],
+            false,
+            ['ID', 'STATUS']
+        );
+        while ($arFields = $res->Fetch()) {
+            foreach ($arElements[$arFields['ID']]['ITEMS'] as $arItem) {
+                if ($arItem['DOC_ID'] == $arFields['ID']) {
+                    $arResult[$arItem['ELEMENT_ID']] = [
+                        'ITEM' => $arItem,
+                        'STATUS' => $arFields['STATUS'],
+                        'MESSAGE' => Loc::getMessage('COMING_SOON_STATUS')
+                    ];
+                }
+            }
+        }
+
+        return $arResult;
+    }
+
 	public static function GetQuantityArray($totalCount, $arItemIDs = array(), $useStoreClick="N"){
 		CModule::IncludeModule("wl.snailshop");
 		static $arQuantityOptions, $arQuantityRights;
@@ -3150,8 +3196,16 @@ class CNext{
 					}
 				}
 			}
-			$totalHTMLs ='<div class="item-stock" '.($arItemIDs["STORE_QUANTITY"] ? "id=".$arItemIDs["STORE_QUANTITY"] : "").'>';
-			$totalHTMLs .= '<span class="icon '.$arClass[1].($totalCount > 0 ? ($totalCount === 1 ? 'last' : 'stock') : ' order').'"></span><span class="value">'.$totalText.'</span>';
+            $totalHTMLs ='<div class="item-stock" '.($arItemIDs["STORE_QUANTITY"] ? "id=".$arItemIDs["STORE_QUANTITY"] : "").'>';
+
+            if ($arItemIDs['CATALOG_QUANTITY'] == 0) {
+                $arArrival = self::checkCommigSoonArrivals($arItemIDs['CATALOG_ITEM_ID']);
+                if (!empty($arArrival[$arItemIDs['CATALOG_ITEM_ID']])) {
+                    $totalText = $arArrival[$arItemIDs['CATALOG_ITEM_ID']]['MESSAGE'];
+                }
+            }
+
+            $totalHTMLs .= '<span class="icon '.$arClass[1].($totalCount > 0 ? ($totalCount === 1 ? 'last' : 'stock') : ' order').'"></span><span class="value">'.$totalText.'</span>';
 			$totalHTMLs .='</div>';
 		}
 
@@ -3433,7 +3487,7 @@ class CNext{
 	}
 
 	public static function GetItemsIDs($arItem, $detail="N"){
-		$arAllIDs=array();
+        $arAllIDs=array();
 		$arAllIDs["strMainID"] = $arItem['strMainID'];
 		$arAllIDs["strObName"] = 'ob'.preg_replace("/[^a-zA-Z0-9_]/", "x", $arAllIDs["strMainID"]);
 
@@ -3481,6 +3535,8 @@ class CNext{
 				'SUBSCRIBE_DIV' => $arAllIDs["strMainID"].'_subscribe_div',
 				'SUBSCRIBED_DIV' => $arAllIDs["strMainID"].'_subscribed_div',
 				'STORE_QUANTITY' => $arAllIDs["strMainID"].'_store_quantity',
+                'CATALOG_ITEM_ID' => $arItem['ID'],
+                'CATALOG_QUANTITY' => $arItem['CATALOG_QUANTITY']
 			);
 		}else{
 			$arAllIDs["ALL_ITEM_IDS"] = array(
@@ -3510,6 +3566,8 @@ class CNext{
 				'BASKET_PROP_DIV' => $arAllIDs["strMainID"].'_basket_prop',
 				'SUBSCRIBE_DIV' => $arAllIDs["strMainID"].'subscribe_div',
 				'SUBSCRIBED_DIV' => $arAllIDs["strMainID"].'subscribed_div',
+                'CATALOG_ITEM_ID' => $arItem['ID'],
+                'CATALOG_QUANTITY' => $arItem['CATALOG_QUANTITY']
 			);
 		}
 
@@ -3518,6 +3576,7 @@ class CNext{
 			? $arItem['IPROPERTY_VALUES']['ELEMENT_PAGE_TITLE']
 			: $arItem['NAME']
 		);
+
 		return $arAllIDs;
 	}
 

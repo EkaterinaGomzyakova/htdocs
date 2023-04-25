@@ -1,7 +1,6 @@
 <?
 use Bitrix\Main\Type\Collection;
 use Bitrix\Currency\CurrencyTable;
-use WL\MainHandlers;
 
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED!==true) die();
 /** @var CBitrixComponentTemplate $this */
@@ -532,6 +531,4 @@ if (!empty($arResult['ITEMS'])){
 			unset($currencyFormat, $currency, $currencyIterator);
 		}
 	}
-
-    MainHandlers::checkCommingSoon($arResult['ITEMS']);
 }?>

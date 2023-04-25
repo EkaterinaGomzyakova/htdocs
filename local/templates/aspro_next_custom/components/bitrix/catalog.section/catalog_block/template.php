@@ -97,11 +97,6 @@
             $totalCount = CNext::GetTotalCount($arItem, $arParams);
             $arQuantityData = CNext::GetQuantityArray($totalCount, $arItemIDs["ALL_ITEM_IDS"]);
 
-            if ($arItem['COMING_SOON'] == 'Y') {
-                $arQuantityData['TEXT'] = $arItem['COMING_SOON_TEXT'];
-                $arQuantityData['HTML'] = $arItem['COMING_SOON_HTML'];
-            }
-
             $item_id = $arItem["ID"];
             $strMeasure = '';
             $arAddToBasketData;

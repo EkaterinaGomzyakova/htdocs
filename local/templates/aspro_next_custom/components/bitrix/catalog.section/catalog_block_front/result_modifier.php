@@ -2,7 +2,6 @@
 
 use Bitrix\Main\Type\Collection;
 use Bitrix\Currency\CurrencyTable;
-use WL\MainHandlers;
 
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 /** @var CBitrixComponentTemplate $this */
@@ -243,5 +242,3 @@ if (is_object($cp)) {
     $cp->arResult['ITEMS_ID'] = array_column($arResult['ITEMS'], 'ID');
     $cp->SetResultCacheKeys(array('ITEMS_ID'));
 }
-
-MainHandlers::checkCommingSoon($arResult['ITEMS']);?>

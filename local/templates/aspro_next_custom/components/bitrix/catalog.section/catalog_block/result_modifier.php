@@ -657,8 +657,6 @@ if (!empty($arResult['ITEMS'])){
 			$arResult["MAX_PRICE"] = $arFields["PRICE"];
 		}
 	}
-
-	MainHandlers::checkCommingSoon($arResult['ITEMS']);
 }
 
 $cp = $this->__component;

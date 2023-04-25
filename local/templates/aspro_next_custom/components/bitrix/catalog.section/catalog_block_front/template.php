@@ -13,12 +13,8 @@
             $this->AddDeleteAction($arItem['ID'], $arItem['DELETE_LINK'], CIBlock::GetArrayByID($arParams["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BCS_ELEMENT_DELETE_CONFIRM')));
 
             $totalCount = CNext::GetTotalCount($arItem, $arParams);
-            $arQuantityData = CNext::GetQuantityArray($totalCount);
-
-            if ($arItem['COMING_SOON'] == 'Y') {
-                $arQuantityData['TEXT'] = $arItem['COMING_SOON_TEXT'];
-                $arQuantityData['HTML'] = $arItem['COMING_SOON_HTML'];
-            }
+            $arItemIDs = CNext::GetItemsIDs($arItem, "N");
+            $arQuantityData = CNext::GetQuantityArray($totalCount, $arItemIDs["ALL_ITEM_IDS"]);
 
             $item_id = $arItem["ID"];
             $strMeasure = '';
