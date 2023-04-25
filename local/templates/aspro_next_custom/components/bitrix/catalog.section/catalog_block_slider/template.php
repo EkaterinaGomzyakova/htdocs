@@ -22,7 +22,7 @@
 							$strMeasure = '';
 							$totalCount = CNext::GetTotalCount($arItem, $arParams);
 							$arQuantityData = CNext::GetQuantityArray($totalCount, $arItemIDs["ALL_ITEM_IDS"]);
-                            if(!$arItem["OFFERS"]){
+							if(!$arItem["OFFERS"]){
 								if($arParams["SHOW_MEASURE"] == "Y" && $arItem["CATALOG_MEASURE"]){
 									$arMeasure = CCatalogMeasure::getList(array(), array("ID" => $arItem["CATALOG_MEASURE"]), false, false, array())->GetNext();
 									$strMeasure = $arMeasure["SYMBOL_RUS"];
