@@ -3058,10 +3058,10 @@ class CNext{
     /**
      * ѕровер€ет товары, которых нет на складе, но по которым есть непроведенные документы прихода
      *
-     * @param int $productId - ID элемента каталога
+     * @param ?int $productId - ID элемента каталога
      * @return array
      */
-    private static function checkCommigSoonArrivals(int $productId)
+    private static function checkCommigSoonArrivals(?int $productId)
     {
         $arElements = [];
         $res = CCatalogStoreDocsElement::getList(
@@ -3071,7 +3071,7 @@ class CNext{
             ],
             false,
             false,
-            ['ID', 'DOC_ID']
+            ['ID', 'DOC_ID', 'ELEMENT_ID']
         );
         while ($arFields = $res->Fetch()) {
             $arElements[$arFields['DOC_ID']][$arFields['ID']] = $arFields;
@@ -3090,7 +3090,7 @@ class CNext{
             foreach ($arElements[$arFields['ID']] as $arItem) {
                 if ($arItem['DOC_ID'] == $arFields['ID']) {
                     $arResult[$arItem['ELEMENT_ID']] = [
-                        'MESSAGE' => Loc::getMessage('COMING_SOON_STATUS')
+                        'MESSAGE' => '—коро в наличии'
                     ];
                 }
             }
@@ -3194,9 +3194,9 @@ class CNext{
 					}
 				}
 			}
-            $totalHTMLs ='<div class="item-stock" '.($arItemIDs["STORE_QUANTITY"] ? "id=".$arItemIDs["STORE_QUANTITY"] : "").'>';
 
-            if ($totalCount == 0) {
+            $totalHTMLs ='<div class="item-stock" '.($arItemIDs["STORE_QUANTITY"] ? "id=".$arItemIDs["STORE_QUANTITY"] : "").'>';
+            if (($totalCount == 0) && !empty($arItemIDs['CATALOG_ITEM_ID'])) {
                 $arArrival = self::checkCommigSoonArrivals($arItemIDs['CATALOG_ITEM_ID']);
                 if (!empty($arArrival[$arItemIDs['CATALOG_ITEM_ID']])) {
                     $totalText = $arArrival[$arItemIDs['CATALOG_ITEM_ID']]['MESSAGE'];
