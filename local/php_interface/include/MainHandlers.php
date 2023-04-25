@@ -5,8 +5,6 @@ namespace WL;
 use Bitrix\Main\Loader;
 use Bitrix\Main\Page\Asset;
 use Bitrix\Main\UserTable;
-use CCatalogStoreDocsElement;
-use CCatalogDocs;
 use CUtil;
 
 class MainHandlers
