@@ -38,6 +38,8 @@ if (empty($arParams['OFFER_TREE_PROPS']) && isset($arParams['OFFERS_CART_PROPERT
 	}
 }
 
+
+
 if (!empty($arResult['ITEMS'])){
 	$arConvertParams = array();
 	if ('Y' == $arParams['CONVERT_CURRENCY'])
@@ -531,4 +533,5 @@ if (!empty($arResult['ITEMS'])){
 			unset($currencyFormat, $currency, $currencyIterator);
 		}
 	}
-}?>
+}
+?>

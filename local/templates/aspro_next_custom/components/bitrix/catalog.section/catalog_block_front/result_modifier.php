@@ -242,3 +242,4 @@ if (is_object($cp)) {
     $cp->arResult['ITEMS_ID'] = array_column($arResult['ITEMS'], 'ID');
     $cp->SetResultCacheKeys(array('ITEMS_ID'));
 }
+?>
