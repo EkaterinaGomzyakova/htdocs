@@ -3058,23 +3058,23 @@ class CNext{
     /**
      * Проверяет товары, которых нет на складе, но по которым есть непроведенные документы прихода
      *
-     * @param int $id
+     * @param int $productId - ID элемента каталога
      * @return array
      */
-    private static function checkCommigSoonArrivals(int $id)
+    private static function checkCommigSoonArrivals(int $productId)
     {
         $arElements = [];
         $res = CCatalogStoreDocsElement::getList(
             ['ID' => 'DESC'],
             [
-                'ELEMENT_ID' => $id,
+                'ELEMENT_ID' => $productId,
             ],
             false,
-            false
-            ['*']
+            false,
+            ['ID', 'DOC_ID']
         );
         while ($arFields = $res->Fetch()) {
-            $arElements[$arFields['DOC_ID']]['ITEMS'][$arFields['ID']] = $arFields;
+            $arElements[$arFields['DOC_ID']][$arFields['ID']] = $arFields;
         }
 
         $res = CCatalogDocs::getList([],
@@ -3087,11 +3087,9 @@ class CNext{
             ['ID', 'STATUS']
         );
         while ($arFields = $res->Fetch()) {
-            foreach ($arElements[$arFields['ID']]['ITEMS'] as $arItem) {
+            foreach ($arElements[$arFields['ID']] as $arItem) {
                 if ($arItem['DOC_ID'] == $arFields['ID']) {
                     $arResult[$arItem['ELEMENT_ID']] = [
-                        'ITEM' => $arItem,
-                        'STATUS' => $arFields['STATUS'],
                         'MESSAGE' => Loc::getMessage('COMING_SOON_STATUS')
                     ];
                 }
@@ -3198,7 +3196,7 @@ class CNext{
 			}
             $totalHTMLs ='<div class="item-stock" '.($arItemIDs["STORE_QUANTITY"] ? "id=".$arItemIDs["STORE_QUANTITY"] : "").'>';
 
-            if ($arItemIDs['CATALOG_QUANTITY'] == 0) {
+            if ($totalCount == 0) {
                 $arArrival = self::checkCommigSoonArrivals($arItemIDs['CATALOG_ITEM_ID']);
                 if (!empty($arArrival[$arItemIDs['CATALOG_ITEM_ID']])) {
                     $totalText = $arArrival[$arItemIDs['CATALOG_ITEM_ID']]['MESSAGE'];
@@ -3536,7 +3534,6 @@ class CNext{
 				'SUBSCRIBED_DIV' => $arAllIDs["strMainID"].'_subscribed_div',
 				'STORE_QUANTITY' => $arAllIDs["strMainID"].'_store_quantity',
                 'CATALOG_ITEM_ID' => $arItem['ID'],
-                'CATALOG_QUANTITY' => $arItem['CATALOG_QUANTITY']
 			);
 		}else{
 			$arAllIDs["ALL_ITEM_IDS"] = array(
@@ -3567,7 +3564,6 @@ class CNext{
 				'SUBSCRIBE_DIV' => $arAllIDs["strMainID"].'subscribe_div',
 				'SUBSCRIBED_DIV' => $arAllIDs["strMainID"].'subscribed_div',
                 'CATALOG_ITEM_ID' => $arItem['ID'],
-                'CATALOG_QUANTITY' => $arItem['CATALOG_QUANTITY']
 			);
 		}
 
