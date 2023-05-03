@@ -656,7 +656,7 @@ class Check extends CBitrixComponent
 				'select' => ['ID'],
 	            'filter' => ['ORDER_ID' => $arPayment['ORDER_ID']],
             ]);
-            if (!$dbChecks->getCount()) {
+            if (!$dbChecks->SelectedRowsCount()) {
                 $arItems[] = [
 					'name' => $arPayment['ORDER_ID'],
 	                'url' => '/bitrix/admin/sale_order_view.php?ID=' . $arPayment['ORDER_ID'],
