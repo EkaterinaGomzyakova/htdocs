@@ -495,7 +495,7 @@ $APPLICATION->SetTitle("Каталог косметики");?>
 			"compare" => array(
 				"ACTION_CODE" => "action",
 			),
-		)
-	),
+		),
+    ),
 	false
 );?><?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
