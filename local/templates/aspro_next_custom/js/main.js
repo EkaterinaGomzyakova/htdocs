@@ -4826,7 +4826,7 @@ $(document).ready(function(){
 		}
 	});
 	BX.addCustomEvent(window, "onFrameDataRequestFail", function(response){
-		console.log(response);
+		//console.log(response);
 	});
 
 	BX.addCustomEvent('onSelectFlexsliderThumb', function(eventdata) {
@@ -5901,13 +5901,3 @@ BX.addCustomEvent('onSubmitForm', function(eventdata){
 		return true;
 	}
 })
-
-/*custom event for sku prices*/
-
-/*BX.addCustomEvent('onAsproSkuSetPrice', function(eventdata){
-	console.log(eventdata);
-})*/
-
-/*BX.addCustomEvent('onAsproSkuSetPriceMatrix', function(eventdata){
-	console.log(eventdata);
-})*/

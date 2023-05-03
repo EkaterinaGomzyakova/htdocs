@@ -20,3 +20,16 @@
     background: url(./images/cart.svg) center no-repeat;
     margin-right: 6px;
 }
+
+.store-amount-details {
+    display: flex!important;
+}
+
+.store-amount-details-title {
+    flex: 1;
+    font-weight: bold;
+}
+
+.store-amount-details-quantity {
+    margin:5px 0 8px 0;
+}

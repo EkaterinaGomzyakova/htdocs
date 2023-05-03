@@ -1101,3 +1101,73 @@ $arResult["COUNT_PRODUCT_IN_BASKET"] = 0;
 if ($arResult["PRODUCT"]["QUANTITY"] > 0) {
     $arResult["COUNT_PRODUCT_IN_BASKET"] = WL\Basket::countProductInBaskets($arResult["ID"]);
 }
+
+// + Определение наличия товара не только в дефолтном складе
+$dbStores = CCatalogStore::GetList(
+	['IS_DEFAULT' => 'DESC'],
+	[
+		'ACTIVE' => 'Y',
+		'SITE_ID' => 's1',
+		'!IS_DEFAULT' => 'Y',
+	],
+	false,
+	false,
+	['ID']
+);
+$notDefaultStoreHasAmount = false;
+while($arStore = $dbStores->Fetch()) {
+	$dbStoreProduct = CCatalogStoreProduct::GetList(
+		[],
+		[
+			'PRODUCT_ID' => $arParams['ELEMENT_ID'],
+			'STORE_ID' => $arStore['ID'],
+			'>AMOUNT' => 0
+		],
+		false,
+		false,
+		['ID']
+	);
+	if($dbStoreProduct->SelectedRowsCount()) {
+		$notDefaultStoreHasAmount = true;
+		break;
+	}
+}
+if ($notDefaultStoreHasAmount) {
+	$arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"] = [];
+	$dbStores = CCatalogStore::GetList(
+		[
+			'IS_DEFAULT' => 'DESC',
+			'SORT' => 'ASC'
+		],
+		[
+			'ACTIVE' => 'Y',
+			'SITE_ID' => 's1',
+		],
+		false,
+		false,
+		['ID', 'TITLE', 'ADDRESS', 'IS_DEFAULT']
+	);
+	while ($arStore = $dbStores->Fetch()) {
+		$dbStoreProduct = CCatalogStoreProduct::GetList(
+			[],
+			[
+				'PRODUCT_ID' => $arParams['ELEMENT_ID'],
+				'STORE_ID' => $arStore['ID'],
+				'>AMOUNT' => 0
+			],
+			false,
+			false,
+			['ID', 'AMOUNT']
+		);
+		while ($arStoreProduct = $dbStoreProduct->Fetch()) {
+			$arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"][] = [
+				'STORE_ID' => $arStore['ID'],
+				'STORE_TITLE' => trim($arStore['TITLE']),
+				'STORE_ADDRESS' => trim($arStore['ADDRESS']),
+				'AMOUNT' => $arStoreProduct['AMOUNT'],
+			];
+		}
+	}
+}
+// ~ Определение наличия товара не только в дефолтном складе
+

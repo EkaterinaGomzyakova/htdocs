@@ -94,14 +94,20 @@ $arResult["strMainID"] = $this->GetEditAreaId($arResult['ID']);
 $arItemIDs = CNext::GetItemsIDs($arResult, "Y");
 $totalCount = CNext::GetTotalCount($arResult, $arParams);
 
-
-$arQuantityData = CNext::GetQuantityArray($totalCount, $arItemIDs["ALL_ITEM_IDS"], "Y");
+$arQuantityData = CNext::GetQuantityArray($totalCount, $arItemIDs["ALL_ITEM_IDS"], "N");
+if (isset($arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"])) {
+    $arQuantityDataHtml = '';
+    foreach ($arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"] as $storeInfo) {
+        $tmp = CNext::GetQuantityArray($storeInfo['AMOUNT'], $arItemIDs["ALL_ITEM_IDS"])['HTML'];
+        $tmp = '<div class="store-amount-details-title">' . $storeInfo['STORE_TITLE'] . '</div> '
+            . '<div class="store-amount-details-quantity">' .  $tmp . '</div>';
+        $arQuantityDataHtml .= '<div class="store-amount-details">' . $tmp . '</div>';
+    }
+    $arQuantityData['HTML'] = $arQuantityDataHtml;
+}
 
 $arParams["BASKET_ITEMS"] = ($arParams["BASKET_ITEMS"] ? $arParams["BASKET_ITEMS"] : array());
-$useStores = $arParams["USE_STORE"] == "Y"
-    && $arResult["STORES_IN_STOCK_COUNT"] >= intval($arParams["SHOW_STORES_IN_STOCK_COUNT"])
-    && $arResult["STORES_COUNT"]
-    && $arQuantityData["RIGHTS"]["SHOW_QUANTITY"];
+$useStores = $arParams["USE_STORE"] == "Y" && $arResult["STORES_COUNT"] && $arQuantityData["RIGHTS"]["SHOW_QUANTITY"];
 $showCustomOffer = (($arResult['OFFERS'] && $arParams["TYPE_SKU"] != "N") ? true : false);
 if ($showCustomOffer) {
     $templateData['JS_OBJ'] = $strObName;
