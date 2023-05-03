@@ -1,7 +1,3 @@
-<?
-use Bitrix\Main\Grid\Declension;
-
-?>
 <? $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH . '/js/amcharts-core.js'); ?>
 <? $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH . '/js/amcharts-charts.js'); ?>
 
@@ -9,19 +5,22 @@ use Bitrix\Main\Grid\Declension;
     <div class="roulete-form">
         <a class="close" href="#" onclick="roulete.closeWindow();">X</a>
         <div class="roulete-heading">Вы участвуете в розыгрыше приза за ваш заказ!</div>
-        <div class="roulete-heading">Участвует заказ №<?= $arResult['ORDER_ID']?></div>
-        <?
-            $countDeclension = new Declension('раз', 'раза', 'раз');
-        ?>
-
-        <div class="roulete-order-count">Вы можете крутить <?= $arResult['ORDERS_TOTAL_COUNT'] . " " . $countDeclension->get($arResult['ORDERS_TOTAL_COUNT']);?></div>
-        <form>
+        <div id="order-id" class="roulete-heading">Участвует заказ №<?= $arResult['ORDER_ID']?></div>
+        
+        <form id="agreement-form">
             <div class="form-group">
                 <input type="checkbox" id="roulete_agreement" name="roulete_agreement" required>
                 <label for="roulete_agreement">Я принимаю <a href="#">условия акции</a></label>
             </div>
         </form>
-        <a href="#" class="btn btn-roulete" onclick="roulete.roll()">КРУТИТЬ</a>
+        
+        <a href="#" id="roll-btn" class="btn btn-roulete btn-default" onclick="roulete.roll()">КРУТИТЬ</a>
+
+        <div class="again" style="display: none;">
+            <a href="/" class="btn btn-roulete btn-default">Сыграть еще раз</a>
+            <div class="roulete-order-count" style="display: none;"></div>
+        </div>
+        
         <div id="roulete-message" style="display: none;"><small>Запускаем рулетку</small></div>
 
         <div class="roulete-circle-container">

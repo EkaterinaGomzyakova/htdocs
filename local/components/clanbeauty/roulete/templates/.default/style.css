@@ -46,6 +46,11 @@
 
 .roulete-container .btn-roulete {
     margin-top: 10px;
+    flex: 0 0 auto;
+}
+
+.roulete-container .form-group {
+    margin: 0;
 }
 
 .roulete-container .close {
@@ -86,6 +91,7 @@
     font-size: 14px;
     font-weight: 600;
     line-height: 1.2em;
+    margin-top: 10px;
 }
 
 .roulete-container #roulete-message.win {
@@ -143,6 +149,11 @@
     overflow: visible;
 }
 
+.roulete-container .again {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
 @media (max-width: 767px) {
     .roulete-container {
