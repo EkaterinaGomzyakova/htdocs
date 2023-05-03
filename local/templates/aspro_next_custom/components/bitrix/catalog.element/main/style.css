@@ -27,7 +27,9 @@
 
 .store-amount-details-title {
     flex: 1;
-    font-weight: bold;
+    font-weight: 600;
+    color: black;
+    font-size: 13px;
 }
 
 .store-amount-details-quantity {
