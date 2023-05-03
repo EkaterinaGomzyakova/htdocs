@@ -197,11 +197,32 @@ if ($productSlider) {
 		$productSlider[$i] = array_merge(
 			$arImage,
 			array(
+				"TYPE" => "image",
 				"BIG" => CFile::ResizeImageGet($arImage["ID"], array("width" => 1000, "height" => 1000), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
 				"SMALL" => CFile::ResizeImageGet($arImage["ID"], array("width" => 400, "height" => 400), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
 				"THUMB" => CFile::ResizeImageGet($arImage["ID"], array("width" => 100, "height" => 100), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
 			)
 		);
+	}
+	if(!empty($arResult['PROPERTIES']['VIDEO_YOUTUBE']['VALUE'])) {
+		if (preg_match("~^((?:https?:)?\/\/)?((?:www|m)\.)?((?:youtube(-nocookie)?\.com|youtu.be))(\/(?:[\w\-]+\?v=|embed\/|v\/)?)([\w\-]+)(\S+)?$~", $arResult['PROPERTIES']['VIDEO_YOUTUBE']['VALUE'], $matches)) {
+			$videoCode = $matches[6];
+			$productSlider[] = [
+				"TYPE" => "video_youtube",
+				"URL" => $arResult['PROPERTIES']['VIDEO_YOUTUBE']['VALUE'],
+				"CODE" => $videoCode,
+				"SRC_IFRAME" => "https://www.youtube-nocookie.com/embed/$videoCode?controls=0&enablejsapi=1&playsinline=1",
+				"SRC_ORIGINAL" => "https://i.ytimg.com/vi/$videoCode/maxresdefault.jpg",
+				"SRC_THUMBNAIL" => "https://i.ytimg.com/vi/$videoCode/1.jpg",
+			];
+		}
+	}
+	if(!empty($arResult['PROPERTIES']['VIDEO']['VALUE'])) {
+		$productSlider[] = [
+			"TYPE" => "video",
+			"ID" => $arResult['PROPERTIES']['VIDEO']['VALUE'],
+			"URL" => CFile::GetPath($arResult['PROPERTIES']['VIDEO']['VALUE']),
+		];
 	}
 }
 
@@ -985,7 +1006,25 @@ if (isset($arResult['DISPLAY_PROPERTIES']['BRAND'])) {
 
 /*stores product*/
 $arStores = CNextCache::CCatalogStore_GetList(array(), array("ACTIVE" => "Y"), false, false, array());
+
+$inStockStoreCount = 0;
+foreach ($arStores as $arStore) {
+	$rsStoreProducts = CCatalogStoreProduct::GetList(
+		[],
+		[
+			'PRODUCT_ID' => $arResult['ID'],
+			'STORE_ID' => $arStore['ID']
+		],
+		false,
+		false,
+		['AMOUNT']
+	);
+	if ($arStoreProducts = $rsStoreProducts->Fetch())
+		$inStockStoreCount += $arStoreProducts['AMOUNT'] > 0 ?: 0;
+}
+
 $arResult["STORES_COUNT"] = count($arStores);
+$arResult["STORES_IN_STOCK_COUNT"] = $inStockStoreCount;
 
 /*get tizers section*/
 if (is_array($arParams["SECTION_TIZER"]) && $arParams["SECTION_TIZER"]) {
@@ -1062,3 +1101,73 @@ $arResult["COUNT_PRODUCT_IN_BASKET"] = 0;
 if ($arResult["PRODUCT"]["QUANTITY"] > 0) {
     $arResult["COUNT_PRODUCT_IN_BASKET"] = WL\Basket::countProductInBaskets($arResult["ID"]);
 }
+
+// + Определение наличия товара не только в дефолтном складе
+$dbStores = CCatalogStore::GetList(
+	['IS_DEFAULT' => 'DESC'],
+	[
+		'ACTIVE' => 'Y',
+		'SITE_ID' => 's1',
+		'!IS_DEFAULT' => 'Y',
+	],
+	false,
+	false,
+	['ID']
+);
+$notDefaultStoreHasAmount = false;
+while($arStore = $dbStores->Fetch()) {
+	$dbStoreProduct = CCatalogStoreProduct::GetList(
+		[],
+		[
+			'PRODUCT_ID' => $arParams['ELEMENT_ID'],
+			'STORE_ID' => $arStore['ID'],
+			'>AMOUNT' => 0
+		],
+		false,
+		false,
+		['ID']
+	);
+	if($dbStoreProduct->SelectedRowsCount()) {
+		$notDefaultStoreHasAmount = true;
+		break;
+	}
+}
+if ($notDefaultStoreHasAmount) {
+	$arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"] = [];
+	$dbStores = CCatalogStore::GetList(
+		[
+			'IS_DEFAULT' => 'DESC',
+			'SORT' => 'ASC'
+		],
+		[
+			'ACTIVE' => 'Y',
+			'SITE_ID' => 's1',
+		],
+		false,
+		false,
+		['ID', 'TITLE', 'ADDRESS', 'IS_DEFAULT']
+	);
+	while ($arStore = $dbStores->Fetch()) {
+		$dbStoreProduct = CCatalogStoreProduct::GetList(
+			[],
+			[
+				'PRODUCT_ID' => $arParams['ELEMENT_ID'],
+				'STORE_ID' => $arStore['ID'],
+				'>AMOUNT' => 0
+			],
+			false,
+			false,
+			['ID', 'AMOUNT']
+		);
+		while ($arStoreProduct = $dbStoreProduct->Fetch()) {
+			$arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"][] = [
+				'STORE_ID' => $arStore['ID'],
+				'STORE_TITLE' => trim($arStore['TITLE']),
+				'STORE_ADDRESS' => trim($arStore['ADDRESS']),
+				'AMOUNT' => $arStoreProduct['AMOUNT'],
+			];
+		}
+	}
+}
+// ~ Определение наличия товара не только в дефолтном складе
+

@@ -3325,7 +3325,7 @@ $(document).ready(function(){
 	/* search sync */
 	$(document).on('keyup', '.search-input-div input', function(e){
 		var inputValue = $(this).val();
-		$('.search-input-div input:not(:focus').val(inputValue);
+		$('.search-input-div input:not(:focus)').val(inputValue);
 
 		if($(this).closest('#headerfixed').length)
 		{
@@ -4826,9 +4826,37 @@ $(document).ready(function(){
 		}
 	});
 	BX.addCustomEvent(window, "onFrameDataRequestFail", function(response){
-		console.log(response);
+		//console.log(response);
 	});
 
+	BX.addCustomEvent('onSelectFlexsliderThumb', function(eventdata) {
+		var test = $(eventdata.data.currentTarget);
+		if(!test.hasClass("current")) {
+			var slider = test.parents(".item_slider").find(".slides").first();
+			var targetIndex = test.parent().children().index(test) + 1;
+			var targetSlide = slider.find("li:nth-child("+targetIndex+")");
+
+			targetSlide.siblings(".slide-video").each(function() {
+				var video = $(this).find("video");
+				if (video.length) {
+					video[0].pause();
+					video[0].currentTime = 0;
+				}
+			});
+
+			if (targetSlide.hasClass("slide-video")){
+				var video = targetSlide.find("video");
+				if (video.length) {
+					video[0].currentTime = 0;
+					video[0].play();
+				}
+			}
+		}
+	})
+
+	$("#thumbs li").click(function(e) {
+		BX.onCustomEvent('onSelectFlexsliderThumb', e);
+	});
 });
 
 if(!funcDefined('setBasketStatusBtn')){
@@ -5873,13 +5901,3 @@ BX.addCustomEvent('onSubmitForm', function(eventdata){
 		return true;
 	}
 })
-
-/*custom event for sku prices*/
-
-/*BX.addCustomEvent('onAsproSkuSetPrice', function(eventdata){
-	console.log(eventdata);
-})*/
-
-/*BX.addCustomEvent('onAsproSkuSetPriceMatrix', function(eventdata){
-	console.log(eventdata);
-})*/

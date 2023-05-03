@@ -22,85 +22,68 @@ class Check extends CBitrixComponent
         $this->arResult["ORDERS_WITHOUT_RECEIPTS"]["NAME"] = "Заказы без чеков";
         $this->arResult["ORDERS_WITHOUT_RECEIPTS"]["VALUE"] = $this->checkOrdersWithoutReceipts();
     
-        $this->arResult["ORDERS_WITHOUT_RECEIPTS"]["NAME"] = "Неопубликованные комментарии";
-        $this->arResult["ORDERS_WITHOUT_RECEIPTS"]["VALUE"] = $this->checkUnpublishedComments();
+        $this->arResult["UNPUBLISHED_COMMENTS"]["NAME"] = "Неопубликованные комментарии";
+        $this->arResult["UNPUBLISHED_COMMENTS"]["VALUE"] = $this->checkUnpublishedComments();
 
         $this->arResult["ARTICLES_LATE_PUBLISHING"]["NAME"] = "Статьи не публиковались больше недели";
         $this->arResult["ARTICLES_LATE_PUBLISHING"]["VALUE"] = $this->checkArticlesLong();
-    
-
 
         $this->arResult["ORDERS_COMPLETED_UNPAID"]["NAME"] = "Не оплаченные выполненные заказы";
         $this->arResult["ORDERS_COMPLETED_UNPAID"]["VALUE"] = $this->checkOrdersCompletedUnpaid();
-    
 
         $this->arResult["ORDERS_COMPLETED_UNSHIPPED"]["NAME"] = "Не отгруженные выполненные заказы";
         $this->arResult["ORDERS_COMPLETED_UNSHIPPED"]["VALUE"] = $this->checkOrdersCompletedUnloaded();
-    
 
         $this->arResult["ORDERS_INCORRECT_SUM"]["NAME"] = "Заказы с неверными суммами оплат и отсутствующим флагом оплачено";
         $this->arResult["ORDERS_INCORRECT_SUM"]["VALUE"] = $this->checkOrdersIncorrectSum();
-    
 
         $this->arResult["GOODS_WITHOUT_PRICE"]["NAME"] = "Активные товары без розничных цен";
         $this->arResult["GOODS_WITHOUT_PRICE"]["VALUE"] = $this->checkGoodsWithoutPrice();
-    
 
         $this->arResult["GOODS_WITH_DUPLICATED_VOLUME"]["NAME"] = "Товары с дублирующимся объемом в наименовании";
         $this->arResult["GOODS_WITH_DUPLICATED_VOLUME"]["VALUE"] = $this->checkGoodsWithRepeatingVolumeInName();
-    
 
         $this->arResult["GOODS_WITHOUT_DESCRIPTION"]["NAME"] = "Активные товары без детального описания";
         $this->arResult["GOODS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkGoodsWithoutDescription();
-    
 
         $this->arResult["GOODS_WITHOUT_PICTURE"]["NAME"] = "Активные товары без картинок";
         $this->arResult["GOODS_WITHOUT_PICTURE"]["VALUE"] = $this->checkGoodsWithoutPicture();
 
         // $this->arResult["GOODSWITHOUTBARCODE"]["NAME"] = "Активные товары без штрихкода";
         // $this->arResult["GOODSWITHOUTBARCODE"]["VALUE"] = $this->checkGoodsWithoutBarcode();
-    
 
         $this->arResult["GOODS_WITHOUT_VOLUME"]["NAME"] = "Активные товары без объема";
         $this->arResult["GOODS_WITHOUT_VOLUME"]["VALUE"] = $this->checkGoodsWithoutVolume();
-    
 
         $this->arResult["BRANDS_WITHOUT_DESCRIPTION"]["NAME"] = "Бренды с пустым описанием";
         $this->arResult["BRANDS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkBrandsWithEmptyDescription();
-    
 
         /*$this->arResult["GOODS_WITHOUT_MIN_REMAINS"]["NAME"] = "Активные товары без минимального остатка";
         $this->arResult["GOODS_WITHOUT_MIN_REMAINS"]["VALUE"] = $this->checkGoodsWithoutMinRemains();*/
 
         $this->arResult["GOODS_WITHOUT_SIMILAR"]["NAME"] = "Активные товары без списка (с этим товаров рекомендуют) и (похожие товары)";
         $this->arResult["GOODS_WITHOUT_SIMILAR"]["VALUE"] = $this->checkGoodsWithoutSimilar();
-    
 
         $this->arResult["GOODS_IN_STOCK_IN_ARCHIVE_SECTION"]["NAME"] = "Товары в архиве с положительным остатком";
         $this->arResult["GOODS_IN_STOCK_IN_ARCHIVE_SECTION"]["VALUE"] = $this->checkGoodsInStockInArchiveSection();
-    
 
         $this->arResult["GOODS_WITHOUT_SCOPE_OF_APPLICATION"]["NAME"] = "Активные товары, где не заполнена область применения";
         $this->arResult["GOODS_WITHOUT_SCOPE_OF_APPLICATION"]["VALUE"] = $this->checkGoodsWithoutScopeOffApplication();
-    
 
         $this->arResult["GOODS_WITHOUT_COMPONENTS"]["NAME"] = "Активные товары, где не заполнен компонент";
         $this->arResult["GOODS_WITHOUT_COMPONENTS"]["VALUE"] = $this->checkGoodsWithoutComponent();
-    
 
         $this->arResult["GOODS_WITHOUT_CONTENTS"]["NAME"] = "Активные товары, где не заполнен состав";
         $this->arResult["GOODS_WITHOUT_CONTENTS"]["VALUE"] = $this->checkGoodsWithoutContents();
-    
 
         $this->arResult["GOODS_WITHOUT_SKIN_TYPES"]["NAME"] = "Активные товары, где не заполнен тип кожи";
         $this->arResult["GOODS_WITHOUT_SKIN_TYPES"]["VALUE"] = $this->checkGoodsWithoutSkinTypes();
-    
 
         $this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["NAME"] = "У всех активных разделов первого и второго уровня есть описания";
         $this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkSectionsWithoutDescription();
 
-        $this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["NAME"] = "В названии товаров нет запрещенных символов";
-        $this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkGoodsWithWrongSymbolsInName();
+        $this->arResult["GOODS_WITH_WRONG_SYMBOLS_IN_NAME"]["NAME"] = "В названии товаров нет запрещенных символов";
+        $this->arResult["GOODS_WITH_WRONG_SYMBOLS_IN_NAME"]["VALUE"] = $this->checkGoodsWithWrongSymbolsInName();
         
 
         usort($this->arResult, function ($a, $b) {
@@ -650,30 +633,40 @@ class Check extends CBitrixComponent
      */
     public static function checkOrdersWithoutReceipts()
     {
-        $arItems = [];
+	    $paySystemId = array_column(
+			\Bitrix\Sale\PaySystem\Manager::getList([
+			    'filter' => ['CAN_PRINT_CHECK' => 'Y' , 'ACTIVE' => 'Y'],
+			    'select' => ['ID'],
+		    ])->fetchAll(),
+		    'ID'
+	    );
 
-        $arPayments = [];
-        $dbPayments = \Bitrix\Sale\PaymentCollection::getList(['select' => ['ORDER_ID'], 'filter' => ['PAID' => 'Y', 'PAY_SYSTEM_ID' => [16, 18, 19], '>DATE_BILL' => date('d.m.Y', strtotime('-1 month'))]]);
-        while ($arPayment = $dbPayments->fetch()) {
-            $arPayments[] = $arPayment;
+        $dbPayments = \Bitrix\Sale\PaymentCollection::getList([
+			'select' => ['ORDER_ID'],
+	        'filter' => [
+				'PAID' => 'Y',
+		        'PAY_SYSTEM_ID' => $paySystemId,
+		        '>DATE_BILL' => date('d.m.Y', strtotime('-1 month')),
+	        ]
+        ]);
+
+	    $arItems = [];
+	    while ($arPayment = $dbPayments->fetch()) {
+            $dbChecks = \Bitrix\Sale\Cashbox\Internals\CashboxCheckTable::getList([
+				'select' => ['ID'],
+	            'filter' => ['ORDER_ID' => $arPayment['ORDER_ID']],
+            ]);
+            if (!$dbChecks->getCount()) {
+                $arItems[] = [
+					'name' => $arPayment['ORDER_ID'],
+	                'url' => '/bitrix/admin/sale_order_view.php?ID=' . $arPayment['ORDER_ID'],
+                ];
+            }
         }
 
-        foreach ($arPayments as $payment) {
-            $dbChecks = \Bitrix\Sale\Cashbox\Internals\CashboxCheckTable::getList(['select' => ['ID'], 'filter' => ['ORDER_ID' => $payment['ORDER_ID'],]]);
-            $checkCount = 0;
-            while ($arCheck = $dbChecks->fetch()) {
-                $checkCount++;
-            }
-            if (!$checkCount) {
-                $arItems[] = ['name' => $payment['ORDER_ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $payment['ORDER_ID']];
-            }
-        }
-
-        $result = [
+	    return [
             'isSuccess' => empty($arItems),
-            'items' => $arItems
+            'items' => $arItems,
         ];
-
-        return $result;
     }
 }
