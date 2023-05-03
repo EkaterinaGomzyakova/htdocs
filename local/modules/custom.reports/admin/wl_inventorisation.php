@@ -2,6 +2,8 @@
 require_once($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_admin_before.php");
 require_once($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/sale/include.php");
 
+use Bitrix\Main\Diag;
+
 $saleModulePermissions = $APPLICATION->GetGroupRight("sale");
 if ($saleModulePermissions == "D")
     $APPLICATION->AuthForm(GetMessage("ACCESS_DENIED"));
@@ -27,6 +29,20 @@ define('REPORT_PRODUCT_TYPE_WITH_SKU', 3);
 define('REPORT_PRODUCT_TYPE_SKU', 4);
 
 $dbSections = CIBlockSection::GetList(["NAME"=>"ASC"], ["IBLOCK_ID" => GOODS_IBLOCK_ID], false, ["ID"]);
+
+$dbResultStore = CCatalogStore::GetList(
+    [],
+    ['ACTIVE' => 'Y'],
+    false,
+    false,
+    ['ID', 'TITLE']
+);
+
+$storages = [];
+
+while ($store = $dbResultStore->Fetch()) {
+    $storages[] = $store;
+}
 
 while ($section = $dbSections->Fetch()) {
     $dbSectionElements = CIBlockElement::GetList(["name" => "ASC"], ["ACTIVE" => "Y", "SECTION_ID" => $section["ID"]], false, false, ["IBLOCK_ID", "ID", "NAME"]);
@@ -118,12 +134,11 @@ while ($section = $dbSections->Fetch()) {
         <th>
             Раздел/Товар
         </th>
-        <th style="width: 50px;">
-            Склад пр. Победы, 61Б
-        </th>
-        <th style="width: 50px;">
-            Склад ул. Зегеля, 2
-        </th>
+        <? foreach ($storages as $store) { ?>
+            <th style="width: 50px;">
+                Склад <?= $store["TITLE"] ?>
+            </th>
+        <? } ?>
         <th style="width: 50px;">
             Резерв
         </th>
@@ -149,20 +164,15 @@ while ($section = $dbSections->Fetch()) {
                     <td style="<?=$style?>">
                         <?= $product["PRODUCT_NAME"] ?>
                     </td>
-                    <td>
-                        <? if (!empty($product["STORE_AMOUNT"][1])) { ?>
-                                    <?= $product["STORE_AMOUNT"][1] ?>
-                        <? } else { ?>
-                            0
-                        <? } ?>
-                    </td>
-                    <td>
-                        <? if (!empty($product["STORE_AMOUNT"][2])) { ?>
-                            <?= $product["STORE_AMOUNT"][2] ?>
-                        <? } else { ?>
-                            0
-                        <? } ?>
-                    </td>
+                    <? foreach ($storages as $store) { ?>
+                        <td>
+                            <? if (!empty($product["STORE_AMOUNT"][$store["ID"]])) { ?>
+                                <?= $product["STORE_AMOUNT"][$store["ID"]] ?>
+                            <? } else { ?>
+                                0
+                            <? } ?>
+                        </td>
+                    <? } ?>
                     <td>
                         <?= $product["QUANTITY_RESERVED"] ?>
                     </td>
