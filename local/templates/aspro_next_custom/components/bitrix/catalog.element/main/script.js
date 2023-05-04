@@ -5,6 +5,39 @@ $(document).on('click', ".item-stock .store_view", function(){
 });
 
 $(document).ready(function (){
+	$(".owl-carousel").owlCarousel({
+		touchDrag: true,
+		mouseDrag: true,
+		loop: true,
+		nav: true,
+		dots: false,
+		items: 5,
+		autoWidth:true,
+		responsive:{
+			0:{
+				arrows: false,
+				items: 4
+			},
+			1000:{
+				navText : ["<i class='fa fa-chevron-left'></i>","<i class='fa fa-chevron-right'></i>"],
+				arrows: true,
+				items: 4
+			},
+			1400:{
+				navText : ["<i class='fa fa-chevron-left'></i>","<i class='fa fa-chevron-right'></i>"],
+				items: 4
+			},
+			1920:{
+				navText : ["<i class='fa fa-chevron-left'></i>","<i class='fa fa-chevron-right'></i>"],
+				items: 5
+			}
+		},
+	});
+
+	$('body').on('click', '.owl-carousel .owl-item', function(e) {
+		$('.offers_img img').attr('src', $(this).find('li').data('image'));
+	})
+
 	$('.tab_slider_wrapp .tabs > li').first().addClass('cur');
 	$('.tab_slider_wrapp .slider_navigation > li').first().addClass('cur');
 	$('.tab_slider_wrapp .tabs_content > li').first().addClass('cur');
@@ -2710,7 +2743,7 @@ window.JCCatalogElement.prototype.ChangeInfo = function()
 		}
 		if (0 < this.offers[index].SLIDER_COUNT)
 		{
-			this.SetMainPict(this.offers[index].ID, this.offers[index].SLIDER[$('.bx_scu li.active')[0].dataset.onevalue-1].ID);
+			this.SetMainPict(this.offers[index].ID, this.offers[index].SLIDER[0].ID);
 		}
 		else
 		{

@@ -61,14 +61,7 @@ class Order
             }
 
             foreach ($basketItems as $basketItem) {
-                $id = $basketItem->getProductId();
-
-                if ($products[$id]['IBLOCK_ID'] == SKU_IBLOCK_ID) {
-                    $product = Catalog::getProductBySku($id);
-                } else {
-                    $product = $products[$id];
-                }
-
+                $product = $products[$basketItem->getProductId()];
                 if ($product['PROPERTY_GIFT_CERTIFICATE_VALUE'] > 0) {
                     $basketPropertyCollection = $basketItem->getPropertyCollection();
                     $props = $basketPropertyCollection->getPropertyValues();
@@ -112,7 +105,7 @@ class Order
                                 "EMAIL" => $user['EMAIL'],
                                 "COUPON" => $coupon,
                                 "COUPONSUM" => $couponSum,
-                                "COUPON_IMG" => $product['DETAIL_PICTURE_SRC'],
+                                "COUPON_IMG" => $product['PREVIEW_PICTURE'],
                             ],
                             'FILE' => [
                                 Application::getDocumentRoot().$couponFile['link']

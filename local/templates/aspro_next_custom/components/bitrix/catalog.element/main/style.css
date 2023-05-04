@@ -20,3 +20,58 @@
     background: url(./images/cart.svg) center no-repeat;
     margin-right: 6px;
 }
+
+.owl-item .cnt_item {
+    height: 75px;
+    #width: 75px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    margin-right: 5px;
+}
+
+.owl-carousel {
+    display: flex !important;
+}
+
+.middle_info .bx_catalog_item_scu .bx_item_detail_scu .bx_scu .cnt_item {
+    background-size: contain;
+    width: 100px;
+    border: none;
+    box-shadow: none;
+    min-height: 65px;
+    min-width: 100px;
+}
+
+.middle_info .bx_catalog_item_scu .bx_item_detail_scu .bx_scu .cnt1 {
+    background: transparent;
+}
+
+.sku_props .owl-carousel .owl-stage-outer {
+    position: relative;
+    padding: 0px 7px 0px;
+}
+
+.sku_props .sku_props .owl-nav button {
+    position: absolute;
+}
+
+.sku_props .owl-nav .owl-prev {
+    left: -15px;
+    top: 25px;
+}
+
+.sku_props .owl-nav .owl-next {
+    top: 25px;
+    right: -15px;
+}
+
+
+.sku_props .owl-prev i {
+    color: #888;
+    font-size: 15px;
+}
+
+.sku_props .owl-next i {
+    color: #888;
+    font-size: 15px;
+}

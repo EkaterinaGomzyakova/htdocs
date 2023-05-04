@@ -1,0 +1,15 @@
+.basket-items-list-table .basket-item-block-properties {
+    display: flex;
+    flex-flow: column;
+    overflow: hidden;
+}
+
+.basket-items-list-table .slide .basket-item-scu-item-inner {
+    background-size: contain;
+    width: 100px;
+    height: 65px;
+}
+
+.basket-items-list-table .basket-item-property-name {
+    min-width: 250px;
+}

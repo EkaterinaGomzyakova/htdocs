@@ -2,7 +2,7 @@
 
 namespace Sprint\Migration;
 
-class BX_5873_certificateDesignChoice20230420124955 extends Version
+class BX_5873_certificateDesignChoice20230420000000 extends Version
 {
     protected $description = "Миграция создания свойств 'Дизайн сертификата', 'Номинал сертификата' и связанного Хайлоадблока дизайнов";
 
@@ -17,29 +17,6 @@ class BX_5873_certificateDesignChoice20230420124955 extends Version
         \CModule::IncludeModule('iblock');
 
         $helper = $this->getHelperManager();
-
-        /**
-         * Добавим новый элемент в каталог, к которому будут привязаны торговые предложения подарочный сертификатов
-         */
-        $iblockId = $helper->Iblock()->getIblockIdIfExists('cosmetics', 'catalog');
-
-        $arSection = \CIBlockSection::GetList(
-            ['NAME' => 'ASC'],
-            ['IBLOCK_ID' => $iblockId, 'CODE' => 'gift-certificates'],
-            false,
-            ['ID', 'NAME']
-        )->Fetch();
-
-        if (!empty($arSection)) {
-            $element = new \CIBlockElement();
-            $res = $element->Add([
-                'IBLOCK_ID' => $iblockId,
-                'NAME' => 'Подарочный сертификат',
-                'CODE' => 'gift-certificate',
-                'IBLOCK_SECTION_ID' => $arSection['ID'],
-            ]);
-        }
-        unset($iblockId);
 
         $iblockId = $helper->Iblock()->getIblockIdIfExists('cosmetics_sku', 'catalog');
         if (!empty($iblockId)) {
@@ -451,6 +428,30 @@ class BX_5873_certificateDesignChoice20230420124955 extends Version
                         ],
                 ]);
                 $helper->Iblock()->saveProperty($iblockId, [
+                    'NAME' => 'Подарочный сертификат',
+                    'ACTIVE' => 'Y',
+                    'SORT' => '500',
+                    'CODE' => 'GIFT_CERTIFICATE',
+                    'DEFAULT_VALUE' => NULL,
+                    'PROPERTY_TYPE' => 'S',
+                    'ROW_COUNT' => '1',
+                    'COL_COUNT' => '30',
+                    'LIST_TYPE' => 'L',
+                    'MULTIPLE' => 'N',
+                    'XML_ID' => NULL,
+                    'FILE_TYPE' => '',
+                    'MULTIPLE_CNT' => '5',
+                    'LINK_IBLOCK_ID' => '0',
+                    'WITH_DESCRIPTION' => 'N',
+                    'SEARCHABLE' => 'N',
+                    'FILTRABLE' => 'N',
+                    'IS_REQUIRED' => 'N',
+                    'VERSION' => '1',
+                    'USER_TYPE' => 'basket_rule',
+                    'USER_TYPE_SETTINGS' => NULL,
+                    'HINT' => '',
+                ]);
+                $helper->Iblock()->saveProperty($iblockId, [
                     'NAME' => 'Номинал сертификата',
                     'ACTIVE' => 'Y',
                     'SORT' => '500',
@@ -605,7 +606,7 @@ class BX_5873_certificateDesignChoice20230420124955 extends Version
                                 [
                                     'MODULE_ID' => 'iblock',
                                     'FEATURE_ID' => 'LIST_PAGE_SHOW',
-                                    'IS_ENABLED' => 'Y',
+                                    'IS_ENABLED' => 'N',
                                 ],
                             4 =>
                                 [
