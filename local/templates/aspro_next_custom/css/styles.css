@@ -36,3 +36,33 @@
     display: block;
     height: 75px;
 }
+
+.basket-items-list-item-descriptions-inner .basket-item-block-image {
+    min-width: 150px;
+}
+
+.sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-imgcontainer {
+    background-position: 0px 15px;
+}
+
+.basket-items-list-item-descriptions-inner .basket-item-block-image .basket-item-image {
+    max-width: unset;
+    max-height: unset;
+}
+
+.basket-item-block-properties .basket-item-property-scu-text {
+    flex-flow: column;
+    align-items: flex-start;
+}
+
+.basket-items-list-table .basket-item-info-name {
+    margin-bottom: 15px
+}
+
+.basket-items-list-table .basket-item-info-name a {
+    font-weight: 600;
+}
+
+.basket-items-list-table .basket-item-property-name {
+    margin-bottom: 5px;
+}
