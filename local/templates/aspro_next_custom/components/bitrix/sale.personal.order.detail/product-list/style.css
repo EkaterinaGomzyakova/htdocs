@@ -1324,6 +1324,36 @@ div.sale-order-detail-payment-options-methods-template {
 	opacity: .5;
 }
 
+.sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-block {
+	display: flex;
+}
+
+.sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-img-block {
+	width: 150px;
+}
+
+.sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-title {
+	text-align: left;
+}
+
+.sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-color {
+	display: flex;
+}
+
+.sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-color-name {
+	min-width: 150px;
+	margin-bottom: 5px;
+}
+
+.sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-color-type {
+	font-weight: 600;
+}
+
+.sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-block a {
+	font-weight: 600;
+	font-size: 14px;
+}
+
 /* Media */
 
 @media (max-width: 991px) {
