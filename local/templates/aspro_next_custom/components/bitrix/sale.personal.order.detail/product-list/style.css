@@ -1329,7 +1329,7 @@ div.sale-order-detail-payment-options-methods-template {
 }
 
 .sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-img-block {
-	width: 150px;
+	min-width: 150px;
 }
 
 .sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-title {
