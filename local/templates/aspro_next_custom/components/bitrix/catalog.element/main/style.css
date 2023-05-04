@@ -1,4 +1,4 @@
-.sku-preview-text{
+.sku-preview-text {
     font-size: 14px;
     margin-bottom: 25px;
     margin-top: -5px;
@@ -21,8 +21,19 @@
     margin-right: 6px;
 }
 
+.store-amount-details-caption {
+    width: 100%;
+    margin:5px 0 0 0;
+    font-size: 13px;
+}
+
+.store-amount-details-caption span {
+    color: #666;
+    border-bottom: dotted 1px #ccc;
+}
+
 .store-amount-details {
-    display: flex!important;
+    display: flex !important;
 }
 
 .store-amount-details-title {
@@ -32,6 +43,18 @@
     font-size: 13px;
 }
 
+.store-amount-details-title span {
+    font-weight: 600;
+}
+
+.store-amount-quantity-zero {
+    color: red;
+}
+
+.store-amount-quantity-nonzero {
+    color: green;
+}
+
 .store-amount-details-quantity {
-    margin:5px 0 8px 0;
+    margin: 5px 0 8px 0;
 }
