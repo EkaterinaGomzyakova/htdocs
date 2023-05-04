@@ -28,8 +28,8 @@
 }
 
 .store-amount-details-caption span {
-    color: #666;
-    border-bottom: dotted 1px #ccc;
+    color: black;
+    font-weight: 600;
 }
 
 .store-amount-details {
@@ -38,21 +38,8 @@
 
 .store-amount-details-title {
     flex: 1;
-    font-weight: 600;
     color: black;
     font-size: 13px;
-}
-
-.store-amount-details-title span {
-    font-weight: 600;
-}
-
-.store-amount-quantity-zero {
-    color: red;
-}
-
-.store-amount-quantity-nonzero {
-    color: green;
 }
 
 .store-amount-details-quantity {
