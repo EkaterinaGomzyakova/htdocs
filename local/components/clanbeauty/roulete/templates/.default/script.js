@@ -19,9 +19,12 @@ class Roulete {
 			return false;
 		}
 
-		$('.btn-roulete').hide();
-		$('#roulete-message').show();
-		
+		$('#roll-btn').hide();
+		$('.roulete-order-count').hide();
+		$('.again').hide();
+		$('#agreement-form').hide();
+		$('#order-id').hide();
+
 
 		BX.ajax.runComponentAction("clanbeauty:roulete", 'getRouleteResult', {
 			mode: 'class',
@@ -29,7 +32,14 @@ class Roulete {
 		}).then((response) => {
 			if(response.data.id) {
 				this.rotateRoulete(response.data.id);
-				window.setTimeout(() => {this.showMessage(response.data.status, response.data.message)}, 6000);
+				window.setTimeout(() => {
+					this.showMessage(response.data.status, response.data.message);
+					if(parseInt(response.data.ordersLeft) > 0) {
+						$('.again').show();
+						$('.roulete-order-count').show();
+						$('.roulete-order-count').html(response.data.ordersLeftText);
+					}
+				}, 6000);
 			} else {
 				this.showMessage(response.data.status, response.data.message)
 			}
@@ -53,6 +63,7 @@ class Roulete {
 	}
 
 	showMessage(status, message) {
+		$('#roulete-message').show();
 		$('#roulete-message').addClass(status).html(message);
 	}
 

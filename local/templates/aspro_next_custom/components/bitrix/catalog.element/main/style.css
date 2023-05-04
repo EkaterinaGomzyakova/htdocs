@@ -21,6 +21,21 @@
     margin-right: 6px;
 }
 
+.store-amount-details {
+    display: flex!important;
+}
+
+.store-amount-details-title {
+    flex: 1;
+    font-weight: 600;
+    color: black;
+    font-size: 13px;
+}
+
+.store-amount-details-quantity {
+    margin:5px 0 8px 0;
+}
+
 .owl-item .cnt_item {
     height: 75px;
     #width: 75px;
@@ -64,7 +79,6 @@
     top: 25px;
     right: -15px;
 }
-
 
 .sku_props .owl-prev i {
     color: #888;

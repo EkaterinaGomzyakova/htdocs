@@ -22459,7 +22459,8 @@ a .zoom {
 .catalog_detail .props_list .props_item span {
     padding-right: 10px;
     color: #000;
-    font-weight: 600
+    font-weight: 600;
+    background: #fdf4ea;
 }
 
 .catalog_detail .props_list .props_item.whint span, .catalog_detail .props_block .char_name .props_item.whint, .catalog_detail .offers_table .property .props_item.whint>span {
