@@ -13,3 +13,26 @@
 .basket-items-list-table .basket-item-property-name {
     min-width: 250px;
 }
+
+.basket-item-block-info .basket-item-block-properties .basket-item-property-scu-image .basket-item-scu-list {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.basket-item-block-info .basket-item-block-properties .basket-item-property-scu-image {
+    margin-bottom: 15px;
+}
+
+.basket-item-block-info .basket-item-block-properties .basket-item-property-scu-image li {
+    min-width: 125px;
+    display: block;
+    width: 125px;
+}
+
+.basket-item-block-info .basket-item-block-properties .basket-item-property-scu-image li span {
+    background-size: cover;
+    background-position: top left;
+    width: 100%;
+    display: block;
+    height: 75px;
+}
