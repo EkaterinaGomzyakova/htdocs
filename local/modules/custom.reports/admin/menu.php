@@ -148,6 +148,14 @@ if(WL\SnailShop::userIsStaff())
                 'module_id'	  => 'wl.snailshop',
                 'more_url'    => Array("wl_median_check_for_the_period.php"),
             ),
+			16 => Array(
+				'sort'        => 130,
+				'text'        => "Дисбаланс товаров на складах",
+				'title'       => "Дисбаланс товаров на складах",
+				'url'         => 'wl_store_products_disbalance.php',
+				'module_id'	  => 'custom.reports',
+				'more_url'    => Array("wl_store_products_disbalance.php"),
+			),
 		)
 	);
 
