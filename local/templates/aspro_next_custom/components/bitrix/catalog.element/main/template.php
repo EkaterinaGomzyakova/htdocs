@@ -96,14 +96,14 @@ $totalCount = CNext::GetTotalCount($arResult, $arParams);
 
 $arQuantityData = CNext::GetQuantityArray($totalCount, $arItemIDs["ALL_ITEM_IDS"], "N");
 if (isset($arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"])) {
-    $arQuantityDataHtml = '';
+    $arQuantityDataHtml = '<div class="store-amount-details-caption"><span>Наличие в розничных магазинах</span></div>';
     foreach ($arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"] as $storeInfo) {
         $tmp = CNext::GetQuantityArray($storeInfo['AMOUNT'], $arItemIDs["ALL_ITEM_IDS"])['HTML'];
-        $tmp = '<div class="store-amount-details-title">' . $storeInfo['STORE_TITLE'] . '</div> '
-            . '<div class="store-amount-details-quantity">' .  $tmp . '</div>';
+        $tmp = '<div class="store-amount-details-title">' . $storeInfo['STORE_TITLE']
+            . '</div> <div class="store-amount-details-quantity">' .  $tmp . '</div>';
         $arQuantityDataHtml .= '<div class="store-amount-details">' . $tmp . '</div>';
     }
-    $arQuantityData['HTML'] = $arQuantityDataHtml;
+    $arQuantityData['HTML'] .= $arQuantityDataHtml;
 }
 
 $arParams["BASKET_ITEMS"] = ($arParams["BASKET_ITEMS"] ? $arParams["BASKET_ITEMS"] : array());

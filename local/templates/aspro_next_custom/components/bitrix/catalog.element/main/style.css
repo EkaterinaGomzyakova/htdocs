@@ -1,4 +1,4 @@
-.sku-preview-text{
+.sku-preview-text {
     font-size: 14px;
     margin-bottom: 25px;
     margin-top: -5px;
@@ -21,17 +21,27 @@
     margin-right: 6px;
 }
 
+.store-amount-details-caption {
+    width: 100%;
+    margin: 5px 0 0 0;
+    font-size: 13px;
+}
+
+.store-amount-details-caption span {
+    color: black;
+    font-weight: 600;
+}
+
 .store-amount-details {
-    display: flex!important;
+    display: flex !important;
 }
 
 .store-amount-details-title {
     flex: 1;
-    font-weight: 600;
     color: black;
     font-size: 13px;
 }
 
 .store-amount-details-quantity {
-    margin:5px 0 8px 0;
+    margin: 5px 0 8px 0;
 }
