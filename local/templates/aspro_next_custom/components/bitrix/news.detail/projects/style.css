@@ -41,3 +41,11 @@
 .item .head-block .inner .flex-nav-next a {
     background-position: 10px -26px;
 }
+
+.item .head-block .inner img {
+    border-radius: 10px;
+}
+
+.item .head-block .inner li {
+    padding: 0;
+}
