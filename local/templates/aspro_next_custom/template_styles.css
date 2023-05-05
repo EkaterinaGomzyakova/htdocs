@@ -7147,7 +7147,7 @@ table.colored.item-shell thead td, .popup .form-description-wrapp, .differences 
     background: #fafafa
 }
 
-body, .adaptive_filter {
+body {
     background: #fff
 }
 
@@ -21586,7 +21586,8 @@ body .ajax_load.table .main_item_wrapper .counter_wrapp div.total_summ {
     height: auto;
     border: none;
     padding: 0;
-    box-shadow: none
+    box-shadow: none;
+    background: transparent;
 }
 
 .catalog_detail #ask_block .form-control label {
@@ -22439,12 +22440,6 @@ a .zoom {
 
 .catalog_detail .props_list .char_value a {
     text-decoration: underline
-}
-
-.catalog_detail .props_list .pops_list_brand_link {
-    position: absolute;
-    right: 0;
-    width: 200px
 }
 
 .catalog_detail .props_list td.char_value span {
@@ -31189,7 +31184,7 @@ body .sale-order-link, body .sale-order-history-link {
 }
 
 .personal_wrapper .orders_wrapper .sale-order-detail-about-order-container .sale-order-detail-about-order-title {
-    background: #fff;
+    background: transparent;
     color: #333;
     font-size: 16px;
     font-weight: 700
@@ -31261,7 +31256,7 @@ body .sale-order-link, body .sale-order-history-link {
     border: none;
     border-top: 1px solid #f2f2f2;
     padding: 24px 0 5px;
-    margin-bottom: 0
+    margin: 0px auto;
 }
 
 .personal_wrapper .row div.sale-order-detail-about-order-inner-container-details {
