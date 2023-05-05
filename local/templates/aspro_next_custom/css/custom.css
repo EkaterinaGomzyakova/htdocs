@@ -2,14 +2,15 @@
     text-align: center;
     padding: 4px 0;
     height: 104px;
-    position: relative
+    position: relative;
+    display: flex;
 }
 
 .top-description strong {
-    font-size: 14px;
+    font-size: 12px;
     margin-top: 18px;
     display: block;
-    margin-bottom: 5px
+    margin-bottom: 5px;
 }
 
 .item-title p {

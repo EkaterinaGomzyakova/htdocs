@@ -69,14 +69,12 @@ $logoClass = ($arTheme['COLORED_LOGO']['VALUE'] !== 'Y' ? '' : ' colored');
         <div class="logo-row">
             <div class="maxwidth-theme">
                 <div class="row">
-                    <div class="logo-block col-md-1 col-sm-2">
+                    <div class="logo-block col-md-3 col-sm-3">
                         <div class="logo<?= $logoClass ?>">
                             <?= CNext::ShowLogo(); ?>
                         </div>
-                    </div>
-                    <div class="col-md-2 hidden-sm hidden-xs">
-                        <div class="top-description">
-                        <? include($_SERVER['DOCUMENT_ROOT'] . "/include/top_page/slogan.php"); ?>
+                        <div class="top-description hidden-sm hidden-xs hidden-md">
+                            <? include($_SERVER['DOCUMENT_ROOT'] . "/include/top_page/slogan.php"); ?>
                         </div>
                     </div>
                     <? if ($arRegions): ?>

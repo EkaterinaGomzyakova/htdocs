@@ -5899,7 +5899,7 @@ font.notetext {
 }
 
 .svg-phone {
-    margin: 0 9px 0 0;
+    margin: 0 2px 0 0;
     min-width: 9px;
     min-height: 12px;
     background-image: url(images/svg/Phone_black.svg)
@@ -8403,12 +8403,9 @@ body .top-block .info-text .search-block {
 
 .logo-row .logo {
     display: inline-block;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translateX(-50%) translateY(-50%);
-    height: 76px;
-    width: 100%
+    min-width: 150px;
+    max-width: 100%;
+    flex: 1 1 auto;
 }
 
 .logo-row .logo img, .logo-row .logo svg {
@@ -8421,14 +8418,14 @@ body .top-block .info-text .search-block {
 }
 
 .logo-row .top-description {
-    display: table-cell;
-    vertical-align: middle;
-    height: 104px;
     padding: 0;
-    letter-spacing: 0;
-    font-size: 13px;
-    line-height: 18px;
+    font-size: 11px;
+    line-height: 15px;
     color: #3a3a3a;
+    text-align: left;
+    margin-left: 12px;
+    flex: 0 1 auto;
+    min-width: 120px;
 }
 
 .logo-row .top-description.slogan {
@@ -13761,10 +13758,6 @@ body .basket_bottom_block .basket-link.basket.basket-count .prices {
 .front_page .wraps>.wrapper_inner.wide_page {
     padding-bottom: 0;
     padding-top: 0
-}
-
-.front_page .wraps>.wrapper_inner.wide_page>.middle .maxwidth-theme {
-    padding-top: 30px
 }
 
 .top_slider_wrapp {

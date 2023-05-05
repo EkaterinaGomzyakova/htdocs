@@ -5671,7 +5671,7 @@ ul.tabs li.stretch {
 	}
 
 	#mobileheader .logo, #mobileheader .logo svg {
-		max-width: 80px;
+		max-width: 100px;
 	}
 
 	.sections_wrapper .list .item:not(.section_item) .img {
