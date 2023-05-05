@@ -8,9 +8,11 @@ class Roulete {
 		this.signedParameters = signedParameters;
 	}
 
-	closeWindow() {
+	closeWindow(e) {
+		e.preventDefault();
 		BX.setCookie("roulete_disabled", "true", { expires: 60, path: '/' });
 		$('.roulete-container').hide();
+		return false;
 	}
 
 	roll() {
