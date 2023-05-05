@@ -17,4 +17,8 @@ $(document).ready(function(){
 			}
 		}
 	});
+
+	$('body').on('click', '.owl-nav a', function (e) {
+		e.preventDefault();
+	})
 });
