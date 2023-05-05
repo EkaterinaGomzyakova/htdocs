@@ -33,12 +33,6 @@ define('CUMULATIVE_DISCOUNT_EXCLUDE_BRANDS_ID_ARRAY',
     //2677, //Hempz
 ]);
 
-/**
- * Символьный код товара "Подарочный сертификат",
- * к которому привязаны торговые предложения сертификатов
- */
-define('GIFT_CERTIFICATE_CODE', 'gift-certificate');
-
 /*
  * login: d.pantushin@weblipka.ru
  * password: gh3kvgu46x

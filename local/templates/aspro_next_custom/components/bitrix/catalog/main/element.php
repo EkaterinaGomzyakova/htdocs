@@ -56,7 +56,7 @@ if($arRegion)
 	}
 }
 
-if ($arResult['VARIABLES']['ELEMENT_CODE'] == GIFT_CERTIFICATE_CODE) {
+if ($arResult['VARIABLES']['ELEMENT_CODE'] == 'gift-certificate') {
     foreach ($arParams['OFFER_TREE_PROPS'] as $i => $prop) {
         if (!in_array($prop, ['DESIGN', 'NOMINAL'])) {
             unset($arParams['OFFER_TREE_PROPS'][$i]);
