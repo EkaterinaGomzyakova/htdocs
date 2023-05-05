@@ -20,108 +20,105 @@
 	<?if($arParams['DISPLAY_NAME'] != 'N' && strlen($arResult['NAME'])):?>
 		<h2 itemprop="name"><?=$arResult['NAME']?></h2>
 	<?endif;?>
-	<div class="head-block<?=($arResult['GALLERY'] ? '' : ' wti')?>">
-		<div class="row">
-			<?if(count($arResult['GALLERY']) > 1) {?>
-				<div class="col-md-7 col-sm-7">
-					<div class="inner">
-						<div class="flexslider color-controls dark show-nav-controls bigs top_slider" data-slice="Y" data-plugin-options='{"animation": "slide", "directionNav": true, "controlNav" :true, "animationLoop": true, "slideshow": false}'>
-							<ul class="slides items">
-								<?$countAll = count($arResult['GALLERY']);?>
-								<?foreach($arResult['GALLERY'] as $i => $arPhoto):?>
-									<li class="item" data-slice-block="Y" data-slice-params='{"lineheight": -3}'>
-										<a href="<?=$arPhoto['DETAIL']['SRC']?>" target="_blank" title="<?=$arPhoto['TITLE']?>" class="fancy" data-fancybox-group="gallery">
-											<img src="<?=$arPhoto['PREVIEW']['src']?>" class="img-responsive inline" title="<?=$arPhoto['TITLE']?>" alt="<?=$arPhoto['ALT']?>" itemprop="image" />
-											<span class="zoom"></span>
-										</a>
-									</li>
-								<?endforeach;?>
-							</ul>
-						</div>
-					</div>
-				</div>
-			<? } else {?>
-				<div class="col-xs-12 col-sm-7 col-md-5">
-					<div class="inner">
-						<img src="<?=$arResult['GALLERY'][0]['PREVIEW']['src']?>" class="img-responsive inline" title="<?=$$arResult['GALLERY'][0]['TITLE']?>" alt="<?=$arResult['GALLERY'][0]['ALT']?>" itemprop="image" />
-					</div>
-				</div>
-			<? } ?>
-			<div class="<?=($arResult['GALLERY'] ? 'col-md-5 col-sm-5' : 'col-md-12 col-sm-12');?>">
-				<div class="info" itemprop="offers" itemscope itemtype="http://schema.org/Offer">
-					<?if(isset($arResult['PROPERTIES']['TASK_PROJECT']) && $arResult['PROPERTIES']['TASK_PROJECT']['~VALUE']['TEXT']):?>
-						<div class="hh">
-							<div class="title_grey_small"><?=$arResult['PROPERTIES']['TASK_PROJECT']['NAME'];?></div>
-							<div class="text"><?=$arResult['PROPERTIES']['TASK_PROJECT']['~VALUE']['TEXT'];?></div>
-						</div>
-					<?endif;?>
-					<?if($arResult['DISPLAY_PROPERTIES_FORMATTED'] || ($bShowAskBlock || $bShowOrderBlock)):?>
-						<div class="row">
-							<?if($arResult['DISPLAY_PROPERTIES_FORMATTED']):?>
-								<div class="col-md-<?=(($bShowAskBlock || $bShowOrderBlock) ? 6 : 12)?>">
-									<?foreach($arResult['DISPLAY_PROPERTIES_FORMATTED'] as $code => $arProp):?>
-										<div class="prop-block">
-											<div class="title title_grey_small">
-												<?if($arProp['HINT']):?>
-													<div class="hint">
-														<span class="icons" data-toggle="tooltip" data-placement="top" title="<?=$arProp['HINT']?>"></span>
-													</div>
-												<?endif;?>
-												<span><?=$arProp['NAME']?></span>
-											</div>
-											<div class="value">
-												<?if(is_array($arProp['DISPLAY_VALUE'])):?>
-													<?foreach($arProp['DISPLAY_VALUE'] as $key => $value):?>
-														<?if($arProp['DISPLAY_VALUE'][$key + 1]):?>
-															<?=$value.'&nbsp;/ '?>
-														<?else:?>
-															<?=$value?>
-														<?endif;?>
-													<?endforeach;?>
-												<?else:?>
-													<?=$arProp['DISPLAY_VALUE']?>
-												<?endif;?>
-											</div>
-										</div>
-									<?endforeach;?>
-									<?if($bShowAllChar):?>
-										<div class="all_char colored"><span class="choise" data-block=".chars-block"><?=Loc::getMessage('ALL_CHAR');?></span></div>
-									<?endif;?>
-								</div>
-							<?endif;?>
-							<?if($bShowAskBlock || $bShowOrderBlock):?>
-								<div class="col-md-<?=($arResult['DISPLAY_PROPERTIES_FORMATTED'] ? 6 : 12)?>">
-									<div class="buttons-block">
-										<?if($bShowOrderBlock):?>
-											<div class="block">
-												<span class="btn btn-default btn-lg animate-load" data-event="jqm" data-param-form_id="<?=($arParams["FORM_ID_ORDER_SERVISE"] ? $arParams["FORM_ID_ORDER_SERVISE"] : 'PROJECTS');?>" data-name="order_services" data-autoload-service="<?=$arResult['NAME']?>" data-autoload-project="<?=$arResult['NAME']?>"><span><?=(strlen($arParams['S_ORDER_SERVISE']) ? $arParams['S_ORDER_SERVISE'] : Loc::getMessage('S_ORDER_SERVISE'))?></span></span>
-											</div>
-										<?endif;?>
-										<?if($bShowAskBlock):?>
-											<div class="block">
-												<span class="btn btn-default btn-lg white animate-load" data-event="jqm" data-param-form_id="ASK" data-name="question"><span><?=(strlen($arParams['S_ASK_QUESTION']) ? $arParams['S_ASK_QUESTION'] : Loc::getMessage('S_ASK_QUESTION'))?></span></span>
-											</div>
-											<div class="text">
-												<?$APPLICATION->IncludeComponent(
-													 'bitrix:main.include',
-													 '',
-													 Array(
-														  'AREA_FILE_SHOW' => 'page',
-														  'AREA_FILE_SUFFIX' => 'detail',
-														  'EDIT_TEMPLATE' => ''
-													 )
-												);?>
-											</div>
-										<?endif;?>
-									</div>
-								</div>
-							<?endif;?>
-						</div>
-					<?endif;?>
-				</div>
-			</div>
-		</div>
-	</div>
+    <div class="head-block<?=($arResult['GALLERY'] ? '' : ' wti')?>">
+        <div class="row">
+            <?php if (count($arResult['GALLERY']) > 1) {?>
+                <div class="col-md-7 col-sm-7">
+                    <div class="inner">
+                        <ul class="slides owl-carousel items1">
+                            <?php foreach($arResult['GALLERY'] as $i => $arPhoto){?>
+                                <li class="slide">
+                                    <a href="<?=$arPhoto['DETAIL']['SRC']?>" target="_blank" title="<?=$arPhoto['TITLE']?>" class="fancy" data-fancybox-group="gallery">
+                                        <img src="<?=$arPhoto['PREVIEW']['src']?>" class="img-responsive inline" title="<?=$arPhoto['TITLE']?>" alt="<?=$arPhoto['ALT']?>" itemprop="image" />
+                                        <span class="zoom"></span>
+                                    </a>
+                                </li>
+                            <?php };?>
+                        </ul>
+                    </div>
+                </div>
+            <?php } else {?>
+                <div class="col-xs-12 col-sm-7 col-md-5">
+                    <div class="inner">
+                        <img src="<?=$arResult['GALLERY'][0]['PREVIEW']['src']?>" class="img-responsive inline" title="<?=$$arResult['GALLERY'][0]['TITLE']?>" alt="<?=$arResult['GALLERY'][0]['ALT']?>" itemprop="image" />
+                    </div>
+                </div>
+            <?php } ?>
+            <div class="<?=($arResult['GALLERY'] ? 'col-md-5 col-sm-5' : 'col-md-12 col-sm-12');?>">
+                <div class="info" itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+                    <?php if (isset($arResult['PROPERTIES']['TASK_PROJECT']) && $arResult['PROPERTIES']['TASK_PROJECT']['~VALUE']['TEXT']) {?>
+                        <div class="hh">
+                            <div class="title_grey_small"><?=$arResult['PROPERTIES']['TASK_PROJECT']['NAME'];?></div>
+                            <div class="text"><?=$arResult['PROPERTIES']['TASK_PROJECT']['~VALUE']['TEXT'];?></div>
+                        </div>
+                    <?php };?>
+                    <?php if ($arResult['DISPLAY_PROPERTIES_FORMATTED'] || ($bShowAskBlock || $bShowOrderBlock)) {?>
+                        <div class="row">
+                            <?php if ($arResult['DISPLAY_PROPERTIES_FORMATTED']) {?>
+                                <div class="col-md-<?=(($bShowAskBlock || $bShowOrderBlock) ? 6 : 12)?>">
+                                    <?php foreach ($arResult['DISPLAY_PROPERTIES_FORMATTED'] as $code => $arProp) {?>
+                                        <div class="prop-block">
+                                            <div class="title title_grey_small">
+                                                <?php if ($arProp['HINT']) {?>
+                                                    <div class="hint">
+                                                        <span class="icons" data-toggle="tooltip" data-placement="top" title="<?=$arProp['HINT']?>"></span>
+                                                    </div>
+                                                <?php };?>
+                                                <span><?=$arProp['NAME']?></span>
+                                            </div>
+                                            <div class="value">
+                                                <?php if (is_array($arProp['DISPLAY_VALUE'])) {?>
+                                                    <?php foreach ($arProp['DISPLAY_VALUE'] as $key => $value) {?>
+                                                        <?php if ($arProp['DISPLAY_VALUE'][$key + 1]) {?>
+                                                            <?=$value.'&nbsp;/ '?>
+                                                        <?php } else {?>
+                                                            <?=$value?>
+                                                        <?php };?>
+                                                    <?php };?>
+                                                <?php } else {?>
+                                                    <?=$arProp['DISPLAY_VALUE']?>
+                                                <?php };?>
+                                            </div>
+                                        </div>
+                                    <?php };?>
+                                    <?php if ($bShowAllChar) {?>
+                                        <div class="all_char colored"><span class="choise" data-block=".chars-block"><?=Loc::getMessage('ALL_CHAR');?></span></div>
+                                    <?php };?>
+                                </div>
+                            <?php };?>
+                            <?php if ($bShowAskBlock || $bShowOrderBlock) {?>
+                                <div class="col-md-<?=($arResult['DISPLAY_PROPERTIES_FORMATTED'] ? 6 : 12)?>">
+                                    <div class="buttons-block">
+                                        <?php if ($bShowOrderBlock) {?>
+                                            <div class="block">
+                                                <span class="btn btn-default btn-lg animate-load" data-event="jqm" data-param-form_id="<?=($arParams["FORM_ID_ORDER_SERVISE"] ? $arParams["FORM_ID_ORDER_SERVISE"] : 'PROJECTS');?>" data-name="order_services" data-autoload-service="<?=$arResult['NAME']?>" data-autoload-project="<?=$arResult['NAME']?>"><span><?=(strlen($arParams['S_ORDER_SERVISE']) ? $arParams['S_ORDER_SERVISE'] : Loc::getMessage('S_ORDER_SERVISE'))?></span></span>
+                                            </div>
+                                        <?php };?>
+                                        <?php if ($bShowAskBlock) {?>
+                                            <div class="block">
+                                                <span class="btn btn-default btn-lg white animate-load" data-event="jqm" data-param-form_id="ASK" data-name="question"><span><?=(strlen($arParams['S_ASK_QUESTION']) ? $arParams['S_ASK_QUESTION'] : Loc::getMessage('S_ASK_QUESTION'))?></span></span>
+                                            </div>
+                                            <div class="text">
+                                                <?php $APPLICATION->IncludeComponent(
+                                                    'bitrix:main.include',
+                                                    '',
+                                                    Array(
+                                                        'AREA_FILE_SHOW' => 'page',
+                                                        'AREA_FILE_SUFFIX' => 'detail',
+                                                        'EDIT_TEMPLATE' => ''
+                                                    )
+                                                );?>
+                                            </div>
+                                        <?php };?>
+                                    </div>
+                                </div>
+                            <?php };?>
+                        </div>
+                    <?php };?>
+                </div>
+            </div>
+        </div>
+    </div>
 	<?/*tizers block start*/?>
 	<?$useBrands = ('Y' == $arParams['BRAND_USE']);
 	if($useBrands){?>
