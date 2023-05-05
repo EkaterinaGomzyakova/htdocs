@@ -879,15 +879,13 @@ else
 											</div>
 											<?
 											foreach ($arResult['BASKET'] as $basketItem)
-											{
-												?>
+											{?>
 												<div class="sale-order-detail-order-item-tr sale-order-detail-order-basket-info sale-order-detail-order-item-tr-first">
 													<div class="sale-order-detail-order-item-td" style="min-width: 300px;">
 														<div class="sale-order-detail-order-item-block">
 															<div class="sale-order-detail-order-item-img-block">
 																<a href="<?=$basketItem['DETAIL_PAGE_URL']?>">
-																	<?
-																	if($basketItem['PICTURE']['SRC'] <> '')
+																	<?if($basketItem['PICTURE']['SRC'] <> '')
 																	{
 																		$imageSrc = $basketItem['PICTURE']['SRC'];
 																	}
@@ -897,9 +895,7 @@ else
 																	}
 																	?>
 																	<div class="sale-order-detail-order-item-imgcontainer"
-																		 style="background-image: url(<?=$imageSrc?>);
-																			 background-image: -webkit-image-set(url(<?=$imageSrc?>) 1x,
-																			 url(<?=$imageSrc?>) 2x)">
+																		 style="background-image: url(<?=\CFile::GetFileArray($basketItem['DETAIL_PICTURE'])['SRC']?>);">
 																	</div>
 																</a>
 															</div>
