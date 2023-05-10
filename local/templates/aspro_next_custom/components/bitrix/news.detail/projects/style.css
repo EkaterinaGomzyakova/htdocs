@@ -10,11 +10,11 @@
 
 .item .head-block .inner .slides .owl-nav .owl-prev {
     position: absolute;
-    left: 20px;
+    left: 5px;
 }
 .item .head-block .inner .slides .owl-nav .owl-next {
     position: absolute;
-    right: 0px;
+    right: 5px;
 }
 
 .item .head-block .inner .owl-nav button {
