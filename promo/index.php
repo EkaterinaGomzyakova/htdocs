@@ -127,7 +127,7 @@ $APPLICATION->SetTitle("Акции и промокоды");
 		"SHOW_FILTER_DATE" => "N",
 		"LINE_ELEMENT_COUNT_LIST" => "3",
 		"SHOW_NEXT_ELEMENT" => "N",
-		"USE_SHARE" => "Y",
+		"USE_SHARE" => "N",
 		"FILE_404" => "",
 		"SEF_URL_TEMPLATES" => array(
 			"news" => "",
