@@ -28,10 +28,7 @@
                         <ul class="slides owl-carousel items1">
                             <?php foreach($arResult['GALLERY'] as $i => $arPhoto){?>
                                 <li class="slide">
-                                    <a href="<?=$arPhoto['DETAIL']['SRC']?>" target="_blank" title="<?=$arPhoto['TITLE']?>" class="fancy" data-fancybox-group="gallery">
-                                        <img src="<?=$arPhoto['PREVIEW']['src']?>" class="img-responsive inline" title="<?=$arPhoto['TITLE']?>" alt="<?=$arPhoto['ALT']?>" itemprop="image" />
-                                        <span class="zoom"></span>
-                                    </a>
+                                    <img src="<?=$arPhoto['PREVIEW']['src']?>" class="img-responsive inline" title="<?=$arPhoto['TITLE']?>" alt="<?=$arPhoto['ALT']?>" itemprop="image" />
                                 </li>
                             <?php };?>
                         </ul>
