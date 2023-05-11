@@ -524,10 +524,6 @@ ul.tabs li.stretch {
 		display: block !important;
 	}
 
-	#bx-soa-order #bx-soa-orderSave {
-		/*display:none;*/
-	}
-
 	#bx-soa-order .bx-soa-cart-total-button-container {
 		display: none !important;
 	}
@@ -1054,7 +1050,6 @@ ul.tabs li.stretch {
 		}
 
 		.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-methods-button-element {
-			display: block !important;
 			float: none;
 			width: 50%;
 			margin: 10px auto 0px;
@@ -1199,10 +1194,6 @@ ul.tabs li.stretch {
 
 		body .wrapper .top_slider_wrapp .flexslider .slides>li, body .wrapper .top_slider_wrapp .flexslider .slides>li td, body .wrapper .top_slider_wrapp .flexslider {
 			height: 300px !important;
-		}
-
-		body .top_slider_wrapp .flex-direction-nav li {
-			/* top: 120px; */
 		}
 
 		body .right_side.catalog {
@@ -3039,8 +3030,6 @@ ul.tabs li.stretch {
 			top: 20px;
 		}
 
-		.bx_ordercart .bx_ordercart_order_table_container table tbody td.custom {}
-
 		.bx_ordercart .bx_ordercart_order_table_container table tbody td.custom span {
 			display: inline-block;
 			vertical-align: middle;
@@ -3421,8 +3410,6 @@ ul.tabs li.stretch {
 	.auth_wrapp.form-block .main_info, .auth_wrapp.form-block .socserv {
 		width: 100%;
 	}
-
-	.auth_wrapp.form-block .main_info {}
 
 	.auth_wrapp.form-block .socserv {
 		padding: 0px 14px 20px;
@@ -3897,20 +3884,12 @@ ul.tabs li.stretch {
 		color: #000;
 	}
 
-	body #header .catalog_menu {
-		/*display: none;*/
-	}
-
 	body #header {
 		border-bottom: 0 !important;
 		box-shadow: none !important;
 		-moz-box-shadow: none !important;
 		-o-box-shadow: none !important;
 		-webkit-box-shadow: none !important;
-	}
-
-	body .wrapper .top_slider_wrapp {
-		/*margin-top: 54px !important;*/
 	}
 
 	body #header .center_block .main-nav {
@@ -3932,10 +3911,6 @@ ul.tabs li.stretch {
 
 	body #header ul.menu.full.opened li:hover .child, body #header ul.menu.full.opened li:hover .space {
 		display: none;
-	}
-
-	#mobileheader .right-icons .basket-link:not(.basket), #mobileheader .wrap_cabinet {
-		/* display:none; */
 	}
 
 	body #header ul.menu.full>li:not(.menu_opener)>a {
@@ -5151,8 +5126,6 @@ ul.tabs li.stretch {
 	.personal_wrapper .orders_wrapper .sale-order-list-button, .personal_wrapper .orders_wrapper .sale-order-detail-about-order-inner-container-repeat>a, .sale-order-detail-payment-options-methods-button-element, .sale-order-detail-payment-options-methods-button-element-new-window {
 		float: none;
 	}
-
-	.personal_wrapper .orders_wrapper .sale-order-list-inner-row:last-of-type {}
 }
 
 @media (max-width: 767px) {

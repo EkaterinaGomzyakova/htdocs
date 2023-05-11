@@ -754,7 +754,7 @@ h4:hover .opener_icon,
     border-radius: 50px;
 }
 
-.btn.btn-default:hover
+.btn.btn-default:hover {
     background-color: #fff7ec;
     border-color: #285b4d;
     color: #285b4d !important;
@@ -1114,7 +1114,7 @@ header .wrap_menu {
 
 .like_icons .compare_item.added:hover i,
 .like_icons .wish_item.added:hover i {
-    background-color: #fff7ec2;
+    background-color: #ff7ec2;
 }
 
 .wrapper_middle_menu.wrap_menu.mobile:hover {
@@ -1700,6 +1700,10 @@ header .menu_top_block.catalogfirst li.full>.dropdown>li:not(.current)>a {
 .personal_wrapper .sale-order-detail-payment-options-methods-button-element-new-window {
     background: #5F806A;
     color: #fff !important;
+}
+
+.personal_wrapper .inactive-button {
+    display: none;
 }
 
 .personal_wrapper form[name=ShopForm] input[type=submit]:hover,
