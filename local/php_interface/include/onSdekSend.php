@@ -1,6 +1,6 @@
 <?php
 
-\Bitrix\Main\EventManager::EventManager::getInstance()->addEventHandler(
+\Bitrix\Main\EventManager::getInstance()->addEventHandler(
 	'ipol.sdek',
 	'requestSended',
 	'onSdekSend'

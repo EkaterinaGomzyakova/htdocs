@@ -7,7 +7,6 @@ Loader::includeModule('sale');
 Loader::includeModule('wl.snailshop');
 Loader::includeModule('wl.delivery_area');
 Loader::includeModule('shestpa.lastmodified');
-Loader::includeModule('ipol.sdek');
 
 $include_files = ['const', 'CatalogActionDiscount', 'fillBarcodeProperty', 'paymentRestrictions',
 	'discountRestrictions', 'adminAdditionalMenus', 'offDiscountsForNonCatalogProducts',
