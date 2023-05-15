@@ -565,7 +565,7 @@ ul.tabs li.stretch {
 	}
 
 	#bx-soa-order .bx-soa-pp-price {
-		float: right;
+		float: left;
 		width: 25%;
 	}
 

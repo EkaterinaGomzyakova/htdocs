@@ -20266,11 +20266,6 @@ div[id^="smartFilterDropDown"] .popup-window-top-row, div[id^="smartFilterDropDo
 
 .bx_filter .bx_filter_btn_color_icon:hover, .bx_catalog_item_scu .bx_item_detail_scu ul li:not(.active):not(.bx_active) .cnt_item:hover, .bx_scu_scroller_container ul li:not(.active):not(.bx_active) .cnt_item:hover
 
-/*,.bx_scu_scroller_container ul li:not(.bx_active) .cnt_item:hover*/
-    {
-    box-shadow: 0 0 0 2px rgba(0, 0, 0, .1) inset
-}
-
 .bx_filter .bx_filter_select_text .bx_filter_btn_color_icon, .popup-window .bx_filter_btn_color_icon {
     border-radius: 0;
     width: 16px;
@@ -29083,7 +29078,7 @@ div.bx_item_list_you_looked_horizontal:not(.subsribe-page) .bx_item_list_slide {
     color: #333;
     line-height: 20px;
     border: 1px solid #ececec;
-    background: #f7f7f7;
+    background: white;
     padding-left: 44px
 }
 
@@ -29231,7 +29226,8 @@ body .filter.label_block input+label {
 }
 
 #bx-soa-order .alert .row div {
-    font-size: 12px
+    font-size: 12px;
+    line-height: 1.6;
 }
 
 .bx-sls .dropdown-fade2white {
@@ -29404,7 +29400,10 @@ body .filter.label_block input+label {
 }
 
 #bx-soa-order #bx-soa-delivery .bx-soa-pp-price {
-    white-space: nowrap
+    white-space: nowrap;
+    text-align: left;
+    margin-left: 30px;
+    margin-top: 15px;
 }
 
 #bx-soa-order .bx-soa .bx-soa-location-input-container:before {
