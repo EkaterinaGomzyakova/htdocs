@@ -373,35 +373,6 @@
     max-height: 400px;
 }
 
-.js-boxberry-pvz {
-    margin-top: 20px;
-    display: block;
-    font-weight: 600;
-    font-size: 15px;
-}
-
-.bx-soa-pp-list-description a[onclick*=boxberry] {
-    font-size: 13px;
-    line-height: 18px;
-    font-weight: normal;
-    text-transform: none;
-    text-decoration: none;
-    margin: 0px;
-    border: 1px solid;
-    border-radius: 2px;
-    padding: 7px 18px 9px;
-    overflow: hidden;
-    transition: background-color 0.3s ease;
-    -moz-transition: background-color 0.3s ease;
-    -ms-transition: background-color 0.3s ease;
-    -o-transition: background-color 0.3s ease;
-    -webkit-transition: background-color 0.3s ease;
-    background: #285b4d;
-    border-color: #285b4d;
-    color: #ffffff;
-    margin-top: 10px;
-}
-
 .title-v3 .page-top.maxwidth-theme, .title-v4 .page-top.maxwidth-theme {
     padding-top: 0px;
 }
