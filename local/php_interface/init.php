@@ -44,6 +44,12 @@ EventManager::getInstance()->addEventHandler(
 
 EventManager::getInstance()->addEventHandler(
     'sale',
+    'OnSalePaymentEntitySaved',
+    '\WL\Handlers\Sale::OnSalePaymentEntitySaved'
+);
+
+EventManager::getInstance()->addEventHandler(
+    'sale',
     'OnSaleOrderBeforeSaved',
     '\WL\Handlers\Sale::OnSaleOrderBeforeSaved'
 );

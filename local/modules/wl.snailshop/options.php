@@ -37,6 +37,18 @@ $aTabs = [
             ['referal_number_points', 'Количество начисляемых баллов', '', ['text', 10]],
         ]
     ],
+    [
+        "DIV" => "edit_3",
+        "TAB" => "Начислять бонусные баллы равные сумме доставки заказа",
+        "TITLE" => "Начислять бонусные баллы равные сумме доставки заказа",
+        "ICON" => 'tbIcon',
+        "OPTIONS" => [
+            ['bonus_points_from_order_delivery_amount', 'Начислять бонусные баллы равные сумме доставки заказа', '', ['checkbox', '']],
+            ['bonus_points_from_order_delivery_amount_min_order_sum', 'Минимальная сумма заказа', '', ['text', 10]],
+            ['bonus_points_from_order_delivery_amount_date_beginning', 'Дата начала акции', '', ['date', 10]],
+            ['bonus_points_from_order_delivery_amount_date_end', 'Дата окончания акции', '', ['date', 10]],
+        ]
+    ],
 ];
 
 if (!empty($strError) || !empty($strOk)) {
@@ -56,8 +68,8 @@ $tabControl = new CAdminTabControl("tabControl", $aTabs);
         foreach($aTab['OPTIONS'] as $option) {
             if($option[3][0] == 'date') { ?>
                 <tr>
-                    <td width="40%" nowrap>[Рулетка] Начальная дата статуса Выполнен у заказов</td>
-                    <td width="60%"><? echo CalendarDate("roulete_order_date_status", COption::GetOptionString("wl.snailshop", "roulete_order_date_status", ""), "cleanupform", "10") ?></td>
+                    <td width="40%" nowrap><?=$option[1]?></td>
+                    <td width="60%"><? echo CalendarDate($option[0], COption::GetOptionString("wl.snailshop", $option[0], ""), "cleanupform", $option[3][1]) ?></td>
                 </tr>
             <? } else {
                 __AdmSettingsDrawRow($module_id, $option);
