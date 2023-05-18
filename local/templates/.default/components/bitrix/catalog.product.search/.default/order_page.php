@@ -342,8 +342,8 @@ else
                 );
 
                 if (!empty($arItems['PRODUCT']['AMOUNT'])) {
-                    foreach ($arItems['PRODUCT']['AMOUNT'] as $s => $arAmount) {
-                        if ($arAmount['IS_DEFAULT'] == 'Y') {
+                    foreach ($arItems['PRODUCT']['AMOUNT'] as $s => $arStoreAmount) {
+                        if ($arStoreAmount['IS_DEFAULT'] == 'Y') {
                             if ($arItems['PRODUCT']['QUANTITY'] <= $arItems['PRODUCT']['QUANTITY_RESERVED']) {
                                 $row->AddField("ACTION", '<span class="select-sku-text">' . GetMessage('PRODUCT_FIELD_RESERVE_WORD') . '</span>');
                             } else {
@@ -351,8 +351,6 @@ else
                             }
                         }
                     }
-                } else {
-                    $row->AddField("ACTION", '<a class="select-sku">' . GetMessage('SPS_SELECT') . '</a>');
                 }
             }
             else
@@ -374,12 +372,12 @@ else
             }
 
             if (!empty($arItems['PRODUCT']['AMOUNT'])) {
-                foreach ($arItems['PRODUCT']['AMOUNT'] as $s => $arAmount) {
-                    $row->AddViewField("STORE" . $s, $arAmount['QUANTITY']);
+                foreach ($arItems['PRODUCT']['AMOUNT'] as $s => $arStoreAmount) {
+                    $row->AddViewField("STORE" . $s, $arStoreAmount['QUANTITY']);
                 }
             }
 
-            $row->AddViewField("RESERVE", $arItems['PRODUCT']['QUANTITY_RESERVED']);
+            $row->AddViewField("RESERVED", $arItems['PRODUCT']['QUANTITY_RESERVED']);
         }
 
         if (!empty($arItems['PROPERTIES']))

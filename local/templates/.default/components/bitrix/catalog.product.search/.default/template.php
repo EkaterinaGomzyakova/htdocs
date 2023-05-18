@@ -1,7 +1,7 @@
 <?php
 
-if ((strpos($_SERVER['HTTP_REFERER'],'sale_order_create') > 0)
-    || (strpos($_SERVER['HTTP_REFERER'],'sale_order_edit') > 0)) {
+if ((strpos($_SERVER['HTTP_REFERER'], $arResult['CREATE_PAGE']) > 0)
+    || (strpos($_SERVER['HTTP_REFERER'], $arResult['EDIT_PAGE']) > 0)) {
     require('order_page.php');
 } else {
     require('default.php');
