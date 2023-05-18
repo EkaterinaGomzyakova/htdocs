@@ -293,7 +293,6 @@ else
                 $rowSku->AddActions($arSkuActions);
                 $rowSku->AddField("BALANCE", $balance);
                 $rowSku->AddField("ACTIVE", $active);
-                $rowSku->AddField("ACTION", '<a class="select-sku">' . GetMessage('SPS_SELECT') . '</a>');
 
                 if (!empty($val['PROPERTIES']))
                 {
@@ -306,6 +305,21 @@ else
                         unset($separator);
                     }
                     unset($property);
+                }
+
+                $rowSku->AddViewField("RESERVED", $val['QUANTITY_RESERVED']);
+
+                if (!empty($val['AMOUNT'])) {
+                    foreach ($val['AMOUNT'] as $s => $arStoreAmount) {
+                        $rowSku->AddViewField('STORE' . $s, $arStoreAmount['QUANTITY']);
+                        if ($arStoreAmount['IS_DEFAULT'] == 'Y') {
+                            if (($arStoreAmount['QUANTITY'] <= $val['QUANTITY_RESERVED']) && ($val['DEFAULT_QUANTITY'] != 0)) {
+                                $rowSku->AddField("ACTION", '<span class="select-sku-text">' . GetMessage('PRODUCT_FIELD_RESERVE_WORD') . '</span>');
+                            } else {
+                                $rowSku->AddField("ACTION", '<a class="select-sku">' . GetMessage('SPS_SELECT') . '</a>');
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -344,7 +358,7 @@ else
                 if (!empty($arItems['PRODUCT']['AMOUNT'])) {
                     foreach ($arItems['PRODUCT']['AMOUNT'] as $s => $arStoreAmount) {
                         if ($arStoreAmount['IS_DEFAULT'] == 'Y') {
-                            if (($arItems['PRODUCT']['QUANTITY'] <= $arItems['PRODUCT']['QUANTITY_RESERVED']) && ($arItems['PRODUCT']['QUANTITY'] != 0)) {
+                            if (($arStoreAmount['QUANTITY'] <= $arItems['PRODUCT']['QUANTITY_RESERVED']) && ($arItems['PRODUCT']['QUANTITY'] != 0)) {
                                 $row->AddField("ACTION", '<span class="select-sku-text">' . GetMessage('PRODUCT_FIELD_RESERVE_WORD') . '</span>');
                             } else {
                                 $row->AddField("ACTION", '<a class="select-sku">' . GetMessage('SPS_SELECT') . '</a>');

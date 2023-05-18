@@ -4,11 +4,9 @@
 
 use \Bitrix\Main\Localization\Loc;
 
-$arResult['CREATE_PAGE'] = '/bitrix/admin/sale_order_create.php';
-$arResult['EDIT_PAGE'] = '/bitrix/admin/sale_order_edit.php';
+$arResult['PAGE'] = 'order_edit';
 
-if ((strpos($_SERVER['HTTP_REFERER'], $arResult['CREATE_PAGE']) > 0)
-    || (strpos($_SERVER['HTTP_REFERER'], $arResult['EDIT_PAGE']) > 0)) {
+if ($arResult['CALLER'] == $arResult['PAGE']) {
 
     $arResult['HEADERS'][] = [
         'id' => 'RESERVED',
@@ -32,6 +30,8 @@ if ((strpos($_SERVER['HTTP_REFERER'], $arResult['CREATE_PAGE']) > 0)
         $arStores[$arFields['ID']] = $arFields;
     }
 
+    $arIds = array_column($arResult['PRODUCTS'], 'ID');
+
     foreach ($arStores as $arStore) {
         $arResult['HEADERS'][] = [
             'id' => 'STORE' . $arStore['ID'],
@@ -48,6 +48,18 @@ if ((strpos($_SERVER['HTTP_REFERER'], $arResult['CREATE_PAGE']) > 0)
                     'QUANTITY' => 0,
                 ];
             }
+
+            if (!empty($arProduct['SKU_ITEMS'])) {
+                foreach ($arProduct['SKU_ITEMS']['SKU_ELEMENTS'] as $s => $arSku) {
+                    $arResult['PRODUCTS'][$p]['SKU_ITEMS']['SKU_ELEMENTS'][$s]['AMOUNT'][$arStore['ID']] = [
+                        'STORE_ID' => $arStore['STORE_ID'],
+                        'IS_DEFAULT' => $arStore['IS_DEFAULT'],
+                        'QUANTITY' => 0,
+                    ];
+                }
+
+                $arIds = array_merge($arIds, $arProduct['SKU_ITEMS']['SKU_ELEMENTS_ID']);
+            }
         }
     }
 
@@ -56,15 +68,24 @@ if ((strpos($_SERVER['HTTP_REFERER'], $arResult['CREATE_PAGE']) > 0)
      */
     $res = CCatalogStoreProduct::GetList(
         ["STORE_ID" => "ASC"],
-        ["PRODUCT_ID" => array_column($arResult['PRODUCTS'], 'ID')],
+        ["PRODUCT_ID" => $arIds],
         false,
         false,
         ['ID', 'PRODUCT_ID', 'STORE_ID', 'AMOUNT']
     );
     while ($arFields = $res->Fetch()) {
         foreach ($arResult['PRODUCTS'] as $p => $arProduct) {
-            if ($arProduct['ID'] == $arFields['PRODUCT_ID']) {
-                $arResult['PRODUCTS'][$p]['PRODUCT']['AMOUNT'][$arFields['STORE_ID']]['QUANTITY'] = $arFields['AMOUNT'];
+            if ($arProduct['TYPE'] != 'S') {
+                if ($arProduct['ID'] == $arFields['PRODUCT_ID']) {
+                    $arResult['PRODUCTS'][$p]['PRODUCT']['AMOUNT'][$arFields['STORE_ID']]['QUANTITY'] = $arFields['AMOUNT'];
+                }
+                if (!empty($arProduct['SKU_ITEMS'])) {
+                    foreach ($arProduct['SKU_ITEMS']['SKU_ELEMENTS'] as $s => $arSku) {
+                        if ($arSku['ID'] == $arFields['PRODUCT_ID']) {
+                            $arResult['PRODUCTS'][$p]['SKU_ITEMS']['SKU_ELEMENTS'][$s]['AMOUNT'][$arFields['STORE_ID']]['QUANTITY'] = $arFields['AMOUNT'];
+                        }
+                    }
+                }
             }
         }
     }
@@ -74,7 +95,7 @@ if ((strpos($_SERVER['HTTP_REFERER'], $arResult['CREATE_PAGE']) > 0)
      */
     $res = CCatalogProduct::GetList([],
         [
-            'ID' => array_column($arResult['PRODUCTS'], 'ID')
+            'ID' => $arIds
         ],
         false,
         false,
@@ -85,6 +106,14 @@ if ((strpos($_SERVER['HTTP_REFERER'], $arResult['CREATE_PAGE']) > 0)
             if ($arProduct['TYPE'] != 'S') {
                 if ($arFields['ID'] == $arProduct['ID']) {
                     $arResult['PRODUCTS'][$p]['PRODUCT']['QUANTITY_RESERVED'] = $arFields['QUANTITY_RESERVED'];
+                }
+
+                if (!empty($arProduct['SKU_ITEMS'])) {
+                    foreach ($arProduct['SKU_ITEMS']['SKU_ELEMENTS'] as $s => $arSku) {
+                        if ($arSku['ID'] == $arFields['ID']) {
+                            $arResult['PRODUCTS'][$p]['SKU_ITEMS']['SKU_ELEMENTS'][$s]['QUANTITY_RESERVED'] = $arFields['QUANTITY_RESERVED'];
+                        }
+                    }
                 }
             }
         }

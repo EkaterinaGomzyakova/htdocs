@@ -1,7 +1,6 @@
 <?php
 
-if ((strpos($_SERVER['HTTP_REFERER'], $arResult['CREATE_PAGE']) > 0)
-    || (strpos($_SERVER['HTTP_REFERER'], $arResult['EDIT_PAGE']) > 0)) {
+if ($arResult['CALLER'] == $arResult['PAGE']) {
     require('order_page.php');
 } else {
     require('default.php');
