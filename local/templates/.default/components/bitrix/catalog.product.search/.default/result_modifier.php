@@ -13,6 +13,7 @@ if ((strpos($_SERVER['HTTP_REFERER'], $arResult['CREATE_PAGE']) > 0)
     $arResult['HEADERS'][] = [
         'id' => 'RESERVED',
         'content' => Loc::getMessage('PRODUCT_FIELD_RESERVE'),
+        'default' => true,
     ];
 
     /**
@@ -34,7 +35,8 @@ if ((strpos($_SERVER['HTTP_REFERER'], $arResult['CREATE_PAGE']) > 0)
     foreach ($arStores as $arStore) {
         $arResult['HEADERS'][] = [
             'id' => 'STORE' . $arStore['ID'],
-            'content' => $arStore['TITLE']
+            'content' => $arStore['TITLE'],
+            'default' => true,
         ];
 
         foreach ($arResult['PRODUCTS'] as $p => $arProduct) {

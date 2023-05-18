@@ -344,7 +344,7 @@ else
                 if (!empty($arItems['PRODUCT']['AMOUNT'])) {
                     foreach ($arItems['PRODUCT']['AMOUNT'] as $s => $arStoreAmount) {
                         if ($arStoreAmount['IS_DEFAULT'] == 'Y') {
-                            if ($arItems['PRODUCT']['QUANTITY'] <= $arItems['PRODUCT']['QUANTITY_RESERVED']) {
+                            if (($arItems['PRODUCT']['QUANTITY'] <= $arItems['PRODUCT']['QUANTITY_RESERVED']) && ($arItems['PRODUCT']['QUANTITY'] != 0)) {
                                 $row->AddField("ACTION", '<span class="select-sku-text">' . GetMessage('PRODUCT_FIELD_RESERVE_WORD') . '</span>');
                             } else {
                                 $row->AddField("ACTION", '<a class="select-sku">' . GetMessage('SPS_SELECT') . '</a>');
