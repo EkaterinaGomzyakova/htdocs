@@ -306,7 +306,8 @@ else
                     foreach ($val['AMOUNT'] as $s => $arStoreAmount) {
                         $rowSku->AddViewField('STORE' . $s, $arStoreAmount['QUANTITY']);
                         if ($arStoreAmount['IS_DEFAULT'] == 'Y') {
-                            if (($arStoreAmount['QUANTITY'] <= $val['QUANTITY_RESERVED']) && ($val['DEFAULT_QUANTITY'] != 0)) {
+
+                            if ($arStoreAmount['QUANTITY'] <= $val['QUANTITY_RESERVED'] && $val['BALANCE'] > 0) {
                                 $arSkuActions[] = array(
                                     "TEXT" => GetMessage("SPS_SELECT"),
                                     "DEFAULT" => "Y",
@@ -359,7 +360,7 @@ else
                 if (!empty($arItems['PRODUCT']['AMOUNT'])) {
                     foreach ($arItems['PRODUCT']['AMOUNT'] as $s => $arStoreAmount) {
                         if ($arStoreAmount['IS_DEFAULT'] == 'Y') {
-                            if (($arStoreAmount['QUANTITY'] <= $arItems['PRODUCT']['QUANTITY_RESERVED']) && ($arItems['PRODUCT']['QUANTITY'] != 0)) {
+                            if ($arStoreAmount['QUANTITY'] <= $arItems['PRODUCT']['QUANTITY_RESERVED'] && $arItems['PRODUCT']['QUANTITY'] > 0) {
                                 $arActions[] = array(
                                     "TEXT" => GetMessage("SPS_SELECT"),
                                     "DEFAULT" => "Y",
@@ -423,7 +424,7 @@ else
         $row->AddViewField('NAME', '<a class="adm-list-table-link"><span class="bx-s-iconset ' . $icon . '"></span>' . htmlspecialcharsEx($arItems['NAME']) . '</a>');
         $row->AddActions($arActions);
     }
-
+    
     $lAdmin->BeginEpilogContent();
     ?>
     <script type="text/javascript">

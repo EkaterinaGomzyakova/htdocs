@@ -24,7 +24,7 @@ if ($arResult['CALLER'] == $arResult['PAGE']) {
         ['ACTIVE' => 'Y'],
         false,
         false,
-        ['ID', 'STORE_ID', 'TITLE', 'IS_DEFAULT']
+        ['ID', 'TITLE', 'IS_DEFAULT']
     );
     while ($arFields = $res->Fetch()) {
         $arStores[$arFields['ID']] = $arFields;
@@ -43,7 +43,6 @@ if ($arResult['CALLER'] == $arResult['PAGE']) {
             if ($arProduct['TYPE'] != 'S') {
                 $arResult['PRODUCTS'][$p]['PRODUCT']['QUANTITY_RESERVED'] = 0;
                 $arResult['PRODUCTS'][$p]['PRODUCT']['AMOUNT'][$arStore['ID']] = [
-                    'STORE_ID' => $arStore['STORE_ID'],
                     'IS_DEFAULT' => $arStore['IS_DEFAULT'],
                     'QUANTITY' => 0,
                 ];
@@ -52,7 +51,6 @@ if ($arResult['CALLER'] == $arResult['PAGE']) {
             if (!empty($arProduct['SKU_ITEMS'])) {
                 foreach ($arProduct['SKU_ITEMS']['SKU_ELEMENTS'] as $s => $arSku) {
                     $arResult['PRODUCTS'][$p]['SKU_ITEMS']['SKU_ELEMENTS'][$s]['AMOUNT'][$arStore['ID']] = [
-                        'STORE_ID' => $arStore['STORE_ID'],
                         'IS_DEFAULT' => $arStore['IS_DEFAULT'],
                         'QUANTITY' => 0,
                     ];
