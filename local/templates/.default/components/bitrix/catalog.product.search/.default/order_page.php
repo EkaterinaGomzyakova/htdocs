@@ -282,15 +282,8 @@ else
                 $rowSku->AddField("QUANTITY", '<span style="white-space: nowrap;"><input style="text-align: center;" type="text" id="'.$tableId.'_qty_'.$val["ID"].'" value="'.$val['DEFAULT_QUANTITY'].'" size="4" />'.$measure.'</span>');
                 unset($measure, $ratio);
 
-                $arSkuActions[] = array(
-                    "TEXT" => GetMessage("SPS_SELECT"),
-                    "DEFAULT" => "Y",
-                    "ACTION" => $tableId . '_helper.SelEl(' . CUtil::PhpToJSObject($arParams) . ', this);'
-                );
-
                 $active = ($val["ACTIVE"] == 'Y' ? GetMessage('SPS_PRODUCT_ACTIVE') : GetMessage('SPS_PRODUCT_NO_ACTIVE'));
 
-                $rowSku->AddActions($arSkuActions);
                 $rowSku->AddField("BALANCE", $balance);
                 $rowSku->AddField("ACTIVE", $active);
 
@@ -314,13 +307,27 @@ else
                         $rowSku->AddViewField('STORE' . $s, $arStoreAmount['QUANTITY']);
                         if ($arStoreAmount['IS_DEFAULT'] == 'Y') {
                             if (($arStoreAmount['QUANTITY'] <= $val['QUANTITY_RESERVED']) && ($val['DEFAULT_QUANTITY'] != 0)) {
+                                $arSkuActions[] = array(
+                                    "TEXT" => GetMessage("SPS_SELECT"),
+                                    "DEFAULT" => "Y",
+                                    "ACTION" => 'return false;'
+                                );
+
                                 $rowSku->AddField("ACTION", '<span class="select-sku-text">' . GetMessage('PRODUCT_FIELD_RESERVE_WORD') . '</span>');
                             } else {
+                                $arSkuActions[] = array(
+                                    "TEXT" => GetMessage("SPS_SELECT"),
+                                    "DEFAULT" => "Y",
+                                    "ACTION" => $tableId . '_helper.SelEl(' . CUtil::PhpToJSObject($arParams) . ', this);'
+                                );
+
                                 $rowSku->AddField("ACTION", '<a class="select-sku">' . GetMessage('SPS_SELECT') . '</a>');
                             }
                         }
                     }
                 }
+
+                $rowSku->AddActions($arSkuActions);
             }
         }
         else
@@ -349,18 +356,24 @@ else
                 $row->AddField("QUANTITY", '<span style="white-space: nowrap;"><input style="text-align: center;" type="text" id="'.$tableId.'_qty_'.$arItems["ID"].'" value="'.$arCatalogProduct['DEFAULT_QUANTITY'].'" size="4" />'.$measure.'</span>');
                 unset($measure, $ratio);
 
-                $arActions[] = array(
-                    "TEXT" => GetMessage("SPS_SELECT"),
-                    "DEFAULT" => "Y",
-                    "ACTION" => $tableId . '_helper.SelEl(' . CUtil::PhpToJSObject($arParams) . ', this);'
-                );
-
                 if (!empty($arItems['PRODUCT']['AMOUNT'])) {
                     foreach ($arItems['PRODUCT']['AMOUNT'] as $s => $arStoreAmount) {
                         if ($arStoreAmount['IS_DEFAULT'] == 'Y') {
                             if (($arStoreAmount['QUANTITY'] <= $arItems['PRODUCT']['QUANTITY_RESERVED']) && ($arItems['PRODUCT']['QUANTITY'] != 0)) {
+                                $arActions[] = array(
+                                    "TEXT" => GetMessage("SPS_SELECT"),
+                                    "DEFAULT" => "Y",
+                                    "ACTION" => 'return false;'
+                                );
+
                                 $row->AddField("ACTION", '<span class="select-sku-text">' . GetMessage('PRODUCT_FIELD_RESERVE_WORD') . '</span>');
                             } else {
+                                $arActions[] = array(
+                                    "TEXT" => GetMessage("SPS_SELECT"),
+                                    "DEFAULT" => "Y",
+                                    "ACTION" => $tableId . '_helper.SelEl(' . CUtil::PhpToJSObject($arParams) . ', this);'
+                                );
+
                                 $row->AddField("ACTION", '<a class="select-sku">' . GetMessage('SPS_SELECT') . '</a>');
                             }
                         }
