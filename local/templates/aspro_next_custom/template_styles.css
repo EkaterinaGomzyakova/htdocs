@@ -2867,7 +2867,8 @@ body .left_block .left_menu li.exit a:before {
     zoom: 1;
     z-index: 100;
     padding-right: 3px;
-    display: none
+    display: none;
+    background: transparent;
 }
 
 .filter_opener {
@@ -2875,7 +2876,8 @@ body .left_block .left_menu li.exit a:before {
     padding: 10px 14px 2px;
     margin: -1px 25px 0 0;
     border-radius: 2px;
-    border: 1px solid #ffc438
+    border: 1px solid #ffc438;
+    border-radius: 50px;
 }
 
 .filter_opener span, .filter_opener i {
@@ -7147,7 +7149,7 @@ table.colored.item-shell thead td, .popup .form-description-wrapp, .differences 
     background: #fafafa
 }
 
-body, .adaptive_filter {
+body {
     background: #fff
 }
 
@@ -14030,9 +14032,10 @@ body .flexslider li, body .flex-direction-nav li {
 
 .news_blocks {
     border: 1px solid #f2f2f2;
-    border-radius: 2px;
     margin: 0 0 30px;
-    padding: 13px 0 0
+    padding: 13px 0 0;
+    background: white;
+    border-radius: 10px;
 }
 
 .news_blocks .top_block {
@@ -20400,7 +20403,7 @@ div[id^="smartFilterDropDown"] .popup-window-top-row, div[id^="smartFilterDropDo
 
 .sort_header .sort_filter {
     float: left;
-    margin-top: 20px
+    margin-top: 13px
 }
 
 .sort_header .sort_filter a {
