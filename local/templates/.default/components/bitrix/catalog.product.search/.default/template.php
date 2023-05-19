@@ -1,6 +1,6 @@
 <?php
 
-if ($arResult['CALLER'] == $arResult['PAGE']) {
+if ($arResult['CALLER'] == 'order_edit') {
     require('order_page.php');
 } else {
     require('default.php');

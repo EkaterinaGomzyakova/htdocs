@@ -4,10 +4,7 @@
 
 use \Bitrix\Main\Localization\Loc;
 
-$arResult['PAGE'] = 'order_edit';
-
-if ($arResult['CALLER'] == $arResult['PAGE']) {
-
+if ($arResult['CALLER'] == 'order_edit') {
     $arResult['HEADERS'][] = [
         'id' => 'RESERVED',
         'content' => Loc::getMessage('PRODUCT_FIELD_RESERVE'),
