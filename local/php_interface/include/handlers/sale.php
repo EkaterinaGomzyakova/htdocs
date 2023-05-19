@@ -183,4 +183,34 @@ class Sale
             }
         }
     }
+
+    public static function AddBonusesForOrderDelivery(\Bitrix\Main\Event $event) {
+        $bonusPointsFromOrderDeliveryAmount = Option::get('wl.snailshop', 'bonus_points_from_order_delivery_amount');
+        $bonusPointsFromOrderDeliveryAmountMinOrderSum = Option::get('wl.snailshop', 'bonus_points_from_order_delivery_amount_min_order_sum');
+        $bonusPointsFromOrderDeliveryAmountDateBeginning = strtotime(Option::get('wl.snailshop', 'bonus_points_from_order_delivery_amount_date_beginning'));
+        $bonusPointsFromOrderDeliveryAmountDateEnd = strtotime(Option::get('wl.snailshop', 'bonus_points_from_order_delivery_amount_date_end'));
+
+        $today = strtotime(date("d.m.y"));
+
+        if ($bonusPointsFromOrderDeliveryAmount == "Y" && $today >= $bonusPointsFromOrderDeliveryAmountDateBeginning && $today <= $bonusPointsFromOrderDeliveryAmountDateEnd) {
+            $payment = $event->getParameter("ENTITY");
+
+            $order = $payment->getOrder();
+            $orderPrice = $order->getPrice();
+            $orderDeliveryPrice = $order->getDeliveryPrice();
+            $orderPriceWithoutDelivery = $orderPrice - $orderDeliveryPrice;
+
+            if($orderPriceWithoutDelivery >= $bonusPointsFromOrderDeliveryAmountMinOrderSum && $order->getSumPaid() == $order->getPrice()) {
+                $descriptionForUpdateAccount = "Начислять бонусные баллы равные сумме доставки заказа";
+
+                CSaleUserAccount::UpdateAccount(
+                    $order->getUserId(),
+                    $orderDeliveryPrice,
+                    "RUB",
+                    $descriptionForUpdateAccount,
+                    $order->getId()
+                );
+            }
+        }
+    }
 }
