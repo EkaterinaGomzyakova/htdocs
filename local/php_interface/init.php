@@ -45,7 +45,7 @@ EventManager::getInstance()->addEventHandler(
 EventManager::getInstance()->addEventHandler(
     'sale',
     'OnSalePaymentEntitySaved',
-    '\WL\Handlers\Sale::OnSalePaymentEntitySaved'
+    '\WL\Handlers\Sale::AddBonusesForOrderDelivery'
 );
 
 EventManager::getInstance()->addEventHandler(
