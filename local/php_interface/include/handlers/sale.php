@@ -205,16 +205,22 @@ class Sale
         $bonusPointsFromOrderDeliveryAmountDateEnd = strtotime(Option::get('wl.snailshop', 'bonus_points_from_order_delivery_amount_date_end'));
 
         $today = strtotime(date("d.m.y"));
+        $payment = $event->getParameter("ENTITY");
+        $oldValues = $event->getParameter("VALUES");
+
+        if(!($oldValues["PAID"] == 'N' && $payment->getField('PAID') == 'Y')) {
+            return;
+        }
+
 
         if ($bonusPointsFromOrderDeliveryAmount == "Y" && $today >= $bonusPointsFromOrderDeliveryAmountDateBeginning && $today <= $bonusPointsFromOrderDeliveryAmountDateEnd) {
-            $payment = $event->getParameter("ENTITY");
 
             $order = $payment->getOrder();
             $orderPrice = $order->getPrice();
             $orderDeliveryPrice = $order->getDeliveryPrice();
             $orderPriceWithoutDelivery = $orderPrice - $orderDeliveryPrice;
 
-            if($orderPriceWithoutDelivery >= $bonusPointsFromOrderDeliveryAmountMinOrderSum && $order->getSumPaid() == $order->getPrice()) {
+            if($orderPriceWithoutDelivery >= $bonusPointsFromOrderDeliveryAmountMinOrderSum && $order->getSumPaid() == $order->getPrice() && $orderDeliveryPrice != 0) {
                 $descriptionForUpdateAccount = "Начислять бонусные баллы равные сумме доставки заказа";
 
                 CSaleUserAccount::UpdateAccount(
