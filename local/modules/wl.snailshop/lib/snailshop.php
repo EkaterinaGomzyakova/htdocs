@@ -39,4 +39,8 @@ class SnailShop
             return $arShop['ID'];
         }
     }
+
+    public static function getDefaultStore() {
+        return CCatalogStore::GetList([], ['IS_DEFAULT' => 'Y'])->Fetch();
+    }
 }

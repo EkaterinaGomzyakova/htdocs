@@ -84,8 +84,10 @@ class Sale
                     $payment->setPaid("Y");
                 }
 
+                $defaultStore = SnailShop::getDefaultStore();
+
                 foreach ($shipmentCollection as $shipment) {
-                    if($userStoreId != 1) {
+                    if($userStoreId != $defaultStore['ID']) {
                         $shipmentItemCollection = $shipment->getShipmentItemCollection();
                         foreach($shipmentItemCollection as $shipmentItem) {	
                             $storeItemCollection = $shipmentItem->getShipmentItemStoreCollection();
