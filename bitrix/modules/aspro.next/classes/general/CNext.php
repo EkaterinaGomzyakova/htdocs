@@ -3009,7 +3009,7 @@ class CNext{
 
 	public static function GetTotalCount($arItem, $arParams = array()){
 		$totalCount = 0;
-		if($arParams['USE_REGION'] == 'Y' && $arParams['STORES'])
+		if($arParams['STORES'])
 		{
 			$arSelect = array('ID', 'PRODUCT_AMOUNT');
 			$arFilter = array(

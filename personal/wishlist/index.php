@@ -256,8 +256,7 @@ $APPLICATION->SetPageProperty('WISHLIST', 'Y');
 		"PARTIAL_PRODUCT_PROPERTIES" => "Y",
 		"DETAIL_CHECK_SECTION_ID_VARIABLE" => "N",
 		"STORES" => array(
-			0 => "",
-			1 => "",
+			0 => "1",
 		),
 		"USER_FIELDS" => array(
 			0 => "",

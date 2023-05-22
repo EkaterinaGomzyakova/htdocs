@@ -114,6 +114,7 @@ if (isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQU
             "compare" => "compare.php?action=#ACTION_CODE#",
             "smart_filter" => "#SECTION_CODE_PATH#/filter/#SMART_FILTER_PATH#/apply/",
         ),
+        "STORES" => ['1'],
     ), false
 ); ?>
 <? if ($isAjax == "N") { ?>

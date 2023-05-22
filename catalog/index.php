@@ -402,7 +402,7 @@ $APPLICATION->SetTitle("Каталог косметики");?>
 		"SORT_REGION_PRICE" => "BASE",
 		"STIKERS_PROP" => "HIT",
 		"STORES" => array(
-			0 => "",
+			0 => "1",
 			1 => "",
 		),
 		"STORES_FILTER" => "TITLE",

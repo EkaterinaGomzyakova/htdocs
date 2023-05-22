@@ -672,6 +672,26 @@ $without_tags = trim($without_tags);
                         <?= $arResult["COUNT_PRODUCT_IN_BASKET"] . " " . $declension?>
                     </div>
                 <? } ?>
+                <? $APPLICATION->IncludeComponent("bitrix:catalog.store.amount", "main", array(
+                    "PER_PAGE" => "10",
+                    "USE_STORE_PHONE" => $arParams["USE_STORE_PHONE"],
+                    "SCHEDULE" => $arParams["SCHEDULE"],
+                    "USE_MIN_AMOUNT" => $arParams["USE_MIN_AMOUNT"],
+                    "MIN_AMOUNT" => $arParams["MIN_AMOUNT"],
+                    "ELEMENT_ID" => $arResult["ID"],
+                    "STORE_PATH" => $arParams["STORE_PATH"],
+                    "MAIN_TITLE" => $arParams["MAIN_TITLE"],
+                    "MAX_AMOUNT" => $arParams["MAX_AMOUNT"],
+                    "SHOW_EMPTY_STORE" => $arParams['SHOW_EMPTY_STORE'],
+                    "SHOW_GENERAL_STORE_INFORMATION" => $arParams['SHOW_GENERAL_STORE_INFORMATION'],
+                    "USE_ONLY_MAX_AMOUNT" => $arParams["USE_ONLY_MAX_AMOUNT"],
+                    "USER_FIELDS" => $arParams['USER_FIELDS'],
+                    "FIELDS" => $arParams['FIELDS'],
+                    "STORES" => $arParams['STORES'],
+                    "CACHE_TYPE" => "A",
+                ),
+                    $component
+                ); ?>
             </div>
             <div class="buy_block">
                 <? if ($arResult["OFFERS"] && $showCustomOffer) { ?>
