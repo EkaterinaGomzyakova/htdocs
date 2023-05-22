@@ -212,7 +212,6 @@ class Sale
             return;
         }
 
-
         if ($bonusPointsFromOrderDeliveryAmount == "Y" && $today >= $bonusPointsFromOrderDeliveryAmountDateBeginning && $today <= $bonusPointsFromOrderDeliveryAmountDateEnd) {
 
             $order = $payment->getOrder();
