@@ -21,15 +21,22 @@ class SnailShop
     public static function getUserStoreId()
     {
         global $USER;
-        if ($USER->isAdmin()) {
-            return 1;
-        } else {
-            $arUser = Bitrix\Main\UserTable::getList([
-                'filter' => ['ID' => $USER->getId()],
-                'select' => ['UF_SHOP']
-            ])->Fetch();
+        $arUser = \Bitrix\Main\UserTable::getList([
+            'filter' => ['ID' => $USER->getId()],
+            'select' => ['UF_SHOP']
+        ])->Fetch();
 
-            return $arUser['UF_SHOP'] ? $arUser['UF_SHOP'] : false;
+        return $arUser['UF_SHOP'] ? $arUser['UF_SHOP'] : false;
+    }
+
+    public static function getUserShopId()
+    {
+        $userStoreId = self::getUserStoreId();
+        $dbShops = \Bitrix\Sale\Internals\CompanyTable::getList([
+            'filter' => ['UF_LINKED_STORE' => $userStoreId],
+        ]);
+        while ($arShop = $dbShops->fetch()) {
+            return $arShop['ID'];
         }
     }
 }

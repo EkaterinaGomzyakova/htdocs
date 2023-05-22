@@ -20,15 +20,25 @@
     }
 </script>
 
+<?
+CModule::IncludeModule("wl.snailshop");
+$userStoreId = WL\SnailShop::getUserStoreId();
+$userShopId = WL\SnailShop::getUserShopId();
+
+$arProps = [
+    'userStoreId' => $userStoreId,
+    'userShopId' => $userShopId,
+];
+$bodyJson = \Bitrix\Main\Web\Json::encode($arProps);
+?>
+<script>
+    $('body').attr('data-props', '<?= $bodyJson?>');
+</script>
+
 <? if ($APPLICATION->GetCurPage() == '/bitrix/admin/sale_order_view.php') {
-    @require_once 'include/admin_header/sale_order.php';
+    @require_once 'include/admin_header/sale_order_view.php';
 } elseif ($APPLICATION->GetCurPage() == '/bitrix/admin/iblock_element_edit.php') {
     @require_once 'include/admin_header/iblock_element_edit.php';
-} elseif ($APPLICATION->GetCurPage() == "/bitrix/admin/sale_order_create.php") { ?>
-    <script>
-        $('document').ready(function() {
-            $('.delivery-status').parents('.adm-bus-table-container').first().hide();
-            $('.payment-status').parents('.adm-bus-table-container').first().hide();
-        });
-    </script>
-<? } ?>
+} elseif ($APPLICATION->GetCurPage() == "/bitrix/admin/sale_order_create.php") {
+    @require_once 'include/admin_header/sale_order_create.php';
+}
