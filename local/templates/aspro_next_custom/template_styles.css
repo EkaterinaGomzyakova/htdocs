@@ -13844,7 +13844,7 @@ body .basket_bottom_block .basket-link.basket.basket-count .prices {
 
 .top_slider_wrapp .flex-control-nav li a {
     background: 0 0;
-    border: 2px solid #fff;
+    border: 2px solid #235c4e;
     box-sizing: border-box;
     border-radius: 100%;
     -moz-border-radius: 100%;
@@ -13852,7 +13852,7 @@ body .basket_bottom_block .basket-link.basket.basket-count .prices {
 }
 
 .top_slider_wrapp .flex-control-paging li a:hover, .top_slider_wrapp .flex-control-paging li a.flex-active {
-    background: #fff
+    background: #235c4e
 }
 
 .top_slider_wrapp .flex-dark.flex-control-nav li a {

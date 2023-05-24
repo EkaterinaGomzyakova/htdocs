@@ -19,13 +19,15 @@ use Bitrix\Sale as BitrixSale;
 
 class Sale
 {
+    private static $deliveryBousesAdded = false;
+
     /**
      * Происходит в самом начале процесса сохранения.
      * @param Event $event
      * @return void
      * @throws Exception
      */
-    public function OnSaleOrderBeforeSaved(Event $event)
+    public static function OnSaleOrderBeforeSaved(Event $event)
     {
         global $USER;
         Loader::includeModule('wl.snailshop');
@@ -136,7 +138,7 @@ class Sale
      * @return void
      * @throws Exception
      */
-    function OnSaleOrderPaid(Event $event)
+    public static function OnSaleOrderPaid(Event $event)
     {
         $order = $event->getParameter("ENTITY");
         Loader::includeModule('sale');
@@ -205,16 +207,15 @@ class Sale
         $bonusPointsFromOrderDeliveryAmountDateEnd = strtotime(Option::get('wl.snailshop', 'bonus_points_from_order_delivery_amount_date_end'));
 
         $today = strtotime(date("d.m.y"));
-        $payment = $event->getParameter("ENTITY");
+        $order = $event->getParameter("ENTITY");
         $oldValues = $event->getParameter("VALUES");
 
-        if(!($oldValues["PAID"] == 'N' && $payment->getField('PAID') == 'Y')) {
+        if(!$order->getField('PAYED') || !$oldValues['PAYED'] || !(($order->getField('PAYED')=='Y') && ($oldValues['PAYED']=='N')) && self::$deliveryBousesAdded) {
             return;
         }
 
         if ($bonusPointsFromOrderDeliveryAmount == "Y" && $today >= $bonusPointsFromOrderDeliveryAmountDateBeginning && $today <= $bonusPointsFromOrderDeliveryAmountDateEnd) {
 
-            $order = $payment->getOrder();
             $orderPrice = $order->getPrice();
             $orderDeliveryPrice = $order->getDeliveryPrice();
             $orderPriceWithoutDelivery = $orderPrice - $orderDeliveryPrice;
@@ -229,6 +230,8 @@ class Sale
                     $descriptionForUpdateAccount,
                     $order->getId()
                 );
+
+                self::$deliveryBousesAdded = true;
             }
         }
     }

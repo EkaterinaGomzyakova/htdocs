@@ -41,6 +41,6 @@ class SnailShop
     }
 
     public static function getDefaultStore() {
-        return CCatalogStore::GetList([], ['IS_DEFAULT' => 'Y'])->Fetch();
+        return \CCatalogStore::GetList([], ['IS_DEFAULT' => 'Y'])->Fetch();
     }
 }

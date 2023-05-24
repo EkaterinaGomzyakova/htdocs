@@ -762,7 +762,7 @@ h4:hover .opener_icon,
 
 .btn.btn-default:active,
 .btn.btn-default:focus {
-    color: white !important;
+    color: black !important;
 }
 .btn.btn-default.white:not(.grey) {
     color: #5F806A !important;
