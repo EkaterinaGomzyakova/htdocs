@@ -44,12 +44,6 @@ EventManager::getInstance()->addEventHandler(
 
 EventManager::getInstance()->addEventHandler(
     'sale',
-    'OnSaleOrderSaved',
-    '\WL\Handlers\Sale::AddBonusesForOrderDelivery'
-);
-
-EventManager::getInstance()->addEventHandler(
-    'sale',
     'OnSaleOrderBeforeSaved',
     '\WL\Handlers\Sale::OnSaleOrderBeforeSaved'
 );

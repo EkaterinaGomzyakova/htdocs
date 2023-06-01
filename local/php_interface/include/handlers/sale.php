@@ -19,8 +19,6 @@ use Bitrix\Sale as BitrixSale;
 
 class Sale
 {
-    private static $deliveryBousesAdded = false;
-
     /**
      * Происходит в самом начале процесса сохранения.
      * @param Event $event
@@ -142,10 +140,10 @@ class Sale
     {
         $order = $event->getParameter("ENTITY");
         Loader::includeModule('sale');
+        
         Order::earnPoints($order);
-
-        //Отправка купона при покупке сертификата
         Order::sendCoupon($order);
+        Order::AddBonusesForOrderDelivery($order);
     }
 
     public static function OnSaleStatusOrder($orderID, $statusID) {
@@ -196,42 +194,6 @@ class Sale
                         }
                     }
                 }
-            }
-        }
-    }
-
-    public static function AddBonusesForOrderDelivery(\Bitrix\Main\Event $event) {
-        $bonusPointsFromOrderDeliveryAmount = Option::get('wl.snailshop', 'bonus_points_from_order_delivery_amount');
-        $bonusPointsFromOrderDeliveryAmountMinOrderSum = Option::get('wl.snailshop', 'bonus_points_from_order_delivery_amount_min_order_sum');
-        $bonusPointsFromOrderDeliveryAmountDateBeginning = strtotime(Option::get('wl.snailshop', 'bonus_points_from_order_delivery_amount_date_beginning'));
-        $bonusPointsFromOrderDeliveryAmountDateEnd = strtotime(Option::get('wl.snailshop', 'bonus_points_from_order_delivery_amount_date_end'));
-
-        $today = strtotime(date("d.m.y"));
-        $order = $event->getParameter("ENTITY");
-        $oldValues = $event->getParameter("VALUES");
-
-        if(!$order->getField('PAYED') || !$oldValues['PAYED'] || !(($order->getField('PAYED')=='Y') && ($oldValues['PAYED']=='N')) && self::$deliveryBousesAdded) {
-            return;
-        }
-
-        if ($bonusPointsFromOrderDeliveryAmount == "Y" && $today >= $bonusPointsFromOrderDeliveryAmountDateBeginning && $today <= $bonusPointsFromOrderDeliveryAmountDateEnd) {
-
-            $orderPrice = $order->getPrice();
-            $orderDeliveryPrice = $order->getDeliveryPrice();
-            $orderPriceWithoutDelivery = $orderPrice - $orderDeliveryPrice;
-
-            if($orderPriceWithoutDelivery >= $bonusPointsFromOrderDeliveryAmountMinOrderSum && $order->getSumPaid() == $order->getPrice() && $orderDeliveryPrice != 0) {
-                $descriptionForUpdateAccount = "Начислять бонусные баллы равные сумме доставки заказа";
-
-                CSaleUserAccount::UpdateAccount(
-                    $order->getUserId(),
-                    $orderDeliveryPrice,
-                    "RUB",
-                    $descriptionForUpdateAccount,
-                    $order->getId()
-                );
-
-                self::$deliveryBousesAdded = true;
             }
         }
     }
