@@ -3025,17 +3025,22 @@ class CNext{
 					{
 						$quantity += $arStore['PRODUCT_AMOUNT'];
 					}
-					$totalCount += $quantity;
+					
+					$arProduct = CCatalogProduct::GetByID($arOffer['ID']);
+					$totalCount += $quantity - $arProduct['QUANTITY_RESERVED'];
 				}
 			}
 			else
 			{
+				$quantity = 0;
 				$rsStore = CCatalogStore::GetList(array(), array_merge($arFilter, array('PRODUCT_ID' => $arItem['ID'])), false, false, $arSelect);
 				while($arStore = $rsStore->Fetch())
 				{
 					$quantity += $arStore['PRODUCT_AMOUNT'];
 				}
-				$totalCount = $quantity;
+
+				$arProduct = CCatalogProduct::GetByID($arItem['ID']);
+				$totalCount = $quantity - $arProduct['QUANTITY_RESERVED'];
 			}
 		}
 		else
@@ -3851,7 +3856,7 @@ class CNext{
 				// price exists
 				if($totalCount > 0){
 					// rest exists
-					if((isset($arItem["CAN_BUY"]) && $arItem["CAN_BUY"]) || (isset($arItem["MIN_PRICE"]) && $arItem["MIN_PRICE"]["CAN_BUY"] == "Y")){
+					if((isset($arItem["CAN_BUY"]) && $arItem["CAN_BUY"])){
 						if($bDetail && $arItem["FRONT_CATALOG"] == "Y"){
 							$buttonACTION = 'MORE';
 							$buttonText = array(GetMessage('EXPRESSION_READ_MORE_OFFERS_DEFAULT'));
@@ -3859,7 +3864,6 @@ class CNext{
 							$buttonHTML = '<a class="btn btn-default transition_bg basket read_more" rel="nofollow" href="'.$arItem["DETAIL_PAGE_URL"].$rid.'" data-item="'.$arItem["ID"].'">'.$buttonText[0].'</a>';
 						}
 						else{
-
 							$arItem["CAN_BUY"] = 1;
 							$buttonACTION = 'ADD';
 							$buttonText = array(GetMessage('EXPRESSION_ADDTOBASKET_BUTTON_DEFAULT'), GetMessage('EXPRESSION_ADDEDTOBASKET_BUTTON_DEFAULT'));
