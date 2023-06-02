@@ -35,9 +35,11 @@ class SnailShop
         $dbShops = \Bitrix\Sale\Internals\CompanyTable::getList([
             'filter' => ['UF_LINKED_STORE' => $userStoreId],
         ]);
-        while ($arShop = $dbShops->fetch()) {
+        if ($arShop = $dbShops->fetch()) {
             return $arShop['ID'];
         }
+
+        return false;
     }
 
     public static function getDefaultStore() {

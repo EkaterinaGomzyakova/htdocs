@@ -647,6 +647,26 @@ while($row = $dbRes->fetch())
 	$companyListNames[$row['ID']] = htmlspecialcharsbx($row['NAME']);
 
 if(intval($filter_company_id)>0) $arFilter["COMPANY_ID"] = intval($filter_company_id);
+
+/* WL Custom */
+CModule::IncludeModule("wl.snailshop");
+
+if(!$USER->isAdmin() && WL\SnailShop::userIsStaff()) {
+	$userShopId = WL\SnailShop::getUserShopId();
+	if($userShopId) {
+		$filter_company_id = $userShopId;
+		$arFilter["COMPANY_ID"] = $userShopId;
+
+		foreach($companyListNames as $shopId => $name) {
+			if($shopId != $userShopId) {
+				unset($companyListNames[$shopId]);
+			}
+		}
+	}
+}
+
+/* WL Custom end */
+
 if(intval($filter_responsible_id)>0) $arFilter["RESPONSIBLE_ID"] = intval($filter_responsible_id);
 
 if($saleModulePermissions < "W")
