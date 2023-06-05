@@ -93,6 +93,35 @@ if (is_array($filter_pay_system_id) && count($filter_pay_system_id) > 0 && $filt
 	$arFilter['PAY_SYSTEM_ID'] = $filter_pay_system_id;
 if ($filter_company_id <> '' && $filter_company_id != 'NOT_REF')
 	$arFilter['COMPANY_ID'] = $filter_company_id;
+
+
+/* WL Custom */
+$params = array(
+	'select' => array('ID', 'NAME')
+);
+$res = \Bitrix\Sale\Internals\CompanyTable::getList($params);
+$companies = $res->fetchAll();
+
+
+CModule::IncludeModule("wl.snailshop");
+
+if(!$USER->isAdmin() && WL\SnailShop::userIsStaff()) {
+	$userShopId = WL\SnailShop::getUserShopId();
+
+	if($userShopId) {
+		$filter_company_id = $userShopId;
+		$arFilter["COMPANY_ID"] = $userShopId;
+
+		foreach($companies as $key => $company) {
+			if($company['ID'] != $userShopId) {
+				unset($companies[$key]);
+			}
+		}
+	}
+}
+/* WL Custom end */
+
+
 if ($filter_account_num <> '')
 	$arFilter['ORDER.ACCOUNT_NUMBER'] = $filter_account_num;
 if (floatval($filter_sum_from)>0)
@@ -554,6 +583,7 @@ $filter = array(
 	"filter_user_email" => GetMessage("SALE_PAYMENT_F_USER_EMAIL")
 );
 
+
 $oFilter = new CAdminFilter(
 	$tableId."_filter",
 	$filter
@@ -561,6 +591,17 @@ $oFilter = new CAdminFilter(
 
 $oFilter->Begin();
 ?>
+<tr>
+	<td><?=GetMessage("SALE_ORDER_COMPANY_BY") ?>:</td>
+	<td>
+		<select name="filter_company_id">
+			<option value=""><?=GetMessage("PAYMENT_ORDER_PAID_ALL") ?></option>
+			<?foreach($companies as $company) { ?>
+				<option value="<?=$company['ID']?>"<?=$filter_company_id == $company['ID'] ? ' selected' : ''?>><?=$company['NAME']?></option>
+			<? } ?>
+		</select>
+	</td>
+</tr>
 <tr>
 	<td>ID:</td>
 	<td>
@@ -680,13 +721,6 @@ $oFilter->Begin();
 		</select>
 	</td>
 </tr>
-<?
-	$params = array(
-		'select' => array('ID', 'NAME')
-	);
-	$res = \Bitrix\Sale\Internals\CompanyTable::getList($params);
-	$companies = $res->fetchAll();
-?>
 <tr>
 	<td><?=GetMessage("PAYMENT_ACCOUNT_NUM");?>:</td>
 	<td>
