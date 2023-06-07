@@ -32,7 +32,7 @@ if(!CBXFeatures::IsFeatureEnabled('SaleReports'))
 IncludeModuleLangFile(__FILE__);
 require_once($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/sale/prolog.php");
 
-$sTableID = "tbl_roulete_winnerss";
+$sTableID = "tbl_roulete_winners";
 
 $oSort = new CAdminSorting($sTableID, "USER_ID", "DESC");
 $lAdmin = new CAdminList($sTableID, $oSort);

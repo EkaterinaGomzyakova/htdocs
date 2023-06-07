@@ -26,7 +26,7 @@ global $sort_order;
 $sort_order = $_REQUEST['order'];
 
 $arFilterFields = array(
-	"coupon",
+	"filter_coupon",
 	"filter_status_date_from",
 	"filter_status_date_to",
 	"filter_insert_date_from",
@@ -271,7 +271,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 	$oFilter->Begin();
 	?>
 	<tr>
-		<td>Кок купона (поиск подстроки)</td>
+		<td>Код купона (поиск подстроки)</td>
 		<td>
 			<input type="text" name="filter_coupon" value="<? echo $filter_coupon ?>" size="10">
 		</td>
