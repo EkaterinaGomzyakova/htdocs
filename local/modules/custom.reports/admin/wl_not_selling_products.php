@@ -25,8 +25,10 @@ $sort_by = 'ID';
 $sort_order = 'DESC';
 
 if (!empty($_REQUEST['order']) || !empty($_REQUEST['by'])) {
-	$sort_order = $_REQUEST['order'];
-	$sort_by = $_REQUEST['by'];
+	if($_REQUEST['by'] != 'DATE_INSERT') {
+		$sort_order = $_REQUEST['order'];
+		$sort_by = $_REQUEST['by'];
+	}
 }
 
 $oSort = new CAdminSorting($sTableID, $sort_by, $sort_order);
@@ -35,6 +37,7 @@ $lAdmin = new CAdminList($sTableID, $oSort);
 $arFilterFields = array(
 	"filter_date_insert_from",
 	"filter_date_insert_to",
+	"filter_only_available",
 	"filter_name",
 );
 
@@ -63,6 +66,10 @@ if (strlen($filter_date_insert_to) > 0) {
 	$arBasketFilter['<=DATE_INSERT'] = trim($filter_date_insert_to) . ' 23:59:59';
 }
 
+if ($filter_only_available == "Y") {
+	$arProductFilter['AVAILABLE'] = "Y";
+}
+
 if (strlen($filter_name) > 0) {
 	$arProductFilter['%NAME'] = trim($filter_name);
 }
@@ -70,7 +77,7 @@ if (strlen($filter_name) > 0) {
 $arProductFilter = array_merge(['IBLOCK_ID' => GOODS_IBLOCK_ID, 'ACTIVE' => 'Y'], $arProductFilter);
 
 $arProducts = [];
-$dbProducts = CIBlockElement::GetList([$sort_by => $sort_order], $arProductFilter, false, false, ['ID', 'NAME', "DETAIL_PAGE_URL"]);
+$dbProducts = CIBlockElement::GetList([$sort_by => $sort_order], $arProductFilter, false, false, ['ID', 'NAME', 'DETAIL_PAGE_URL', 'AVAILABLE']);
 while ($arProduct = $dbProducts->Fetch()) {
 	$arProducts[$arProduct['ID']] = $arProduct;
 }
@@ -93,8 +100,18 @@ foreach ($arProducts as $productId => $arProduct) {
 			'select' => ['PRODUCT_ID', 'DATE_INSERT']
 		])->fetch();
 
-		$arResult[] = ['ID' => $productId, 'NAME' => $arProduct['NAME'], 'DATE_INSERT' => $arLastBuyBasket['DATE_INSERT'] ?: 'Никогда'];
+		$arResult[] = ['ID' => $productId, 'NAME' => $arProduct['NAME'], 'DATE_INSERT' => strtotime($arLastBuyBasket['DATE_INSERT']), 'DATE_INSERT_DISPLAY' => $arLastBuyBasket['DATE_INSERT'] ?: 'Никогда', 'AVAILABLE' => ($arProduct['AVAILABLE'] == "Y") ? 'В наличии' : 'Отсутствует'];
 	}
+}
+
+if($_REQUEST['by'] == "DATE_INSERT") {
+	$sort_order = $_REQUEST['order'];
+	usort($arResult, function($a, $b) use ($sort_order) {
+		if($sort_order == 'asc') {
+			return $a['DATE_INSERT'] <=> $b['DATE_INSERT'];
+		}
+		return -($a['DATE_INSERT'] <=> $b['DATE_INSERT']);
+	});
 }
 
 
@@ -102,6 +119,8 @@ $arHeaders = array(
 	array("id" => "ID", "content" => "ID", "sort" => "ID", "default" => true),
 	array("id" => "NAME", "content" => "Наименование",  "sort" => "NAME", "default" => true, "align" => "left"),
 	array("id" => "DATE_INSERT", "content" => "Дата последней продажи",  "sort" => "DATE_INSERT", "default" => true, "align" => "left"),
+	array("id" => "AVAILABLE", "content" => "Наличие",  "sort" => "AVAILABLE", "default" => true, "align" => "left"),
+
 );
 
 $lAdmin->AddHeaders($arHeaders);
@@ -120,7 +139,8 @@ while ($arResult = $dbResult->GetNext()) {
 	$row = &$lAdmin->AddRow($arResult["ID"], $arResult);
 	if (!empty($dbResult->arResult)) {
 		$row->AddViewField("NAME", '<a target="_blank" href="' . $arResult['DETAIL_PAGE_URL'] . '">' . $arResult['NAME'] . '</a>');
-		$row->AddViewField("DATE_INSERT", $arResult['DATE_INSERT']);
+		$row->AddViewField("DATE_INSERT", $arResult['DATE_INSERT_DISPLAY']);
+		$row->AddViewField("AVAILABLE", $arResult['AVAILABLE']);
 	}
 }
 
@@ -133,6 +153,7 @@ $lAdmin->AddFooter(
 	)
 );
 
+$lAdmin->AddAdminContextMenu();
 $lAdmin->CheckListMode();
 
 
@@ -161,6 +182,15 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 		<td>Даты отсутствия продаж:</td>
 		<td>
 			<? echo CalendarPeriod("filter_date_insert_from", $filter_date_insert_from, "filter_date_insert_to", $filter_date_insert_to, "find_form", "Y") ?>
+		</td>
+	</tr>
+	<tr>
+		<td>Проверять наличие</td>
+		<td>
+			<select name="filter_only_available">
+				<option <? ($filter_only_available == "Y") ? 'checked' : ''?> value="Y">Да</option>
+				<option <? ($filter_only_available != "Y") ? 'checked' : ''?> value="N">Нет</option>
+			</select>
 		</td>
 	</tr>
 	<tr>
