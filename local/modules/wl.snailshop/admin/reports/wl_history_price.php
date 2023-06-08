@@ -97,7 +97,7 @@ foreach ($report as $rowKey => &$reportItem) {
             if($nextValue){
                 $item['PREV_VALUE'] = $nextValue['VALUE'];
                 $item['DIFF'] = $item['VALUE'] - $item['PREV_VALUE'];
-                $item['DIFF_PERCENT'] = round($item['DIFF'] / $item['PREV_VALUE']  * 100);
+                $item['DIFF_PERCENT'] = $item['PREV_VALUE'] ? round($item['DIFF'] / $item['PREV_VALUE']  * 100) : 100;
             }
         }
         unset($item);
