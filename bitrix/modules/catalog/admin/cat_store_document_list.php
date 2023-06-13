@@ -136,7 +136,7 @@ $arSiteMenu = array();
 $listDocType = Catalog\StoreDocumentTable::getTypeList(true);
 foreach ($listDocType as $type => $title)
 {
-	if(!$USER->isAdmin() && $type === 'D') {
+	if(!SnailShop::userIsShopAdmin() && $type === 'D') {
 		continue;
 	}
 

@@ -1154,7 +1154,7 @@ if(is_array($arResult["ELEMENT"]))
             $arResult['PRICES'][$item['PRODUCT_ID']] = $item;
         }
     }
-
+	$i = 1;
 	/* WL Custom end */
 
 	foreach($arResult["ELEMENT"] as $code => $value)
