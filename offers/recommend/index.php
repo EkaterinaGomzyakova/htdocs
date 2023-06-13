@@ -1,6 +1,7 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
-$APPLICATION->SetTitle("Наши рекомендаци");
+$APPLICATION->SetTitle("Наши рекомендации");
+$APPLICATION->SetPageProperty('description', 'В этом разделе мы собрали коллекцию сезонных средств, которые будут максимально актуальны для данного сезона — выбирайте солнцезащитные средства, освежающие тонеры и кремы, противовоспалительные сыворотки и средства против черных точек! Все то, что так нужно летом.');
 
 $GLOBALS['arFilter']['PROPERTY_HIT'] = 99;
 $GLOBALS['arFilter']['!SECTION_ID'] = 167; //Пробники
@@ -11,6 +12,10 @@ if (isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQU
 }
 ?>
 <? if ($isAjax == "N") { ?>
+    <div class="section-description">
+        <p>В этом разделе мы собрали коллекцию сезонных средств, которые будут максимально актуальны для данного сезона — выбирайте солнцезащитные средства, освежающие тонеры и кремы, противовоспалительные сыворотки и средства против черных точек!</p>
+        <p>Все то, что так нужно летом.</p>
+    </div>
     <div class="ajax_load">
 <? } ?>
 <? $APPLICATION->IncludeComponent(

@@ -380,6 +380,7 @@
 						"SALE_STIKER" => $arParams["SALE_STIKER"],
 						"STIKERS_PROP" => $arParams["STIKERS_PROP"],
 						"SHOW_RATING" => $arParams["SHOW_RATING"],
+						'COMPATIBLE_MODE' => $arParams['COMPATIBLE_MODE'],
 					), $component, array("HIDE_ICONS" => $isAjax)
 				);?>
 <?endif;?>

@@ -84,6 +84,7 @@ $GLOBALS['arrFilterProp']['!IBLOCK_SECTION_ID'] = 167;
 		"TABS_CODE" => "HIT",
 		"USE_PRICE_COUNT" => "Y",
 		"USE_PRODUCT_QUANTITY" => "Y",
-        "DEFAULT_COUNT" => 1
+        "DEFAULT_COUNT" => 1,
+		'COMPATIBLE_MODE' => 'Y',
 	)
 );?>
