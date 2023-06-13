@@ -22,7 +22,7 @@ Main\Loader::includeModule('sale');
 
 if(!CBXFeatures::IsFeatureEnabled('SaleAccounts'))
 {
-	require($DOCUMENT_ROOT."/bitrix/modules/main/include/prolog_admin_after.php");
+	require($_SERVER['DOCUMENT_ROOT']."/bitrix/modules/main/include/prolog_admin_after.php");
 
 	ShowError(GetMessage("SALE_FEATURE_NOT_ALLOW"));
 
@@ -236,11 +236,11 @@ if (isset($_REQUEST['action']))
 			$siteID = $_REQUEST["SITE_ID"];
 			if ($publicMode)
 			{
-				$url = "/shop/orders/details/0/?lang=".LANG."&SITE_ID=".$siteID."&USER_ID=".$userID."&FUSER_ID=".$fuserID."&ABANDONED=Y";
+				$url = "/shop/orders/details/0/?lang=" . LANGUAGE_ID . "&SITE_ID=".$siteID."&USER_ID=".$userID."&FUSER_ID=".$fuserID."&ABANDONED=Y";
 			}
 			else
 			{
-				$url = $selfFolderUrl."sale_order_create.php?lang=".LANG."&SITE_ID=".$siteID."&USER_ID=".$userID."&FUSER_ID=".$fuserID."&ABANDONED=Y";
+				$url = $selfFolderUrl."sale_order_create.php?lang=" . LANGUAGE_ID . "&SITE_ID=".$siteID."&USER_ID=".$userID."&FUSER_ID=".$fuserID."&ABANDONED=Y";
 			}
 
 			$registry = Sale\Registry::getInstance(Sale\Registry::REGISTRY_TYPE_ORDER);
@@ -291,7 +291,6 @@ $lAdmin->AddHeaders(array(
 	array("id" => "BASKET_PRICE", "content" => GetMessage("SB_BASKET_PRICE"), "sort" => "", "default" => false, "align" => "right"),
 	array("id" => "DATE_INSERT_MIN", "content" => GetMessage("SB_DATE_INSERT"), "sort" => "DATE_INSERT_MIN", "default" => true),
 	array("id" => "FUSER_ID", "content" => GetMessage("SB_FUSER_ID"), "sort" => "FUSER_ID", "default" => false),
-	array("id" => "USER_DISCOUNT", "content" => "Накопительная скидка", "sort" => "", "default" => false),
 ));
 
 $arVisibleColumns = $lAdmin->GetVisibleHeaderColumns();
@@ -415,9 +414,6 @@ while ($arBasket = $dbResultList->Fetch())
 	$row->AddField("BASKET_NAME", $basketName);
 	$row->AddField("BASKET_PRICE", $basketPrice);
 	$row->AddField("BASKET_QUANTITY", $basketQuantity);
-
-	$arUserDiscount = \Clanbeauty\Tools::getUsersDiscounts($arBasket['USER_ID'])[0];
-    $row->AddField("USER_DISCOUNT", ($arUserDiscount['DISCOUNT']['VALUE'] > 0)?$arUserDiscount['DISCOUNT']['VALUE']:0);
 
 	$arActions = Array();
 	$orderAction = array(

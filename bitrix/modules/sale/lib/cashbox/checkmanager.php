@@ -89,7 +89,6 @@ final class CheckManager
 						'SETTINGS' => [
 							'FAILURE' => 'Y',
 							'PRINTED' => 'N',
-							'ERROR_TEXT' => Loc::getMessage('SALE_CASHBOX_ERROR_CHECK_NOT_CREATED'),
 						],
 						'BINDINGS' => \Bitrix\Crm\Order\BindingsMaker\TimelineBindingsMaker::makeByOrder($order),
 					]
@@ -1030,6 +1029,7 @@ final class CheckManager
 					else
 					{
 						$shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
+						/** @var Sale\Shipment $shipment */
 						foreach ($shipmentCollection as $shipment)
 						{
 							$relatedEntities[Check::SHIPMENT_TYPE_NONE][] = $shipment;
@@ -1040,7 +1040,7 @@ final class CheckManager
 				}
 			}
 		}
-		/*
+		/*	
 		WL custom
 		elseif ($entity instanceof Sale\Shipment)
 		{
@@ -1068,13 +1068,13 @@ final class CheckManager
 				$map[] = array("TYPE" => CreditCheck::getType(), "ENTITIES" => $entities, "RELATED_ENTITIES" => $relatedEntities);
 			}
 		}
-		
 		else
 		{
 			throw new Main\NotSupportedException();
 		}
-		WL custom end */
 		
+		WL custom end */
+
 		return $map;
 	}
 

@@ -1396,11 +1396,12 @@ class Order extends OrderBase implements \IShipmentOrder, \IPaymentOrder, IBusin
 
 		if ($finalSumPaid > 0 && $finalSumPaid > $this->getPrice())
 		{
-			/* WL
-			 if (!$payment || $payment->isPaid())
+			/* WL Custom
+			if (!$payment || $payment->isPaid())
 			{
 				Internals\UserBudgetPool::addPoolItem($this, $finalSumPaid - $this->getPrice(), Internals\UserBudgetPool::BUDGET_TYPE_EXCESS_SUM_PAID, $payment);
-			}*/
+			}
+			*/
 
 			$finalSumPaid = $this->getPrice();
 		}
@@ -1521,11 +1522,11 @@ class Order extends OrderBase implements \IShipmentOrder, \IPaymentOrder, IBusin
 		return $optionClassName::get('sale', 'status_on_paid', '');
 	}
 
-    /**
-     * @return mixed
-     * @throws Main\ArgumentException
-     * @throws Main\SystemException
-     */
+	/**
+	 * @return mixed
+	 * @throws Main\ArgumentException
+	 * @throws Main\SystemException
+	 */
 	protected function getStatusOnPartialPaid()
 	{
 		$registry = Registry::getInstance(static::getRegistryType());
@@ -1899,7 +1900,7 @@ class Order extends OrderBase implements \IShipmentOrder, \IPaymentOrder, IBusin
 	{
 		$providerInstance = null;
 
-		if (is_array($mapping))
+		if (is_array($mapping) && isset($mapping['PROVIDER_KEY']))
 		{
 			switch ($mapping['PROVIDER_KEY'])
 			{
