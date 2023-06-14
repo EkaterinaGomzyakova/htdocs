@@ -489,6 +489,17 @@ $params = [
 	'runtime' => $runtimeFields
 ];
 
+/* WL custom */
+$arPaymentSumParams = $params;
+
+$paymentSum = 0;
+$Result = PaymentTable::getList($arPaymentSumParams);
+while($ob = $Result->Fetch()){
+    $paymentSum += $ob['SUM'];
+}
+
+/* WL custom end */
+
 $usePageNavigation = true;
 $navyParams = array();
 
@@ -845,4 +856,19 @@ $oFilter->End();
 <?php
 $lAdmin->DisplayList();
 
-require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/epilog_admin.php");
+/* WL Custom */
+echo BeginNote();
+?>
+    <div></div>
+	<span id="order_sum"><?= CurrencyFormat($paymentSum, "RUB");?></span>
+<?echo EndNote();?>
+<script>
+	if (document.getElementById('order_sum')) {
+		setTimeout(function() {
+			document.getElementById('order_sum').innerHTML = '<?= CurrencyFormat($paymentSum, "RUB")?>';
+		}, 500);
+	}
+</script>
+<? /* WL custom end */?>
+
+<? require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/epilog_admin.php");
