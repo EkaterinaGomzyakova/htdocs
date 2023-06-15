@@ -78,6 +78,7 @@ $arFilter = [
 		"SET_META_KEYWORDS" => "N",
 		"SEF_MODE" => "Y",
 		"DETAIL_URL" => "",
+		'COMPATIBLE_MODE' => 'Y',
 	),
 false,
 Array(

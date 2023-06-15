@@ -138,6 +138,7 @@ if($arAccessories){
 							"DISPLAY_WISH_BUTTONS" => $arParams["DISPLAY_WISH_BUTTONS"],
 							"DISPLAY_COMPARE" => $arParams["USE_COMPARE"],
 							"OFFERS_LIMIT" => $arParams["LIST_OFFERS_LIMIT"],
+							'COMPATIBLE_MODE' => 'Y',
 							),
 							false,
 							array("HIDE_ICONS" => "Y", "ACTIVE_COMPONENT" => "Y")
@@ -224,6 +225,7 @@ if($arAccessories){
 									'ADD_TO_BASKET_ACTION' => $basketAction,
 									'SHOW_CLOSE_POPUP' => isset($arParams['COMMON_SHOW_CLOSE_POPUP']) ? $arParams['COMMON_SHOW_CLOSE_POPUP'] : '',
 									'COMPARE_PATH' => $arResult['FOLDER'].$arResult['URL_TEMPLATES']['compare'],
+									'COMPATIBLE_MODE' => 'Y',
 								),
 								false, array("HIDE_ICONS"=>"Y")
 							);?>

@@ -126,7 +126,8 @@ if($arViewedIDs){?>
 							"PAGER_BASE_LINK_ENABLE" => "N",
 							"SHOW_404" => "N",
 							"MESSAGE_404" => "",
-							"DISABLE_INIT_JS_IN_COMPONENT" => "N"
+							"DISABLE_INIT_JS_IN_COMPONENT" => "N",
+							'COMPATIBLE_MODE' => 'Y',
 						),
 						false
 					);?>
