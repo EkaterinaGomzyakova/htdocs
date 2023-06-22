@@ -42,7 +42,19 @@ class SnailShop
         return false;
     }
 
-    public static function getDefaultStore() {
+    public static function getUserShopName()
+    {
+        $userStoreId = self::getUserStoreId();
+        $dbShops = \Bitrix\Sale\Internals\CompanyTable::getList([
+            'filter' => ['UF_LINKED_STORE' => $userStoreId],
+        ]);
+        if ($arShop = $dbShops->fetch()) {
+            return $arShop['NAME'];
+        }
+    }
+
+    public static function getDefaultStore()
+    {
         return \CCatalogStore::GetList([], ['IS_DEFAULT' => 'Y'])->Fetch();
     }
 }

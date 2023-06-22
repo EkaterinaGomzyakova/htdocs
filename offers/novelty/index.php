@@ -118,6 +118,7 @@ if (isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQU
             "smart_filter" => "#SECTION_CODE_PATH#/filter/#SMART_FILTER_PATH#/apply/",
         ),
         "STORES" => ['1'],
+        'COMPATIBLE_MODE' => 'Y',
     ), false
 ); ?>
 <? if ($isAjax == "N") { ?>

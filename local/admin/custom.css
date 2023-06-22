@@ -101,3 +101,16 @@
 .autocomplete-selected {
     background: #00aaff;
 }
+
+.custom-current-shop {
+    display: inline-block;
+    position: relative;
+    background: #ffca00;
+    vertical-align: middle;
+    padding: 7px 20px;
+    margin-right: 10px;
+    border-radius: 2px;
+    color: black;
+    font-size: 12px;
+    font-weight: bold;
+}

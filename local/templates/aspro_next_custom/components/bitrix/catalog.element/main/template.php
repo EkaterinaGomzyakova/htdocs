@@ -831,7 +831,6 @@ $without_tags = trim($without_tags);
 			</span>
     <? endif; ?>
 <? endif; ?>
-<div class="clearleft"></div>
 <? if ($arResult["TIZERS_ITEMS"]) { ?>
     <div class="tizers_block_detail tizers_block">
         <div class="row">

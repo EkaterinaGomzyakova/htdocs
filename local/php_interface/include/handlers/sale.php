@@ -39,6 +39,7 @@ class Sale
         $request = Context::getCurrent()->getRequest();
 
         $userStoreId = SnailShop::getUserStoreId();
+        $defaultStore = SnailShop::getDefaultStore();
 
         if ($orderId == 0) {
             if (!$request->isAdminSection()) {
@@ -76,6 +77,20 @@ class Sale
                         Context::getCurrent()->getResponse()->addCookie(new Cookie('utm_source', '', time() - 86400));
                     }
                 }
+
+                $order->setField('COMPANY_ID', $defaultStore['ID']);
+
+                foreach ($shipmentCollection as $shipment) {
+                    $shipmentItemCollection = $shipment->getShipmentItemCollection();
+                
+                    foreach($shipmentItemCollection as $shipmentItem) {	
+                        $storeItemCollection = $shipmentItem->getShipmentItemStoreCollection();
+                
+                        $storeItem = $storeItemCollection->createItem($shipmentItem->getBasketItem());
+                        $quantity = $shipmentItem->getBasketItem()->getField('QUANTITY');
+                        $storeItem->setFields(['STORE_ID' => $defaultStore['ID'], 'QUANTITY' => $quantity]);
+                    }
+                }
             }
 
             
@@ -84,17 +99,16 @@ class Sale
                     $payment->setPaid("Y");
                 }
 
-                $defaultStore = SnailShop::getDefaultStore();
 
                 foreach ($shipmentCollection as $shipment) {
-                    if($userStoreId != $defaultStore['ID']) {
-                        $shipmentItemCollection = $shipment->getShipmentItemCollection();
-                        foreach($shipmentItemCollection as $shipmentItem) {	
-                            $storeItemCollection = $shipmentItem->getShipmentItemStoreCollection();
-                            foreach($storeItemCollection as $storeItem) {
-                                $storeItem->setField('STORE_ID', $userStoreId);
-                            }
-                        }
+                    $shipmentItemCollection = $shipment->getShipmentItemCollection();
+                
+                    foreach($shipmentItemCollection as $shipmentItem) {	
+                        $storeItemCollection = $shipmentItem->getShipmentItemStoreCollection();
+                
+                        $storeItem = $storeItemCollection->createItem($shipmentItem->getBasketItem());
+                        $quantity = $shipmentItem->getBasketItem()->getField('QUANTITY');
+                        $storeItem->setFields(['STORE_ID' => $userStoreId, 'QUANTITY' => $quantity]);
                     }
 
                     $shipment->setField('DEDUCTED', 'Y');

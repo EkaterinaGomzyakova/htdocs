@@ -1,4 +1,4 @@
-<? CJSCore::Init(array('jquery3'));?>
+<? CJSCore::Init(array('jquery3')); ?>
 
 <link rel="stylesheet" type="text/css" href="/local/admin/custom.css?rand=<?= rand() ?>">
 
@@ -25,15 +25,24 @@
 CModule::IncludeModule("wl.snailshop");
 $userStoreId = WL\SnailShop::getUserStoreId();
 $userShopId = WL\SnailShop::getUserShopId();
+$userShopName = WL\SnailShop::getUserShopName();
 
 $arProps = [
     'userStoreId' => $userStoreId,
     'userShopId' => $userShopId,
+    'userShopName' => $userShopName,
 ];
 $bodyJson = \Bitrix\Main\Web\Json::encode($arProps);
 ?>
 <script>
-    $('body').attr('data-props', '<?= $bodyJson?>');
+    $('body').attr('data-props', '<?= $bodyJson ?>');
+
+    $(document).ready(function() {
+        let shopName = '<?= $userShopName ?>';
+        if (shopName.length > 0) {
+            $('<div class="custom-current-shop"><?= $userShopName ?></div>').insertBefore('.adm-header-search-block');
+        }
+    });
 </script>
 
 <? if ($APPLICATION->GetCurPage() == '/bitrix/admin/sale_order_view.php') {
