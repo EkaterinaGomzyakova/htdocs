@@ -5,6 +5,8 @@
 use \Bitrix\Main\Localization\Loc;
 use WL\SnailShop;
 
+CModule::IncludeModule("wl.snailshop");
+
 if ($arResult['CALLER'] == 'order_edit') {
     $arResult['HEADERS'][] = [
         'id' => 'RESERVED',
