@@ -396,8 +396,8 @@ else
                     foreach ($val['AMOUNT'] as $s => $arStoreAmount) {
                         $rowSku->AddViewField('STORE' . $s, $arStoreAmount['QUANTITY']);
                         if ($arStoreAmount['IS_DEFAULT'] == 'Y') {
-
-                            if ($arStoreAmount['QUANTITY'] <= $val['QUANTITY_RESERVED'] && $val['BALANCE'] > 0) {
+                            $storeRemain = $val['BALANCE'] - $arStoreAmount['QUANTITY'];
+                            if (($arResult['USER_STORE_ID'] == $s) && ($storeRemain > 0) && ($arStoreAmount['QUANTITY'] <= $val['QUANTITY_RESERVED'])) {
                                 $arSkuActions[] = array(
                                     "TEXT" => GetMessage("SPS_SELECT"),
                                     "DEFAULT" => "Y",

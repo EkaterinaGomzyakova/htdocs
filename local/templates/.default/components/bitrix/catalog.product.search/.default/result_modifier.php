@@ -3,6 +3,7 @@
 }
 
 use \Bitrix\Main\Localization\Loc;
+use WL\SnailShop;
 
 if ($arResult['CALLER'] == 'order_edit') {
     $arResult['HEADERS'][] = [
@@ -113,4 +114,6 @@ if ($arResult['CALLER'] == 'order_edit') {
             }
         }
     }
+
+    $arResult['USER_STORE_ID'] = SnailShop::getUserStoreId();
 }
