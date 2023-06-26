@@ -3108,7 +3108,6 @@ class CNext{
 		static $arQuantityOptions, $arQuantityRights;
 		if($arQuantityOptions === NULL){
 			$arQuantityOptions = array(
-				"USE_WORD_EXPRESSION" => WL\SnailShop::UserIsStaff() ? "N" : Option::get(self::moduleID, "USE_WORD_EXPRESSION", "Y", SITE_ID),
 				"MAX_AMOUNT" => Option::get(self::moduleID, "MAX_AMOUNT", "10", SITE_ID),
 				"MIN_AMOUNT" => Option::get(self::moduleID, "MIN_AMOUNT", "2", SITE_ID),
 				"EXPRESSION_FOR_MIN" => Option::get(self::moduleID, "EXPRESSION_FOR_MIN", GetMessage("EXPRESSION_FOR_MIN_DEFAULT"), SITE_ID),
@@ -3136,6 +3135,7 @@ class CNext{
 				}
 			}
 		}
+		$arQuantityOptions["USE_WORD_EXPRESSION"]  = WL\SnailShop::UserIsStaff() ? "N" : Option::get(self::moduleID, "USE_WORD_EXPRESSION", "Y", SITE_ID);
 
 		$indicators = 0;
 		$totalAmount = $totalText = $totalHTML = $totalHTMLs = '';

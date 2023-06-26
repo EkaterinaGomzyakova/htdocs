@@ -51,4 +51,7 @@ $bodyJson = \Bitrix\Main\Web\Json::encode($arProps);
     @require_once 'include/admin_header/iblock_element_edit.php';
 } elseif ($APPLICATION->GetCurPage() == "/bitrix/admin/sale_order_create.php") {
     @require_once 'include/admin_header/sale_order_create.php';
+} elseif ($APPLICATION->GetCurPage() == "/bitrix/admin/sale_order_payment_edit.php") {
+    @require_once 'include/admin_header/sale_order_payment_edit.php';
 }
+

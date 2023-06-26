@@ -395,9 +395,8 @@ else
                 if (!empty($val['AMOUNT'])) {
                     foreach ($val['AMOUNT'] as $s => $arStoreAmount) {
                         $rowSku->AddViewField('STORE' . $s, $arStoreAmount['QUANTITY']);
-                        if ($arStoreAmount['IS_DEFAULT'] == 'Y') {
-                            $storeRemain = $val['BALANCE'] - $arStoreAmount['QUANTITY'];
-                            if (($arResult['USER_STORE_ID'] == $s) && ($storeRemain > 0) && ($arStoreAmount['QUANTITY'] <= $val['QUANTITY_RESERVED'])) {
+                        if ($arStoreAmount['IS_DEFAULT'] == 'Y' && $arStoreAmount['STORE_ID'] == $arResult['USER_STORE_ID']) {
+                            if ($arStoreAmount['QUANTITY'] - $arItems['PRODUCT']['QUANTITY_RESERVED'] <= 0) {
                                 $arSkuActions[] = array(
                                     "TEXT" => GetMessage("SPS_SELECT"),
                                     "DEFAULT" => "Y",
@@ -414,7 +413,15 @@ else
 
                                 $rowSku->AddField("ACTION", '<a class="select-sku">' . GetMessage('SPS_SELECT') . '</a>');
                             }
-                        }
+                        } else {
+							$arSkuActions[] = array(
+								"TEXT" => GetMessage("SPS_SELECT"),
+								"DEFAULT" => "Y",
+								"ACTION" => $tableId . '_helper.SelEl(' . CUtil::PhpToJSObject($arParams) . ', this);'
+							);
+
+							$rowSku->AddField("ACTION", '<a class="select-sku">' . GetMessage('SPS_SELECT') . '</a>');
+						}
                     }
                 }
 
@@ -454,8 +461,8 @@ else
 
                 if (!empty($arItems['PRODUCT']['AMOUNT'])) {
                     foreach ($arItems['PRODUCT']['AMOUNT'] as $s => $arStoreAmount) {
-                        if ($arStoreAmount['IS_DEFAULT'] == 'Y') {
-                            if ($arStoreAmount['QUANTITY'] <= $arItems['PRODUCT']['QUANTITY_RESERVED'] && $arItems['PRODUCT']['QUANTITY'] > 0) {
+                        if ($arStoreAmount['IS_DEFAULT'] == 'Y' && $arStoreAmount['STORE_ID'] == $arResult['USER_STORE_ID']) {
+                            if ($arStoreAmount['QUANTITY'] - $arItems['PRODUCT']['QUANTITY_RESERVED'] <= 0) {
                                 $arActions[] = array(
                                     "TEXT" => GetMessage("SPS_SELECT"),
                                     "DEFAULT" => "Y",
@@ -472,7 +479,15 @@ else
 
                                 $row->AddField("ACTION", '<a class="select-sku">' . GetMessage('SPS_SELECT') . '</a>');
                             }
-                        }
+                        } else {
+							$arActions[] = array(
+								"TEXT" => GetMessage("SPS_SELECT"),
+								"DEFAULT" => "Y",
+								"ACTION" => $tableId . '_helper.selectItem(' . $arItems['ID'] . ');'
+							);
+
+							$row->AddField("ACTION", '<a class="select-sku">' . GetMessage('SPS_SELECT') . '</a>');
+						}
                     }
                 }
 			}

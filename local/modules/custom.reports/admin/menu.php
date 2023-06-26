@@ -2,7 +2,7 @@
 
 IncludeModuleLangFile(__FILE__);
 global $USER;
-if (WL\SnailShop::userIsStaff()) {
+if (WL\SnailShop::userIsShopAdmin()) {
     $aMenu = array();
     $salary_filter = '?set_filter=Y&filter_status_date_from_FILTER_PERIOD=month&filter_status_date_from_FILTER_DIRECTION=current&filter_status_date_from=' . date('01.m.Y');
     $order_coupons_filter = '?set_filter=Y&filter_status_date_from_FILTER_PERIOD=month&filter_status_date_from_FILTER_DIRECTION=current&filter_status_date_from=' . date('01.m.Y') . '&by=DATE_INSERT&order=desc';

@@ -44,6 +44,7 @@ if ($arResult['CALLER'] == 'order_edit') {
                 $arResult['PRODUCTS'][$p]['PRODUCT']['QUANTITY_RESERVED'] = 0;
                 $arResult['PRODUCTS'][$p]['PRODUCT']['AMOUNT'][$arStore['ID']] = [
                     'IS_DEFAULT' => $arStore['IS_DEFAULT'],
+                    'STORE_ID' => $arStore['ID'],
                     'QUANTITY' => 0,
                 ];
             }
@@ -52,6 +53,7 @@ if ($arResult['CALLER'] == 'order_edit') {
                 foreach ($arProduct['SKU_ITEMS']['SKU_ELEMENTS'] as $s => $arSku) {
                     $arResult['PRODUCTS'][$p]['SKU_ITEMS']['SKU_ELEMENTS'][$s]['AMOUNT'][$arStore['ID']] = [
                         'IS_DEFAULT' => $arStore['IS_DEFAULT'],
+                        'STORE_ID' => $arStore['ID'],
                         'QUANTITY' => 0,
                     ];
                 }

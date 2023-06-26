@@ -132,6 +132,8 @@ if ($currentFilter['filter_order_paid'] !== '' && $currentFilter['filter_order_p
 {
 	$arFilter['PAID'] = $currentFilter['filter_order_paid'];
 }
+/* WL Custom */
+/*
 if (
 	$currentFilter['filter_site_id'] !== ''
 	&& $currentFilter['filter_site_id'] !== 'NOT_REF'
@@ -144,6 +146,8 @@ elseif ($saleModulePermissions < "W")
 {
 	$arFilter['ORDER.LID'] = $arAccessibleSites;
 }
+*/
+/* WL Custom */
 if (
 	!empty($currentFilter['filter_pay_system_id'])
 	&& $currentFilter['filter_pay_system_id'][0] !== 'NOT_REF'
@@ -233,8 +237,8 @@ if ($currentFilter['filter_date_paid_to'] !== '')
 	}
 }
 
-$allowedStatusesView = \Bitrix\Sale\OrderStatus::getStatusesUserCanDoOperations($USER->GetID(), array('view'));
-$allowedStatusesUpdate = \Bitrix\Sale\OrderStatus::getStatusesUserCanDoOperations($USER->GetID(), array('update'));
+// $allowedStatusesView = \Bitrix\Sale\OrderStatus::getStatusesUserCanDoOperations($USER->GetID(), array('view'));
+// $allowedStatusesUpdate = \Bitrix\Sale\OrderStatus::getStatusesUserCanDoOperations($USER->GetID(), array('update'));
 
 if($saleModulePermissions == "P")
 {
@@ -250,19 +254,19 @@ if($saleModulePermissions == "P")
 }
 
 
-if($saleModulePermissions < "W")
-{
-	$statusList = array();
-	if (!empty($allowedStatusesView) && is_array($allowedStatusesView))
-	{
-		$statusList = $allowedStatusesView;
-	}
-	if (!empty($allowedStatusesUpdate) && is_array($allowedStatusesUpdate))
-	{
-		$statusList = array_merge($statusList, $allowedStatusesUpdate);
-	}
-	$arFilter["=ORDER.STATUS_ID"] = array_unique($statusList);
-}
+// if($saleModulePermissions < "W")
+// {
+// 	$statusList = array();
+// 	if (!empty($allowedStatusesView) && is_array($allowedStatusesView))
+// 	{
+// 		$statusList = $allowedStatusesView;
+// 	}
+// 	if (!empty($allowedStatusesUpdate) && is_array($allowedStatusesUpdate))
+// 	{
+// 		$statusList = array_merge($statusList, $allowedStatusesUpdate);
+// 	}
+// 	$arFilter["=ORDER.STATUS_ID"] = array_unique($statusList);
+// }
 
 if (($ids = $lAdmin->GroupAction()) && !$bReadOnly)
 {
