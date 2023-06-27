@@ -56,14 +56,11 @@ class FixShipmentsClass
                         $firstShipment->setField('DEDUCTED', 'N');
                     }
                     self::$isShipmentAlreadyFixed = true;
-                    $order->save();
 
                     $shipmentItemCollection = $firstShipment->getShipmentItemCollection();
                     foreach($shipmentItemCollection as $shipmentItem) {
                         $shipmentItem->delete();
                     }
-
-                    $order->save();
                 }
             }
 
@@ -78,6 +75,7 @@ class FixShipmentsClass
             if($firstShipment && $isDeducted) {
                 $firstShipment->setField('DEDUCTED', 'Y');
             }
+            
             self::$isShipmentAlreadyFixed = true;
             $order->save();
         }

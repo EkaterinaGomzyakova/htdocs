@@ -19,6 +19,8 @@ use Bitrix\Sale as BitrixSale;
 
 class Sale
 {
+    private static $isShipmentsDeducted = false;
+
     /**
      * Происходит в самом начале процесса сохранения.
      * @param Event $event
@@ -38,7 +40,7 @@ class Sale
         $orderId = $order->getId();
         $request = Context::getCurrent()->getRequest();
 
-        $userStoreId = SnailShop::getUserStoreId();
+        
         $defaultStore = SnailShop::getDefaultStore();
 
         if ($orderId == 0) {
@@ -98,21 +100,6 @@ class Sale
                 foreach ($paymentCollection as $payment) {
                     $payment->setPaid("Y");
                 }
-
-
-                foreach ($shipmentCollection as $shipment) {
-                    $shipmentItemCollection = $shipment->getShipmentItemCollection();
-                
-                    foreach($shipmentItemCollection as $shipmentItem) {	
-                        $storeItemCollection = $shipmentItem->getShipmentItemStoreCollection();
-                
-                        $storeItem = $storeItemCollection->createItem($shipmentItem->getBasketItem());
-                        $quantity = $shipmentItem->getBasketItem()->getField('QUANTITY');
-                        $storeItem->setFields(['STORE_ID' => $userStoreId, 'QUANTITY' => $quantity]);
-                    }
-
-                    $shipment->setField('DEDUCTED', 'Y');
-                }
             }
 
             if ($order->getField('STATUS_ID') == "N") {
@@ -158,6 +145,33 @@ class Sale
         Order::earnPoints($order);
         Order::sendCoupon($order);
         Order::AddBonusesForOrderDelivery($order);
+
+        $order = \Bitrix\Sale\Order::load($order->getId());
+
+        if($order->getField('STATUS_ID') == "F" && !self::$isShipmentsDeducted) {
+            Loader::includeModule('wl.snailshop');
+
+            $userStoreId = SnailShop::getUserStoreId();
+            $shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
+
+            foreach ($shipmentCollection as $shipment) {
+                $shipmentItemCollection = $shipment->getShipmentItemCollection();
+            
+                foreach($shipmentItemCollection as $shipmentItem) {	
+                    $storeItemCollection = $shipmentItem->getShipmentItemStoreCollection();
+            
+                    $storeItem = $storeItemCollection->createItem($shipmentItem->getBasketItem());
+                    $quantity = $shipmentItem->getBasketItem()->getField('QUANTITY');
+                    $storeItem->setFields(['STORE_ID' => $userStoreId, 'QUANTITY' => $quantity]);
+                }
+
+                $shipment->setField('DEDUCTED', 'Y');
+                AddMessage2Log('DEDUCTED');
+            }
+
+            self::$isShipmentsDeducted = true;
+            $order->save();
+        }
     }
 
     public static function OnSaleStatusOrder($orderID, $statusID) {
