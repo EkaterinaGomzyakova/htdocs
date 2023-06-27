@@ -95,9 +95,14 @@ $arItemIDs = CNext::GetItemsIDs($arResult, "Y");
 $totalCount = CNext::GetTotalCount($arResult, $arParams);
 
 $arQuantityData = CNext::GetQuantityArray($totalCount, $arItemIDs["ALL_ITEM_IDS"], "N");
+
 if (isset($arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"])) {
     $arQuantityDataHtml = '<div class="store-amount-details-caption"><span>Наличие в розничных магазинах</span></div>';
     foreach ($arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"] as $storeInfo) {
+        if($storeInfo['IS_DEFAULT'] == "Y") {
+            $storeInfo['AMOUNT'] = ($storeInfo['AMOUNT'] - $storeInfo['QUANTITY_RESERVED'] > 0) ? $storeInfo['AMOUNT'] - $storeInfo['QUANTITY_RESERVED'] : 0;
+        }
+        
         $tmp = CNext::GetQuantityArray($storeInfo['AMOUNT'], $arItemIDs["ALL_ITEM_IDS"])['HTML'];
         $tmp = '<div class="store-amount-details-title">' . $storeInfo['STORE_TITLE']
             . '</div> <div class="store-amount-details-quantity">' .  $tmp . '</div>';

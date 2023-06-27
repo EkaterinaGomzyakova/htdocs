@@ -1103,71 +1103,35 @@ if ($arResult["PRODUCT"]["QUANTITY"] > 0) {
 }
 
 // + Определение наличия товара не только в дефолтном складе
-$dbStores = CCatalogStore::GetList(
-	['IS_DEFAULT' => 'DESC'],
-	[
-		'ACTIVE' => 'Y',
-		'SITE_ID' => 's1',
-		'!IS_DEFAULT' => 'Y',
-	],
-	false,
-	false,
-	['ID']
-);
+$dbStores = CCatalogStore::GetList(['SORT' => 'DESC'], ['ACTIVE' => 'Y', 'IS_DEFAULT' => 'N'], false, false, ['ID']);
 $notDefaultStoreHasAmount = false;
+
 while($arStore = $dbStores->Fetch()) {
-	$dbStoreProduct = CCatalogStoreProduct::GetList(
-		[],
-		[
-			'PRODUCT_ID' => $arParams['ELEMENT_ID'],
-			'STORE_ID' => $arStore['ID'],
-			'>AMOUNT' => 0
-		],
-		false,
-		false,
-		['ID']
-	);
+	$dbStoreProduct = CCatalogStoreProduct::GetList([], ['PRODUCT_ID' => $arResult['ID'], 'STORE_ID' => $arStore['ID'], '>AMOUNT' => 0], false, false, ['ID']);
 	if($dbStoreProduct->SelectedRowsCount()) {
 		$notDefaultStoreHasAmount = true;
 		break;
 	}
 }
+
 if ($notDefaultStoreHasAmount) {
 	$arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"] = [];
-	$dbStores = CCatalogStore::GetList(
-		[
-			'IS_DEFAULT' => 'DESC',
-			'SORT' => 'ASC'
-		],
-		[
-			'ACTIVE' => 'Y',
-			'SITE_ID' => 's1',
-		],
-		false,
-		false,
-		['ID', 'TITLE', 'ADDRESS', 'IS_DEFAULT']
-	);
+	$dbStores = CCatalogStore::GetList(['IS_DEFAULT' => 'DESC', 'SORT' => 'DESC'], ['ACTIVE' => 'Y'], false, false, ['ID', 'TITLE', 'ADDRESS', 'IS_DEFAULT']);
+
 	while ($arStore = $dbStores->Fetch()) {
-		$dbStoreProduct = CCatalogStoreProduct::GetList(
-			[],
-			[
-				'PRODUCT_ID' => $arParams['ELEMENT_ID'],
-				'STORE_ID' => $arStore['ID'],
-				'>AMOUNT' => 0
-			],
-			false,
-			false,
-			['ID', 'AMOUNT']
-		);
+		$arProduct = CCatalogProduct::GetList([], ['ID' => $arResult['ID']], false, false, ['QUANTITY_RESERVED'])->Fetch();
+
+		$dbStoreProduct = CCatalogStoreProduct::GetList([], ['PRODUCT_ID' => $arResult['ID'], 'STORE_ID' => $arStore['ID'], '>AMOUNT' => 0], false, false, ['ID', 'AMOUNT']);
 		while ($arStoreProduct = $dbStoreProduct->Fetch()) {
 			$arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"][] = [
 				'STORE_ID' => $arStore['ID'],
 				'STORE_TITLE' => trim($arStore['TITLE']),
 				'STORE_ADDRESS' => trim($arStore['ADDRESS']),
 				'AMOUNT' => $arStoreProduct['AMOUNT'],
+				'IS_DEFAULT' => $arStore['IS_DEFAULT'],
+				'QUANTITY_RESERVED' => $arProduct['QUANTITY_RESERVED']
 			];
 		}
 	}
 }
 // ~ Определение наличия товара не только в дефолтном складе
-
