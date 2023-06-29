@@ -32,7 +32,7 @@ function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult, $isChild = f
 
 			<span itemprop="name" style="display: none;"><?= $arResult['PRODUCT']['NAME']?></span>
 			<span itemprop="datePublished" style="display: none;"><?= (new DateTime($arItem['DATE_CREATE']))->format('Y-m-d')?></span>
-			<a href="https://clanbeauty.ru/<?= $APPLICATION->GetCurPage();?>" itemprop="url" style="display: none;">https://clanbeauty.ru/<?= $APPLICATION->GetCurPage();?></a>
+			<a href="https://clanbeauty.ru<?= $APPLICATION->GetCurPage();?>" itemprop="url" style="display: none;">https://clanbeauty.ru/<?= $APPLICATION->GetCurPage();?></a>
 			<div class="userText" itemprop="reviewBody">
 				<div>
 
