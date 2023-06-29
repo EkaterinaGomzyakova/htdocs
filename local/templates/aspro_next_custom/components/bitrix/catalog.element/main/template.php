@@ -101,6 +101,10 @@ if (isset($arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"])) {
     foreach ($arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"] as $storeInfo) {
         if($storeInfo['IS_DEFAULT'] == "Y") {
             $storeInfo['AMOUNT'] = ($storeInfo['AMOUNT'] - $storeInfo['QUANTITY_RESERVED'] > 0) ? $storeInfo['AMOUNT'] - $storeInfo['QUANTITY_RESERVED'] : 0;
+
+            if($storeInfo['AMOUNT'] === 0) {
+                continue;
+            }
         }
         
         $tmp = CNext::GetQuantityArray($storeInfo['AMOUNT'], $arItemIDs["ALL_ITEM_IDS"])['HTML'];
@@ -671,7 +675,7 @@ $without_tags = trim($without_tags);
                     <div class="count-product-baskets-wrapper">
                         <?= Loc::getMessage('COUNT_PRODUCT_IN_BASKET') ?>
                         <?
-                        $countDeclension = new Declension('человек', 'человека', 'человек');
+                        $countDeclension = new Declension('человека', 'человек', 'человек');
                         $declension = $countDeclension->get($arResult["COUNT_PRODUCT_IN_BASKET"]);
                         ?>
                         <?= $arResult["COUNT_PRODUCT_IN_BASKET"] . " " . $declension?>
@@ -1738,7 +1742,7 @@ $without_tags = trim($without_tags);
         </div>
 
         <div class="product-detail-feedback">
-            <img src="<?= SITE_TEMPLATE_PATH?>/images/detail-feedback.svg" alt="" />
+            <img src="<?= SITE_TEMPLATE_PATH?>/images/detail-feedback.svg" alt="feedback" />
             <p class="heading1">Ќужна консультаци€?</p>
             <p class="heading2">Ќаши специалисты ответ€т на любой вопрос</p>
             <div class="messengers">

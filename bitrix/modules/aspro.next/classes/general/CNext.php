@@ -3166,6 +3166,7 @@ class CNext{
 				$totalHTML = '<span class="null"></span>';
 			}
 
+			$isAvailableOnNotDefaultStore = false;
 			if($totalCount > 0){
 				if($totalCount === 1) {
 					$totalText = GetMessage("CUSTOM_EXPRESSION_FOR_LAST_ONE");
@@ -3176,7 +3177,23 @@ class CNext{
 				if($useStoreClick=="Y"){
 					$totalText = "<span class='store_view'>".$arQuantityOptions["EXPRESSION_FOR_NOTEXISTS"]."</span>";
 				}else{
-					$totalText = $arQuantityOptions["EXPRESSION_FOR_NOTEXISTS"];
+
+					$arStoresId = [];
+					$dbStores = CCatalogStore::GetList([], ['IS_DEFAULT' => 'N', 'ACTIVE' => 'Y'], false, false, ['ID']);
+					while($arStore = $dbStores->Fetch()) {
+						$arStoresId[] = $arStore['ID'];
+					}
+					if(!empty($arStoresId)) {
+						$arStoreProduct = CCatalogStoreProduct::GetList([], ['STORE_ID' => $arStoresId, 'AMOUNT' > 0, 'PRODUCT_ID' => $arItemIDs['CATALOG_ITEM_ID']], false, false, ['ID', 'AMOUNT'])->Fetch();
+						if($arStoreProduct) {
+							$isAvailableOnNotDefaultStore = true;
+							$totalText = GetMessage("CUSTOM_EXPRESSION_AVAILABLE_ON_NOT_DEFAULT_STORE");
+						} else {
+							$totalText = $arQuantityOptions["EXPRESSION_FOR_EXISTS"];
+						}
+					} else {
+						$totalText = $arQuantityOptions["EXPRESSION_FOR_EXISTS"];
+					}
 				}
 			}
 
@@ -3207,7 +3224,23 @@ class CNext{
                 }
             }
 
-            $totalHTMLs .= '<span class="icon '.$arClass[1].($totalCount > 0 ? ($totalCount === 1 ? 'last' : 'stock') : ' order').'"></span><span class="value">'.$totalText.'</span>';
+			$iconClass = '';
+			if($totalCount > 0) {
+				if($totalCount === 1) {
+					$iconClass .= 'last';
+				} else {
+					$iconClass .= 'stock';
+				}
+			} else {
+				if($isAvailableOnNotDefaultStore) {
+					$iconClass .= 'last';
+				} else {
+					$iconClass .= 'order';
+				}
+			}
+
+
+            $totalHTMLs .= '<span class="icon '. $iconClass .'"></span><span class="value">'. $totalText .'</span>';
 			$totalHTMLs .='</div>';
 		}
 
