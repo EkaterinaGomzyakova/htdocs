@@ -38,6 +38,7 @@ class Sale
         $shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
 
         $orderId = $order->getId();
+        $userId = $order->getField('USER_ID');
         $request = Context::getCurrent()->getRequest();
 
         
@@ -47,27 +48,7 @@ class Sale
             if (!$request->isAdminSection()) {
 
                 $obUser = new CUser();
-                $userId = $USER->GetID();
-                if($userId > 0) {
-                    $obUser->Update($userId, ['UF_CONSENT_PROCESSING' => 1]);
-
-                    $dbBuyerStatistic = \Bitrix\Sale\Internals\BuyerStatisticTable::getList([
-                        'select' => ['USER_ID'],
-                        'count_total' => true,
-                        'filter' => ['USER_ID' => $userId],
-                        'limit' => 1
-                    ]);
-
-                    $userTotalOrderCount = $dbBuyerStatistic->getCount();
-
-                    if($userTotalOrderCount == 0) {
-                        foreach ($propertyCollection as $property) {
-                            if ($property->getField('CODE') == "IS_FIRST_ORDER") {
-                                $property->setValue('Y');
-                            }
-                        }
-                    }
-                }
+                $obUser->Update($userId, ['UF_CONSENT_PROCESSING' => 1]);
                 
                 foreach ($propertyCollection as $property) {
                     if ($property->getField('CODE') == "ORDER_CREATED_BY_BUYER") {
@@ -95,6 +76,22 @@ class Sale
                 }
             }
 
+            $dbBuyerStatistic = \Bitrix\Sale\Internals\BuyerStatisticTable::getList([
+                'select' => ['USER_ID'],
+                'count_total' => true,
+                'filter' => ['USER_ID' => $userId],
+                'limit' => 1
+            ]);
+
+            $userTotalOrderCount = $dbBuyerStatistic->getCount();
+
+            if($userTotalOrderCount == 0) {
+                foreach ($propertyCollection as $property) {
+                    if ($property->getField('CODE') == "IS_FIRST_ORDER") {
+                        $property->setValue('Y');
+                    }
+                }
+            }
             
             if ($order->getField('STATUS_ID') == "F") {
                 foreach ($paymentCollection as $payment) {
