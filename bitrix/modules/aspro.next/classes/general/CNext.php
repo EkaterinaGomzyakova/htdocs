@@ -3189,13 +3189,14 @@ class CNext{
 							$isAvailableOnNotDefaultStore = true;
 							$totalText = GetMessage("CUSTOM_EXPRESSION_AVAILABLE_ON_NOT_DEFAULT_STORE");
 						} else {
-							$totalText = $arQuantityOptions["EXPRESSION_FOR_EXISTS"];
+							$totalText = $arQuantityOptions["EXPRESSION_FOR_NOTEXISTS"];
 						}
 					} else {
-						$totalText = $arQuantityOptions["EXPRESSION_FOR_EXISTS"];
+						$totalText = $arQuantityOptions["EXPRESSION_FOR_NOTEXISTS"];
 					}
 				}
 			}
+
 
 			if($arQuantityRights["SHOW_QUANTITY_COUNT"] && $totalCount > 0){
 				if($arQuantityOptions["USE_WORD_EXPRESSION"] == "Y"){
