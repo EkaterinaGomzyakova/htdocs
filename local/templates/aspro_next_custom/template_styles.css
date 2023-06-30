@@ -17982,9 +17982,6 @@ div.item-title a span {
 
 .no_goods .no_products {
     position: relative;
-    float: left;
-    background: url(images/empty.png) 0 0 no-repeat;
-    margin: 0 0 -8px
 }
 
 .no_goods .no_products:before {

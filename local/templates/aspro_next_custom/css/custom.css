@@ -1025,6 +1025,11 @@
     margin-top: 40px;
 }
 
+#headerfixed .logo-row .logo a {
+    display: block;
+    margin-top: 7px;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding: 0 15px
