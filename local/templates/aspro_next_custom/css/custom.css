@@ -863,10 +863,6 @@
     margin-top: 30px;
 }
 
-.nav+.form.comment {
-    margin-top: 10px;
-}
-
 #mobilemenu .menu ul>li a[title="????? ???"] {
     color: red;
 }
