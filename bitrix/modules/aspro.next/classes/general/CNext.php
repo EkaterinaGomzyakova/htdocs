@@ -3184,7 +3184,7 @@ class CNext{
 						$arStoresId[] = $arStore['ID'];
 					}
 					if(!empty($arStoresId)) {
-						$arStoreProduct = CCatalogStoreProduct::GetList([], ['STORE_ID' => $arStoresId, 'AMOUNT' > 0, 'PRODUCT_ID' => $arItemIDs['CATALOG_ITEM_ID']], false, false, ['ID', 'AMOUNT'])->Fetch();
+						$arStoreProduct = CCatalogStoreProduct::GetList([], ['STORE_ID' => $arStoresId, '>AMOUNT' => 0, 'PRODUCT_ID' => $arItemIDs['CATALOG_ITEM_ID']], false, false, ['ID', 'AMOUNT'])->Fetch();
 						if($arStoreProduct) {
 							$isAvailableOnNotDefaultStore = true;
 							$totalText = GetMessage("CUSTOM_EXPRESSION_AVAILABLE_ON_NOT_DEFAULT_STORE");

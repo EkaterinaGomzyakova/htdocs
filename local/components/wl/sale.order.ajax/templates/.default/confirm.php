@@ -13,7 +13,12 @@ if ($arParams["SET_TITLE"] == "Y")
 	$APPLICATION->SetTitle(Loc::getMessage("SOA_ORDER_COMPLETE"));
 }
 ?>
-
+<? $arResult['DELIVERY'] = [];?>
+<?
+	$arResult['DELIVERY'] = \Bitrix\Sale\Delivery\Services\Table::getList([
+	'filter' => ['ID' => $arResult['ORDER']['DELIVERY_ID']],
+	])->fetch();
+?>
 <? if (!empty($arResult["ORDER"])): ?>
 
 	<table class="sale_order_full_table">
@@ -23,6 +28,11 @@ if ($arParams["SET_TITLE"] == "Y")
 					"#ORDER_DATE#" => $arResult["ORDER"]["DATE_INSERT"]->toUserTime()->format('d.m.Y H:i'),
 					"#ORDER_ID#" => $arResult["ORDER"]["ACCOUNT_NUMBER"]
 				))?>
+				<br><br>
+				<strong><?= Loc::getMessage("SOA_DELIVERY")?>: <?= $arResult['DELIVERY']['NAME']?></strong>
+				<? if($arResult['DELIVERY']['XML_ID'] == "PICKUP") {?>
+					<p><?= Loc::getMessage("PICKUP_MESSAGE")?></p>
+				<? } ?>
 				<? if ($arParams['NO_PERSONAL'] !== 'Y'): ?>
 					<br /><br />
 					<?=Loc::getMessage('SOA_ORDER_SUC1', ['#LINK#' => $arParams['PATH_TO_PERSONAL']])?>
