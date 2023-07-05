@@ -260,8 +260,8 @@
                                         <div class="sale_block matrix" style="display:none;">
                                             <div class="sale_wrapper">
                                                 <div class="text"><span class="title"><?= GetMessage("CATALOG_ECONOMY"); ?></span>
-                                                    <span class="values_wrapper"></span></div>
-                                                <div class="clearfix"></div>
+                                                    <span class="values_wrapper"></span>
+                                                </div>
                                             </div>
                                         </div>
                                     <? } ?>

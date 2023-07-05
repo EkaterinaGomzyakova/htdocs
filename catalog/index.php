@@ -48,7 +48,7 @@ $APPLICATION->SetTitle("Каталог косметики");?>
 		"BLOCK_SERVICES_NAME" => "",
 		"CACHE_FILTER" => "Y",
 		"CACHE_GROUPS" => "Y",
-		"CACHE_TIME" => "36000",
+		"CACHE_TIME" => "3600",
 		"CACHE_TYPE" => "A",
 		"CHEAPER_FORM_NAME" => "",
 		"COMMON_ADD_TO_BASKET_ACTION" => "ADD",
