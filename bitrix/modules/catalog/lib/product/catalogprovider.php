@@ -4479,7 +4479,7 @@ if (Main\Loader::includeModule('sale'))
 						$row['USED_STORE_INVENTORY'] = $usedStoreInventory;
 					}
 
-					if (isset($typesWithoutReservation[$row['TYPE']]))
+                    if (isset($typesWithoutReservation[$row['TYPE']]))
 					{
 						$row['USED_RESERVATION'] = false;
 						$row['QUANTITY_RESERVED'] = 0;
