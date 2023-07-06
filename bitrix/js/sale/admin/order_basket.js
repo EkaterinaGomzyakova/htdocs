@@ -1185,7 +1185,7 @@ BX.Sale.Admin.OrderBasket.prototype.createTextField = function(basketCode, produ
 	var text = typeof product[fieldId] != "undefined" ? product[fieldId] : "";
 
 	/* WL custom */
-	if (fieldId === 'AVAILABLE' && product.PRODUCT.hasOwnProperty('AVAILABLE_IN_STORES')) {
+	if (fieldId === 'AVAILABLE' && typeof product.PRODUCT != 'undefined' && product.PRODUCT.hasOwnProperty('AVAILABLE_IN_STORES')) {
 		let blocks = [];
 		blocks.push(BX.create({
 			tag: 'p',
