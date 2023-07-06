@@ -59,9 +59,9 @@ class FixShipmentsClass
             }
 
             if($shipmentItemCollection) {
-                Loader::includeModule('wl.snailshop');
+                \CModule::IncludeModule('wl.snailshop');
 
-                $userStoreId = SnailShop::getUserStoreId();
+                $userStoreId = WL\SnailShop::getUserStoreId();
                 $orderBasket = $basket->getOrderableItems();
                 
                 foreach($orderBasket as $basketItem) {
