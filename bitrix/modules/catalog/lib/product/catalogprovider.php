@@ -4479,6 +4479,40 @@ if (Main\Loader::includeModule('sale'))
 						$row['USED_STORE_INVENTORY'] = $usedStoreInventory;
 					}
 
+                    /* WL custom */
+                    if ($row['USED_STORE_INVENTORY']) {
+                        $userStoreId = \WL\Snailshop::getUserStoreId();
+                        $userIsShopAdmin = \WL\Snailshop::userIsShopAdmin();
+
+                        $storesData = [];
+                        $res = \Bitrix\Catalog\StoreTable::getList([
+                            'select' => ['ID', 'TITLE', 'ADDRESS', 'IS_DEFAULT'],
+                            'filter' => ['ACTIVE' => 'Y'],
+                        ]);
+                        while ($arFields = $res->fetch()) {
+                            $key = (int)$arFields['ID'];
+                            unset($arFields['ID']);
+                            $arFields['IS_USER_STORE'] = $key == $userStoreId ? 'Y' : 'N';
+                            $arFields['IS_USER_ADMIN'] = $userIsShopAdmin ? 'Y' : 'N';
+                            $storesData[$key] = $arFields;
+                        }
+
+                        $row['AVAILABLE_IN_STORES'] = [];
+                        $res = \Bitrix\Catalog\StoreProductTable::getList([
+                            'select' => ['ID', 'STORE_ID', 'AMOUNT'],
+                            'filter' => ['=PRODUCT_ID' => (int)$row['ID'], 'STORE.ACTIVE' => 'Y'],
+                            'order' => ['STORE_ID' => 'ASC']
+                        ]);
+                        while ($arFields = $res->fetch()) {
+                            $key = (int)$arFields['STORE_ID'];
+                            $arFields['STORE_ID'] = $key;
+                            $arFields['AMOUNT'] = (float)$arFields['AMOUNT'];
+                            $arFields['ID'] = (int)$arFields['ID'];
+                            $row['AVAILABLE_IN_STORES'][$key] = array_merge($arFields, $storesData[$key]);
+                        }
+                    }
+                    /* WL custom end */
+
                     if (isset($typesWithoutReservation[$row['TYPE']]))
 					{
 						$row['USED_RESERVATION'] = false;
