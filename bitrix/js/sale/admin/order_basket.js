@@ -1184,6 +1184,64 @@ BX.Sale.Admin.OrderBasket.prototype.createTextField = function(basketCode, produ
 {
 	var text = typeof product[fieldId] != "undefined" ? product[fieldId] : "";
 
+	/* WL custom */
+	if (fieldId === 'AVAILABLE' && product.PRODUCT.hasOwnProperty('AVAILABLE_IN_STORES')) {
+		let blocks = [];
+		blocks.push(BX.create({
+			tag: 'p',
+			props: {
+				style: "margin: 3px 0 8px 0;"
+			},
+			children: [
+				BX.create({
+					tag: 'nobr',
+					children: [
+						BX.create({
+							tag: 'span',
+							text: 'Всего: '
+						}),
+						BX.create({
+							tag: 'strong',
+							text: text
+						})
+					]
+				})
+			]
+		}));
+		for (const [key, value] of Object.entries(product.PRODUCT.AVAILABLE_IN_STORES)) {
+			if (value.IS_USER_ADMIN === 'Y' || value.IS_USER_STORE === 'Y') {
+				let children = [];
+				blocks.push(BX.create({
+					tag: 'p',
+					props: {
+						style: "font-size: 0.8em; border: solid 1px #ddd; background-color:#F5F5F5; " +
+							"border-radius:3px; padding: 2px 4px; margin: 6px 0 4px 0;"
+					},
+					children: [
+						BX.create({
+							tag: 'nobr',
+							children: [
+								BX.create({
+									tag: 'span',
+									text:  value.TITLE + ': '
+								}),
+								BX.create({
+									tag: 'strong',
+									text: value.AMOUNT
+								}),
+							]
+						})
+					]
+				}));
+			}
+		}
+		return BX.create({
+			tag: 'span',
+			children: blocks
+		});
+	}
+	/* WL custom end */
+
 	return BX.create('span', {text: text+" "});
 };
 
