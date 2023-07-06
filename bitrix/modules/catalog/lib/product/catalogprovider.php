@@ -4485,29 +4485,25 @@ if (Main\Loader::includeModule('sale'))
                         $userIsShopAdmin = \WL\Snailshop::userIsShopAdmin();
 
                         $storesData = [];
-                        $res = \CCatalogStore::GetList(
-                            [],
-                            ['ACTIVE' => 'Y'],
-                            false,
-                            false,
-                            ['ID', 'TITLE', 'ADDRESS', 'IS_DEFAULT']
-                        );
-                        while ($arFields = $res->Fetch()) {
+                        $res = \Bitrix\Catalog\StoreTable::getList([
+                            'select' => ['ID', 'TITLE', 'ADDRESS', 'IS_DEFAULT'],
+                            'filter' => ['ACTIVE' => 'Y'],
+                        ]);
+                        while ($arFields = $res->fetch()) {
                             $key = (int)$arFields['ID'];
                             unset($arFields['ID']);
                             $arFields['IS_USER_STORE'] = $key == $userStoreId ? 'Y' : 'N';
                             $arFields['IS_USER_ADMIN'] = $userIsShopAdmin ? 'Y' : 'N';
                             $storesData[$key] = $arFields;
                         }
+
                         $row['AVAILABLE_IN_STORES'] = [];
-                        $res = \CCatalogStoreProduct::GetList(
-                            ["STORE_ID" => "ASC"],
-                            ["PRODUCT_ID" => [(int)$row['ID']]],
-                            false,
-                            false,
-                            ['ID', 'STORE_ID', 'AMOUNT']
-                        );
-                        while ($arFields = $res->Fetch()) {
+                        $res = \Bitrix\Catalog\StoreProductTable::getList([
+                            'select' => ['ID', 'STORE_ID', 'AMOUNT'],
+                            'filter' => ['=PRODUCT_ID' => (int)$row['ID'], 'STORE.ACTIVE' => 'Y'],
+                            'order' => ['STORE_ID' => 'ASC']
+                        ]);
+                        while ($arFields = $res->fetch()) {
                             $key = (int)$arFields['STORE_ID'];
                             $arFields['STORE_ID'] = $key;
                             $arFields['AMOUNT'] = (float)$arFields['AMOUNT'];
@@ -4515,7 +4511,7 @@ if (Main\Loader::includeModule('sale'))
                             $row['AVAILABLE_IN_STORES'][$key] = array_merge($arFields, $storesData[$key]);
                         }
                     }
-                    /* WL custom */
+                    /* WL custom end */
 
                     if (isset($typesWithoutReservation[$row['TYPE']]))
 					{
