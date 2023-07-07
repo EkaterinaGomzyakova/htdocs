@@ -4481,9 +4481,6 @@ if (Main\Loader::includeModule('sale'))
 
                     /* WL custom */
                     if ($row['USED_STORE_INVENTORY']) {
-                        $userStoreId = \WL\Snailshop::getUserStoreId();
-                        $userIsShopAdmin = \WL\Snailshop::userIsShopAdmin();
-
                         $storesData = [];
                         $res = \Bitrix\Catalog\StoreTable::getList([
                             'select' => ['ID', 'TITLE', 'ADDRESS', 'IS_DEFAULT'],
@@ -4492,8 +4489,6 @@ if (Main\Loader::includeModule('sale'))
                         while ($arFields = $res->fetch()) {
                             $key = (int)$arFields['ID'];
                             unset($arFields['ID']);
-                            $arFields['IS_USER_STORE'] = $key == $userStoreId ? 'Y' : 'N';
-                            $arFields['IS_USER_ADMIN'] = $userIsShopAdmin ? 'Y' : 'N';
                             $storesData[$key] = $arFields;
                         }
 
