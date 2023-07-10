@@ -7,6 +7,12 @@ use WL\SnailShop;
         $('.delivery-status').parents('.adm-bus-table-container').first().hide();
         $('.payment-status').parents('.adm-bus-table-container').first().hide();
 
+        var result = new BX.MaskedInput({
+            mask: '99.99.9999',
+            input: document.querySelector('input[name="PROPERTIES[25]"]'),
+            stopChangeEvent: true
+        });
+
         let params = JSON.parse($('body').attr('data-props'));
 
         if (params.userShopId) {
