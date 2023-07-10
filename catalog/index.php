@@ -403,7 +403,6 @@ $APPLICATION->SetTitle("Каталог косметики");?>
 		"STIKERS_PROP" => "HIT",
 		"STORES" => array(
 			0 => "1",
-			1 => "",
 		),
 		"STORES_FILTER" => "TITLE",
 		"STORES_FILTER_ORDER" => "SORT_ASC",

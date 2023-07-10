@@ -1318,8 +1318,7 @@ h2.basket-item-info-name {
 	position: relative;
 }
 
-.basket-item-amount-filed,
-.basket-item-block-amount.disabled .basket-item-amount-filed:hover {
+.basket-item-amount-filed {
 	padding: 0;
 	width: 60px;
 	height: 28px;
