@@ -26,7 +26,7 @@ define('REPORT_PRODUCT_TYPE_WITH_SKU', 3);
 define('REPORT_PRODUCT_TYPE_SKU', 4);
 
 $storages = [];
-$dbResultStore = CCatalogStore::GetList([], ['ACTIVE' => 'Y'], false, false, ['ID', 'TITLE']);
+$dbResultStore = CCatalogStore::GetList([], ['ACTIVE' => 'Y'], false, false, ['ID', 'TITLE', 'IS_DEFAULT']);
 while ($arStore = $dbResultStore->Fetch()) {
     $storages[] = $arStore;
 }
@@ -122,9 +122,13 @@ if ($_GET['groupBy'] == 'section') {
                     </td>
                     <? foreach ($storages as $store) { ?>
                         <td>
-                            <? if (!empty($product["STORE_AMOUNT"][$store["ID"]])) { ?>
-                                <?= $product["STORE_AMOUNT"][$store["ID"]] ?>
-                            <? } else { ?>
+                            <? if (!empty($product["STORE_AMOUNT"][$store["ID"]])) {
+                                if($store['IS_DEFAULT'] == 'Y' && $product["QUANTITY_RESERVED"] > 0) {
+                                    echo $product["STORE_AMOUNT"][$store["ID"]] . ' <small><nobr>(С резервом: ' . ($product["STORE_AMOUNT"][$store["ID"]] - $product["QUANTITY_RESERVED"]) . ')</nobr></small>';
+                                } else {
+                                    echo $product["STORE_AMOUNT"][$store["ID"]];
+                                }
+                             } else { ?>
                                 0
                             <? } ?>
                         </td>
