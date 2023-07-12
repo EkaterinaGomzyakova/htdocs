@@ -62,6 +62,9 @@ if ($_GET['groupBy'] == 'section') {
         display: inline-block;
         margin-bottom: 5px;
     }
+    img {
+        max-width: 100px;
+    }
 </style>
 
 <form action="<?= $APPLICATION->GetCurPage() ?>" method="GET">
@@ -84,6 +87,9 @@ if ($_GET['groupBy'] == 'section') {
 <table class="main-table">
     <tr>
         <th>
+            Картинка
+        </th>
+        <th>
             Раздел/Товар
         </th>
         <? foreach ($storages as $store) { ?>
@@ -103,7 +109,7 @@ if ($_GET['groupBy'] == 'section') {
     </tr>
     <?php foreach ($arReportData as $section) { ?>
         <tr>
-            <td colspan="5"><strong><?= $section["NAME"] ?></strong></td>
+            <td colspan="7"><strong><?= $section["NAME"] ?></strong></td>
         </tr>
         <?php foreach ($section["GOODS"] as $product) { ?>
             <tr <? if ($product['TOTAL_QUANTITY'] != $product['QUANTITY'] + $product['QUANTITY_RESERVED']) {
@@ -116,8 +122,12 @@ if ($_GET['groupBy'] == 'section') {
                         $style = "padding-left: 40px;";
                     }
                     ?>
-
                     <td style="<?= $style ?>">
+                        <? if(!empty($product['IMAGE'])) {?>
+                            <img src="<?= $product['IMAGE']?>" loading="lazy">
+                        <? } ?>
+                    </td>
+                    <td>
                         <?= $product["PRODUCT_NAME"] ?>
                     </td>
                     <? foreach ($storages as $store) { ?>
@@ -143,7 +153,7 @@ if ($_GET['groupBy'] == 'section') {
                         <?= $product["TOTAL_QUANTITY"] ?>
                     </td>
                 <? } else { ?>
-                    <td colspan="5" style="padding-left: 15px;">
+                    <td colspan="7" style="padding-left: 15px;">
                         <?= $product["PRODUCT_NAME"] ?>
                     </td>
                 <? } ?>
@@ -159,7 +169,7 @@ function getDataBySections()
     $arReportData = [];
     $dbSections = CIBlockSection::GetList(["NAME" => "ASC"], ["IBLOCK_ID" => GOODS_IBLOCK_ID], false, ["ID"]);
     while ($section = $dbSections->Fetch()) {
-        $dbSectionElements = CIBlockElement::GetList(["name" => "ASC"], ["ACTIVE" => "Y", "IBLOCK_SECTION_ID" => $section["ID"]], false, false, ["IBLOCK_ID", "ID", "NAME"]);
+        $dbSectionElements = CIBlockElement::GetList(["name" => "ASC"], ["ACTIVE" => "Y", "IBLOCK_SECTION_ID" => $section["ID"]], false, false, ["IBLOCK_ID", "ID", "NAME", 'PREVIEW_PICTURE']);
 
         $sectionData = [
             "NAME" => $section["NAME"],
@@ -180,6 +190,7 @@ function getDataBySections()
                 }
 
                 $product = [
+                    'IMAGE' => CFile::GetPath($dbElement['PREVIEW_PICTURE']),
                     "PRODUCT_NAME" => $dbElement["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>',
                     "QUANTITY" => $arProduct["QUANTITY"],
                     "QUANTITY_RESERVED" => $arProduct["QUANTITY_RESERVED"],
@@ -199,7 +210,7 @@ function getDataBySections()
                 $sectionData["GOODS"][] = $parentProduct;
 
 
-                $dbSKU = CIBlockElement::GetList([], ['IBLOCK_ID' => SKU_IBLOCK_ID, 'PROPERTY_CML2_LINK' => $dbElement['ID']], false, false, ['ID', 'IBLOCK_ID', 'NAME', 'QUANTITY', 'QUANTITY_RESERVED']);
+                $dbSKU = CIBlockElement::GetList([], ['IBLOCK_ID' => SKU_IBLOCK_ID, 'PROPERTY_CML2_LINK' => $dbElement['ID']], false, false, ['ID', 'IBLOCK_ID', 'NAME', 'QUANTITY', 'QUANTITY_RESERVED', 'PREVIEW_PICTURE']);
                 while ($arSKU = $dbSKU->Fetch()) {
                     $storeAmount = [];
                     $storeAmountSum = 0;
@@ -211,6 +222,7 @@ function getDataBySections()
                     }
 
                     $product = [
+                        'IMAGE' => CFile::GetPath($arSKU["PREVIEW_PICTURE"]),
                         "PRODUCT_NAME" => $arSKU["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $arSKU['ID'] . '</small>',
                         "QUANTITY" => $arSKU["QUANTITY"],
                         "QUANTITY_2" => $arSKU["QUANTITY"],
@@ -237,7 +249,7 @@ function getDataByBrand()
 
     $dbBrands = CIBlockElement::GetList(['NAME' => 'ASC'], ['IBLOCK_ID' => BRANDS_IBLOCK_ID], false, false, ['ID', 'NAME']);
     while ($arBrand = $dbBrands->Fetch()) {
-        $dbBrandElements = CIBlockElement::GetList(["NAME" => "ASC"], ["ACTIVE" => "Y", "PROPERTY_BRAND" => $arBrand["ID"]], false, false, ["IBLOCK_ID", "ID", "NAME"]);
+        $dbBrandElements = CIBlockElement::GetList(["NAME" => "ASC"], ["ACTIVE" => "Y", "PROPERTY_BRAND" => $arBrand["ID"]], false, false, ["IBLOCK_ID", "ID", "NAME", 'PREVIEW_PICTURE']);
 
         $sectionData = [
             "NAME" => $arBrand["NAME"],
@@ -258,6 +270,7 @@ function getDataByBrand()
                 }
 
                 $product = [
+                    'IMAGE' => CFile::GetPath($dbElement['PREVIEW_PICTURE']),
                     "PRODUCT_NAME" => $dbElement["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>',
                     "QUANTITY" => $arProduct["QUANTITY"],
                     "QUANTITY_RESERVED" => $arProduct["QUANTITY_RESERVED"],
@@ -277,7 +290,7 @@ function getDataByBrand()
                 $sectionData["GOODS"][] = $parentProduct;
 
 
-                $dbSKU = CIBlockElement::GetList([], ['IBLOCK_ID' => SKU_IBLOCK_ID, 'PROPERTY_CML2_LINK' => $dbElement['ID']], false, false, ['ID', 'IBLOCK_ID', 'NAME', 'QUANTITY', 'QUANTITY_RESERVED']);
+                $dbSKU = CIBlockElement::GetList([], ['IBLOCK_ID' => SKU_IBLOCK_ID, 'PROPERTY_CML2_LINK' => $dbElement['ID']], false, false, ['ID', 'IBLOCK_ID', 'NAME', 'QUANTITY', 'QUANTITY_RESERVED', 'PREVIEW_PICTURE']);
                 while ($arSKU = $dbSKU->Fetch()) {
                     $storeAmount = [];
                     $storeAmountSum = 0;
@@ -289,6 +302,7 @@ function getDataByBrand()
                     }
 
                     $product = [
+                        "IMAGE" => CFile::GetPath($arSKU['PREVIEW_PICTURE']),
                         "PRODUCT_NAME" => $arSKU["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $arSKU['ID'] . '</small>',
                         "QUANTITY" => $arSKU["QUANTITY"],
                         "QUANTITY_2" => $arSKU["QUANTITY"],
