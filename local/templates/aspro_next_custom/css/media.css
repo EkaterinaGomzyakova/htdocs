@@ -17,6 +17,9 @@ ul.tabs li.stretch {
 	a.scroll-to-top {
 		display: none;
 	}
+	.catalog_detail .item_main_info {
+		flex-direction: column;
+	}
 }
 
 @media screen and (min-width: 992px) {
