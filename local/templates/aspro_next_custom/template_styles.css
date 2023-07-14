@@ -21498,10 +21498,6 @@ body .wrapper_inner.wide_page .info_item .middle_info .buy_block .wrapp_one_clic
     padding-left: 55px
 }
 
-.catalog_detail .tabs_section {
-    /* margin: -10px 0 0; */
-}
-
 .catalog_detail .tabs_section .tabs-head li {
     margin-top: 10px
 }
@@ -31752,4 +31748,8 @@ table.contacts-stores tr.item td:last-of-type {
     width: 10px;
     height: 10px;
     margin-top: 3px;
+}
+
+.news.detail .slides img {
+    max-height: 100%;
 }
