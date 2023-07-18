@@ -99,7 +99,10 @@ if (!empty($arResult['ITEMS'])){
 	$boolSKU = false;
 	$strBaseCurrency = '';
 	$boolConvert = isset($arResult['CONVERT_CURRENCY']['CURRENCY_ID']);
-	$arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
+
+	if(is_array($arParams['OFFERS_CART_PROPERTIES'])) {
+		$arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
+	}
 
 	if ($arResult['MODULES']['catalog'])
 	{

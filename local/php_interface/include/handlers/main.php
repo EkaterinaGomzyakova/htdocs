@@ -7,7 +7,7 @@ use Bitrix\Main\Web\Cookie;
 
 class Main
 {
-    function OnBeforeProlog()
+    public static function OnBeforeProlog()
     {
         $request = Application::getInstance()->getContext()->getRequest();
         if (!empty($request->get('utm_source'))) {

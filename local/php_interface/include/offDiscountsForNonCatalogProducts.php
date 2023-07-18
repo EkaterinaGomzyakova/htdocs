@@ -7,7 +7,7 @@ class DisableCumulativeDiscounts {
     static private $iblockID = false;
     static private $productID = false;
 
-    function OnGetDiscountResultHandler(&$arResult) {
+    public static function OnGetDiscountResultHandler(&$arResult) {
         if(self::$iblockID == ADDITIONAL_CATALOG_IBLOCK_ID) {
             foreach($arResult as $key => $arDiscount) {
                 if($arDiscount['XML_ID'] == "CUMULATIVE_DISCOUNT") {
@@ -49,7 +49,7 @@ class DisableCumulativeDiscounts {
         }
     }
 
-    function OnGetDiscountHandler($intProductID, $intIBlockID, $arCatalogGroups, $arUserGroups, $strRenewal, $siteID, $arDiscountCoupons, $boolSKU, $boolGetIDS) {
+    public static function OnGetDiscountHandler($intProductID, $intIBlockID, $arCatalogGroups, $arUserGroups, $strRenewal, $siteID, $arDiscountCoupons, $boolSKU, $boolGetIDS) {
         self::$iblockID = $intIBlockID;
         self::$productID = $intProductID;
         return true;

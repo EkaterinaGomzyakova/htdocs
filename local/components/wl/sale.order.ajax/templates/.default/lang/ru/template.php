@@ -140,3 +140,4 @@ $MESS["PAY_SYSTEM_PAYABLE_ERROR_DEFAULT"] = "Вы сможете оплатить заказ после тог
 $MESS["SOA_POPULAR_CITY_TITLE"] = "Популярные города:";
 $MESS['SOA_BONUS_EARNED_TEXT'] = 'Начислится: ';
 $MESS['SOA_BONUS_EARNED_TEXT_MEASURE'] = 'бьюти-баллов';
+$MESS['PICKUP_MESSAGE'] = "Самовывоз осуществляется из магазина по адресу г. Липецк, пр. Победы, 61Б";

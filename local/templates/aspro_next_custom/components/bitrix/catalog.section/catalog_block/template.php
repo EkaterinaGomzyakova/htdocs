@@ -19,7 +19,10 @@
     unset($currencyList, $templateLibrary);
 
     $arParams["BASKET_ITEMS"] = ($arParams["BASKET_ITEMS"] ? $arParams["BASKET_ITEMS"] : array());
-    $arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
+
+    if(is_array($arParams['OFFERS_CART_PROPERTIES'])) {
+        $arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
+    }
 
 
     switch ($arParams["LINE_ELEMENT_COUNT"]) {
@@ -260,8 +263,8 @@
                                         <div class="sale_block matrix" style="display:none;">
                                             <div class="sale_wrapper">
                                                 <div class="text"><span class="title"><?= GetMessage("CATALOG_ECONOMY"); ?></span>
-                                                    <span class="values_wrapper"></span></div>
-                                                <div class="clearfix"></div>
+                                                    <span class="values_wrapper"></span>
+                                                </div>
                                             </div>
                                         </div>
                                     <? } ?>

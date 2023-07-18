@@ -137,13 +137,15 @@ $arHeaders = array(
 $lAdmin->AddHeaders($arHeaders);
 $arVisibleColumns = $lAdmin->GetVisibleHeaderColumns();
 
-$count = count($arResult['ITEMS']);
+$count = is_array($arResult['ITEMS']) ? count($arResult['ITEMS']) : 0;
 $dbResult = new CDBResult;
 $dbResult->InitFromArray($arResult['ITEMS']);
 
 $dbResult = new CAdminResult($dbResult, $sTableID);
 
-$dbResult->NavStart(200);
+if($count) {
+	$dbResult->NavStart();
+}
 $lAdmin->NavText($dbResult->GetNavPrint(""));
 
 $priceOnPage = 0.0;

@@ -41,7 +41,7 @@ class Sale
         $userId = $order->getField('USER_ID');
         $request = Context::getCurrent()->getRequest();
 
-        
+        $userStoreId = SnailShop::getUserStoreId();
         $defaultStore = SnailShop::getDefaultStore();
 
         if ($orderId == 0) {
@@ -49,7 +49,7 @@ class Sale
 
                 $obUser = new CUser();
                 $obUser->Update($userId, ['UF_CONSENT_PROCESSING' => 1]);
-                
+
                 foreach ($propertyCollection as $property) {
                     if ($property->getField('CODE') == "ORDER_CREATED_BY_BUYER") {
                         $property->setValue('Y');
@@ -65,13 +65,25 @@ class Sale
 
                 foreach ($shipmentCollection as $shipment) {
                     $shipmentItemCollection = $shipment->getShipmentItemCollection();
-                
-                    foreach($shipmentItemCollection as $shipmentItem) {	
+
+                    foreach ($shipmentItemCollection as $shipmentItem) {
                         $storeItemCollection = $shipmentItem->getShipmentItemStoreCollection();
-                
+
                         $storeItem = $storeItemCollection->createItem($shipmentItem->getBasketItem());
                         $quantity = $shipmentItem->getBasketItem()->getField('QUANTITY');
                         $storeItem->setFields(['STORE_ID' => $defaultStore['ID'], 'QUANTITY' => $quantity]);
+                    }
+                }
+            } elseif ($request->isAdminSection() && $order->getField('STATUS_ID') != "F" && $userStoreId > 0) {
+                foreach ($shipmentCollection as $shipment) {
+                    $shipmentItemCollection = $shipment->getShipmentItemCollection();
+
+                    foreach ($shipmentItemCollection as $shipmentItem) {
+                        $storeItemCollection = $shipmentItem->getShipmentItemStoreCollection();
+
+                        $storeItem = $storeItemCollection->createItem($shipmentItem->getBasketItem());
+                        $quantity = $shipmentItem->getBasketItem()->getField('QUANTITY');
+                        $storeItem->setFields(['STORE_ID' => $userStoreId, 'QUANTITY' => $quantity]);
                     }
                 }
             }
@@ -85,14 +97,14 @@ class Sale
 
             $userTotalOrderCount = $dbBuyerStatistic->getCount();
 
-            if($userTotalOrderCount == 0) {
+            if ($userTotalOrderCount == 0) {
                 foreach ($propertyCollection as $property) {
                     if ($property->getField('CODE') == "IS_FIRST_ORDER") {
                         $property->setValue('Y');
                     }
                 }
             }
-            
+
             if ($order->getField('STATUS_ID') == "F") {
                 foreach ($paymentCollection as $payment) {
                     $payment->setPaid("Y");
@@ -138,14 +150,14 @@ class Sale
     {
         $order = $event->getParameter("ENTITY");
         Loader::includeModule('sale');
-        
+
         Order::earnPoints($order);
         Order::sendCoupon($order);
         Order::AddBonusesForOrderDelivery($order);
 
         $order = \Bitrix\Sale\Order::load($order->getId());
 
-        if($order->getField('STATUS_ID') == "F" && !self::$isShipmentsDeducted) {
+        if ($order->getField('STATUS_ID') == "F" && !self::$isShipmentsDeducted) {
             Loader::includeModule('wl.snailshop');
 
             $userStoreId = SnailShop::getUserStoreId();
@@ -153,10 +165,10 @@ class Sale
 
             foreach ($shipmentCollection as $shipment) {
                 $shipmentItemCollection = $shipment->getShipmentItemCollection();
-            
-                foreach($shipmentItemCollection as $shipmentItem) {	
+
+                foreach ($shipmentItemCollection as $shipmentItem) {
                     $storeItemCollection = $shipmentItem->getShipmentItemStoreCollection();
-            
+
                     $storeItem = $storeItemCollection->createItem($shipmentItem->getBasketItem());
                     $quantity = $shipmentItem->getBasketItem()->getField('QUANTITY');
                     $storeItem->setFields(['STORE_ID' => $userStoreId, 'QUANTITY' => $quantity]);
@@ -171,7 +183,8 @@ class Sale
         }
     }
 
-    public static function OnSaleStatusOrder($orderID, $statusID) {
+    public static function OnSaleStatusOrder($orderID, $statusID)
+    {
         if ($statusID == "F") {
             $referalActive = Option::get('wl.snailshop', 'referal_is_active');
             $referalXmlIDBasketRule = Option::get('wl.snailshop', 'referal_xml_id_basket_rule');
@@ -206,7 +219,7 @@ class Sale
                                 $couponPrefix = '';
                                 $userId = 0;
                                 list($couponPrefix, $userId) = explode("-", $coupon['DATA']['COUPON']);
-                                if($couponPrefix == "REF" && intval($userId) > 0) {
+                                if ($couponPrefix == "REF" && intval($userId) > 0) {
                                     CSaleUserAccount::UpdateAccount(
                                         $userId,
                                         $referalNumberPoints,

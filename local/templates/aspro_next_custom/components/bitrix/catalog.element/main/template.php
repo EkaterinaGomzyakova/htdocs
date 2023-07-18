@@ -136,7 +136,10 @@ if ($arResult["OFFERS"]) {
     }
     $arAddToBasketData = CNext::GetAddToBasketArray($arResult, $totalCount, $arParams["DEFAULT_COUNT"], $arParams["BASKET_URL"], false, $arItemIDs["ALL_ITEM_IDS"], 'btn-lg w_icons', $arParams);
 }
-$arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
+
+if(is_array($arParams['OFFERS_CART_PROPERTIES'])) {
+    $arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
+}
 
 // save item viewed
 $arFirstPhoto = reset($arResult['MORE_PHOTO']);
@@ -539,7 +542,7 @@ $without_tags = trim($without_tags);
                                             </div>
                                             <div class="char_value">
 												<span itemprop="value">
-													<? if (count($arProp["DISPLAY_VALUE"]) > 1): ?>
+													<? if (is_array($arProp["DISPLAY_VALUE"]) && count($arProp["DISPLAY_VALUE"]) > 1): ?>
                                                         <? if($arProp['CODE'] == "SCOPE") {
                                                             foreach($arProp["DISPLAY_VALUE"] as $value) {
                                                                 echo "<p>" . $value ."</p>";
@@ -1610,7 +1613,7 @@ $without_tags = trim($without_tags);
                                                             </div>
                                                         </div>
                                                         <div class="char_value" itemprop="value">
-                                                            <? if (count($arProp["DISPLAY_VALUE"]) > 1): ?>
+                                                            <? if (is_array($arProp["DISPLAY_VALUE"]) && count($arProp["DISPLAY_VALUE"]) > 1): ?>
                                                                 <?= implode(', ', $arProp["DISPLAY_VALUE"]); ?>
                                                             <? else: ?>
                                                                 <?= $arProp["DISPLAY_VALUE"]; ?>

@@ -72,6 +72,7 @@ $arResult = Array();
 $arFilter['CANCELED'] = "N";
 $arFilter['PAYED'] = "Y";
 
+$arCompanies = \Bitrix\Sale\CompanyTable::getList([])->fetchAll();
 
 $arResponsible = [];
 $rsUsers = CUser::GetList(($by = "personal_country"), ($order = "desc"), ["ACTIVE"  => "Y", "GROUPS_ID" => [1, 9, 10, 14]]);
@@ -79,34 +80,38 @@ while($arUser = $rsUsers->fetch()){
 	$arResponsible[$arUser['ID']] = $arUser;
 }
 
+$arCompanyInfo = [];
 
-$arResult['ORDERS'] = [];
-$dbOrder = CSaleOrder::GetList(Array("ID" => "DESC"), $arFilter,false, false, ["ID"]);
-$totalSum = 0.0;
-$totalProductCount = 0;
-$totalOrdersCount = 0;
+$dbOrder = CSaleOrder::GetList(Array("ID" => "DESC"), $arFilter,false, false, ["ID", 'COMPANY_ID']);
 while($arOrder = $dbOrder->Fetch())
 {
 	$order = Bitrix\Sale\Order::load($arOrder['ID']);
 	$basket = $order->getBasket();
 
 	foreach ($basket as $basketItem) {
-		$totalProductCount += $basketItem->getQuantity();
+		$arCompanyInfo[$arOrder['COMPANY_ID']]['TOTAL_PRODUCT_COUNT'] += $basketItem->getQuantity();
 	}
 
-	$totalSum += $order->getSumPaid();
-	$totalOrdersCount++;
+	$arCompanyInfo[$arOrder['COMPANY_ID']]['TOTAL_SUM'] += $order->getSumPaid();
+	$arCompanyInfo[$arOrder['COMPANY_ID']]['TOTAL_ORDER_COUNT']++;
 }
 
-$arResult['ITEMS'][] = [
-	'MEDIAN_CHECK_SUM' => CurrencyFormat(round($totalSum / $totalOrdersCount, 2), "RUB"),
-	'MEDIAN_PRODUCT_COUNT' => round($totalProductCount / $totalOrdersCount, 2) . " шт"
-];
+foreach($arCompanies as $company) {
+	$arResult['ITEMS'][$company['ID']] = [
+		'MEDIAN_CHECK_SUM' => CurrencyFormat(round($arCompanyInfo[$company['ID']]['TOTAL_SUM'] / $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'], 2), "RUB"),
+		'MEDIAN_PRODUCT_COUNT' => round($arCompanyInfo[$company['ID']]['TOTAL_PRODUCT_COUNT'] / $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'], 2) . " шт",
+		'COMPANY' => $company['NAME'],
+		'ORDER_COUNT' => $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'],
+	];
+}
 
 
 $arHeaders = array(
+	array("id"=>"COMPANY", "content"=>"Магазин",  "sort"=>"COMPANY", "default"=>true, "align" => "left"),
 	array("id"=>"MEDIAN_CHECK_SUM", "content"=>"Средний чек", "sort"=>"MEDIAN_CHECK_SUM", "default"=>true),
 	array("id"=>"MEDIAN_PRODUCT_COUNT", "content"=>"Среднее кол-во товаров в чеке",  "sort"=>"MEDIAN_PRODUCT_COUNT", "default"=>true, "align" => "left"),
+	array("id"=>"ORDER_COUNT", "content"=>"Кол-во чеков",  "sort"=>"ORDER_COUNT", "default"=>true, "align" => "left"),
+
 );
 
 $lAdmin->AddHeaders($arHeaders);

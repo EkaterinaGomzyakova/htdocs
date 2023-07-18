@@ -11,17 +11,17 @@
 <script>
     $('#checkForm').on("submit", function(e) {
         e.preventDefault();
-        BX.showWait(document.querySelector('#checkFormResult'));
+        BX.showWait(document.querySelector('#checkForm .adm-btn-save'));
 
         $.ajax({
             type: "POST",
             url: $(this).attr('action'),
-            data: $(this).serialize(), // serializes the form's elements.
+            data: $(this).serialize(),
             success: function(data) {
                 $('#checkFormResult').html(data);
             },
             complete: function() {
-                BX.closeWait(document.querySelector('#checkFormResult'));
+                BX.closeWait(document.querySelector('#checkForm .adm-btn-save'));
             }
         });
     });

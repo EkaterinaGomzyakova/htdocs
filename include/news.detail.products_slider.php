@@ -42,7 +42,7 @@ if($arRegion)
 		"CACHE_FILTER" => "Y",
 		"DISPLAY_COMPARE" => "Y",
 		"PRICE_CODE" => $arParams["PRICE_CODE"],
-		"STORES" => $arParams["STORES"],
+		"STORES" => [1],
 		"USE_REGION" => ($arRegion ? "Y" : "N"),
 		"USE_PRICE_COUNT" => "Y",
 		"SHOW_PRICE_COUNT" => "1",
@@ -86,7 +86,8 @@ if($arRegion)
 		"SALE_STIKER" => $arParams["SALE_STIKER"],
 		"TITLE" => $arParams["TITLE"],
 		"COMPOSITE_FRAME_MODE" => "A",
-		"COMPOSITE_FRAME_TYPE" => "AUTO"
+		"COMPOSITE_FRAME_TYPE" => "AUTO",
+		'COMPATIBLE_MODE' => 'Y'
 	),
 	false, array("HIDE_ICONS" => "Y")
 );?>

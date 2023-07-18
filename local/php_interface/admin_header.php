@@ -1,4 +1,4 @@
-<? CJSCore::Init(array('jquery3')); ?>
+<? CJSCore::Init(['jquery3', 'masked_input']); ?>
 
 <link rel="stylesheet" type="text/css" href="/local/admin/custom.css?rand=<?= rand() ?>">
 

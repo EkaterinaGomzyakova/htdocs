@@ -95,6 +95,7 @@
 			"OFFER_HIDE_NAME_PROPS" => $arParams["OFFER_HIDE_NAME_PROPS"],
 			"SHOW_MEASURE" => $arParams["SHOW_MEASURE"],
 			"SHOW_COUNTER_LIST" => $arParams["SHOW_COUNTER_LIST"],
+			"STORES" => $arParams['STORES'],
 	),
 	$component
 );

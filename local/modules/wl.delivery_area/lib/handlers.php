@@ -11,7 +11,7 @@ use Bitrix\Sale\ResultError;
 
 class Handlers
 {
-    function OnSaleComponentOrderResultPrepared()
+    public static function OnSaleComponentOrderResultPrepared()
     {
         global $APPLICATION;
         $APPLICATION->IncludeComponent('wl:delivery_area', '', [
@@ -19,7 +19,7 @@ class Handlers
         ], false);
     }
 
-    function OnSaleOrderBeforeSaved(Event $event)
+    public static function OnSaleOrderBeforeSaved(Event $event)
     {
         $order = $event->getParameter("ENTITY");
         $deliveryIds = $order->getDeliverySystemId();
@@ -40,7 +40,7 @@ class Handlers
         }
     }
 
-    function onSaleDeliveryHandlersClassNamesBuildList(){
+    public static function onSaleDeliveryHandlersClassNamesBuildList(){
         global $APPLICATION;
         if ($APPLICATION->GetCurPage() == '/bitrix/admin/sale_order_edit.php'
             || $APPLICATION->GetCurPage() == '/bitrix/admin/sale_order_shipment_edit.php'

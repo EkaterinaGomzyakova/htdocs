@@ -17,21 +17,16 @@
 .khayr_main_comment .comments {
 	border-top: 0px solid #ececec;
 	margin: 0 0 20px;
-	padding: 0 0 20px;
 }
 
 .khayr_main_comment .comments .stock {
-	padding: 20px 0 0;
+	padding: 0px 0px 20px 0px;
 	position: relative;
 }
 
 .khayr_main_comment .comments .stock .userInfo {
 	font-weight: 600;
 	margin-bottom: 10px;
-}
-
-.khayr_main_comment .comment {
-	font: 13px;
 }
 
 .khayr_main_comment .comment a {
@@ -213,12 +208,12 @@
 }
 
 .khayr_main_comment .comments .stock.stock-child .userText {
-    border: unset;
-    padding: 0;
-    margin-left: 0;
-    margin-bottom: 0px;
+	border: unset;
+	padding: 0;
+	margin-left: 0;
+	margin-bottom: 0px;
 }
 
 .khayr_main_comment .comments .stock.stock-child .userText p {
-    margin: 0;
+	margin: 0;
 }

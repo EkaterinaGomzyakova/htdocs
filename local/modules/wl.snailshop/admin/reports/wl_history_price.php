@@ -43,6 +43,7 @@ $filter = [];
 if (!empty($filter_product_name)) {
     $filter['%NAME'] = $filter_product_name;
 }
+
 $rows = CIBlockElement::GetList([], $filter, false, false, ['ID', 'NAME']);
 $arResult['PRODUCTS'] = [];
 while ($row = $rows->fetch()) {
@@ -56,15 +57,16 @@ $arResult['PRICE_TYPE'][0] = [
     'CATALOG_GROUP_ID' => 0,
     'NAME' => 'Закупочная цена',
 ];
+
 $rows = GroupLangTable::getList(['filter' => ['LANG' => 'ru']])->fetchAll();
 foreach ($rows as $row) {
     $arResult['PRICE_TYPE'][$row['CATALOG_GROUP_ID']] = $row;
 }
 
-
 foreach ($arResult['PRODUCTS'] as $product) {
     $report[$product['ID']] = $product;
     $report[$product['ID']]['PRICES'] = [];
+
     foreach ($arResult['PRICE_TYPE'] as $priceType) {
         $report[$product['ID']]['PRICES'][$priceType['CATALOG_GROUP_ID']] = [
             'NAME' => $priceType['NAME'],
@@ -88,10 +90,12 @@ foreach ($report as $rowKey => &$reportItem) {
     if(empty($reportItem['PRICES'])){
         unset($report[$rowKey]);
     }
+
     foreach ($reportItem['PRICES'] as &$priceType) {
         if(empty($priceType['ITEMS'])){
-            unset($report[$rowKey]);
+            unset($priceType);
         }
+
         foreach ($priceType['ITEMS'] as $key => &$item) {
             $nextValue = $priceType['ITEMS'][$key + 1];
             if($nextValue){
@@ -102,8 +106,14 @@ foreach ($report as $rowKey => &$reportItem) {
         }
         unset($item);
     }
+
+    if(empty($reportItem['PRICES'])) {
+        unset($reportItem);
+    }
+
     unset($priceType);
 }
+
 unset($reportItem);
 
 $arResult['REPORT'] = [];
