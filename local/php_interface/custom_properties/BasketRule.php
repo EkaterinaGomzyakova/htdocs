@@ -6,7 +6,7 @@ use \Bitrix\Main\Loader;
 
 class BasketRule
 {
-    function GetUserTypeDescription()
+    public static function GetUserTypeDescription()
     {
         return array(
             "PROPERTY_TYPE" => "S",
@@ -21,18 +21,18 @@ class BasketRule
     }
 
 
-    function GetPublicViewHTML($arProperty, $value, $strHTMLControlName)
+    public static function GetPublicViewHTML($arProperty, $value, $strHTMLControlName)
     {
         return '';
     }
 
-    function GetAdminListViewHTML($arProperty, $value, $strHTMLControlName)
+    public static function GetAdminListViewHTML($arProperty, $value, $strHTMLControlName)
     {
         return;
     }
 
     //отображение формы редактирования в админке и в режиме правки
-    function GetPropertyFieldHtml($arProperty, $value, $strHTMLControlName)
+    public static function GetPropertyFieldHtml($arProperty, $value, $strHTMLControlName)
     {
         \Bitrix\Main\Loader::includeModule('sale');
         $discounts =  \Bitrix\Sale\Internals\DiscountTable::getList()->fetchAll();
@@ -75,7 +75,7 @@ class BasketRule
     }
 
     //Сохранение в БД
-    function ConvertToDB($arProperty, $value)
+    public static function ConvertToDB($arProperty, $value)
     {
         $return = array("VALUE" => $value["VALUE"]);
         $return["DESCRIPTION"] = '';
@@ -85,7 +85,7 @@ class BasketRule
     }
 
     //Извлечение из БД
-    function ConvertFromDB($arProperty, $value)
+    public static function ConvertFromDB($arProperty, $value)
     {
         $return = false;
         $return = array("VALUE" => $value["VALUE"]);

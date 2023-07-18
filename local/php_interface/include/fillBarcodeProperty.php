@@ -8,14 +8,14 @@ AddEventHandler("catalog", "OnBeforeCatalogStoreBarCodeDelete", array("BarcodePr
 
 class BarcodeProcess
 {
-    function updateBarcode($lastId, $arFields)
+    public static function updateBarcode($lastId, $arFields)
     {
         if (CModule::IncludeModule("iblock") && CModule::IncludeModule("catalog")) {
             CIBlockElement::SetPropertyValuesEx($arFields['PRODUCT_ID'], GOODS_IBLOCK_ID, array('BARCODE' => $arFields['BARCODE']));
         }
     }
 
-    function DeleteBarCode($id)
+    public static function DeleteBarCode($id)
     {
         $dbBarCode = CCatalogStoreBarCode::getList(array(), array("ID" => $id), false, false, ["ID"]);
         if ($arBarCode = $dbBarCode->GetNext()) {

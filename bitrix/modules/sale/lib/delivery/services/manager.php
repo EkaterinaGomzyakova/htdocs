@@ -398,11 +398,11 @@ class Manager
 			$errorMsg = 'Can\'t create delivery object. Class "'.$srvParams['CLASS_NAME']. '" does not exist.';
 		}
 
-		
+			
+		/* WL Custom
+
 		if($errorMsg !== '')
-		{	
-			/* WL Custom */
-			/*
+		{
 			static::log(
 				[
 				'SEVERITY' => \CEventLog::SEVERITY_ERROR,
@@ -412,11 +412,11 @@ class Manager
 				'DESCRIPTION' => $errorMsg.' Fields: '.serialize($srvParams),
 				]
 			);
-			*/
-			/* End WL Custom */
 
 			return null;
 		}
+
+		WL Custom end */
 
 		return $service;
 	}
@@ -706,30 +706,31 @@ class Manager
 	 * @throws SystemException
 	 * @throws \Exception
 	 */
-	public static function getGroupId($name)
+	public static function getGroupId(string $name): int
 	{
-		$res = Table::getList( array(
-			'select' => array("ID"),
-			'filter' => array(
-				"=NAME" => $name,
-				"=CLASS_NAME" => '\Bitrix\Sale\Delivery\Services\Group'
-			)
-		));
+		$group = Table::getRow([
+			'select' => ['ID'],
+			'filter' => [
+				'=NAME' => $name,
+				'=CLASS_NAME' => '\Bitrix\Sale\Delivery\Services\Group',
+			]
+		]);
 
-		if($group = $res->fetch())
+		if ($group)
 		{
 			$result = $group["ID"];
 		}
 		else
 		{
-			$res = self::add(array(
-				"NAME" => $name,
-				"CLASS_NAME" => '\Bitrix\Sale\Delivery\Services\Group',
-				"ACTIVE" => "Y"
-			));
+			$res = self::add([
+				'NAME' => $name,
+				'CLASS_NAME' => '\Bitrix\Sale\Delivery\Services\Group',
+				'ACTIVE' => 'Y',
+				'CURRENCY' => Option::get('sale', 'default_currency'),
+			]);
 
 			if($res->isSuccess())
-				$result = $res->getId();
+				$result = (int)$res->getId();
 			else
 				throw new SystemException(implode("<br>\n",$res->getErrorMessages()));
 		}

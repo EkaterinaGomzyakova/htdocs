@@ -13,7 +13,7 @@ class FixShipmentsClass
 {
     protected static $isShipmentAlreadyFixed = false;
 
-    function fixShipments(Main\Event $event)
+    public static function fixShipments(Main\Event $event)
     {
         $order = $event->getParameter("ENTITY");
         $isNew = $event->getParameter("IS_NEW");

@@ -6,7 +6,7 @@ namespace Clanbeauty;
 
 class IblockHandlers
 {
-    function OnAfterIBlockElementUpdate(&$arFields)
+    public static function OnAfterIBlockElementUpdate(&$arFields)
     {
         switch ($arFields['IBLOCK_ID']){
             case GOODS_IBLOCK_ID:
@@ -15,7 +15,7 @@ class IblockHandlers
         }
     }
 
-    function OnAfterIBlockElementAdd(&$arFields)
+    public static function OnAfterIBlockElementAdd(&$arFields)
     {
         switch ($arFields['IBLOCK_ID']){
             case GOODS_IBLOCK_ID:

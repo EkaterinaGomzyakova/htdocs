@@ -19,7 +19,10 @@
     unset($currencyList, $templateLibrary);
 
     $arParams["BASKET_ITEMS"] = ($arParams["BASKET_ITEMS"] ? $arParams["BASKET_ITEMS"] : array());
-    $arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
+
+    if(is_array($arParams['OFFERS_CART_PROPERTIES'])) {
+        $arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
+    }
 
 
     switch ($arParams["LINE_ELEMENT_COUNT"]) {

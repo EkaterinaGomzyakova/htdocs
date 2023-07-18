@@ -194,15 +194,25 @@ if ($arResult['PREVIEW_PICTURE'] && 'Y' == $arParams['ADD_DETAIL_TO_SLIDER'] && 
 $arResult['SHOW_SLIDER'] = true;
 if ($productSlider) {
 	foreach ($productSlider as $i => $arImage) {
-		$productSlider[$i] = array_merge(
-			$arImage,
-			array(
+		
+		if(!empty($arImage["ID"])) {
+			$productSlider[$i] = array_merge(
+				$arImage,
+				array(
+					"TYPE" => "image",
+					"BIG" => CFile::ResizeImageGet($arImage["ID"], array("width" => 1000, "height" => 1000), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
+					"SMALL" => CFile::ResizeImageGet($arImage["ID"], array("width" => 400, "height" => 400), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
+					"THUMB" => CFile::ResizeImageGet($arImage["ID"], array("width" => 100, "height" => 100), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
+				)
+			);
+		} else {
+			$productSlider[$i] = array(
 				"TYPE" => "image",
-				"BIG" => CFile::ResizeImageGet($arImage["ID"], array("width" => 1000, "height" => 1000), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
-				"SMALL" => CFile::ResizeImageGet($arImage["ID"], array("width" => 400, "height" => 400), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
-				"THUMB" => CFile::ResizeImageGet($arImage["ID"], array("width" => 100, "height" => 100), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
-			)
-		);
+				"BIG" => ['src' => $arImage],
+				"SMALL" => ['src' => $arImage],
+				"THUMB" => ['src' => $arImage],
+			);
+		}
 	}
 	if(!empty($arResult['PROPERTIES']['VIDEO_YOUTUBE']['VALUE'])) {
 		if (preg_match("~^((?:https?:)?\/\/)?((?:www|m)\.)?((?:youtube(-nocookie)?\.com|youtu.be))(\/(?:[\w\-]+\?v=|embed\/|v\/)?)([\w\-]+)(\S+)?$~", $arResult['PROPERTIES']['VIDEO_YOUTUBE']['VALUE'], $matches)) {
@@ -496,7 +506,10 @@ if ($arResult['CATALOG'] && isset($arResult['OFFERS']) && !empty($arResult['OFFE
 	$arResult['MIN_PRICE'] = false;
 	$arResult['MIN_BASIS_PRICE'] = false;
 	$arPropsSKU = array();
-	$arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
+
+	if(!empty($arParams['OFFERS_CART_PROPERTIES'])) {
+		$arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
+	}
 
 	$postfix = '';
 	global $arSite;
@@ -1102,7 +1115,7 @@ if ($arResult["PRODUCT"]["QUANTITY"] > 0) {
     $arResult["COUNT_PRODUCT_IN_BASKET"] = WL\Basket::countProductInBaskets($arResult["ID"]);
 }
 
-// + Определение наличия товара не только в дефолтном складе
+// + пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
 $dbStores = CCatalogStore::GetList(['SORT' => 'DESC'], ['ACTIVE' => 'Y', 'IS_DEFAULT' => 'N'], false, false, ['ID']);
 $notDefaultStoreHasAmount = false;
 
@@ -1134,4 +1147,4 @@ if ($notDefaultStoreHasAmount) {
 		}
 	}
 }
-// ~ Определение наличия товара не только в дефолтном складе
+// ~ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ

@@ -466,7 +466,7 @@ class CNext{
 		if($userID === NULL)
 		{
 			global $USER;
-			$userID = CUser::GetID();
+			$userID = $USER->getId();
 			$userID = ($userID > 0 ? $userID : 0);
 		}
 		return $userID;
@@ -1096,7 +1096,7 @@ class CNext{
 				{
 					if($optionsSiteID)
 					{
-						if($arForms = CNextCache::CForm_GetList($by = array('by' => 's_id', 'CACHE' => array('TAG' => 'forms')), $order = 'asc', array('SITE' => $optionsSiteID, 'SITE_EXACT_MATCH' => 'Y'), $is_filtered))
+						if($arForms = CNextCache::CForm_GetList(array('by' => 's_id', 'CACHE' => array('TAG' => 'forms')), 'asc', array('SITE' => $optionsSiteID, 'SITE_EXACT_MATCH' => 'Y'), $is_filtered))
 						{
 							foreach($arForms as $arForm)
 								$FORMS_GOALS_LIST .= $arForm['NAME'].' - <i>goal_webform_success_'.$arForm['ID'].'</i><br />';
@@ -1376,7 +1376,7 @@ class CNext{
 						$includefile = str_replace('//', '/', str_replace('#SITE_DIR#', $arTab['SITE_DIR'].'/', $includefile));
 						if(strpos($includefile, '#') === false){
 							$template = (isset($arOption['TEMPLATE']) && strlen($arOption['TEMPLATE']) ? 'include_area.php' : $arOption['TEMPLATE']);
-							$href = (!strlen($includefile) ? "javascript:;" : "javascript: new BX.CAdminDialog({'content_url':'/bitrix/admin/public_file_edit.php?site=".$arTab['SITE_ID']."&bxpublic=Y&from=includefile&templateID=".TEMPLATE_NAME."&path=".$includefile."&lang=".LANGUAGE_ID."&template=".$template."&subdialog=Y&siteTemplateId=".TEMPLATE_NAME."','width':'1009','height':'503'}).Show();");
+							$href = (!strlen($includefile) ? "javascript:;" : "javascript: new BX.CAdminDialog({'content_url':'/bitrix/admin/public_file_edit.php?site=".$arTab['SITE_ID']."&bxpublic=Y&from=includefile&path=".$includefile."&lang=".LANGUAGE_ID."&template=".$template."&subdialog=Y','width':'1009','height':'503'}).Show();");
 							?><a class="adm-btn" href="<?=$href?>" name="<?=htmlspecialcharsbx($optionCode)."_".$optionsSiteID?>" title="<?=GetMessage('OPTIONS_EDIT_BUTTON_TITLE')?>"><?=GetMessage('OPTIONS_EDIT_BUTTON_TITLE')?></a>&nbsp;<?
 						}
 					}
@@ -4802,11 +4802,11 @@ class CNext{
 		return $arTemplate;
 	}
 
-	function __AdmSettingsDrawCustomRow($html){
+	public static function __AdmSettingsDrawCustomRow($html){
 		echo '<tr><td colspan="2">'.$html.'</td></tr>';
 	}
 
-	protected function __ShowFilePropertyField($name, $arOption, $values){
+	protected static function __ShowFilePropertyField($name, $arOption, $values){
 		global $bCopy, $historyId;
 
 		if(!is_array($values)){

@@ -9,7 +9,7 @@ use CUtil;
 
 class MainHandlers
 {
-    function OnAdminContextMenuShow(&$items)
+    public static function OnAdminContextMenuShow(&$items)
     {
         if ($_SERVER['PHP_SELF'] == '/bitrix/admin/sale_order_view.php' || $_SERVER['PHP_SELF'] == '/bitrix/admin/sale_order_edit.php') {
             CUtil::InitJSCore(array('window'));
@@ -19,7 +19,7 @@ class MainHandlers
         }
     }
 
-    static function showMsgCourier(&$items)
+    public static function showMsgCourier(&$items)
     {
         $orderID = $_REQUEST['ID'];
         $items[] = array(
@@ -29,7 +29,7 @@ class MainHandlers
         );
     }
 
-    static function showConsentProcessingPersonalData(&$items)
+    public static function showConsentProcessingPersonalData(&$items)
     {
         if ($_REQUEST['ID'] > 0) {
             $orderID = $_REQUEST['ID'];
