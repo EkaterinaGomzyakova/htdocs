@@ -72,7 +72,7 @@ $arFilter = array_merge($arFilter, ["ACTIVE" => "Y", "=ID" => $arSaleUsers]);
 
 $dbUsers = Bitrix\Main\UserTable::getList([
 	'filter' => $arFilter,
-	'select' => ['ID', 'NAME', 'LAST_NAME', 'UF_DENY_SMS'],
+	'select' => ['ID', 'NAME', 'LAST_NAME', 'PERSONAL_PHONE', 'UF_DENY_SMS'],
 	'order' => ['ID' => 'DESC']
 ]);
 
