@@ -55,6 +55,10 @@ $tableColCount = $storeCount + 1;
 		border: 1px solid gray;
 		padding: 4px 8px;
 	}
+
+	fieldset {
+		display: inline-block;
+	}
 </style>
 
 <form action="<?= $APPLICATION->GetCurPage() ?>" method="GET">
@@ -239,7 +243,7 @@ function getDataBySections() {
 				}
 			}
 		}
-		
+
 		if (count($sectionData["GOODS"])) {
 			$arReportData[] = $sectionData;
 		}
