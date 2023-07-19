@@ -39,7 +39,9 @@ if ($lAdmin->IsDefaultFilter()) {
 
 $lAdmin->InitFilter($arFilterFields);
 
-$filter = [];
+$filter = [
+    'IBLOCK_ID' => [GOODS_IBLOCK_ID, SKU_IBLOCK_ID],
+];
 if (!empty($filter_product_name)) {
     $filter['%NAME'] = $filter_product_name;
 }

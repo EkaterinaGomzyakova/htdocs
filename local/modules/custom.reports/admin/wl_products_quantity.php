@@ -27,7 +27,7 @@ $sTableID = "tbl_products_quantity_v1";
 $oSort = new CAdminSorting($sTableID, "ID", "desc");
 $lAdmin = new CAdminList($sTableID, $oSort);
 
-$arFilterFields = array(
+$arFilterFields = [
 	"filter_product_name",
 	"filter_product_barcode",
 	"filter_product_section_id",
@@ -35,7 +35,7 @@ $arFilterFields = array(
 	"filter_date_document_to",
 	"filter_hide_doc",
 	'filter_store_id'
-);
+];
 
 if ($lAdmin->IsDefaultFilter()) {
 	$filter_product_name = "";
@@ -58,7 +58,7 @@ if (trim($filter_date_document_to) != '') {
 	$date_document_to_ts = time();
 }
 
-$arResult = array();
+$arResult = [];
 $arStores = [];
 $rsStore = CCatalogStore::GetList([], ['ACTIVE' => 'Y']);
 if (!empty($filter_store_id)) {
@@ -134,20 +134,21 @@ if ($set_filter == 'Y') {
 
 
 	$arBarCodes = [];
-	$dbBarCode = CCatalogStoreBarCode::getList(array(), array("IBLOCK_ID" => [GOODS_IBLOCK_ID, SKU_IBLOCK_ID]));
+	$dbBarCode = CCatalogStoreBarCode::getList([], ["IBLOCK_ID" => [GOODS_IBLOCK_ID, SKU_IBLOCK_ID]]);
 	while ($arBarCode = $dbBarCode->GetNext()) {
 		$arBarCodes[$arBarCode['PRODUCT_ID']] = $arBarCode['BARCODE'];
 	}
 
-	$dbProduct = CIBlockElement::GetList(array("NAME" => "ASC"), $arProductFilter);
+	$dbProduct = CIBlockElement::GetList(["NAME" => "ASC"], $arProductFilter, false, false, ['ID', 'IBLOCK_ID', 'NAME']);
 	while ($arProduct = $dbProduct->Fetch()) {
 		$arProduct['BARCODE'] = trim($arBarCodes[$arProduct['ID']]);
 		$arProducts[$arProduct['ID']] = $arProduct;
 	}
 
 	foreach ($arProducts as $arProduct) {
-		$filter_store_id = array_filter($filter_store_id);
 		if (!empty($filter_store_id) && is_array($filter_store_id)) {
+			$filter_store_id = array_filter($filter_store_id);
+
 			$arProduct["DOCS"] = [];
 			$rsDocElement = CCatalogStoreDocsElement::GetList(
 				[],
@@ -180,33 +181,36 @@ if ($set_filter == 'Y') {
 			}
 		}
 
-		$rsBasket = CSaleBasket::GetList([], ['PRODUCT_ID' => $arProduct['ID'], '!ORDER_ID' => false]);
+		$rsBasket = CSaleBasket::GetList([], ['PRODUCT_ID' => $arProduct['ID'], '!ORDER_ID' => false], false, false, ['ID', 'QUANTITY', 'ORDER_ID', 'PRODUCT_ID']);
 		$arProduct["ORDER"] = [];
 		while ($arBasket = $rsBasket->Fetch()) {
 			$arBasket['QUANTITY'] = intval($arBasket['QUANTITY']);
 			$arBasket['SHIPMENT'] = [];
-			if ($arShipment = \Bitrix\Sale\Internals\ShipmentItemStoreTable::getList(array(
-				'filter' => array(
+			if ($arShipment = \Bitrix\Sale\Internals\ShipmentItemStoreTable::getList([
+				'filter' => [
 					'BASKET_ID' => $arBasket['ID'],
-				),
-			))->fetch()) {
+				],
+			])->fetch()) {
 				$arBasket['SHIPMENT'] = $arShipment;
 			}
 			$arProduct["ORDER"][$arBasket['ORDER_ID']][] = $arBasket;
 		}
 
+
 		$arProduct["DOC_LIST"] = [];
 
 		if (!empty($arProduct["ORDER"])) {
-			$rsOrder = CSaleOrder::GetList([], ['ID' => array_keys($arProduct["ORDER"])]);
+			$rsOrder = CSaleOrder::GetList([], ['ID' => array_keys($arProduct["ORDER"])], false, false, ['ID', 'DATE_INSERT_FORMAT', 'STATUS_ID', 'ACCOUNT_NUMBER']);
 			while ($arOrder = $rsOrder->fetch()) {
 				if ($arOrder['STATUS_ID'] == 'RE') continue;
+
 				$arOrder['DATE_DOCUMENT'] = $arOrder['DATE_INSERT_FORMAT'];
 				$arOrder['DATE_DOCUMENT_TS'] = strtotime($arOrder['DATE_INSERT_FORMAT']);
 				$arOrder['DOC_TYPE'] = 'D';
 				$arProduct["DOC_LIST"][$arOrder['ID']] = $arOrder;
 			}
 		}
+
 
 		if (!empty($arProduct["DOCS"])) {
 			$rsDoc = CCatalogDocs::GetList(
@@ -319,12 +323,6 @@ if ($set_filter == 'Y') {
 		$arProduct["QUANTITY_FINISH"] = $arProduct["QUANTITY_START"] + $arProduct["QUANTITY_IN"] - $arProduct["QUANTITY_OUT"];
 		$arProduct["QUANTITY_AVALIABLE"] = $arProduct["QUANTITY_FINISH"] - $arProduct["QUANTITY_RESERVED"];
 
-		//Update Quantity Info
-		/*CCatalogProduct::Update($arProduct['ID'], ["QUANTITY" => $arProduct["QUANTITY_AVALIABLE"]]);
-		$rsStore = CCatalogStoreProduct::GetList([], ["PRODUCT_ID" => $arProduct['ID']]);
-		if($arStore = $rsStore->Fetch()) {
-			CCatalogStoreProduct::Update($arStore['ID'], ["STORE_ID"=> 1, "PRODUCT_ID" => $arProduct['ID'], "AMOUNT" => $arProduct["QUANTITY_AVALIABLE"]]);
-		}*/
 
 		if ($arProduct["QUANTITY_START"] == 0) {
 			$arProduct["QUANTITY_START"] = '';
@@ -350,7 +348,7 @@ function bxOrdersSort($a, $b)
 	$by = toUpper($by);
 	$order = toUpper($order);
 
-	if (in_array($by, array("ID", "QUANTITY_START", "QUANTITY_IN", "QUANTITY_OUT", "QUANTITY_FINISH", "QUANTITY_AVALIABLE"))) {
+	if (in_array($by, ["ID", "QUANTITY_START", "QUANTITY_IN", "QUANTITY_OUT", "QUANTITY_FINISH", "QUANTITY_AVALIABLE"])) {
 		if (DoubleVal($a[$by]) == DoubleVal($b[$by]))
 			return 0;
 		elseif (DoubleVal($a[$by]) > DoubleVal($b[$by]))
@@ -368,17 +366,17 @@ function bxOrdersSort($a, $b)
 }
 uasort($arResult, "bxOrdersSort");
 
-$arHeaders = array(
-	array("id" => "ID", "content" => "ID", "sort" => "ID", "default" => true),
-	array("id" => "BARCODE", "content" => "Штрихкод", "sort" => "BARCODE", "default" => true, "align" => "left"),
-	array("id" => "NAME", "content" => "Наименование", "sort" => "NAME", "default" => true, "align" => "left"),
-	array("id" => "QUANTITY_START", "content" => "Начальный остаток", "sort" => "QUANTITY_START", "default" => true, "align" => "left"),
-	array("id" => "QUANTITY_IN", "content" => "Приход", "sort" => "QUANTITY_IN", "default" => true, "align" => "left"),
-	array("id" => "QUANTITY_OUT", "content" => "Расход", "sort" => "QUANTITY_OUT", "default" => true, "align" => "left"),
-	array("id" => "QUANTITY_FINISH", "content" => "Конечный остаток", "sort" => "QUANTITY_FINISH", "default" => true, "align" => "left"),
-	array("id" => "QUANTITY_RESERVED", "content" => "Резерв", "sort" => "QUANTITY_RESERVED", "default" => true, "align" => "left"),
-	array("id" => "QUANTITY_AVALIABLE", "content" => "Доступное количество", "sort" => "QUANTITY_AVALIABLE", "default" => true, "align" => "left"),
-);
+$arHeaders = [
+	["id" => "ID", "content" => "ID", "sort" => "ID", "default" => true],
+	["id" => "BARCODE", "content" => "Штрихкод", "sort" => "BARCODE", "default" => true, "align" => "left"],
+	["id" => "NAME", "content" => "Наименование", "sort" => "NAME", "default" => true, "align" => "left"],
+	["id" => "QUANTITY_START", "content" => "Начальный остаток", "sort" => "QUANTITY_START", "default" => true, "align" => "left"],
+	["id" => "QUANTITY_IN", "content" => "Приход", "sort" => "QUANTITY_IN", "default" => true, "align" => "left"],
+	["id" => "QUANTITY_OUT", "content" => "Расход", "sort" => "QUANTITY_OUT", "default" => true, "align" => "left"],
+	["id" => "QUANTITY_FINISH", "content" => "Конечный остаток", "sort" => "QUANTITY_FINISH", "default" => true, "align" => "left"],
+	["id" => "QUANTITY_RESERVED", "content" => "Резерв", "sort" => "QUANTITY_RESERVED", "default" => true, "align" => "left"],
+	["id" => "QUANTITY_AVALIABLE", "content" => "Доступное количество", "sort" => "QUANTITY_AVALIABLE", "default" => true, "align" => "left"],
+];
 
 
 $lAdmin->AddHeaders($arHeaders);
@@ -563,8 +561,7 @@ while ($arResult = $dbResult->GetNext()) {
 
 $arSections = [];
 $arFilter = ['IBLOCK_ID' => [GOODS_IBLOCK_ID, SKU_IBLOCK_ID], 'ACTIVE' => 'Y'];
-$arSelect = ['ID', 'NAME', 'IBLOCK_ID', 'DEPTH_LEVEL'];
-$rsSection = CIBlockSection::getlist(['LEFT_MARGIN' => 'ASC'], $arFilter, false, $arSelect);
+$rsSection = CIBlockSection::getlist(['LEFT_MARGIN' => 'ASC'], $arFilter, false, ['ID', 'NAME', 'IBLOCK_ID', 'DEPTH_LEVEL']);
 if (!empty($filter_product_section_id)) {
 	$selectedSections = array_flip($filter_product_section_id);
 	while ($arSection = $rsSection->fetch()) {
@@ -583,12 +580,12 @@ if (!empty($filter_product_section_id)) {
 
 
 $lAdmin->AddFooter(
-	array(
-		array(
+	[
+		[
 			"title" => GetMessage("MAIN_ADMIN_LIST_SELECTED"),
 			"value" => $dbResult->SelectedRowsCount()
-		),
-	)
+		],
+	]
 );
 
 $lAdmin->AddAdminContextMenu();
@@ -678,11 +675,11 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 	</tr>
 	<?
 	$oFilter->Buttons(
-		array(
+		[
 			"table_id" => $sTableID,
 			"url" => $APPLICATION->GetCurPage(),
 			"form" => "find_form"
-		)
+		]
 	);
 	$oFilter->End();
 	?>
