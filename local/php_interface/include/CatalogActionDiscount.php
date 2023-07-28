@@ -44,6 +44,10 @@ function CalculateDiscountProperty()
         }
 
         if ($hasDiscount) {
+            if(!is_array($arProperties['HIT'])) {
+                $arProperties['HIT'] = [];
+            }
+            
             if (!in_array(CATALOG_DISCOUNT_ACTION_VALUE_ID, $arProperties['HIT'])) {
                 $arProperties['HIT'][] = CATALOG_DISCOUNT_ACTION_VALUE_ID;
                 CIBlockElement::SetPropertyValuesEx($arElement['ID'], GOODS_IBLOCK_ID, $arProperties);
