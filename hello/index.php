@@ -151,45 +151,45 @@
                     </tr>
                     <tr>
                         <td>Абсолютная красота волос</td>
-                        <td>990</td>
-                        <td>1490</td>
-                        <td>1990</td>
-                    </tr>
-                    <tr>
-                        <td>Абсолютная красота волос INTENSE</td>
-                        <td>1390</td>
-                        <td>1790</td>
-                        <td>2290</td>
+                        <td><nobr>2 190<small> руб.</small></nobr></td>
+                        <td><nobr>2 550<small> руб.</small></nobr></td>
+                        <td><nobr>3 190<small> руб.</small></nobr></td>
                     </tr>
                     <tr>
                         <td>Кератиновое чудо</td>
-                        <td>1490</td>
-                        <td>2190</td>
-                        <td>2850</td>
+                        <td><nobr>1 990<small> руб.</small></nobr></td>
+                        <td><nobr>2 750<small> руб.</small></nobr></td>
+                        <td><nobr>3 490<small> руб.</small></nobr></td>
                     </tr>
                     <tr>
                         <td>Кератиновое чудо INTENSE</td>
-                        <td>1790</td>
-                        <td>2590</td>
-                        <td>3190</td>
+                        <td><nobr>2 290<small> руб.</small></nobr></td>
+                        <td><nobr>3 150<small> руб.</small></nobr></td>
+                        <td><nobr>3 890<small> руб.</small></nobr></td>
                     </tr>
                     <tr>
                         <td>Кератиновое чудо MORE INTENSE</td>
-                        <td>2190</td>
-                        <td>3090</td>
-                        <td>3990</td>
+                        <td><nobr>2 890<small> руб.</small></nobr></td>
+                        <td><nobr>3 650<small> руб.</small></nobr></td>
+                        <td><nobr>4 390<small> руб.</small></nobr></td>
                     </tr>
                     <tr>
                         <td>Уплотнение и объем REPLUMPING</td>
-                        <td>990</td>
-                        <td>1590</td>
-                        <td>1790</td>
+                        <td><nobr>1 690<small> руб.</small></nobr></td>
+                        <td><nobr>2 190<small> руб.</small></nobr></td>
+                        <td><nobr>2 690<small> руб.</small></nobr></td>
+                    </tr>
+                    <tr>
+                        <td>Идеальный блонд HEART OF GLASS</td>
+                        <td><nobr>1 990<small> руб.</small></nobr></td>
+                        <td><nobr>2 390<small> руб.</small></nobr></td>
+                        <td><nobr>2 790<small> руб.</small></nobr></td>
                     </tr>
                     <tr>
                         <td>Мультимаскинг</td>
-                        <td>890</td>
-                        <td>990</td>
-                        <td>1090</td>
+                        <td><nobr>1 190<small> руб.</small></nobr></td>
+                        <td><nobr>1 250<small> руб.</small></nobr></td>
+                        <td><nobr>1 390<small> руб.</small></nobr></td>
                     </tr>
                 </table>
 
