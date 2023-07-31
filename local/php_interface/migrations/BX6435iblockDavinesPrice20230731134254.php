@@ -567,6 +567,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
 
         $helper->Iblock()->addElementIfNotExists($iblockID,
             [
+                'CODE' => 'abskv',
                 'NAME' => 'Абсолютная красота волос',
                 'SORT' => 10,
             ],
@@ -579,6 +580,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
 
         $helper->Iblock()->addElementIfNotExists($iblockID,
             [
+                'CODE' => 'krech',
                 'NAME' => 'Кератиновое чудо',
                 'SORT' => 20,
             ],
@@ -591,6 +593,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
 
         $helper->Iblock()->addElementIfNotExists($iblockID,
             [
+                'CODE' => 'krechintense',
                 'NAME' => 'Кератиновое чудо INTENSE',
                 'SORT' => 30,
             ],
@@ -603,6 +606,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
 
         $helper->Iblock()->addElementIfNotExists($iblockID,
             [
+                'CODE' => 'krechmoreintense',
                 'NAME' => 'Кератиновое чудо MORE INTENSE',
                 'SORT' => 40,
             ],
@@ -615,6 +619,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
 
         $helper->Iblock()->addElementIfNotExists($iblockID,
             [
+                'CODE' => 'upiobre',
                 'NAME' => 'Уплотнение и объем REPLUMPING',
                 'SORT' => 50,
             ],
@@ -627,6 +632,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
 
         $helper->Iblock()->addElementIfNotExists($iblockID,
             [
+                'CODE' => 'idblonhog',
                 'NAME' => 'Идеальный блонд HEART OF GLASS',
                 'SORT' => 60,
             ],
@@ -639,6 +645,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
 
         $helper->Iblock()->addElementIfNotExists($iblockID,
             [
+                'CODE' => 'mulmask',
                 'NAME' => 'Мультимаскинг',
                 'SORT' => 70,
             ],
