@@ -10,7 +10,7 @@ use Bitrix\Catalog\SubscribeTable;
 
 IncludeModuleLangFile(__FILE__);
 require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/sale/prolog.php");
-require($DOCUMENT_ROOT . "/bitrix/modules/main/include/prolog_admin_after.php");
+require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_after.php");
 
 
 define('REPORT_PRODUCT_TYPE_SIMPLE', 1);
@@ -295,12 +295,12 @@ function makeReportByGroup (CIBlockResult $dbGroupElements, array $itemsSubscrib
             <legend>Группировать товары по:</legend>
             <div>
                 <input type="radio" id="section" name="groupBy"
-                       value="section" <?= $_GET['groupBy'] == 'section' ? 'checked' : '' ?>>
+                       value="section" <?= $groupBy == 'section' ? 'checked' : '' ?>>
                 <label for="section">Разделу</label>
             </div>
             <div>
                 <input type="radio" id="brand" name="groupBy"
-                       value="brand" <?= $_GET['groupBy'] == 'brand' ? 'checked' : '' ?>>
+                       value="brand" <?= $groupBy == 'brand' ? 'checked' : '' ?>>
                 <label for="brand">Бренду</label>
             </div>
         </fieldset>
