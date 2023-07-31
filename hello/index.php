@@ -142,56 +142,29 @@
 
             <div class="davines-price">
                 <h2>Прайс</h2>
-                <table>
-                    <tr>
-                        <td>Услуги</td>
-                        <td>Короткие</td>
-                        <td>Средние</td>
-                        <td>Длинные</td>
-                    </tr>
-                    <tr>
-                        <td>Абсолютная красота волос</td>
-                        <td><nobr>2 190<small> руб.</small></nobr></td>
-                        <td><nobr>2 550<small> руб.</small></nobr></td>
-                        <td><nobr>3 190<small> руб.</small></nobr></td>
-                    </tr>
-                    <tr>
-                        <td>Кератиновое чудо</td>
-                        <td><nobr>1 990<small> руб.</small></nobr></td>
-                        <td><nobr>2 750<small> руб.</small></nobr></td>
-                        <td><nobr>3 490<small> руб.</small></nobr></td>
-                    </tr>
-                    <tr>
-                        <td>Кератиновое чудо INTENSE</td>
-                        <td><nobr>2 290<small> руб.</small></nobr></td>
-                        <td><nobr>3 150<small> руб.</small></nobr></td>
-                        <td><nobr>3 890<small> руб.</small></nobr></td>
-                    </tr>
-                    <tr>
-                        <td>Кератиновое чудо MORE INTENSE</td>
-                        <td><nobr>2 890<small> руб.</small></nobr></td>
-                        <td><nobr>3 650<small> руб.</small></nobr></td>
-                        <td><nobr>4 390<small> руб.</small></nobr></td>
-                    </tr>
-                    <tr>
-                        <td>Уплотнение и объем REPLUMPING</td>
-                        <td><nobr>1 690<small> руб.</small></nobr></td>
-                        <td><nobr>2 190<small> руб.</small></nobr></td>
-                        <td><nobr>2 690<small> руб.</small></nobr></td>
-                    </tr>
-                    <tr>
-                        <td>Идеальный блонд HEART OF GLASS</td>
-                        <td><nobr>1 990<small> руб.</small></nobr></td>
-                        <td><nobr>2 390<small> руб.</small></nobr></td>
-                        <td><nobr>2 790<small> руб.</small></nobr></td>
-                    </tr>
-                    <tr>
-                        <td>Мультимаскинг</td>
-                        <td><nobr>1 190<small> руб.</small></nobr></td>
-                        <td><nobr>1 250<small> руб.</small></nobr></td>
-                        <td><nobr>1 390<small> руб.</small></nobr></td>
-                    </tr>
-                </table>
+                <? $APPLICATION->IncludeComponent(
+                    "bitrix:news.list",
+                    "davines-price-table",
+                    array(
+                        "IBLOCK_TYPE" => "price",
+                        "IBLOCK_ID" => "38",
+                        "NEWS_COUNT" => "1000",
+                        "SORT_BY1" => "SORT",
+                        "SORT_ORDER1" => "ASC",
+                        "SORT_BY2" => "NAME",
+                        "SORT_ORDER2" => "ASC",
+                        "PROPERTY_CODE" => ["PRICE_LENGTH_SHORT", "PRICE_LENGTH_MEDIUM", "PRICE_LENGTH_LONG"],
+                        "AJAX_MODE" => "N",
+                        "SET_TITLE" => "N",
+                        "SET_META_KEYWORDS" => "N",
+                        "SET_META_DESCRIPTION" => "N",
+                        "SET_LAST_MODIFIED" => "N",
+                        "CACHE_TYPE" => "A",
+                        "CACHE_TIME" => "86400",
+                        "DISPLAY_TOP_PAGER" => "N",
+                        "DISPLAY_BOTTOM_PAGER" => "N",
+                    )
+                ); ?>
 
                 <p>В финале получаем классную лёгкую укладку и потрясающе красивые волосы!</p>
                 <p><strong>Хотите записаться на уход для волос Davines?</strong></p>
