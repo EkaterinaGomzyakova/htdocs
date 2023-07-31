@@ -145,6 +145,13 @@ if (WL\SnailShop::userIsShopAdmin()) {
                 'url'         => 'wl_not_selling_products.php',
                 'module_id'      => 'custom.reports',
             ),
+            18 => array(
+                'sort'        => 135,
+                'text'        => "Подписки покупателей на складах",
+                'title'       => "Подписки покупателей на складах",
+                'url'         => 'wl_buyer_products_subscription.php',
+                'module_id'      => 'custom.reports',
+            ),
         )
     );
 
