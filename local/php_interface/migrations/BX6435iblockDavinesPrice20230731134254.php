@@ -632,7 +632,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
 
         $helper->Iblock()->addElementIfNotExists($iblockID,
             [
-                'CODE' => 'iblohog',
+                'CODE' => 'idblonhog',
                 'NAME' => 'Идеальный блонд HEART OF GLASS',
                 'SORT' => 60,
             ],
