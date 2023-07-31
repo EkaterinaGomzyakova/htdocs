@@ -159,7 +159,7 @@
                         "SET_META_KEYWORDS" => "N",
                         "SET_META_DESCRIPTION" => "N",
                         "SET_LAST_MODIFIED" => "N",
-                        "CACHE_TYPE" => "Y",
+                        "CACHE_TYPE" => "A",
                         "CACHE_TIME" => "86400",
                         "DISPLAY_TOP_PAGER" => "N",
                         "DISPLAY_BOTTOM_PAGER" => "N",
