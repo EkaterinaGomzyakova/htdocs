@@ -21,6 +21,7 @@
     <? $APPLICATION->ShowHead(); ?>
     <?
     CModule::IncludeModule("aspro.next");
+    CModule::IncludeModule("wl.snailshop");
     CNext::SetJSOptions();
     ?>
 </head>
@@ -142,12 +143,13 @@
 
             <div class="davines-price">
                 <h2>Прайс</h2>
+
                 <? $APPLICATION->IncludeComponent(
                     "bitrix:news.list",
                     "davines-price-table",
                     array(
-                        "IBLOCK_TYPE" => "price",
-                        "IBLOCK_ID" => "38",
+                        "IBLOCK_TYPE" => "catalog",
+                        "IBLOCK_ID" => WL\Iblock::getIblockIDByCode('davines_price'),
                         "NEWS_COUNT" => "1000",
                         "SORT_BY1" => "SORT",
                         "SORT_ORDER1" => "ASC",

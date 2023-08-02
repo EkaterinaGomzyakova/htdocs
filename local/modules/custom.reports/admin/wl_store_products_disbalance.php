@@ -33,7 +33,7 @@ $dbResultStore = CCatalogStore::GetList(
 	['ACTIVE' => 'Y'],
 	false,
 	false,
-	['ID', 'TITLE']
+	['ID', 'TITLE', 'IS_DEFAULT']
 );
 $storages = [];
 $initialStoreAmount = [];
@@ -84,6 +84,9 @@ $tableColCount = $storeCount + 1;
 		<th>
 			Раздел/Товар
 		</th>
+		<th>
+			Резерв
+		</th>
 		<? foreach ($storages as $store) { ?>
 			<th style="width: 50px;">
 				Склад <?= $store["TITLE"] ?>
@@ -107,9 +110,16 @@ $tableColCount = $storeCount + 1;
 					<td style="<?= $style ?>">
 						<?= $product["PRODUCT_NAME"] ?>
 					</td>
+					<td>
+						<?= $product['QUANTITY_RESERVED'] ?>
+					</td>
 					<? foreach ($storages as $store) { ?>
 						<td>
-							<?= $product["STORE_AMOUNT"][$store["ID"]] ?>
+							<? if($store['IS_DEFAULT'] == 'Y' &&  $product["QUANTITY_RESERVED"] > 0) {?>
+								<nobr><?= $product["STORE_AMOUNT"][$store["ID"]] ?> <small>(С резервом: <?= $product["STORE_AMOUNT"][$store["ID"]] - $product["QUANTITY_RESERVED"] ?>)</small></nobr>
+							<? } else { ?>
+								<?= $product["STORE_AMOUNT"][$store["ID"]] ?>
+							<? } ?>
 						</td>
 					<? } ?>
 					</td>
@@ -133,7 +143,7 @@ function getDataBySections() {
 		['ACTIVE' => 'Y'],
 		false,
 		false,
-		['ID', 'TITLE']
+		['ID', 'TITLE', 'IS_DEFAULT']
 	);
 	$storages = [];
 	$initialStoreAmount = [];
@@ -182,6 +192,7 @@ function getDataBySections() {
 					['ID', 'AMOUNT', 'STORE_ID']
 				);
 				$dbStoreProductCount = $dbStoreProduct->SelectedRowsCount();
+
 				if ($dbStoreProductCount > 0 && $dbStoreProductCount < count($storages)) {
 					$storeAmount = $initialStoreAmount;
 					while ($arStoreProduct = $dbStoreProduct->Fetch())
@@ -190,7 +201,9 @@ function getDataBySections() {
 					$product = [
 						"PRODUCT_NAME" => $dbElement["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>',
 						"STORE_AMOUNT" => $storeAmount,
-						"TYPE" => REPORT_PRODUCT_TYPE_SIMPLE
+						'IS_DEFAULT_STORE' => $storages[$arStoreProduct['STORE_ID']]['IS_DEFAULT'],
+						"TYPE" => REPORT_PRODUCT_TYPE_SIMPLE,
+						'QUANTITY_RESERVED' => $arProduct['QUANTITY_RESERVED']
 					];
 					$sectionData["GOODS"][] = $product;
 				}
@@ -218,6 +231,7 @@ function getDataBySections() {
 						false,
 						['ID', 'AMOUNT', 'STORE_ID']
 					);
+
 					$dbStoreProductCount = $dbStoreProduct->SelectedRowsCount();
 					if ($dbStoreProductCount > 0 && $dbStoreProductCount < count($storages)) {
 						$storeAmount = $initialStoreAmount;
@@ -227,7 +241,9 @@ function getDataBySections() {
 						$SkuProduct[] = [
 							"PRODUCT_NAME" => $arSKU["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $arSKU['ID'] . '</small>',
 							"STORE_AMOUNT" => $storeAmount,
-							"TYPE" => REPORT_PRODUCT_TYPE_SKU
+							'IS_DEFAULT_STORE' => $storages[$arStoreProduct['STORE_ID']]['IS_DEFAULT'],
+							"TYPE" => REPORT_PRODUCT_TYPE_SKU,
+							'QUANTITY_RESERVED' => $arProduct['QUANTITY_RESERVED']
 						];
 					}
 				}
@@ -260,7 +276,7 @@ function getDataByBrand() {
 		['ACTIVE' => 'Y'],
 		false,
 		false,
-		['ID', 'TITLE']
+		['ID', 'TITLE', 'IS_DEFAULT']
 	);
 	$storages = [];
 	$initialStoreAmount = [];
@@ -303,7 +319,9 @@ function getDataByBrand() {
 					$product = [
 						"PRODUCT_NAME" => $dbElement["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>',
 						"STORE_AMOUNT" => $storeAmount,
-						"TYPE" => REPORT_PRODUCT_TYPE_SIMPLE
+						'IS_DEFAULT_STORE' => $storages[$dbStoreProduct['STORE_ID']]['IS_DEFAULT'],
+						"TYPE" => REPORT_PRODUCT_TYPE_SIMPLE,
+						'QUANTITY_RESERVED' => $arProduct['QUANTITY_RESERVED']
 					];
 					$sectionData["GOODS"][] = $product;
 				}
@@ -340,7 +358,9 @@ function getDataByBrand() {
 						$SkuProduct[] = [
 							"PRODUCT_NAME" => $arSKU["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $arSKU['ID'] . '</small>',
 							"STORE_AMOUNT" => $storeAmount,
-							"TYPE" => REPORT_PRODUCT_TYPE_SKU
+							'IS_DEFAULT_STORE' => $storages[$dbStoreProduct['STORE_ID']]['IS_DEFAULT'],
+							"TYPE" => REPORT_PRODUCT_TYPE_SKU,
+							'QUANTITY_RESERVED' => $arProduct['QUANTITY_RESERVED']
 						];
 					}
 				}
