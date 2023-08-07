@@ -33,11 +33,11 @@ class MainHandlers
             && $request->get('ID') > 0)
         {
             Asset::getInstance()->addJs("/local/admin/js/goods_flush_reserve.js");
-            array_unshift($items, [
+            $items[] = [
                 'TEXT' => '—бросить резерв',
                 'LINK' => '#',
                 'LINK_PARAM' => 'onclick="goodsFlushReserve(' . $request->get('ID') . ')"',
-            ]);
+            ];
         }
     }
 
