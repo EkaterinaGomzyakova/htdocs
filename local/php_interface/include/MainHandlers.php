@@ -2,6 +2,7 @@
 
 namespace WL;
 
+use Bitrix\Main\Application;
 use Bitrix\Main\Loader;
 use Bitrix\Main\Page\Asset;
 use Bitrix\Main\UserTable;
@@ -11,11 +12,32 @@ class MainHandlers
 {
     public static function OnAdminContextMenuShow(&$items)
     {
-        if ($_SERVER['PHP_SELF'] == '/bitrix/admin/sale_order_view.php' || $_SERVER['PHP_SELF'] == '/bitrix/admin/sale_order_edit.php') {
+        global $APPLICATION;
+
+        $strCurPage = $APPLICATION->GetCurPage();
+        $request = Application::getInstance()->getContext()->getRequest();
+
+        if ($strCurPage == '/bitrix/admin/sale_order_view.php' || $strCurPage == '/bitrix/admin/sale_order_edit.php') {
             CUtil::InitJSCore(array('window'));
             Asset::getInstance()->addJs("/local/admin/js/sale_order.js");
             self::showMsgCourier($items);
             self::showConsentProcessingPersonalData($items);
+        }
+
+        if ($strCurPage == '/bitrix/admin/iblock_element_edit.php'
+            && SnailShop::userIsShopAdmin()
+            && in_array($request->get('IBLOCK_ID'), [
+                \WL\Iblock::getIblockIDByCode('cosmetics', 'catalog'),
+                \WL\Iblock::getIblockIDByCode('cosmetics_sku', 'catalog')
+            ])
+            && $request->get('ID') > 0)
+        {
+            Asset::getInstance()->addJs("/local/admin/js/goods_flush_reserve.js");
+            array_unshift($items, [
+                'TEXT' => '—бросить резерв',
+                'LINK' => '#',
+                'LINK_PARAM' => 'onclick="goodsFlushReserve(' . $request->get('ID') . ')"',
+            ]);
         }
     }
 
