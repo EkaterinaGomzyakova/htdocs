@@ -200,7 +200,7 @@ if ($productSlider) {
 				$arImage,
 				array(
 					"TYPE" => "image",
-					"BIG" => CFile::ResizeImageGet($arImage["ID"], array("width" => 1000, "height" => 1000), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
+					"BIG" => CFile::ResizeImageGet($arImage["ID"], array("width" => 1500, "height" => 1500), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
 					"SMALL" => CFile::ResizeImageGet($arImage["ID"], array("width" => 400, "height" => 400), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
 					"THUMB" => CFile::ResizeImageGet($arImage["ID"], array("width" => 100, "height" => 100), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
 				)

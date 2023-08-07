@@ -1026,6 +1026,12 @@
     margin-top: 7px;
 }
 
+.yandex-rating {
+    display: block;
+    max-width: 150px;
+    margin: 10px 0px;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding: 0 15px
@@ -1112,5 +1118,9 @@
     .basket-items-list-wrapper-compact .basket-item-block-image {
         margin-right: 10px;
         flex: 0 0 50px;
+    }
+    
+    .yandex-rating {
+        margin: 10px auto;
     }
 }

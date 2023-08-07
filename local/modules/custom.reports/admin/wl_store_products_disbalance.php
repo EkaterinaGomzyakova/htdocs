@@ -319,7 +319,7 @@ function getDataByBrand() {
 					$product = [
 						"PRODUCT_NAME" => $dbElement["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>',
 						"STORE_AMOUNT" => $storeAmount,
-						'IS_DEFAULT_STORE' => $storages[$dbStoreProduct['STORE_ID']]['IS_DEFAULT'],
+						'IS_DEFAULT_STORE' => $storages[$arStoreProduct['STORE_ID']]['IS_DEFAULT'],
 						"TYPE" => REPORT_PRODUCT_TYPE_SIMPLE,
 						'QUANTITY_RESERVED' => $arProduct['QUANTITY_RESERVED']
 					];
@@ -358,7 +358,7 @@ function getDataByBrand() {
 						$SkuProduct[] = [
 							"PRODUCT_NAME" => $arSKU["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $arSKU['ID'] . '</small>',
 							"STORE_AMOUNT" => $storeAmount,
-							'IS_DEFAULT_STORE' => $storages[$dbStoreProduct['STORE_ID']]['IS_DEFAULT'],
+							'IS_DEFAULT_STORE' => $storages[$arStoreProduct['STORE_ID']]['IS_DEFAULT'],
 							"TYPE" => REPORT_PRODUCT_TYPE_SKU,
 							'QUANTITY_RESERVED' => $arProduct['QUANTITY_RESERVED']
 						];
