@@ -1006,6 +1006,13 @@ $useXmlId = Option::get('iblock', 'show_xml_id') === 'Y';
 
 $visibleHeaderIds = [];
 $arHeaders = array(
+	/* WL Custom */
+	array(
+		"id" => "NUMBER",
+		"content" => "¹",
+		"default" => true
+	),
+	/* end WL Custom */
 	array(
 		"id" => "IMAGE",
 		"content" => Loc::getMessage("CAT_DOC_PRODUCT_PICTURE"),
@@ -1018,13 +1025,7 @@ $arHeaders = array(
 	),
 );
 
-/* WL Custom */
-$arHeaders[] = array(
-	"id" => "NUMBER",
-	"content" => "¹",
-	"default" => true
-);
-/* end WL Custom */
+
 
 if ($useXmlId)
 {
