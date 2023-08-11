@@ -97,7 +97,9 @@ if ($showGadgetInfo == true) {
         $quantityProducts = 0;
         $sumPaid = 0;
         $sumCertificate = 0;
+        dump($key);
         foreach ($orderSortedByMonth as $order) {
+            //dump($order["ID"]);
             foreach ($productsBasket as $key => $item) {
                 if ($key == $order["ID"]) {
                     $quantityProducts += $item;
@@ -116,7 +118,8 @@ if ($showGadgetInfo == true) {
         $averageCheck = round($sumPrice/count($orderSortedByMonth)); //средний чек
         $averageQuantityProducts =  round($quantityProducts/count($orderSortedByMonth)); //среднее количество товаров в чеке
         $sumPaidWithoutCertificate = $sumPaid - $sumCertificate;
-        dump(GetTime(time()-86400*COption::GetOptionString("sale", "order_list_date", 30)));
+        dump("averageCheck " . $averageCheck);
+        dump("averageQuantityProducts " . $averageQuantityProducts);
         dump("sumPrice " . $sumPrice);
         dump("sumPaid " . $sumPaid);
         dump("sumPaidWithoutCertificate " . $sumPaidWithoutCertificate );
