@@ -64,12 +64,12 @@ if (strlen($filter_insert_date_from)>0)
 
 if (strlen($filter_status_date_to)>0)
 {
-	$arFilter["DATE_STATUS_TO"] = Trim($filter_status_date_to);
+	$arFilter["DATE_STATUS_TO"] = Trim($filter_status_date_to) . ' 23:59:59';
 }
 
 if (strlen($filter_insert_date_to)>0)
 {
-	$arFilter["DATE_INSERT_TO"] = Trim($filter_insert_date_to);
+	$arFilter["DATE_INSERT_TO"] = Trim($filter_insert_date_to) . ' 23:59:59';
 }
 
 if (strlen($filter_id_from)>0)

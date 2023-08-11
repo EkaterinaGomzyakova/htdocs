@@ -34,9 +34,7 @@ foreach ($arFullUserGroups as $group) {
     }
 }
 if ($showGadgetInfo == true) {
-    $firstOfThisMonth = date('Y-m') . '-01';
-    $necessaryMonthDate = date('Y-m' . '-01', strtotime($firstOfThisMonth . ' -1 month'));
-    $d = DateTime::createFromFormat('Y-m-d', $necessaryMonthDate);
+    $dateFrom = DateTime::createFromFormat('Y-m-d', date('Y-m-d', strtotime('-1 month')))->format('Y-m-01');
 
     $giftCertificateIds = [
         GIFT_CERTIFICATE_PRODUCT_ID
@@ -48,14 +46,14 @@ if ($showGadgetInfo == true) {
     }
 
 
-    $dbRes = CSaleOrder::GetList(Array("ID" => "DESC"), [
-        ">=DATE_STATUS" => date($DB->DateFormatToPHP(CSite::GetDateFormat("SHORT")), $d->getTimestamp()),
+    $dbRes = CSaleOrder::GetList(Array("DATE_STATUS" => "DESC"), [
+        ">=DATE_STATUS" => $dateFrom,
         "RESPONSIBLE_ID" => $USER->GetID(),
         "STATUS_ID" => "F",
         "CANCELED" => "N",
         "PAYED" => "Y",
-        "!PAY_SYSTEM_ID" => "PAY_SYSTEMS_ID_EXCLUDE_FROM_SALARY",
-    ], false, false, "*");
+        "!PAY_SYSTEM_ID" => PAY_SYSTEMS_ID_EXCLUDE_FROM_SALARY,
+    ], false, false, ["*"]);
 
 
     $arOrdersSortedByMonth = [];
@@ -63,10 +61,10 @@ if ($showGadgetInfo == true) {
     $sumGiftCertificateIds = [];
 
     while ($arOrder = $dbRes->fetch()) {
-        //dump($arOrder);
+        $totalSum = 0.00;
+        //dump("SUM_PAID " . $arOrder["SUM_PAID"]);
         $allIdOrders[] =  $arOrder["ID"];
         $month = date('m', strtotime($arOrder["DATE_STATUS"]));
-        $arOrdersSortedByMonth[$month][] = $arOrder;
 
         $order = Bitrix\Sale\Order::load($arOrder['ID']);
 
@@ -80,11 +78,17 @@ if ($showGadgetInfo == true) {
             {
                 $basketItem = $shipmentItem->getBasketItem();
                 if (in_array($basketItem->getProductId(), $giftCertificateIds) || CIBlockElement::GetIBlockByID($basketItem->getProductId()) == ADDITIONAL_CATALOG_IBLOCK_ID) {
-                    $sumGiftCertificateIds[$arOrder['ID']] += $basketItem->getPrice();
+                    continue;
                 }
+                $totalSum += $basketItem->getQuantity() * $basketItem->getPrice();
             }
+            //dump( "totalSumItem " . $totalSum);
+            $arOrder["TOTAL_SUM_ITEM"] = $totalSum;
         }
+
+        $arOrdersSortedByMonth[$month][] = $arOrder;
     }
+    //dump($arOrdersSortedByMonth);
 
     $res = CSaleBasket::GetList(array(), array("ORDER_ID" => $allIdOrders));
     $productsBasket = [];
@@ -96,10 +100,10 @@ if ($showGadgetInfo == true) {
         $sumPrice = 0;
         $quantityProducts = 0;
         $sumPaid = 0;
-        $sumCertificate = 0;
+        $sumPaidWithoutCertificate = 0;
         dump($key);
         foreach ($orderSortedByMonth as $order) {
-            //dump($order["ID"]);
+            dump($order["ID"]);
             foreach ($productsBasket as $key => $item) {
                 if ($key == $order["ID"]) {
                     $quantityProducts += $item;
@@ -114,10 +118,12 @@ if ($showGadgetInfo == true) {
 
             $sumPaid += $order["SUM_PAID"];
             $sumPrice += $order["PRICE"];
+
+            $sumPaidWithoutCertificate += $order["TOTAL_SUM_ITEM"];
         }
         $averageCheck = round($sumPrice/count($orderSortedByMonth)); //средний чек
         $averageQuantityProducts =  round($quantityProducts/count($orderSortedByMonth)); //среднее количество товаров в чеке
-        $sumPaidWithoutCertificate = $sumPaid - $sumCertificate;
+
         dump("averageCheck " . $averageCheck);
         dump("averageQuantityProducts " . $averageQuantityProducts);
         dump("sumPrice " . $sumPrice);
