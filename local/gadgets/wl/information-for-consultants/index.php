@@ -28,32 +28,60 @@ while ($bdGroups = $resultGroups->Fetch()) {
 $showGadgetInfo = false;
 
 foreach ($arFullUserGroups as $group) {
-    if (($group["ID"] == 1) || ($group["STRING_ID"] == "sellers") || ($group["STRING_ID"] == "sale_administrator")) {
-        echo("я увижу гаджетную инфу");
+    if (($group["STRING_ID"] == "admins") || ($group["STRING_ID"] == "sellers") || ($group["STRING_ID"] == "sale_administrator")) {
         $showGadgetInfo = true;
     }
 }
 if ($showGadgetInfo == true) {
-    $dateFrom = DateTime::createFromFormat('Y-m-d', date('Y-m-d', strtotime('-1 month')))->format('Y-m-01');
-
-    $giftCertificateIds = [
-        GIFT_CERTIFICATE_PRODUCT_ID
+    $arMonths = [
+        '01' => Loc::getMessage('January'),
+        '02' => Loc::getMessage('February'),
+        '03' => Loc::getMessage('March'),
+        '04' => Loc::getMessage('April'),
+        '05' => Loc::getMessage('May'),
+        '06' => Loc::getMessage('June'),
+        '07' => Loc::getMessage('July'),
+        '08' => Loc::getMessage('August'),
+        '09' => Loc::getMessage('September'),
+        '10' => Loc::getMessage('October'),
+        '11' => Loc::getMessage('November'),
+        '12' => Loc::getMessage('December'),
     ];
 
-    $dbCertificateProducts = CIBLockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, "!PROPERTY_GIFT_CERTIFICATE" => false], false, false, ['ID', 'PROPERTY_GIFT_CERTIFICATE']);
-    while($arCertificateProduct = $dbCertificateProducts->Fetch()) {
+    $dateFrom = DateTime::createFromFormat('d.m.Y', date('d.m.Y', strtotime('-1 month')))->format('01.m.Y');
+
+    $giftCertificateIds = [
+        GIFT_CERTIFICATE_PRODUCT_ID,
+    ];
+
+    $dbCertificateProducts = CIBLockElement::GetList(
+        [],
+        [
+            'IBLOCK_ID' => GOODS_IBLOCK_ID,
+            "!PROPERTY_GIFT_CERTIFICATE" => false,
+        ],
+        false,
+        false,
+        ['ID', 'PROPERTY_GIFT_CERTIFICATE']
+    );
+    while ($arCertificateProduct = $dbCertificateProducts->Fetch()) {
         $giftCertificateIds[] = $arCertificateProduct['ID'];
     }
 
+    $dbRes = \Bitrix\Sale\Order::getList(
 
-    $dbRes = CSaleOrder::GetList(Array("DATE_STATUS" => "DESC"), [
-        ">=DATE_STATUS" => $dateFrom,
-        "RESPONSIBLE_ID" => $USER->GetID(),
-        "STATUS_ID" => "F",
-        "CANCELED" => "N",
-        "PAYED" => "Y",
-        "!PAY_SYSTEM_ID" => PAY_SYSTEMS_ID_EXCLUDE_FROM_SALARY,
-    ], false, false, ["*"]);
+        [
+            'filter' => [
+                ">=DATE_STATUS" => $dateFrom,
+                "RESPONSIBLE_ID" => $USER->GetID(),
+                "STATUS_ID" => "F",
+                "CANCELED" => "N",
+                "PAYED" => "Y",
+                "!PAY_SYSTEM_ID" => PAY_SYSTEMS_ID_EXCLUDE_FROM_SALARY,
+            ],
+            'order' => ['DATE_STATUS' => 'DESC'],
+        ]
+    );
 
 
     $arOrdersSortedByMonth = [];
@@ -62,74 +90,89 @@ if ($showGadgetInfo == true) {
 
     while ($arOrder = $dbRes->fetch()) {
         $totalSum = 0.00;
-        //dump("SUM_PAID " . $arOrder["SUM_PAID"]);
-        $allIdOrders[] =  $arOrder["ID"];
+        $allIdOrders[] = $arOrder["ID"];
         $month = date('m', strtotime($arOrder["DATE_STATUS"]));
 
         $order = Bitrix\Sale\Order::load($arOrder['ID']);
 
         $shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
-        foreach ($shipmentCollection as $shipment)
-        {
+        foreach ($shipmentCollection as $shipment) {
             $systemItemCollection = $shipment->getShipmentItemCollection();
             $itemCollection = $systemItemCollection->getSellableItems();
 
-            foreach ($itemCollection as $shipmentItem)
-            {
+            foreach ($itemCollection as $shipmentItem) {
                 $basketItem = $shipmentItem->getBasketItem();
-                if (in_array($basketItem->getProductId(), $giftCertificateIds) || CIBlockElement::GetIBlockByID($basketItem->getProductId()) == ADDITIONAL_CATALOG_IBLOCK_ID) {
+                if (in_array($basketItem->getProductId(), $giftCertificateIds) || CIBlockElement::GetIBlockByID(
+                        $basketItem->getProductId()
+                    ) == ADDITIONAL_CATALOG_IBLOCK_ID) {
                     continue;
                 }
                 $totalSum += $basketItem->getQuantity() * $basketItem->getPrice();
             }
-            //dump( "totalSumItem " . $totalSum);
             $arOrder["TOTAL_SUM_ITEM"] = $totalSum;
         }
 
         $arOrdersSortedByMonth[$month][] = $arOrder;
     }
-    //dump($arOrdersSortedByMonth);
 
-    $res = CSaleBasket::GetList(array(), array("ORDER_ID" => $allIdOrders));
+    $res = CSaleBasket::GetList([], ["ORDER_ID" => $allIdOrders]);
     $productsBasket = [];
     while ($arItem = $res->Fetch()) {
         $productsBasket[$arItem["ORDER_ID"]] += $arItem["QUANTITY"];
-    }
+    } ?>
 
-    foreach ($arOrdersSortedByMonth as $key => $orderSortedByMonth) {
-        $sumPrice = 0;
-        $quantityProducts = 0;
-        $sumPaid = 0;
-        $sumPaidWithoutCertificate = 0;
-        dump($key);
-        foreach ($orderSortedByMonth as $order) {
-            dump($order["ID"]);
-            foreach ($productsBasket as $key => $item) {
-                if ($key == $order["ID"]) {
-                    $quantityProducts += $item;
+    <table class="bx-gadgets-table">
+        <tr>
+            <th></th>
+            <th><?= Loc::getMessage('average_check') ?></th>
+            <th><?= Loc::getMessage('average_quantity_products') ?></th>
+            <th><?= Loc::getMessage('sum_paid_without_certificate') ?></th>
+        </tr>
+
+        <? foreach ($arOrdersSortedByMonth as $key => $orderSortedByMonth) {
+            $sumPrice = 0;
+            $quantityProducts = 0;
+            $sumPaid = 0;
+            $sumPaidWithoutCertificate = 0;
+            foreach ($orderSortedByMonth as $order) {
+                foreach ($productsBasket as $keyBasket => $item) {
+                    if ($keyBasket == $order["ID"]) {
+                        $quantityProducts += $item;
+                    }
                 }
-            }
 
-            foreach ($sumGiftCertificateIds as $key => $gift) {
-                if ($key == $order["ID"]) {
-                    $sumCertificate += $gift;
+                foreach ($sumGiftCertificateIds as $keyCertificate => $gift) {
+                    if ($keyCertificate == $order["ID"]) {
+                        $sumCertificate += $gift;
+                    }
                 }
+
+                $sumPaid += $order["SUM_PAID"];
+                $sumPrice += $order["PRICE"];
+
+                $sumPaidWithoutCertificate += $order["TOTAL_SUM_ITEM"];
             }
+            $averageCheck = round($sumPrice / count($orderSortedByMonth)); //средний чек
+            $averageQuantityProducts = round(
+                $quantityProducts / count($orderSortedByMonth)
+            ); //среднее количество товаров в чеке
 
-            $sumPaid += $order["SUM_PAID"];
-            $sumPrice += $order["PRICE"];
+            $selectMonths = "";
+            foreach ($arMonths as $keyMonth => $month) {
+                if ($key == $keyMonth) {
+                    $selectMonths = $month;
+                }
+            } ?>
 
-            $sumPaidWithoutCertificate += $order["TOTAL_SUM_ITEM"];
+            <tr>
+                <td><?= $selectMonths ?></td>
+                <td align="center"><?= $averageCheck ?></td>
+                <td align="center"><?= $averageQuantityProducts ?></td>
+                <td align="center"><?= $sumPaidWithoutCertificate ?></td>
+            </tr>
+            <?php
         }
-        $averageCheck = round($sumPrice/count($orderSortedByMonth)); //средний чек
-        $averageQuantityProducts =  round($quantityProducts/count($orderSortedByMonth)); //среднее количество товаров в чеке
-
-        dump("averageCheck " . $averageCheck);
-        dump("averageQuantityProducts " . $averageQuantityProducts);
-        dump("sumPrice " . $sumPrice);
-        dump("sumPaid " . $sumPaid);
-        dump("sumPaidWithoutCertificate " . $sumPaidWithoutCertificate );
-
-    }
-}
+        ?>
+    </table>
+<?php }
 ?>
