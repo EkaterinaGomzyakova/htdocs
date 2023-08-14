@@ -22,6 +22,9 @@ class Check extends CBitrixComponent
 		$this->arResult["ORDERS_WITHOUT_RECEIPTS"]["NAME"] = "Заказы без чеков";
 		$this->arResult["ORDERS_WITHOUT_RECEIPTS"]["VALUE"] = $this->checkOrdersWithoutReceipts();
 
+		$this->arResult["CHECKS_WITH_ERRORS"]["NAME"] = "Чеки с ошибками";
+		$this->arResult["CHECKS_WITH_ERRORS"]["VALUE"] = $this->checkReceiptsWithErrors();
+
 		$this->arResult["UNPUBLISHED_COMMENTS"]["NAME"] = "Неопубликованные комментарии";
 		$this->arResult["UNPUBLISHED_COMMENTS"]["VALUE"] = $this->checkUnpublishedComments();
 
@@ -96,6 +99,31 @@ class Check extends CBitrixComponent
 
 		$this->includeComponentTemplate();
 	}
+
+	/**
+	 * Активные Товары без розничных цен
+	 * @return array
+	 */
+	public static function checkReceiptsWithErrors()
+	{
+		$arItems = [];
+
+		$dbReceipts = \Bitrix\Sale\Cashbox\Internals\CashboxCheckTable::getList([
+			'filter' => ['!STATUS' => 'Y'],
+			'select' => ['ID', 'ORDER_ID']
+		]);
+
+		while ($arReceipt = $dbReceipts->fetch()) {
+			$arItems[] = ['name' => "Чек по заказу " . $arReceipt['ORDER_ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $arReceipt['ORDER_ID']];
+		}
+		$result = [
+			'isSuccess' => empty($arItems),
+			'items' => $arItems
+		];
+
+		return $result;
+	}
+
 
 	/**
 	 * Активные Товары без розничных цен
