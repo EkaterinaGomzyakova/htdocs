@@ -149,10 +149,8 @@ if ($showGadgetInfo == true) {
 
                 $sumPaidWithoutCertificate += $order["TOTAL_SUM_ITEM"];
             }
-            $averageCheck = round($sumPrice / count($orderSortedByMonth)); //средний чек
-            $averageQuantityProducts = round(
-                $quantityProducts / count($orderSortedByMonth)
-            ); //среднее количество товаров в чеке
+            $averageCheck = round($sumPrice / count($orderSortedByMonth), 2); //средний чек
+            $averageQuantityProducts = round($quantityProducts / count($orderSortedByMonth), 2); //среднее количество товаров в чеке
 
             $selectMonths = "";
             foreach ($arMonths as $keyMonth => $month) {
@@ -162,10 +160,10 @@ if ($showGadgetInfo == true) {
             } ?>
 
             <tr>
-                <td><?= $selectMonths ?></td>
-                <td align="center"><?= $averageCheck ?></td>
+                <td><strong><?= $selectMonths ?></strong></td>
+                <td align="center"><?= CurrencyFormat($averageCheck, 'RUB'); ?></td>
                 <td align="center"><?= $averageQuantityProducts ?></td>
-                <td align="center"><?= $sumPaidWithoutCertificate ?></td>
+                <td align="center"><?= CurrencyFormat($sumPaidWithoutCertificate, 'RUB'); ?></td>
             </tr>
             <?php
         }
