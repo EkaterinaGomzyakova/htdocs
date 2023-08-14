@@ -1,7 +1,6 @@
 <?php
 
 use Bitrix\Main\Localization\Loc;
-use Bitrix\Sale;
 
 if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) {
     die();
@@ -69,7 +68,6 @@ if ($showGadgetInfo == true) {
     }
 
     $dbRes = \Bitrix\Sale\Order::getList(
-
         [
             'filter' => [
                 ">=DATE_STATUS" => $dateFrom,
@@ -82,7 +80,6 @@ if ($showGadgetInfo == true) {
             'order' => ['DATE_STATUS' => 'DESC'],
         ]
     );
-
 
     $arOrdersSortedByMonth = [];
     $allIdOrders = [];
@@ -130,10 +127,10 @@ if ($showGadgetInfo == true) {
         </tr>
 
         <? foreach ($arOrdersSortedByMonth as $key => $orderSortedByMonth) {
-            $sumPrice = 0;
+            $sumPrice = 0.00;
             $quantityProducts = 0;
-            $sumPaid = 0;
-            $sumPaidWithoutCertificate = 0;
+            $sumPaid = 0.00;
+            $sumPaidWithoutCertificate = 0.00;
             foreach ($orderSortedByMonth as $order) {
                 foreach ($productsBasket as $keyBasket => $item) {
                     if ($keyBasket == $order["ID"]) {
