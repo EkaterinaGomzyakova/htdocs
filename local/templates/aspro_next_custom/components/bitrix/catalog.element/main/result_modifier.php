@@ -8,6 +8,25 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 /** @var array $arParams */
 /** @var array $arResult */
 
+// get array relation for SKU ID and CODE
+$arSkuIdToCode = array_column(
+    array_map(
+        'current',
+        array_column(
+            array_column(
+                array_column(
+                    $arResult['OFFERS']
+                    , 'DISPLAY_PROPERTIES'
+                )
+                , 'VARIANT'
+            )
+            , 'LINK_ELEMENT_VALUE'
+        )
+    ), 'CODE', 'ID'
+);
+if (count($arSkuIdToCode))
+    $arResult['SKU_ID_TO_CODE'] = $arSkuIdToCode;
+
 $displayPreviewTextMode = array(
 	'H' => true,
 	'E' => true,
@@ -175,7 +194,6 @@ $arResult['CATALOG_QUANTITY'] = (0 < $arResult['CATALOG_QUANTITY'] && is_float($
 $arResult['CATALOG'] = false;
 if (!isset($arResult['CATALOG_SUBSCRIPTION']) || 'Y' != $arResult['CATALOG_SUBSCRIPTION'])
 	$arResult['CATALOG_SUBSCRIPTION'] = 'N';
-
 
 if ($arResult['PREVIEW_PICTURE'] && 'Y' == $arParams['ADD_DETAIL_TO_SLIDER'] && count($arResult['OFFERS']) == 0) {
 	$productSlider = CNext::getSliderForItemExt($arResult, $arParams['ADD_PICT_PROP'], 'Y' == $arParams['ADD_DETAIL_TO_SLIDER']);
@@ -351,6 +369,10 @@ if ($arResult['CATALOG'] && isset($arResult['OFFERS']) && !empty($arResult['OFFE
 		unset($arOffer);
 
 		CIBlockPriceTools::getTreePropertyValues($arSKUPropList, $arNeedValues);
+        // add CODE to props
+        foreach ($arSKUPropList['VARIANT']['VALUES'] as $skuId => &$skuPropertyValue) {
+            $skuPropertyValue['CODE'] = $arSkuIdToCode[$skuId];
+        }
 		$arResult["TMP_OFFERS_PROP"] = $arSKUPropList;
 	}
 
