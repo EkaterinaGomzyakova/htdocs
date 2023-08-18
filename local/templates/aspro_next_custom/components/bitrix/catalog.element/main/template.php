@@ -10,7 +10,6 @@ $arSkuIdCodeMap = [
     'CodeToId' => array_flip($arResult['SKU_ID_TO_CODE']),
 ];
 $jsobSkuIdCodeMap = \Bitrix\Main\Web\Json::encode($arSkuIdCodeMap);
-//dump($jsobSkuIdCodeMap);
 ?>
 <script language="JavaScript">
     var skuIdToCodeMap = <?= $jsobSkuIdCodeMap ?>;
@@ -96,9 +95,6 @@ unset($currencyList, $templateLibrary);
 $arSkuTemplate = array();
 if (!empty($arResult['SKU_PROPS'])) {
     $arSkuTemplate = CNext::GetSKUPropsArray($arResult['SKU_PROPS'], $arResult["SKU_IBLOCK_ID"], "list", $arParams["OFFER_HIDE_NAME_PROPS"]);
-//    dump($arResult['SKU_PROPS']);
-//    dump($arResult['SKU_IBLOCK_ID']);
-//    dump($arParams["OFFER_HIDE_NAME_PROPS"]);
 }
 $strMainID = $this->GetEditAreaId($arResult['ID']);
 
