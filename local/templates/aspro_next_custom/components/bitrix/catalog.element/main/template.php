@@ -3,7 +3,17 @@
 use Bitrix\Main\Localization\Loc;
 use Bitrix\Main\Grid\Declension;
 
-if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
+if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
+
+$arSkuIdCodeMap = [
+    'IdToCode' => $arResult['SKU_ID_TO_CODE'],
+    'CodeToId' => array_flip($arResult['SKU_ID_TO_CODE']),
+];
+$jsobSkuIdCodeMap = \Bitrix\Main\Web\Json::encode($arSkuIdCodeMap);
+?>
+<script language="JavaScript">
+    var skuIdToCodeMap = <?= $jsobSkuIdCodeMap ?>;
+</script>
 <div class="basket_props_block" id="bx_basket_div_<?= $arResult["ID"]; ?>" style="display: none;">
     <? if (!empty($arResult['PRODUCT_PROPERTIES_FILL'])) {
         foreach ($arResult['PRODUCT_PROPERTIES_FILL'] as $propID => $propInfo) {

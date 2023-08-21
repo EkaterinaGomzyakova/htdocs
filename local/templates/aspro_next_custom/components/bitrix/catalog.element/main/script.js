@@ -5,6 +5,63 @@ $(document).on('click', ".item-stock .store_view", function(){
 });
 
 $(document).ready(function (){
+
+	// + Sku ID to CODE
+	$(".bx_size_scroller_container ul li").click(event => {
+		let skuId = $(event.currentTarget).data('onevalue');
+		skuId = skuId ? parseInt(skuId) : 0;
+		let skuCode = '';
+		if (skuIdToCodeMap.IdToCode.hasOwnProperty(skuId))
+			skuCode = skuIdToCodeMap.IdToCode[skuId];
+
+		let newURL = window.location.pathname + "?";
+
+		let params = window.location.search.slice(1).split('&');
+
+		let data = [];
+		let isModified = false;
+		params.forEach(d => {
+			let pair = d.split('=');
+			if (pair[0] == 'variant') {
+				pair[1] = skuCode.toString();
+				isModified = true;
+			}
+			if (pair[0])
+				data.push({key: pair[0], value: pair[1]});
+		});
+		if (!isModified) {
+			data.push({key: 'variant', value: skuCode});
+		}
+
+		params = [];
+		data.forEach(d => {
+			if (d.value)
+				params.push(d.key + '=' + d.value);
+			else
+				params.push(d.key);
+		});
+		newURL += params.join('&');
+
+		window.history.pushState(newURL, '', newURL);
+	});
+	// ~ Sku ID to CODE
+
+	// + Sku CODE to ID - click after browser page loaded
+	let params = window.location.search.slice(1).split('&');
+	let skuCode = '';
+	params.forEach(d => {
+		let pair = d.split('=');
+		if (pair[0] == 'variant') {
+			skuCode = pair[1];
+		}
+	});
+	let skuId = 0;
+	if (skuCode && skuIdToCodeMap.CodeToId.hasOwnProperty(skuCode))
+		skuId = skuIdToCodeMap.CodeToId[skuCode];
+	if (skuId)
+		$(".bx_size_scroller_container ul li[data-onevalue=\"" + skuId.toString() + "\"]").click();
+	// ~ Sku CODE to ID - click after browser page loaded
+
 	$('.tab_slider_wrapp .tabs > li').first().addClass('cur');
 	$('.tab_slider_wrapp .slider_navigation > li').first().addClass('cur');
 	$('.tab_slider_wrapp .tabs_content > li').first().addClass('cur');
