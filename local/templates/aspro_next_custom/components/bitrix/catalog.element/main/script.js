@@ -64,7 +64,6 @@ async function historyOnPopState (event) {
 		await $(".bx_size_scroller_container ul li[data-onevalue=\"" + skuId.toString() + "\"]").click();
 	else {
 		let firstSkuItem = $(".bx_size_scroller_container ul li:first-child");
-		console.log(firstSkuItem);
 		if (firstSkuItem)
 			await firstSkuItem.click();
 	}
