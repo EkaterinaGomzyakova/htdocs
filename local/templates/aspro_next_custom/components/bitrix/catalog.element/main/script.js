@@ -5,6 +5,48 @@ $(document).on('click', ".item-stock .store_view", function(){
 	scroll_block($('.tabs_section'));
 });
 
+// SKU Id to Code and push history
+$(".bx_size_scroller_container ul li").click(event => {
+	if (historyActive)
+		return;
+	let skuId = $(event.currentTarget).data('onevalue');
+	skuId = skuId ? parseInt(skuId) : 0;
+	let skuCode = '';
+	if (skuIdToCodeMap.IdToCode.hasOwnProperty(skuId))
+		skuCode = skuIdToCodeMap.IdToCode[skuId];
+
+	let newURL = window.location.pathname + "?";
+
+	let params = window.location.search.slice(1).split('&');
+
+	let data = [];
+	let isModified = false;
+	params.forEach(d => {
+		let pair = d.split('=');
+		if (pair[0] == 'variant') {
+			pair[1] = skuCode.toString();
+			isModified = true;
+		}
+		if (pair[0])
+			data.push({key: pair[0], value: pair[1]});
+	});
+	if (!isModified) {
+		data.push({key: 'variant', value: skuCode});
+	}
+
+	params = [];
+	data.forEach(d => {
+		if (d.value)
+			params.push(d.key + '=' + d.value);
+		else
+			params.push(d.key);
+	});
+	newURL += params.join('&');
+
+	window.history.pushState(newURL, '', newURL);
+});
+
+// Pop history and SKU Code to Id, force click on SKU item
 async function historyOnPopState (event) {
 	historyActive = true;
 	let params = window.location.search.slice(1).split('&');
@@ -31,48 +73,6 @@ async function historyOnPopState (event) {
 addEventListener("popstate", historyOnPopState);
 
 $(document).ready(function (){
-	// + Sku ID to CODE
-	$(".bx_size_scroller_container ul li").click(event => {
-		if (historyActive)
-			return;
-		let skuId = $(event.currentTarget).data('onevalue');
-		skuId = skuId ? parseInt(skuId) : 0;
-		let skuCode = '';
-		if (skuIdToCodeMap.IdToCode.hasOwnProperty(skuId))
-			skuCode = skuIdToCodeMap.IdToCode[skuId];
-
-		let newURL = window.location.pathname + "?";
-
-		let params = window.location.search.slice(1).split('&');
-
-		let data = [];
-		let isModified = false;
-		params.forEach(d => {
-			let pair = d.split('=');
-			if (pair[0] == 'variant') {
-				pair[1] = skuCode.toString();
-				isModified = true;
-			}
-			if (pair[0])
-				data.push({key: pair[0], value: pair[1]});
-		});
-		if (!isModified) {
-			data.push({key: 'variant', value: skuCode});
-		}
-
-		params = [];
-		data.forEach(d => {
-			if (d.value)
-				params.push(d.key + '=' + d.value);
-			else
-				params.push(d.key);
-		});
-		newURL += params.join('&');
-
-		window.history.pushState(newURL, '', newURL);
-	});
-	// ~ Sku ID to CODE
-
 	// Sku CODE to ID - click after browser page loaded
 	historyOnPopState();
 
