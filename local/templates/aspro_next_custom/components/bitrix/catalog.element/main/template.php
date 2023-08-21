@@ -6,8 +6,8 @@ use Bitrix\Main\Grid\Declension;
 if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
 
 $arSkuIdCodeMap = [
-    'IdToCode' => $arResult['SKU_ID_TO_CODE'],
-    'CodeToId' => array_flip($arResult['SKU_ID_TO_CODE']),
+    'IdToCode' => $arResult['SKU_ID_TO_CODE'] ?? [],
+    'CodeToId' => array_flip($arResult['SKU_ID_TO_CODE'] ?? []),
 ];
 $jsobSkuIdCodeMap = \Bitrix\Main\Web\Json::encode($arSkuIdCodeMap);
 ?>

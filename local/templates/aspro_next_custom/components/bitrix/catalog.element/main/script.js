@@ -60,6 +60,11 @@ $(document).ready(function (){
 		skuId = skuIdToCodeMap.CodeToId[skuCode];
 	if (skuId)
 		$(".bx_size_scroller_container ul li[data-onevalue=\"" + skuId.toString() + "\"]").click();
+	else {
+		let firstSkuItem = $(".bx_size_scroller_container ul li:first-child");
+		if (firstSkuItem)
+			firstSkuItem.click();
+	}
 	// ~ Sku CODE to ID - click after browser page loaded
 
 	$('.tab_slider_wrapp .tabs > li').first().addClass('cur');
