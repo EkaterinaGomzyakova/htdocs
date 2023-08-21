@@ -11305,6 +11305,10 @@ body .menu-row .mega-menu table td.wide_menu>.wrap>.dropdown-menu>li>.dropdown-m
     margin-top: -10px
 }
 
+.menu-row.middle-block:not(.bglight) .mega-menu table td.icon.sale_icon:hover .wrap>a:before {
+    background: url(images/svg/Sale_colored.svg) 0 0 no-repeat;
+ }
+
 .logo_and_menu-row .logo-row .menu-row .mega-menu {
     height: 104px
 }
