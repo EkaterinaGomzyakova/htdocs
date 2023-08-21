@@ -1,13 +1,46 @@
 var ItemObj = {};
+var historyActive = false;
 
 $(document).on('click', ".item-stock .store_view", function(){
 	scroll_block($('.tabs_section'));
 });
 
-$(document).ready(function (){
+async function historyOnPopState (event) {
+	historyActive = true;
+	console.log(event);
+	let search = window.location.search;
+	if (event)
+		search = event.state.search;
+	console.log(search);
+//	let params = search.slice(1).split('&');
+	let params = window.location.search.slice(1).split('&');
+	let skuCode = '';
+	params.forEach(d => {
+		let pair = d.split('=');
+		if (pair[0] == 'variant') {
+			skuCode = pair[1];
+		}
+	});
+	let skuId = 0;
+	if (skuCode && skuIdToCodeMap.CodeToId.hasOwnProperty(skuCode))
+		skuId = skuIdToCodeMap.CodeToId[skuCode];
+	if (skuId)
+		await $(".bx_size_scroller_container ul li[data-onevalue=\"" + skuId.toString() + "\"]").click();
+	else {
+		let firstSkuItem = $(".bx_size_scroller_container ul li:first-child");
+		if (firstSkuItem)
+			await firstSkuItem.click();
+	}
+	historyActive = false;
+}
 
+addEventListener("popstate", historyOnPopState);
+
+$(document).ready(function (){
 	// + Sku ID to CODE
 	$(".bx_size_scroller_container ul li").click(event => {
+		if (historyActive)
+			return;
 		let skuId = $(event.currentTarget).data('onevalue');
 		skuId = skuId ? parseInt(skuId) : 0;
 		let skuCode = '';
@@ -46,26 +79,8 @@ $(document).ready(function (){
 	});
 	// ~ Sku ID to CODE
 
-	// + Sku CODE to ID - click after browser page loaded
-	let params = window.location.search.slice(1).split('&');
-	let skuCode = '';
-	params.forEach(d => {
-		let pair = d.split('=');
-		if (pair[0] == 'variant') {
-			skuCode = pair[1];
-		}
-	});
-	let skuId = 0;
-	if (skuCode && skuIdToCodeMap.CodeToId.hasOwnProperty(skuCode))
-		skuId = skuIdToCodeMap.CodeToId[skuCode];
-	if (skuId)
-		$(".bx_size_scroller_container ul li[data-onevalue=\"" + skuId.toString() + "\"]").click();
-	else {
-		let firstSkuItem = $(".bx_size_scroller_container ul li:first-child");
-		if (firstSkuItem)
-			firstSkuItem.click();
-	}
-	// ~ Sku CODE to ID - click after browser page loaded
+	// Sku CODE to ID - click after browser page loaded
+	historyOnPopState();
 
 	$('.tab_slider_wrapp .tabs > li').first().addClass('cur');
 	$('.tab_slider_wrapp .slider_navigation > li').first().addClass('cur');
