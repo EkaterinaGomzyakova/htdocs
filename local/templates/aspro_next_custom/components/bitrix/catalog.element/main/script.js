@@ -7,12 +7,6 @@ $(document).on('click', ".item-stock .store_view", function(){
 
 async function historyOnPopState (event) {
 	historyActive = true;
-	console.log(event);
-	let search = window.location.search;
-	if (event)
-		search = event.state.search;
-	console.log(search);
-//	let params = search.slice(1).split('&');
 	let params = window.location.search.slice(1).split('&');
 	let skuCode = '';
 	params.forEach(d => {
