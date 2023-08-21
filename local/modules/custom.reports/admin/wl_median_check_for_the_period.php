@@ -96,13 +96,16 @@ while($arOrder = $dbOrder->Fetch())
 	$arCompanyInfo[$arOrder['COMPANY_ID']]['TOTAL_ORDER_COUNT']++;
 }
 
+$arResult['ITEMS'] = [];
 foreach($arCompanies as $company) {
-	$arResult['ITEMS'][$company['ID']] = [
-		'MEDIAN_CHECK_SUM' => CurrencyFormat(round($arCompanyInfo[$company['ID']]['TOTAL_SUM'] / $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'], 2), "RUB"),
-		'MEDIAN_PRODUCT_COUNT' => round($arCompanyInfo[$company['ID']]['TOTAL_PRODUCT_COUNT'] / $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'], 2) . " רע",
-		'COMPANY' => $company['NAME'],
-		'ORDER_COUNT' => $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'],
-	];
+	if($arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'] > 0) {
+		$arResult['ITEMS'][$company['ID']] = [
+			'MEDIAN_CHECK_SUM' => CurrencyFormat(round($arCompanyInfo[$company['ID']]['TOTAL_SUM'] / $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'], 2), "RUB"),
+			'MEDIAN_PRODUCT_COUNT' => round($arCompanyInfo[$company['ID']]['TOTAL_PRODUCT_COUNT'] / $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'], 2) . " רע",
+			'COMPANY' => $company['NAME'],
+			'ORDER_COUNT' => $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'],
+		];
+	}
 }
 
 
