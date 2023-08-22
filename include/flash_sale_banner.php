@@ -35,6 +35,7 @@ if ($arProductDiscountBanner = $dbProductDiscountBanner->Fetch()) {
         .flashsale_title h2 {
             margin: 20px 0 20px 0;
             font-weight: normal;
+            font-style: italic;
             font-size: 40px;
             line-height: 1.2;
             text-align: center;
