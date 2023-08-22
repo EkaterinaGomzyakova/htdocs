@@ -126,8 +126,8 @@ if ($arProductDiscountBanner = $dbProductDiscountBanner->Fetch()) {
     </div>
 
     <script>
-        let arFlashsale = $('.flashsale_outer').attr('data-flashsale-end').split(' ');
-        var dtFlashsaleEnd = Date.parse(arFlashsale);
+        let strFlashsale = $('.flashsale_outer').attr('data-flashsale-end');
+        var dtFlashsaleEnd = Date.parse(strFlashsale);
         var intervalFlashsale = setInterval(() => {
             let totalSeconds = parseInt((dtFlashsaleEnd - new Date()) / 1000);
             if (totalSeconds < 0) {
