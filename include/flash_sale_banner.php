@@ -85,7 +85,8 @@ if ($arProductDiscountBanner = $dbProductDiscountBanner->Fetch()) {
     </style>
 
     <div class="maxwidth-theme flashsale_container flashsale_outer"
-         data-flashsale-end="<?= $flashsale_date->format('Y m d H i s') ?>">
+         onclick="window.location.href = '/offers/discount/'"
+         data-flashsale-end="<?= $flashsale_date->format('Y-m-d\TH:i:s\.\0\0\0+\0\3:\0\0') ?>">
         <div class="flashsale_title">
             <h2>
                 <?= $arProductDiscountBanner['NAME'] ?>
@@ -126,17 +127,7 @@ if ($arProductDiscountBanner = $dbProductDiscountBanner->Fetch()) {
 
     <script>
         let arFlashsale = $('.flashsale_outer').attr('data-flashsale-end').split(' ');
-        var dtFlashsaleEnd = new Date(
-            parseInt(arFlashsale[0], 10),
-            parseInt(arFlashsale[1], 10) - 1,
-            parseInt(arFlashsale[2], 10),
-            parseInt(arFlashsale[3], 10),
-            parseInt(arFlashsale[4], 10),
-            parseInt(arFlashsale[5], 10),
-        );
-        $('.flashsale_outer').click(e => {
-            window.location.href = '/offers/discount/';
-        });
+        var dtFlashsaleEnd = Date.parse(arFlashsale);
         var intervalFlashsale = setInterval(() => {
             let totalSeconds = parseInt((dtFlashsaleEnd - new Date()) / 1000);
             if (totalSeconds < 0) {
