@@ -2,6 +2,10 @@
 <?
 global $isShowSale, $isShowCatalogSections, $isShowCatalogElements, $isShowMiddleAdvBottomBanner, $isShowBlog, $USER;
 CModule::IncludeModule("wl.snailshop");
+
+if($USER->isAdmin()) {
+    include($_SERVER["DOCUMENT_ROOT"] . "/include/flash_sale_banner.php");
+}
 ?>
 
 <div class="maxwidth-theme">
