@@ -20,7 +20,7 @@ class Flashsale extends CBitrixComponent
         $dbProductDiscountBanner = CCatalogDiscount::GetList(
             ['ID' => 'DESC'],
             [
-                'SITE_ID' => $this->arParams['SITE_ID'] ?? 's1',
+                'SITE_ID' => SITE_ID,
                 'ACTIVE' => 'Y',
                 '+<ACTIVE_FROM' => $nowDate,
                 '>ACTIVE_TO' => $nowDate,
@@ -32,9 +32,7 @@ class Flashsale extends CBitrixComponent
             ['NAME', 'ACTIVE_TO', 'NOTES'],
         );
         if ($arProductDiscountBanner = $dbProductDiscountBanner->Fetch()) {
-            $this->arResult['ACTIVE'] = 'Y';
-
-            $dateTimeZone = new DateTimeZone($arParams['TIMEZONE'] ?? 'Europe/Moscow');
+            $dateTimeZone = new DateTimeZone('Europe/Moscow');
             $date = new DateTime('', $dateTimeZone);
             $offset = $dateTimeZone->getOffset($date)/60/60;
             $offset = ($offset < 0 ? '-' : '+') . str_pad(abs($offset), 2, '0', STR_PAD_LEFT);
@@ -62,9 +60,7 @@ class Flashsale extends CBitrixComponent
             $this->arResult['VAL2'] = str_pad($val2, 2, '0', STR_PAD_LEFT);
             $this->arResult['VAL3'] = str_pad($val3, 2, '0', STR_PAD_LEFT);
             $this->arResult['DAILY'] = $daily ? 'Y' : 'N';
-        } else {
-            $this->arResult['ACTIVE'] = 'N';
+            $this->includeComponentTemplate();
         }
-        $this->includeComponentTemplate();
     }
 }

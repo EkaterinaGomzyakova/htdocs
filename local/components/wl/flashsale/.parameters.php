@@ -9,14 +9,6 @@ $arComponentParameters = array(
     ),
 
     "PARAMETERS" => array(
-        "SITE_ID" => array(
-            "PARENT" => "BASE",
-            "NAME" => "Сайт",
-            "TYPE" => "STRING",
-            "MULTIPLE" => "N",
-            "ADDITIONAL_VALUES" => "N",
-            "DEFAULT" => 's1',
-        ),
         "XML_ID" => array(
             "PARENT" => "BASE",
             "NAME" => "Селектор XML_ID диконта для акции Flashsale",
@@ -24,14 +16,6 @@ $arComponentParameters = array(
             "MULTIPLE" => "N",
             "ADDITIONAL_VALUES" => "N",
             "DEFAULT" => 'BANNER',
-        ),
-        "TIMEZONE" => array(
-            "PARENT" => "BASE",
-            "NAME" => "Временная зона",
-            "TYPE" => "STRING",
-            "MULTIPLE" => "N",
-            "ADDITIONAL_VALUES" => "N",
-            "DEFAULT" => 'Europe/Moscow',
         ),
     ),
 );
