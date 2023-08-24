@@ -4,7 +4,7 @@ global $isShowSale, $isShowCatalogSections, $isShowCatalogElements, $isShowMiddl
 CModule::IncludeModule("wl.snailshop");
 
 if($USER->isAdmin()) {
-    $APPLICATION->IncludeComponent("bitrix:ui.blocks", "flashsale");
+    $APPLICATION->IncludeComponent("wl:flashsale", "");
 }
 ?>
 
