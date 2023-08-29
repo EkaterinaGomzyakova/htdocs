@@ -1039,28 +1039,6 @@ if (isset($arResult['DISPLAY_PROPERTIES']['BRAND'])) {
 	$arResult['DISPLAY_PROPERTIES']['BRAND']['DISPLAY_VALUE'] = '<a href="' . $brand['DETAIL_PAGE_URL'] . '">' . $brand['NAME'] . '<br><span class="small pops_list_brand_link">' . GetMessage('ALL_BRAND_PRODUCTS_TEXT') . '</span></a>';
 }
 
-/*stores product*/
-/*$arStores = CNextCache::CCatalogStore_GetList(array(), array("ACTIVE" => "Y"), false, false, array());
-
-$inStockStoreCount = 0;
-foreach ($arStores as $arStore) {
-	$rsStoreProducts = CCatalogStoreProduct::GetList(
-		[],
-		[
-			'PRODUCT_ID' => $arResult['ID'],
-			'STORE_ID' => $arStore['ID']
-		],
-		false,
-		false,
-		['AMOUNT']
-	);
-	if ($arStoreProducts = $rsStoreProducts->Fetch())
-		$inStockStoreCount += $arStoreProducts['AMOUNT'] > 0 ?: 0;
-}
-
-$arResult["STORES_IN_STOCK_COUNT"] = $inStockStoreCount;
-$arResult["STORES_COUNT"] = count($arStores);*/
-
 /*get tizers section*/
 if (is_array($arParams["SECTION_TIZER"]) && $arParams["SECTION_TIZER"]) {
 	$arTizersData = array();
