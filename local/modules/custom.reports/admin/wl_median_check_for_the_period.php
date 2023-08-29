@@ -28,7 +28,8 @@ $sort_order = $_REQUEST['order'];
 $arFilterFields = array(
 	"filter_insert_date_from",
 	"filter_insert_date_to",
-	"filter_responsible_id"
+	"filter_responsible_id",
+	'filer_hide_order_created_online'
 );
 
 if($lAdmin->IsDefaultFilter())
@@ -46,26 +47,30 @@ $arFilter = array();
 
 if (strlen($filter_insert_date_from)>0)
 {
-	$arFilter["DATE_INSERT_FROM"] = Trim($filter_insert_date_from) . ' 00:00:00';
+	$arFilter[">DATE_INSERT"] = Trim($filter_insert_date_from) . ' 00:00:00';
 } else {
 	$filter_insert_date_from_DAYS_TO_BACK = 1;
 	$filter_insert_date_from = GetTime(time() - 86400);
-	$arFilter["DATE_INSERT_FROM"] = Trim($filter_insert_date_from) . ' 00:00:00';
+	$arFilter[">DATE_INSERT"] = Trim($filter_insert_date_from) . ' 00:00:00';
 }
 
 if (strlen($filter_insert_date_to)>0)
 {
-	$arFilter["DATE_INSERT_TO"] = Trim($filter_insert_date_to) . ' 23:59:59';
+	$arFilter["<DATE_INSERT"] = Trim($filter_insert_date_to) . ' 23:59:59';
 } else {
 	$filter_insert_date_to_DAYS_TO_BACK = 1;
 	$filter_insert_date_to = GetTime(time() - 86400) . ' 23:59:59';
-	$arFilter["DATE_INSERT_TO"] = Trim($filter_insert_date_to) . ' 23:59:59';
+	$arFilter["<DATE_INSERT"] = Trim($filter_insert_date_to) . ' 23:59:59';
 }
 
 if(strlen($filter_responsible_id) > 0) {
 	$arFilter['RESPONSIBLE_ID'] = $filter_responsible_id;
 }
 
+if($filer_hide_order_created_online === 'Y') {
+	$arFilter['PROPERTY.ORDER_PROPS_ID'] = 13; //ORDER_CREATED_BY_BUYER
+	$arFilter['!PROPERTY.VALUE'] = 'Y';
+}
 
 $arResult = Array();
 
@@ -82,18 +87,19 @@ while($arUser = $rsUsers->fetch()){
 
 $arCompanyInfo = [];
 
-$dbOrder = CSaleOrder::GetList(Array("ID" => "DESC"), $arFilter,false, false, ["ID", 'COMPANY_ID']);
+$dbOrder = \Bitrix\Sale\Order::getList(['filter' => $arFilter, 'select' => ["ID", 'COMPANY_ID']]);
 while($arOrder = $dbOrder->Fetch())
 {
 	$order = Bitrix\Sale\Order::load($arOrder['ID']);
 	$basket = $order->getBasket();
+	$companyId = $order->getField('COMPANY_ID');
 
 	foreach ($basket as $basketItem) {
-		$arCompanyInfo[$arOrder['COMPANY_ID']]['TOTAL_PRODUCT_COUNT'] += $basketItem->getQuantity();
+		$arCompanyInfo[$companyId]['TOTAL_PRODUCT_COUNT'] += $basketItem->getQuantity();
 	}
 
-	$arCompanyInfo[$arOrder['COMPANY_ID']]['TOTAL_SUM'] += $order->getSumPaid();
-	$arCompanyInfo[$arOrder['COMPANY_ID']]['TOTAL_ORDER_COUNT']++;
+	$arCompanyInfo[$companyId]['TOTAL_SUM'] += $order->getSumPaid();
+	$arCompanyInfo[$companyId]['TOTAL_ORDER_COUNT']++;
 }
 
 $arResult['ITEMS'] = [];
@@ -147,11 +153,11 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_admin_aft
 	<?
 $oFilter = new CAdminFilter(
 	$sTableID."_filter",
-	array(
-	"Дата создания заказа",
-	"Наименование товара",
-	"Ответственный",
-	)
+	[
+		"Дата создания заказа",
+		"Ответственный",
+		"Скрывать заказы сделанные на сайте"
+	]
 );
 
 $oFilter->Begin();
@@ -165,6 +171,10 @@ $oFilter->Begin();
 	<tr>
 		<td>Ответственный</td>
 		<td><?echo FindUserID("filter_responsible_id", $filter_responsible_id, "", "find_form");?></td>
+	</tr>
+	<tr>
+		<td>Скрывать заказы сделанные на сайте?</td>
+		<td><label><input type="checkbox" name="filer_hide_order_created_online" value="Y" <?= $filer_hide_order_created_online == 'Y' ? 'checked' :''?>></label> Да</td>
 	</tr>
 	<?
 $oFilter->Buttons(
