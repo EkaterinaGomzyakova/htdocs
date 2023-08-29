@@ -106,27 +106,42 @@ $totalCount = CNext::GetTotalCount($arResult, $arParams);
 
 $arQuantityData = CNext::GetQuantityArray($totalCount, $arItemIDs["ALL_ITEM_IDS"], "N");
 
-if (isset($arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"])) {
-    $arQuantityDataHtml = '<div class="store-amount-details-caption"><span>Наличие в розничных магазинах</span></div>';
-    foreach ($arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"] as $storeInfo) {
-        if($storeInfo['IS_DEFAULT'] == "Y") {
-            $storeInfo['AMOUNT'] = ($storeInfo['AMOUNT'] - $storeInfo['QUANTITY_RESERVED'] > 0) ? $storeInfo['AMOUNT'] - $storeInfo['QUANTITY_RESERVED'] : 0;
-
-            if($storeInfo['AMOUNT'] === 0) {
-                continue;
+$storeItemAmountHtml = function (int $itemId) use ($arItemIDs, $arResult): string {
+    $useItemIds = [
+        'CATALOG_ITEM_ID' => $arItemIDs['ALL_ITEM_IDS']['CATALOG_ITEM_ID'],
+        'STORE_QUANTITY' => 0,
+    ];
+    $res = '';
+    if ($arResult['AMOUNT']['PRODUCTS'][$itemId]['NOT_DEFAULT_STORE_HAS_AMOUNT'] == 'Y') {
+        foreach ($arResult['AMOUNT']['PRODUCTS'][$itemId]['AMOUNT_IN_STORE'] as $storeKey => $amount) {
+            if ($arResult['AMOUNT']['STORES'][$storeKey]['IS_DEFAULT'] == "Y") {
+                $amount -= $arResult['AMOUNT']['PRODUCTS'][$itemId]['AMOUNT_RESERVED'];
+                if ($amount <= 0) {
+                    continue;
+                }
             }
+            $quantityHtml = CNext::GetQuantityArray($amount, $useItemIds)['HTML'];
+            $quantityHtml = '<div class="store-amount-details-title">'
+                . $arResult['AMOUNT']['STORES'][$storeKey]['TITLE']
+                . '</div> <div class="store-amount-details-quantity">'
+                . $quantityHtml
+                . '</div>';
+            $res .= '<div class="store-amount-details">'
+                . $quantityHtml
+                . '</div>';
         }
-        
-        $tmp = CNext::GetQuantityArray($storeInfo['AMOUNT'], $arItemIDs["ALL_ITEM_IDS"])['HTML'];
-        $tmp = '<div class="store-amount-details-title">' . $storeInfo['STORE_TITLE']
-            . '</div> <div class="store-amount-details-quantity">' .  $tmp . '</div>';
-        $arQuantityDataHtml .= '<div class="store-amount-details">' . $tmp . '</div>';
+        $res = '<div class="store-amount-details-caption"><span>'
+            . Loc::getMessage('AVAILABILITY_IN_RETAIL_TITLE')
+            . '</span></div>'
+            . $res;
     }
-    $arQuantityData['HTML'] .= $arQuantityDataHtml;
-}
+    return $res;
+};
 
 $arParams["BASKET_ITEMS"] = ($arParams["BASKET_ITEMS"] ? $arParams["BASKET_ITEMS"] : array());
-$useStores = $arParams["USE_STORE"] == "Y" && $arResult["STORES_COUNT"] && $arQuantityData["RIGHTS"]["SHOW_QUANTITY"];
+$useStores = $arParams["USE_STORE"] == "Y"
+    && count($arResult['AMOUNT']['STORES'])
+    && $arQuantityData["RIGHTS"]["SHOW_QUANTITY"];
 $showCustomOffer = (($arResult['OFFERS'] && $arParams["TYPE_SKU"] != "N") ? true : false);
 if ($showCustomOffer) {
     $templateData['JS_OBJ'] = $strObName;
@@ -670,19 +685,26 @@ $without_tags = trim($without_tags);
                 <? endif; ?>
                 <? } ?>
                 <div class="quantity_block_wrapper">
-                    <? if ($useStores){ ?>
-                    <div class="p_block">
-                        <? } ?>
-                        <?= $arQuantityData["HTML"]; ?>
-                        <? if ($useStores){ ?>
-                    </div>
-                <? } ?>
-                    <? if ($arParams["SHOW_CHEAPER_FORM"] == "Y"): ?>
+                    <?
+                    $amountHtml = $storeItemAmountHtml($arResult["ID"]);
+                    if ($amountHtml) {
+                        $arQuantityData['BY_STORE'] = $amountHtml;
+                    } else {
+                        $arQuantityData['BY_STORE'] = $arQuantityData['HTML'];
+                    }
+
+
+                    if ($useStores) {
+                        echo '<div class="p_block">' . $arQuantityData["BY_STORE"] . '</div>';
+                    } else {
+                        echo $arQuantityData["BY_STORE"];
+                    }
+                    if ($arParams["SHOW_CHEAPER_FORM"] == "Y") { ?>
                         <div class="cheaper_form">
                             <span class="animate-load" data-event="jqm" data-param-form_id="CHEAPER" data-name="cheaper" data-autoload-product_name="<?= $arResult["NAME"]; ?>"
                                   data-autoload-product_id="<?= $arResult["ID"]; ?>"><?= ($arParams["CHEAPER_FORM_NAME"] ? $arParams["CHEAPER_FORM_NAME"] : GetMessage("CHEAPER")); ?></span>
                         </div>
-                    <? endif; ?>
+                    <? } ?>
                 </div>
                 <? if ($arResult["COUNT_PRODUCT_IN_BASKET"]) { ?>
                     <div class="count-product-baskets-wrapper">
@@ -707,8 +729,19 @@ $without_tags = trim($without_tags);
                                 } ?>
                             </div>
                         <? } ?>
-                        <? $arItemJSParams = CNext::GetSKUJSParams($arResult, $arParams, $arResult, "Y"); ?>
+                        <? $arItemJSParams = CNext::GetSKUJSParams($arResult, $arParams, $arResult, "Y");
+                        foreach ($arItemJSParams['OFFERS'] as &$jsOffer) {
+                            $amountHtml = $storeItemAmountHtml($jsOffer['ID']);
+                            if ($amountHtml) {
+                                $jsOffer['AVAILIABLE']['BY_STORE'] = $amountHtml;
+                            } else {
+                                $jsOffer['AVAILIABLE']['BY_STORE'] = $jsOffer['AVAILIABLE']['HTML'];
+                            }
+                        }
+                        ?>
+
                         <script type="text/javascript">
+                            var  <? echo $arItemIDs["strObName"]; ?>Object = <? echo CUtil::PhpToJSObject($arItemJSParams, false, true); ?>;
                             var <? echo $arItemIDs["strObName"]; ?> =
                             new JCCatalogElement(<? echo CUtil::PhpToJSObject($arItemJSParams, false, true); ?>);
                         </script>

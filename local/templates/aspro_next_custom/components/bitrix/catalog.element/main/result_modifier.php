@@ -1040,7 +1040,7 @@ if (isset($arResult['DISPLAY_PROPERTIES']['BRAND'])) {
 }
 
 /*stores product*/
-$arStores = CNextCache::CCatalogStore_GetList(array(), array("ACTIVE" => "Y"), false, false, array());
+/*$arStores = CNextCache::CCatalogStore_GetList(array(), array("ACTIVE" => "Y"), false, false, array());
 
 $inStockStoreCount = 0;
 foreach ($arStores as $arStore) {
@@ -1058,8 +1058,8 @@ foreach ($arStores as $arStore) {
 		$inStockStoreCount += $arStoreProducts['AMOUNT'] > 0 ?: 0;
 }
 
-$arResult["STORES_COUNT"] = count($arStores);
 $arResult["STORES_IN_STOCK_COUNT"] = $inStockStoreCount;
+$arResult["STORES_COUNT"] = count($arStores);*/
 
 /*get tizers section*/
 if (is_array($arParams["SECTION_TIZER"]) && $arParams["SECTION_TIZER"]) {
@@ -1137,36 +1137,77 @@ if ($arResult["PRODUCT"]["QUANTITY"] > 0) {
     $arResult["COUNT_PRODUCT_IN_BASKET"] = WL\Basket::countProductInBaskets($arResult["ID"]);
 }
 
-// + ����������� ������� ������ �� ������ � ��������� ������
-$dbStores = CCatalogStore::GetList(['SORT' => 'DESC'], ['ACTIVE' => 'Y', 'IS_DEFAULT' => 'N'], false, false, ['ID']);
-$notDefaultStoreHasAmount = false;
 
+//// + Determine availability of products in stores, including SKU
+
+// fetch stores
+$dbStores = CCatalogStore::GetList(
+    [
+        'IS_DEFAULT' => 'DESC',
+        'SORT' => 'DESC'
+    ],
+    [
+        'ACTIVE' => 'Y'
+    ],
+    false,
+    false,
+    ['ID', 'TITLE', 'ADDRESS', 'IS_DEFAULT']
+);
+$defaultStore = 0;
 while($arStore = $dbStores->Fetch()) {
-	$dbStoreProduct = CCatalogStoreProduct::GetList([], ['PRODUCT_ID' => $arResult['ID'], 'STORE_ID' => $arStore['ID'], '>AMOUNT' => 0], false, false, ['ID']);
-	if($dbStoreProduct->SelectedRowsCount()) {
-		$notDefaultStoreHasAmount = true;
-		break;
-	}
+    $arResult['AMOUNT']['STORES'][$arStore['ID']] = $arStore;
+    if ($arStore['IS_DEFAULT'] == 'Y') {
+        $defaultStore = $arStore['ID'];
+    }
 }
 
-if ($notDefaultStoreHasAmount) {
-	$arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"] = [];
-	$dbStores = CCatalogStore::GetList(['IS_DEFAULT' => 'DESC', 'SORT' => 'DESC'], ['ACTIVE' => 'Y'], false, false, ['ID', 'TITLE', 'ADDRESS', 'IS_DEFAULT']);
-
-	while ($arStore = $dbStores->Fetch()) {
-		$arProduct = CCatalogProduct::GetList([], ['ID' => $arResult['ID']], false, false, ['QUANTITY_RESERVED'])->Fetch();
-
-		$dbStoreProduct = CCatalogStoreProduct::GetList([], ['PRODUCT_ID' => $arResult['ID'], 'STORE_ID' => $arStore['ID'], '>AMOUNT' => 0], false, false, ['ID', 'AMOUNT']);
-		while ($arStoreProduct = $dbStoreProduct->Fetch()) {
-			$arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"][] = [
-				'STORE_ID' => $arStore['ID'],
-				'STORE_TITLE' => trim($arStore['TITLE']),
-				'STORE_ADDRESS' => trim($arStore['ADDRESS']),
-				'AMOUNT' => $arStoreProduct['AMOUNT'],
-				'IS_DEFAULT' => $arStore['IS_DEFAULT'],
-				'QUANTITY_RESERVED' => $arProduct['QUANTITY_RESERVED']
-			];
-		}
-	}
+// make common list of product and SKUs
+$itemIds = [$arResult['ID']];
+if (is_array($arResult['OFFERS'])) {
+    $itemIds = array_merge(
+        $itemIds,
+        array_column($arResult['OFFERS'], 'ID')
+    );
 }
-// ~ ����������� ������� ������ �� ������ � ��������� ������
+
+// fetch quantity reserved for common product list
+$dbCatalogProduct = CCatalogProduct::GetList(
+    [],
+    [
+        'ID' => $itemIds
+    ],
+    false,
+    false,
+    ['ID', 'QUANTITY_RESERVED']
+);
+$catalogProduct = [];
+while ($arCatalogProduct = $dbCatalogProduct->Fetch()) {
+    $catalogProduct[$arCatalogProduct['ID']] = $arCatalogProduct['QUANTITY_RESERVED'];
+}
+
+// fetch storage amounts for common product list
+$dbStoreProduct = CCatalogStoreProduct::GetList(
+    [],
+    [
+        'PRODUCT_ID' => $itemIds,
+        'STORE_ID' => array_keys($arResult['AMOUNT']['STORES']),
+    ],
+    false,
+    false,
+    ['ID', 'STORE_ID', 'PRODUCT_ID', 'AMOUNT']
+);
+while ($arStoreProduct = $dbStoreProduct->Fetch()) {
+    if (!isset($arResult['AMOUNT']['PRODUCTS'][$arStoreProduct['PRODUCT_ID']])) {
+        $arResult['AMOUNT']['PRODUCTS'][$arStoreProduct['PRODUCT_ID']] = [
+            'IS_SKU' => $arStoreProduct['PRODUCT_ID'] == $arResult['ID'] ? 'N' : 'Y',
+            'NOT_DEFAULT_STORE_HAS_AMOUNT' => 'N',
+            'AMOUNT_RESERVED' => $catalogProduct[$arStoreProduct['PRODUCT_ID']],
+            'AMOUNT_IN_STORE' => []
+        ];
+    }
+    $arResult['AMOUNT']['PRODUCTS'][$arStoreProduct['PRODUCT_ID']]['AMOUNT_IN_STORE'][$arStoreProduct['STORE_ID']] = $arStoreProduct['AMOUNT'];
+    if ($arStoreProduct['STORE_ID'] != $defaultStore && $arStoreProduct['AMOUNT'] > 0) {
+        $arResult['AMOUNT']['PRODUCTS'][$arStoreProduct['PRODUCT_ID']]['NOT_DEFAULT_STORE_HAS_AMOUNT'] = 'Y';
+    }
+}
+//// ~ Determine availability of products in stores, including SKU
