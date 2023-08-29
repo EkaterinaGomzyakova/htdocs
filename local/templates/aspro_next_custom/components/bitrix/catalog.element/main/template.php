@@ -739,7 +739,6 @@ $without_tags = trim($without_tags);
                         ?>
 
                         <script type="text/javascript">
-                            var  <? echo $arItemIDs["strObName"]; ?>Object = <? echo CUtil::PhpToJSObject($arItemJSParams, false, true); ?>;
                             var <? echo $arItemIDs["strObName"]; ?> =
                             new JCCatalogElement(<? echo CUtil::PhpToJSObject($arItemJSParams, false, true); ?>);
                         </script>
