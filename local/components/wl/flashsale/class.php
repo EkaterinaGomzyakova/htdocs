@@ -7,7 +7,7 @@ use CIBlockElement;
 use Exception;
 
 /**
- * Класс работы с быстрой распродажей
+ * пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
  * Class Flashsale
  */
 class Flashsale extends CBitrixComponent
@@ -15,22 +15,21 @@ class Flashsale extends CBitrixComponent
 
     public function executeComponent()
     {
-        $nowDate = date("Y-m-d H:i:s");
+        $nowDate = date("d.m.Y H:i:s");
 
         $dbProductDiscountBanner = CCatalogDiscount::GetList(
             ['ID' => 'DESC'],
             [
-                'SITE_ID' => SITE_ID,
                 'ACTIVE' => 'Y',
                 '+<ACTIVE_FROM' => $nowDate,
                 '>ACTIVE_TO' => $nowDate,
-                'USE_COUPONS' => 'N',
                 'XML_ID' => $this->arParams['XML_ID'] ?? 'BANNER',
             ],
             false,
             false,
             ['NAME', 'ACTIVE_TO', 'NOTES'],
         );
+
         if ($arProductDiscountBanner = $dbProductDiscountBanner->Fetch()) {
             $dateTimeZone = new DateTimeZone('Europe/Moscow');
             $date = new DateTime('', $dateTimeZone);
