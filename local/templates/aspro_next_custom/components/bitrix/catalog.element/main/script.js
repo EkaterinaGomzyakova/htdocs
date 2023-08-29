@@ -2864,9 +2864,6 @@ window.JCCatalogElement.prototype.ChangeInfo = function()
 
 		this.setStoreBlock(this.offers[index].ID);
 
-		//// was:
-		// this.setQuantityStore(this.offers[index].MAX_QUANTITY, this.offers[index].AVAILIABLE.TEXT);
-		//// new:
 		this.setQuantityStoreHtml(this.offers[index].AVAILIABLE.BY_STORE);
 
 		this.incViewedCounter();
