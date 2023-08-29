@@ -2738,7 +2738,6 @@ window.JCCatalogElement.prototype.ChangeInfo = function()
 	{
 		for (i = 0; i < this.offers.length; i++)
 		{
-
 			if (this.config.showOfferGroup && this.offers[i].OFFER_GROUP)
 			{
 				if (i !== index)
@@ -2862,8 +2861,10 @@ window.JCCatalogElement.prototype.ChangeInfo = function()
 
 		this.offerNum = index;
 		this.QuantitySet(this.offerNum);
+
 		this.setStoreBlock(this.offers[index].ID);
-		this.setQuantityStore(this.offers[index].MAX_QUANTITY, this.offers[index].AVAILIABLE.TEXT);
+
+		this.setQuantityStoreHtml(this.offers[index].AVAILIABLE.BY_STORE);
 
 		this.incViewedCounter();
 		BX.onCustomEvent('onCatalogStoreProductChange', [this.offers[this.offerNum].ID]);
@@ -3299,6 +3300,18 @@ window.JCCatalogElement.prototype.setQuantityStore = function(quantity, text)
 		$(this.storeQuanity).find('.icon').removeClass('stock').addClass('order');
 	}
 	$(this.storeQuanity).find('.icon + span').html(text);
+	if(!$(".stores_tab").length){
+		$('.item-stock .store_view').removeClass('store_view');
+	}
+}
+
+/*
+    set store quantity html (for multi store display)
+    by D.Shram, 2023.08.29
+*/
+window.JCCatalogElement.prototype.setQuantityStoreHtml = function(html)
+{
+	$(this.storeQuanity).html(html);
 	if(!$(".stores_tab").length){
 		$('.item-stock .store_view').removeClass('store_view');
 	}

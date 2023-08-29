@@ -21,27 +21,35 @@
     margin-right: 6px;
 }
 
-.store-amount-details-caption {
+.quantity_block_wrapper .item-stock {
+    width: 100%;
+}
+
+.quantity_block_wrapper .store-amount-details-caption {
     width: 100%;
     margin: 5px 0 0 0;
     font-size: 13px;
 }
 
-.store-amount-details-caption span {
+.quantity_block_wrapper .item-stock .store-amount-details-caption {
+    margin-bottom: 10px;
+}
+
+.quantity_block_wrapper .store-amount-details-caption span {
     color: black;
     font-weight: 600;
 }
 
-.store-amount-details {
+.quantity_block_wrapper .store-amount-details {
     display: flex !important;
 }
 
-.store-amount-details-title {
+.quantity_block_wrapper .store-amount-details-title {
     flex: 1;
     color: black;
     font-size: 13px;
 }
 
-.store-amount-details-quantity {
+.quantity_block_wrapper .store-amount-details-quantity {
     margin: 5px 0 8px 0;
 }
