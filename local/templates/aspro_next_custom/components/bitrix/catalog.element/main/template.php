@@ -692,8 +692,6 @@ $without_tags = trim($without_tags);
                     } else {
                         $arQuantityData['BY_STORE'] = $arQuantityData['HTML'];
                     }
-
-
                     if ($useStores) {
                         echo '<div class="p_block">' . $arQuantityData["BY_STORE"] . '</div>';
                     } else {
