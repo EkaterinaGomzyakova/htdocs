@@ -30,8 +30,6 @@ $arFilterFields = array(
 	"filter_status_date_to",
 	"filter_insert_date_from",
 	"filter_insert_date_to",
-	"filter_id_from",
-	"filter_id_to",
 );
 
 if ($lAdmin->IsDefaultFilter()) {
@@ -41,8 +39,6 @@ if ($lAdmin->IsDefaultFilter()) {
 	$filter_insert_date_from_DAYS_TO_BACK = COption::GetOptionString("sale", "order_list_date", 30);
 	$filter_insert_date_from = GetTime(time() - 86400 * COption::GetOptionString("sale", "order_list_date", 30));
 
-	$filter_id_from = 0;
-	$filter_id_to = 0;
 	$set_filter = "Y";
 }
 
@@ -65,24 +61,6 @@ if (strlen($filter_status_date_to) > 0) {
 if (strlen($filter_insert_date_to) > 0) {
 	$arFilter["DATE_INSERT_TO"] = Trim($filter_insert_date_to) . ' 23:59:59';
 }
-
-if (strlen($filter_id_from) > 0) {
-	$arFilter[">=ID"] = Trim($filter_id_from);
-}
-
-if (strlen($filter_id_to) > 0) {
-	$arFilter["<=ID"] = Trim($filter_id_to);
-}
-
-if (strlen($filter_id_from) > 0)
-	$filter_id_from = Trim($filter_id_from);
-else
-	$filter_id_from = 0;
-
-if (strlen($filter_id_to) > 0)
-	$filter_id_to = Trim($filter_id_to);
-else
-	$filter_id_to = 0;
 
 
 $arResult = array();
@@ -234,8 +212,8 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 	$oFilter = new CAdminFilter(
 		$sTableID . "_filter",
 		array(
+			"Дата создания",
 			"Дата выполнения",
-			"ID",
 		)
 	);
 
@@ -251,22 +229,6 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 		<td>Дата присвоения заказу статуса Выполнен:</td>
 		<td>
 			<? echo CalendarPeriod("filter_status_date_from", $filter_status_date_from, "filter_status_date_to", $filter_status_date_to, "find_form", "Y") ?>
-		</td>
-	</tr>
-	<tr>
-		<td>ID заказа:</td>
-		<td>
-			<script language="JavaScript">
-				function filter_id_from_Change() {
-					if (document.find_form.filter_id_to.value.length <= 0) {
-						document.find_form.filter_id_to.value = document.find_form.filter_id_from.value;
-					}
-				}
-			</script>
-			с
-			<input type="text" name="filter_id_from" OnChange="filter_id_from_Change()" value="<? echo (IntVal($filter_id_from) > 0) ? IntVal($filter_id_from) : "" ?>" size="10">
-			по
-			<input type="text" name="filter_id_to" value="<? echo (IntVal($filter_id_to) > 0) ? IntVal($filter_id_to) : "" ?>" size="10">
 		</td>
 	</tr>
 	<?
