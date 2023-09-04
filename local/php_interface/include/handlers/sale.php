@@ -175,7 +175,6 @@ class Sale
                 }
 
                 $shipment->setField('DEDUCTED', 'Y');
-                AddMessage2Log('DEDUCTED');
             }
 
             self::$isShipmentsDeducted = true;

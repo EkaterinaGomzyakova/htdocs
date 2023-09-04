@@ -35,7 +35,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
         global $USER;
 
         $userId = $USER->getId();
-        $dateFrom = \COption::GetOptionString("wl.snailshop", "roulete_order_date_status", "01.01.3000");
+        $dateFrom = \COption::GetOptionString("wl.snailshop", "roulete_order_date_payed", "01.01.3000");
         $this->sumFrom = \COption::GetOptionString("wl.snailshop", "roulete_order_sum", 2_000);
 
         $arOrdersByUser = $this->getUserOrders($userId, $dateFrom);
@@ -105,10 +105,10 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
                 }
             }
         }
-        
-        return ($USER->GetID() == 1);
 
-        //return ($isRouleteActiveByCookie && $isRouleteActiveByOption === "Y" && $USER->isAuthorized() && $isPrizesEnough);
+         return $USER->isAdmin();
+
+        // return ($isRouleteActiveByCookie && $isRouleteActiveByOption === "Y" && $USER->isAuthorized() && $isPrizesEnough);
     }
 
     private function getPrizes()
@@ -131,7 +131,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
         CModule::IncludeModule("sale");
 
         $arUserOrders = [];
-        $dbOrders = \CSaleOrder::GetList([], ['USER_ID' => $userId, '>=DATE_INSERT' => $dateFrom, 'PAYED' => 'Y', '>=SUM_PAID' => $this->sumFrom], false, false, ['ID']);
+        $dbOrders = \CSaleOrder::GetList([], ['USER_ID' => $userId, '>=DATE_PAYED' => $dateFrom, 'PAYED' => 'Y', '>=SUM_PAID' => $this->sumFrom], false, false, ['ID']);
         while ($arOrder = $dbOrders->Fetch()) {
             $arUserOrders[] = $arOrder['ID'];
         }
@@ -151,12 +151,10 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
             $gamesCountAvailable = floor($orderSum / $this->sumFrom) - count(array_keys($arTotalWinnersOrdersList, $userOrderId));
 
             if($gamesCountAvailable > 0) {
-                $arAvaliableUserOrder[] = $userOrderId;
+                $arAvaliableUserOrder = array_merge($arAvaliableUserOrder, array_fill(0, $gamesCountAvailable, $userOrderId));
             }
         }
 
-        // dump($this->sumFrom);
-        // dump($arAvaliableUserOrder);
         return $arAvaliableUserOrder;
     }
 
