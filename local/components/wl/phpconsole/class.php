@@ -53,6 +53,49 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
         return $arParams;
     }
 
+
+    /**
+     * Get index file name
+     * @return string
+     */
+    private static function getFileIndex(): string {
+        $file = self::$dataPath . '/index.json';
+        if (file_exists($file))
+            return $file;
+        return '';
+    }
+
+    /**
+     * Get file name for storage
+     * @param string $fileName - file ID
+     * @return string
+     */
+    private static function getFileName(string $fileName, bool $create = false): string {
+        $file = self::$dataPath . '/' . $fileName . '.txt';
+        if ($create || file_exists($file))
+            return $file;
+        return '';
+    }
+
+    /**
+     * Check file ID for existence
+     * @param string $fileId - file ID
+     * @return bool
+     */
+    public static function checkFileName(string $fileId): bool {
+        return !!self::getFileName($fileId);
+    }
+
+    /**
+     * Check index file for existence
+     * @param string $folder - simple folder name in self::LOG_PATH_GLOBAL path
+     * @return bool
+     */
+    public static function checkFileIndex(): bool {
+        return !!self::getFileIndex();
+    }
+
+
     /**
      * Load log index
      * @global $_REQUEST = [
