@@ -1,3 +1,88 @@
+async function loadLogViewerIndex(path) {
+    try {
+        return await BX.ajax.runComponentAction(
+            'wlcomponents:logviewer',
+            'loadIndex', {
+                mode: 'class',
+                data: {
+                    PATH: path,
+                },
+            });
+    } catch (e) {
+        alert('Connection error');
+        console.error(e);
+    }
+}
+
+async function loadLogViewerFile(path, fileId) {
+    try {
+        return await BX.ajax.runComponentAction(
+            'wlcomponents:logviewer',
+            'loadLog', {
+                mode: 'class',
+                data: {
+                    PATH: path,
+                    FILE_ID: fileId
+                },
+            });
+    } catch (e) {
+        alert('Connection error');
+        console.error(e);
+    }
+}
+
+async function logViewerIndex(path) {
+    let obIndex = await loadLogViewerIndex(path);
+    let indexHtml = obIndex.data.html;
+    $('#log_viewer').html(indexHtml);
+}
+
+async function logViewerGotoFile(path, fileId) {
+    let obLog = await loadLogViewerFile(path, fileId);
+    let logHtml = obLog.data.html;
+    $('#log_viewer').html(logHtml);
+}
+
+function logViewerCheckAll () {
+    $('.log_viewer__index_item_checkbox').prop('checked', true);
+    return false;
+}
+
+function logViewerCheckNone () {
+    $('.log_viewer__index_item_checkbox').prop('checked', false);
+    return false;
+}
+
+async function logViewerDelete (path, arFileIds) {
+    try {
+        await BX.ajax.runComponentAction(
+            'wlcomponents:logviewer',
+            'deleteLog', {
+                mode: 'class',
+                data: {
+                    PATH: path,
+                    FILE_IDS: arFileIds
+                },
+            });
+    } catch (e) {
+        alert('Connection error');
+        console.error(e);
+    } finally {
+        await logViewerIndex(path);
+    }
+}
+
+function logViewerCheckDelete (path) {
+    let arFileIds = [];
+    $('.log_viewer__index_item_checkbox:checked').each ((index, listItem) => {
+        arFileIds.push($(listItem).attr('data-file_id'));
+    });
+    if (arFileIds.length)
+        logViewerDelete(path, arFileIds);
+    return false;
+}
+
+
 var showFilesPanel = function () {
     // console.log(BX.proxy_context);
     $('#tab_files').show();
