@@ -47,6 +47,13 @@ if (WL\SnailShop::userIsShopAdmin()) {
                 'url'         => 'wl_orders_salary.php' . $salary_filter,
                 'module_id'      => 'custom.reports',
             ),
+            3 => array(
+                'sort'        => 100,
+                'text'        => "Продажи сотрудников в розницу",
+                'title'       => "Продажи сотрудников в розницу",
+                'url'         => 'wl_orders_salary_retail.php' . $salary_filter,
+                'module_id'      => 'custom.reports',
+            ),
             4 => array(
                 'sort'        => 100,
                 'text'        => "Продажи сотрудников за период (2023)",

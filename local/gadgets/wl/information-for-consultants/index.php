@@ -83,10 +83,24 @@ if ($showGadgetInfo == true) {
 
     $arOrdersSortedByMonth = [];
     $allIdOrders = [];
-    $sumGiftCertificateIds = [];
 
     while ($arOrder = $dbRes->fetch()) {
         $totalSum = 0.00;
+        $order = Bitrix\Sale\Order::load($arOrder['ID']);
+
+        $isOrderCreatedByBuyer = false;
+        $propertyCollection = $order->getPropertyCollection();
+        foreach ($propertyCollection as $property) {
+            if ($property->getField('CODE') == "ORDER_CREATED_BY_BUYER") {
+                $isOrderCreatedByBuyer = ($property->getValue() == "Y") ? true : false;
+            }
+        }
+    
+        if($isOrderCreatedByBuyer) {
+            continue;
+        }
+
+
         $allIdOrders[] = $arOrder["ID"];
         $month = date('m', strtotime($arOrder["DATE_STATUS"]));
 
@@ -137,15 +151,8 @@ if ($showGadgetInfo == true) {
                         $quantityProducts += $item;
                     }
                 }
-
-                foreach ($sumGiftCertificateIds as $keyCertificate => $gift) {
-                    if ($keyCertificate == $order["ID"]) {
-                        $sumCertificate += $gift;
-                    }
-                }
                 
                 $sumPrice += $order["PRICE"];
-
                 $sumPaidWithoutCertificate += $order["TOTAL_SUM_ITEM"];
             }
             $averageCheck = round($sumPaidWithoutCertificate / count($orderSortedByMonth), 2); //средний чек
