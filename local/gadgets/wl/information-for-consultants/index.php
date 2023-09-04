@@ -123,13 +123,13 @@ if ($showGadgetInfo == true) {
             <th></th>
             <th><?= Loc::getMessage('average_check') ?></th>
             <th><?= Loc::getMessage('average_quantity_products') ?></th>
+            <th><?= Loc::getMessage('check_count') ?></th>
             <th><?= Loc::getMessage('sum_paid_without_certificate') ?></th>
         </tr>
 
         <? foreach ($arOrdersSortedByMonth as $key => $orderSortedByMonth) {
             $sumPrice = 0.00;
             $quantityProducts = 0;
-            $sumPaid = 0.00;
             $sumPaidWithoutCertificate = 0.00;
             foreach ($orderSortedByMonth as $order) {
                 foreach ($productsBasket as $keyBasket => $item) {
@@ -143,13 +143,12 @@ if ($showGadgetInfo == true) {
                         $sumCertificate += $gift;
                     }
                 }
-
-                $sumPaid += $order["SUM_PAID"];
+                
                 $sumPrice += $order["PRICE"];
 
                 $sumPaidWithoutCertificate += $order["TOTAL_SUM_ITEM"];
             }
-            $averageCheck = round($sumPrice / count($orderSortedByMonth), 2); //средний чек
+            $averageCheck = round($sumPaidWithoutCertificate / count($orderSortedByMonth), 2); //средний чек
             $averageQuantityProducts = round($quantityProducts / count($orderSortedByMonth), 2); //среднее количество товаров в чеке
 
             $selectMonths = "";
@@ -163,6 +162,7 @@ if ($showGadgetInfo == true) {
                 <td><strong><?= $selectMonths ?></strong></td>
                 <td align="center"><?= CurrencyFormat($averageCheck, 'RUB'); ?></td>
                 <td align="center"><?= $averageQuantityProducts ?></td>
+                <td align="center"><?= count($orderSortedByMonth) ?></td>
                 <td align="center"><?= CurrencyFormat($sumPaidWithoutCertificate, 'RUB'); ?></td>
             </tr>
             <?php

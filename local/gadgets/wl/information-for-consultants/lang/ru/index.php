@@ -1,6 +1,7 @@
 <?
 
 $MESS['average_check'] = 'Средний чек';
+$MESS['check_count'] = 'Кол-во чеков';
 $MESS['average_quantity_products'] = 'Среднее количество товаров в чеке';
 $MESS['sum_paid_without_certificate'] = 'Сумма продаж за минусом сертификатов';
 $MESS['January'] = 'Январь';

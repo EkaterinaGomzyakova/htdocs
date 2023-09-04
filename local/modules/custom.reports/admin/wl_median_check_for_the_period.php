@@ -75,6 +75,26 @@ $arCompanies[] = [
 	'NAME' => 'Интернет-магазин',
 ];
 
+
+$giftCertificateIds = [
+	GIFT_CERTIFICATE_PRODUCT_ID,
+];
+
+$dbCertificateProducts = CIBLockElement::GetList(
+	[],
+	[
+		'IBLOCK_ID' => GOODS_IBLOCK_ID,
+		"!PROPERTY_GIFT_CERTIFICATE" => false,
+	],
+	false,
+	false,
+	['ID', 'PROPERTY_GIFT_CERTIFICATE']
+);
+while ($arCertificateProduct = $dbCertificateProducts->Fetch()) {
+	$giftCertificateIds[] = $arCertificateProduct['ID'];
+}
+
+
 $arResponsible = [];
 $rsUsers = CUser::GetList(($by = "personal_country"), ($order = "desc"), ["ACTIVE"  => "Y", "GROUPS_ID" => [1, 9, 10, 14]]);
 while ($arUser = $rsUsers->fetch()) {
@@ -85,6 +105,7 @@ $arCompanyInfo = [];
 
 $dbOrder = \Bitrix\Sale\Order::getList(['filter' => $arFilter, 'select' => ["ID"]]);
 while ($order = $dbOrder->fetch()) {
+	$totalSum = 0.00;
 	$order = \Bitrix\Sale\Order::load($order['ID']);
 	$basket = $order->getBasket();
 
@@ -107,7 +128,23 @@ while ($order = $dbOrder->fetch()) {
 		$arCompanyInfo[$companyId]['TOTAL_PRODUCT_COUNT'] += $basketItem->getQuantity();
 	}
 
-	$arCompanyInfo[$companyId]['TOTAL_SUM'] += $order->getSumPaid();
+	$shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
+	foreach ($shipmentCollection as $shipment) {
+		$systemItemCollection = $shipment->getShipmentItemCollection();
+		$itemCollection = $systemItemCollection->getSellableItems();
+
+		foreach ($itemCollection as $shipmentItem) {
+			$basketItem = $shipmentItem->getBasketItem();
+			if (in_array($basketItem->getProductId(), $giftCertificateIds) || CIBlockElement::GetIBlockByID(
+					$basketItem->getProductId()
+				) == ADDITIONAL_CATALOG_IBLOCK_ID) {
+				continue;
+			}
+			$totalSum += $basketItem->getQuantity() * $basketItem->getPrice();
+		}
+		$arCompanyInfo[$companyId]['TOTAL_SUM'] += $totalSum;
+	}
+
 	$arCompanyInfo[$companyId]['TOTAL_ORDER_COUNT']++;
 }
 
@@ -119,6 +156,7 @@ foreach ($arCompanies as $company) {
 			'MEDIAN_PRODUCT_COUNT' => round($arCompanyInfo[$company['ID']]['TOTAL_PRODUCT_COUNT'] / $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'], 2) . " шт",
 			'COMPANY' => $company['NAME'],
 			'ORDER_COUNT' => $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'],
+			'SUM' => CurrencyFormat($arCompanyInfo[$company['ID']]['TOTAL_SUM'], 'RUB'),
 		];
 	}
 }
@@ -129,6 +167,7 @@ $arHeaders = array(
 	array("id" => "MEDIAN_CHECK_SUM", "content" => "Средний чек", "sort" => "MEDIAN_CHECK_SUM", "default" => true),
 	array("id" => "MEDIAN_PRODUCT_COUNT", "content" => "Среднее кол-во товаров в чеке",  "sort" => "MEDIAN_PRODUCT_COUNT", "default" => true, "align" => "left"),
 	array("id" => "ORDER_COUNT", "content" => "Кол-во чеков",  "sort" => "ORDER_COUNT", "default" => true, "align" => "left"),
+	array("id" => "SUM", "content" => "Сумма",  "sort" => "SUM", "default" => true, "align" => "left"),
 
 );
 
