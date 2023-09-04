@@ -77,9 +77,16 @@ if (strlen($filter_name) > 0) {
 $arProductFilter = array_merge(['IBLOCK_ID' => GOODS_IBLOCK_ID, 'ACTIVE' => 'Y'], $arProductFilter);
 
 $arProducts = [];
-$dbProducts = CIBlockElement::GetList([$sort_by => $sort_order], $arProductFilter, false, false, ['ID', 'NAME', 'DETAIL_PAGE_URL', 'AVAILABLE']);
+$dbProducts = CIBlockElement::GetList([$sort_by => $sort_order], $arProductFilter, false, false, ['ID', 'IBLOCK_ID', 'NAME', 'AVAILABLE', 'TYPE']);
 while ($arProduct = $dbProducts->Fetch()) {
-	$arProducts[$arProduct['ID']] = $arProduct;
+	if($arProduct['TYPE'] == 3) { //product with SKU
+		$dbSKUs = CIBlockElement::GetList([$sort_by => $sort_order], ['PROPERTY_CML2_LINK' => $arProduct['ID']], false, false, ['ID', 'IBLOCK_ID', 'NAME', 'AVAILABLE', 'TYPE']);
+		while($arSKU = $dbSKUs->Fetch()) {
+			$arProducts[$arSKU['ID']] = $arSKU;
+		}
+	} else {
+		$arProducts[$arProduct['ID']] = $arProduct;
+	}
 }
 
 foreach ($arProducts as $productId => $arProduct) {
@@ -100,7 +107,15 @@ foreach ($arProducts as $productId => $arProduct) {
 			'select' => ['PRODUCT_ID', 'DATE_INSERT']
 		])->fetch();
 
-		$arResult[] = ['ID' => $productId, 'NAME' => $arProduct['NAME'], 'DATE_INSERT' => strtotime($arLastBuyBasket['DATE_INSERT']), 'DATE_INSERT_DISPLAY' => $arLastBuyBasket['DATE_INSERT'] ?: 'Никогда', 'AVAILABLE' => ($arProduct['AVAILABLE'] == "Y") ? 'В наличии' : 'Отсутствует'];
+		$arResult[] = [
+			'ID' => $productId,
+			'NAME' => $arProduct['NAME'],
+			'DATE_INSERT' => strtotime($arLastBuyBasket['DATE_INSERT']),
+			'DATE_INSERT_DISPLAY' => $arLastBuyBasket['DATE_INSERT'] ?: 'Никогда',
+			'AVAILABLE' => ($arProduct['AVAILABLE'] == "Y") ? 'В наличии' : 'Отсутствует',
+			'DETAIL_PAGE_URL' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID']),
+			'TYPE' => $arProduct['TYPE']
+		];
 	}
 }
 
@@ -120,7 +135,7 @@ $arHeaders = array(
 	array("id" => "NAME", "content" => "Наименование",  "sort" => "NAME", "default" => true, "align" => "left"),
 	array("id" => "DATE_INSERT", "content" => "Дата последней продажи",  "sort" => "DATE_INSERT", "default" => true, "align" => "left"),
 	array("id" => "AVAILABLE", "content" => "Наличие",  "sort" => "AVAILABLE", "default" => true, "align" => "left"),
-
+	array("id" => "TYPE", "content" => "Тип товара",  "sort" => "TYPE", "default" => true, "align" => "left"),
 );
 
 $lAdmin->AddHeaders($arHeaders);
@@ -141,6 +156,7 @@ while ($arResult = $dbResult->GetNext()) {
 		$row->AddViewField("NAME", '<a target="_blank" href="' . $arResult['DETAIL_PAGE_URL'] . '">' . $arResult['NAME'] . '</a>');
 		$row->AddViewField("DATE_INSERT", $arResult['DATE_INSERT_DISPLAY']);
 		$row->AddViewField("AVAILABLE", $arResult['AVAILABLE']);
+		$row->AddViewField("TYPE", ($arResult['TYPE'] == 1) ? 'Товар' : 'SKU');
 	}
 }
 
