@@ -109,7 +109,7 @@ class Check extends CBitrixComponent
 		$arItems = [];
 
 		$dbReceipts = \Bitrix\Sale\Cashbox\Internals\CashboxCheckTable::getList([
-			'filter' => ['!STATUS' => 'Y'],
+			'filter' => ['!STATUS' => ['Y', 'N']],
 			'select' => ['ID', 'ORDER_ID']
 		]);
 
