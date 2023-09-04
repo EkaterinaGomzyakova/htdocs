@@ -1,7 +1,17 @@
 <?php if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
 
+use Bitrix\Main\Page\Asset;
+use Bitrix\Main\Localization\Loc;
+use Bitrix\Main\UI\Extension;
+
 $APPLICATION->SetAdditionalCSS("/local/php_interface/include/admin_header/php_console.css");
 $APPLICATION->SetAdditionalCSS("/bitrix/css/main/font-awesome.css");
-\Bitrix\Main\UI\Extension::load("ui.forms");
+Extension::load("ui.forms");
+
+$MESS = Loc::LoadLanguageFile($_SERVER["DOCUMENT_ROOT"] . $this->GetFolder() . "/script.php");
+Asset::getInstance()->AddString("<script>BX.message(" . CUtil::PhpToJSObject($MESS) . ")</script>");
 ?>
 <script src="/local/php_interface/include/admin_header/php_console.js"></script>
+<script>
+    console.log('<?= $this->GetFolder(); ?>');
+</script>

@@ -7,7 +7,8 @@ use Bitrix\Main\Error;
 use Bitrix\Main\Errorable;
 use Bitrix\Main\ErrorCollection;
 use Bitrix\Main\Engine\Response\Component;
-use \WL\Logs\LogManager;
+use Bitrix\Main\Localization\Loc;
+use Bitrix\Main\Web\Json;
 
 global $APPLICATION, $USER;
 
@@ -53,115 +54,181 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
         return $arParams;
     }
 
-
     /**
-     * Get index file name
-     * @return string
+     * Check access
+     * @return void
+     * @throws Exception
      */
-    private static function getFileIndex(): string {
-        $file = self::$dataPath . '/index.json';
-        if (file_exists($file))
-            return $file;
-        return '';
+    private function checkAccess(): void {
+        if (!$this->hasAccess) {
+            throw new Exception(Loc::getMessage('ACCESS_DENIED'), 1);
+        }
     }
 
     /**
-     * Get file name for storage
-     * @param string $fileName - file ID
-     * @return string
+     * Check index for existence
+     * @param string &$indexFile - return file path
+     * @return bool
      */
-    private static function getFileName(string $fileName, bool $create = false): string {
-        $file = self::$dataPath . '/' . $fileName . '.txt';
-        if ($create || file_exists($file))
-            return $file;
-        return '';
+    private static function checkIndex(&$indexFile = ''): bool {
+        $file = self::$dataPath . '/index.json';
+        if (file_exists($file)) {
+            $indexFile = $file;
+        }
+        return file_exists($file);
+    }
+
+    /**
+     * Get index (load file contents)
+     * @return array
+     */
+    private static function getIndex(): array {
+        if (!self::checkIndex($indexFile)) {
+            return [];
+        }
+        $content = file_get_contents($indexFile);
+        return $content ? Json::decode($content) : [];
     }
 
     /**
      * Check file ID for existence
      * @param string $fileId - file ID
+     * @param string &$fileName - file path
      * @return bool
      */
-    public static function checkFileName(string $fileId): bool {
-        return !!self::getFileName($fileId);
+    private static function checkFileById(string $fileId, string &$fileName = ''): bool {
+        $fileName = self::$dataPath . '/' . $fileId . '.txt';
+        return file_exists($fileName);
     }
 
     /**
-     * Check index file for existence
-     * @param string $folder - simple folder name in self::LOG_PATH_GLOBAL path
-     * @return bool
+     * Get file by ID
+     * @param string $fileId - file ID
+     * @return string
      */
-    public static function checkFileIndex(): bool {
-        return !!self::getFileIndex();
+    private static function getFileDataById(string $fileId): string|false {
+        if (!self::checkFileById($fileId, $fileName)) {
+            return '';
+        }
+        return file_get_contents($fileName);
+    }
+
+    /**
+     * Set index (save file)
+     * @param array $data
+     * @return void
+     */
+    private static function setIndex(array $data): void {
+        self::checkIndex($indexFile);
+        file_put_contents($indexFile, Json::encode($data));
+    }
+
+    /**
+     * Create file ID
+     * @return string
+     */
+    private static function createFileId(): string {
+        return uniqid('php_');
     }
 
 
     /**
-     * Load log index
-     * @global $_REQUEST = [
-     *   'PATH' => log folder for LogManager logger
-     * ]
-     * @return Component|null
+     * Load index
+     * @return Component
      * @throws Exception
      */
-    public function loadIndexAction(): Component|null
+    public function loadIndexAction(): Component
     {
-        if (!$this->hasAccess) {
-            return null;
-        }
-
-        $request = Application::getInstance()->getContext()->getRequest();
-
-        if (!LogManager::checkFolder($request['PATH'])) {
-            throw new Exception("Log folder does not exist", 1);
-        }
-        if (!LogManager::checkIndex($request['PATH'])) {
-            throw new Exception("Log index file does not exist", 2);
-        }
+        $this->checkAccess();
 
         return new Component(
             self::COMPONENT_NAME,
             '',
             [
                 'PAGE' => 'index',
-                'PATH' => $request['PATH'],
             ]
         );
     }
 
     /**
-     * Load log file
-     * @global $_REQUEST = [
-     *   'PATH' => log folder for LogManager logger
-     *   'FILE_ID' => log file ID for LogManager logger
+     * Load file
+     * @global $_REQUEST =
+     * [
+     *   'FILE_ID' => file ID
      * ]
-     * @return Component|null
+     * @return string
      * @throws Exception
      */
-    public function loadLogAction(): Component|null
+    public function loadFileAction(): string
     {
-        if (!$this->hasAccess) {
-            return null;
-        }
-
+        $this->checkAccess();
         $request = Application::getInstance()->getContext()->getRequest();
 
-        if (!LogManager::checkFolder($request['PATH'])) {
-            throw new Exception("Log folder does not exist", 1);
+        $index = self::getIndex();
+        if ($res = $index[$request['FILE_ID']]) {
+            $contents = self::getFileDataById($request['FILE_ID']);
+            if ($contents === false) {
+                throw new Exception(Loc::getMessage('FILE_CONTENTS_NOT_FOUND'), 2);
+            }
+
+            $file = [];
+            if (!empty($res['TITLE'])) {
+                $file[] = "//title: " . $res['TITLE'];
+            }
+            if (!empty($res['FILE_ID'])) {
+                $file[] = "//fileId: " . $res['FILE_ID'];
+            }
+            $file[] = $contents;
+
+            $res['FILE_CONTENTS'] = implode("\n", $file);
+            return Json::encode($res);
         }
-        if (!LogManager::checkFile($request['PATH'], $request['FILE_ID'])) {
-            throw new Exception("Log file does not exist", 3);
+        throw new Exception(Loc::getMessage('FILE_ID_NOT_FOUND'), 3);
+    }
+
+    /**
+     * Save file
+     * @global $_REQUEST =
+     * [
+     *   'FILE_DATA' => file data
+     * ]
+     * @return void
+     * @throws Exception
+     */
+    public function saveFileAction(): void
+    {
+        $this->checkAccess();
+        $request = Application::getInstance()->getContext()->getRequest();
+
+        $arFileData = preg_split('\n', $request['FILE_DATA']);
+        $title = '';
+        $strTitle = current($arFileData);
+        if (preg_match('~^\s*//title:\s*(.*)\s*$~', $strTitle, $matches)) {
+            $title = trim($matches[1]);
+            array_shift($arFileData);
+        }
+        $fileId = '';
+        $strFileId = current($arFileData);
+        if (preg_match('~^\s*//fileId:\s*(.*)\s*$~', $strFileId, $matches)) {
+            $fileId = trim($matches[1]);
+            array_shift($arFileData);
         }
 
-        return new Component(
-            self::COMPONENT_NAME,
-            '',
-            [
-                'PAGE' => 'log',
-                'PATH' => $request['PATH'],
-                'FILE_ID' => $request['FILE_ID']
-            ]
-        );
+        $index = self::getIndex();
+        if ($fileId && $index[$fileId]) {
+            $index[$fileId]['TITLE'] = $title;
+        } else {
+            $fileId = self::createFileId();
+            $index[$fileId] = [
+                'TITLE' => $title,
+                'FILE_ID' => $fileId,
+                'DESCRIPTION' => '',
+            ];
+        }
+        self::setIndex($index);
+
+        self::checkFileById($fileId, $fileName);
+        file_put_contents($fileName, implode("\n", $arFileData));
     }
 
     /**
@@ -199,15 +266,17 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
             return;
         }
         switch ($this->arParams['PAGE']) {
-            case 'index':
-                $this->arResult['INDEX'] = LogManager::loadLogIndex($this->arParams['PATH']);
-                break;
             case 'log':
-                $this->arResult['LOG'] = LogManager::loadLogFile(
+                /*$this->arResult['LOG'] = LogManager::loadLogFile(
                     $this->arParams['PATH'],
                     $this->arParams['FILE_ID'],
                     true
-                );
+                );*/
+                break;
+            case 'index':
+                $this->arResult['INDEX'] = self::getIndex();
+                break;
+            default:
                 break;
         }
         $this->includeComponentTemplate($this->arParams['PAGE'] ?? '');

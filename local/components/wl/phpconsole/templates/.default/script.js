@@ -1,3 +1,5 @@
+// noinspection JSAnnotator
+
 async function loadLogViewerIndex(path) {
     try {
         return await BX.ajax.runComponentAction(
@@ -117,7 +119,6 @@ var getEditorId = function (toolbarElementObject) {
 
 var fileRename = function () {
     let bxceId = getEditorId(BX.proxy_context);
-    console.log(bxceId);
     let content = top.BXCodeEditors[bxceId].GetValue();
     let arContent = content.split("\n");
     let titleRegex = /^\s*\/\/title:\s*(.*)\s*$/;
@@ -128,7 +129,7 @@ var fileRename = function () {
         title = arTitle[1].trim();
         hasTitle = true;
     }
-    let newTitle = prompt("«адайте им€:", title);
+    let newTitle = prompt(BX.message("SET_NAME_PROMPT") + ":", title);
     if (newTitle) {
         title = '//title: ' + newTitle.trim();
         if (hasTitle) {
@@ -140,6 +141,10 @@ var fileRename = function () {
         top.BXCodeEditors[bxceId].SetValue(content);
         top.BXCodeEditors[bxceId].UpdateDisplay(true);
     }
+};
+
+var fileDescription = function () {
+    console.log('description');
 };
 
 var createItemBlockToolbar = function (itemBlock) {
@@ -168,7 +173,7 @@ var createItemBlockToolbar = function (itemBlock) {
                     }),
                     BX.create({
                         tag: 'span',
-                        text: ' загрузить',
+                        text: ' ' + BX.message("CONTENT_LOAD"),
                     }),
                 ]
             }),
@@ -188,7 +193,7 @@ var createItemBlockToolbar = function (itemBlock) {
                     }),
                     BX.create({
                         tag: 'span',
-                        text: ' сохранить',
+                        text: ' ' + BX.message("CONTENT_SAVE"),
                     }),
                 ]
             }),
@@ -208,7 +213,27 @@ var createItemBlockToolbar = function (itemBlock) {
                     }),
                     BX.create({
                         tag: 'span',
-                        text: ' им€',
+                        text: ' ' + BX.message("FILE_NAME"),
+                    }),
+                ]
+            }),
+            BX.create('a', {
+                props: {
+                    className: "adm-detail-file-action adm-detail-file-action-description",
+                },
+                events: {
+                    click: BX.proxy(fileDescription, this),
+                },
+                children: [
+                    BX.create({
+                        tag: 'i',
+                        props: {
+                            className: "fa fa-file-text-o",
+                        },
+                    }),
+                    BX.create({
+                        tag: 'span',
+                        text: ' ' + BX.message("FILE_DESCRIPTION"),
                     }),
                 ]
             }),
@@ -228,7 +253,7 @@ var createItemBlockToolbar = function (itemBlock) {
                     }),
                     BX.create({
                         tag: 'span',
-                        text: ' удалить',
+                        text: ' ' + BX.message("FILE_DELETE"),
                     }),
                 ]
             }),
