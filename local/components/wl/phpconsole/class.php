@@ -71,11 +71,8 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
      * @return bool
      */
     private static function checkIndex(&$indexFile = ''): bool {
-        $file = self::$dataPath . '/index.json';
-        if (file_exists($file)) {
-            $indexFile = $file;
-        }
-        return file_exists($file);
+        $indexFile = self::$dataPath . '/index.json';
+        return file_exists($indexFile);
     }
 
     /**
@@ -93,20 +90,20 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
     /**
      * Check file ID for existence
      * @param string $fileId - file ID
-     * @param string &$fileName - file path
+     * @param string|null &$fileName - file path
      * @return bool
      */
-    private static function checkFileById(string $fileId, string &$fileName = ''): bool {
+    private static function checkFileById(string $fileId, string|null &$fileName = ''): bool {
         $fileName = self::$dataPath . '/' . $fileId . '.txt';
         return file_exists($fileName);
     }
 
     /**
-     * Get file by ID
+     * Get file content by ID
      * @param string $fileId - file ID
      * @return string
      */
-    private static function getFileDataById(string $fileId): string|false {
+    private static function getFileById(string $fileId): string|false {
         if (!self::checkFileById($fileId, $fileName)) {
             return '';
         }
@@ -131,9 +128,58 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
         return uniqid('php_');
     }
 
+    private static function getContentVars ($content): array {
+        $title = '';
+        $fileId = '';
+        $arContent = explode("\n", $content);
+        $strTitle = current($arContent);
+        if (preg_match('~^\s*//title:\s*(.*)\s*$~', $strTitle, $matches)) {
+            $hasTitle = true;
+            $title = trim($matches[1]);
+            array_shift($arContent);
+        }
+        $strFileId = current($arContent);
+        if (preg_match('~^\s*//fileId:\s*(.*)\s*$~', $strFileId, $matches)) {
+            $hasFileId = true;
+            $fileId = trim($matches[1]);
+            array_shift($arContent);
+        }
+        return [
+            'TITLE' => $title,
+            'FILE_ID' => $fileId,
+            'CONTENT' => implode("\n", $arContent),
+        ];
+    }
 
     /**
-     * Load index
+     * Get file with metadata by ID
+     * @param $fileId
+     * @return array|false
+     * @throws Exception
+     */
+    private static function getFileDataById ($fileId): array|false {
+        $index = self::getIndex();
+        if ($res = $index[$fileId]) {
+            $contents = self::getFileById($fileId);
+            if ($contents === false) {
+                throw new Exception(Loc::getMessage('FILE_CONTENTS_NOT_FOUND'), 2);
+            }
+
+            $file = [];
+            if (!empty($res['TITLE'])) {
+                $file[] = "//title: " . $res['TITLE'];
+            }
+            $file[] = "//fileId: " . $fileId;
+            $file[] = $contents;
+
+            $res['CONTENT'] = implode("\n", $file);
+            return $res;
+        }
+        return false;
+    }
+
+    /**
+     * Load index action
      * @return Component
      * @throws Exception
      */
@@ -151,7 +197,7 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
     }
 
     /**
-     * Load file
+     * Load file action
      * @global $_REQUEST =
      * [
      *   'FILE_ID' => file ID
@@ -164,24 +210,13 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
         $this->checkAccess();
         $request = Application::getInstance()->getContext()->getRequest();
 
-        $index = self::getIndex();
-        if ($res = $index[$request['FILE_ID']]) {
-            $contents = self::getFileDataById($request['FILE_ID']);
-            if ($contents === false) {
-                throw new Exception(Loc::getMessage('FILE_CONTENTS_NOT_FOUND'), 2);
-            }
+        if (!isset($request['FILE_ID'])) {
+            throw new Exception(Loc::getMessage('REQUIRED_REQUEST_ARGUMENTS_MISSING'), 4);
+        }
 
-            $file = [];
-            if (!empty($res['TITLE'])) {
-                $file[] = "//title: " . $res['TITLE'];
-            }
-            if (!empty($res['FILE_ID'])) {
-                $file[] = "//fileId: " . $res['FILE_ID'];
-            }
-            $file[] = $contents;
-
-            $res['FILE_CONTENTS'] = implode("\n", $file);
-            return Json::encode($res);
+        $file = self::getFileDataById($request['FILE_ID']);
+        if ($file !== false) {
+            return $file['CONTENT'];
         }
         throw new Exception(Loc::getMessage('FILE_ID_NOT_FOUND'), 3);
     }
@@ -192,43 +227,42 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
      * [
      *   'FILE_DATA' => file data
      * ]
-     * @return void
+     * @return string
      * @throws Exception
      */
-    public function saveFileAction(): void
+    public function saveFileAction(): string
     {
         $this->checkAccess();
         $request = Application::getInstance()->getContext()->getRequest();
 
-        $arFileData = preg_split('\n', $request['FILE_DATA']);
-        $title = '';
-        $strTitle = current($arFileData);
-        if (preg_match('~^\s*//title:\s*(.*)\s*$~', $strTitle, $matches)) {
-            $title = trim($matches[1]);
-            array_shift($arFileData);
-        }
-        $fileId = '';
-        $strFileId = current($arFileData);
-        if (preg_match('~^\s*//fileId:\s*(.*)\s*$~', $strFileId, $matches)) {
-            $fileId = trim($matches[1]);
-            array_shift($arFileData);
+        if (!isset($request['FILE_DATA'])) {
+            throw new Exception(Loc::getMessage('REQUIRED_REQUEST_ARGUMENTS_MISSING'), 4);
         }
 
+        $arContentVars = self::getContentVars($request['FILE_DATA']);
+        $title = $arContentVars['TITLE'] ?: Loc::getMessage('NEW_FILE_TITLE');
+        $fileId = $arContentVars['FILE_ID'];
+
         $index = self::getIndex();
-        if ($fileId && $index[$fileId]) {
+        if ($fileId && !isset($index[$fileId])) {
+            throw new Exception(Loc::getMessage('FILE_ID_NOT_FOUND'), 5);
+        }
+        if ($fileId && isset($index[$fileId])) {
             $index[$fileId]['TITLE'] = $title;
         } else {
             $fileId = self::createFileId();
             $index[$fileId] = [
                 'TITLE' => $title,
-                'FILE_ID' => $fileId,
                 'DESCRIPTION' => '',
             ];
         }
         self::setIndex($index);
 
         self::checkFileById($fileId, $fileName);
-        file_put_contents($fileName, implode("\n", $arFileData));
+        file_put_contents($fileName, $arContentVars['CONTENT']);
+
+        $file = self::getFileDataById($fileId);
+        return $file['CONTENT'];
     }
 
     /**

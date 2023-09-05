@@ -71,3 +71,13 @@
 .adm-detail-content-wrap .adm-detail-file-actions .adm-detail-file-action-delete:hover {
     color: #D00;
 }
+
+.adm-detail-content-wrap .adm-detail-content-item-block .adm-detail-file-description {
+    width:400px;
+    height: 300px;
+    top: 30px;
+    left:75px;
+    position: absolute;
+    background-color: #fff;
+    z-index: 300;
+}

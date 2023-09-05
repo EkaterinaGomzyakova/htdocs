@@ -1,364 +1,511 @@
 // noinspection JSAnnotator
 
-async function loadLogViewerIndex(path) {
-    try {
-        return await BX.ajax.runComponentAction(
-            'wlcomponents:logviewer',
-            'loadIndex', {
-                mode: 'class',
-                data: {
-                    PATH: path,
-                },
-            });
-    } catch (e) {
-        alert('Connection error');
-        console.error(e);
-    }
-}
+var phpconsole;
 
-async function loadLogViewerFile(path, fileId) {
-    try {
-        return await BX.ajax.runComponentAction(
-            'wlcomponents:logviewer',
-            'loadLog', {
-                mode: 'class',
-                data: {
-                    PATH: path,
-                    FILE_ID: fileId
-                },
-            });
-    } catch (e) {
-        alert('Connection error');
-        console.error(e);
-    }
-}
+class Phpconsole {
 
-async function logViewerIndex(path) {
-    let obIndex = await loadLogViewerIndex(path);
-    let indexHtml = obIndex.data.html;
-    $('#log_viewer').html(indexHtml);
-}
+    #component;
+    #filesList;
+    #editorPanels;
+    #descriptionPanels;
 
-async function logViewerGotoFile(path, fileId) {
-    let obLog = await loadLogViewerFile(path, fileId);
-    let logHtml = obLog.data.html;
-    $('#log_viewer').html(logHtml);
-}
+    constructor() {
+        this.#component = 'wl:phpconsole';
+        this.#editorPanels = {};
 
-function logViewerCheckAll () {
-    $('.log_viewer__index_item_checkbox').prop('checked', true);
-    return false;
-}
+        this.#filesList = BX.create({
+            tag: 'div',
+            props: {
+                className: "adm-detail-files-content",
+            },
+        });
 
-function logViewerCheckNone () {
-    $('.log_viewer__index_item_checkbox').prop('checked', false);
-    return false;
-}
-
-async function logViewerDelete (path, arFileIds) {
-    try {
-        await BX.ajax.runComponentAction(
-            'wlcomponents:logviewer',
-            'deleteLog', {
-                mode: 'class',
-                data: {
-                    PATH: path,
-                    FILE_IDS: arFileIds
-                },
-            });
-    } catch (e) {
-        alert('Connection error');
-        console.error(e);
-    } finally {
-        await logViewerIndex(path);
-    }
-}
-
-function logViewerCheckDelete (path) {
-    let arFileIds = [];
-    $('.log_viewer__index_item_checkbox:checked').each ((index, listItem) => {
-        arFileIds.push($(listItem).attr('data-file_id'));
-    });
-    if (arFileIds.length)
-        logViewerDelete(path, arFileIds);
-    return false;
-}
-
-
-var showFilesPanel = function () {
-    // console.log(BX.proxy_context);
-    $('#tab_files').show();
-};
-
-var hideFilesPanel = function () {
-    // console.log(BX.proxy_context);
-    console.log('clicked');
-    $('#tab_files').hide();
-};
-
-var fileReload = function () {
-    // console.log(BX.proxy_context);
-    console.log('reload');
-};
-
-var fileSave = function () {
-    // console.log(BX.proxy_context);
-    console.log('save');
-};
-
-var fileDelete = function () {
-    // console.log(BX.proxy_context);
-    console.log('delete');
-};
-
-var getEditorId = function (toolbarElementObject) {
-    let res = $(toolbarElementObject).parent().parent().find('.edit-table > tbody > tr > td > script')[0].innerText;
-    let bxceIdRegex = /JCCodeEditor\(\{'id':'(bxce-\d+)'/m;
-    return res.match(bxceIdRegex)[1];
-}
-
-var fileRename = function () {
-    let bxceId = getEditorId(BX.proxy_context);
-    let content = top.BXCodeEditors[bxceId].GetValue();
-    let arContent = content.split("\n");
-    let titleRegex = /^\s*\/\/title:\s*(.*)\s*$/;
-    let arTitle = arContent[0].match(titleRegex);
-    let hasTitle = false;
-    let title = '';
-    if (arTitle) {
-        title = arTitle[1].trim();
-        hasTitle = true;
-    }
-    let newTitle = prompt(BX.message("SET_NAME_PROMPT") + ":", title);
-    if (newTitle) {
-        title = '//title: ' + newTitle.trim();
-        if (hasTitle) {
-            arContent[0] = title;
-        } else {
-            arContent.unshift(title);
-        }
-        content = arContent.join('\n');
-        top.BXCodeEditors[bxceId].SetValue(content);
-        top.BXCodeEditors[bxceId].UpdateDisplay(true);
-    }
-};
-
-var fileDescription = function () {
-    console.log('description');
-};
-
-var createItemBlockToolbar = function (itemBlock) {
-    let actions = BX.create('p', {
-        props: {
-            className: "adm-detail-file-actions",
-        },
-        children: [
-            BX.create('a', {
-                props: {
-                    className: "adm-detail-file-action adm-detail-file-action-reload",
-
-                },
-                attrs: {
-                    href: "#",
-                },
-                events: {
-                    click: BX.proxy(fileReload, this),
-                },
-                children: [
-                    BX.create({
-                        tag: 'i',
-                        props: {
-                            className: "fa fa-repeat",
-                        },
-                    }),
-                    BX.create({
-                        tag: 'span',
-                        text: ' ' + BX.message("CONTENT_LOAD"),
-                    }),
-                ]
-            }),
-            BX.create('a', {
-                props: {
-                    className: "adm-detail-file-action adm-detail-file-action-save",
-                },
-                events: {
-                    click: BX.proxy(fileSave, this),
-                },
-                children: [
-                    BX.create({
-                        tag: 'i',
-                        props: {
-                            className: "fa fa-upload",
-                        },
-                    }),
-                    BX.create({
-                        tag: 'span',
-                        text: ' ' + BX.message("CONTENT_SAVE"),
-                    }),
-                ]
-            }),
-            BX.create('a', {
-                props: {
-                    className: "adm-detail-file-action adm-detail-file-action-rename",
-                },
-                events: {
-                    click: BX.proxy(fileRename, this),
-                },
-                children: [
-                    BX.create({
-                        tag: 'i',
-                        props: {
-                            className: "fa fa-edit",
-                        },
-                    }),
-                    BX.create({
-                        tag: 'span',
-                        text: ' ' + BX.message("FILE_NAME"),
-                    }),
-                ]
-            }),
-            BX.create('a', {
-                props: {
-                    className: "adm-detail-file-action adm-detail-file-action-description",
-                },
-                events: {
-                    click: BX.proxy(fileDescription, this),
-                },
-                children: [
-                    BX.create({
-                        tag: 'i',
-                        props: {
-                            className: "fa fa-file-text-o",
-                        },
-                    }),
-                    BX.create({
-                        tag: 'span',
-                        text: ' ' + BX.message("FILE_DESCRIPTION"),
-                    }),
-                ]
-            }),
-            BX.create('a', {
-                props: {
-                    className: "adm-detail-file-action adm-detail-file-action-delete",
-                },
-                events: {
-                    click: BX.proxy(fileDelete, this),
-                },
-                children: [
-                    BX.create({
-                        tag: 'i',
-                        props: {
-                            className: "fa fa-unlink",
-                        },
-                    }),
-                    BX.create({
-                        tag: 'span',
-                        text: ' ' + BX.message("FILE_DELETE"),
-                    }),
-                ]
-            }),
-        ]
-    });
-    itemBlock.prepend(actions);
-}
-
-
-BX.ready(() => {
-
-    $('.adm-info-message-wrap').hide();
-
-    let tab = BX.create('div', {
-        props: {
-            className: "adm-detail-tab",
-        },
-        children: [
+        $('#editTab_tabs').prepend(
             BX.create('div', {
                 props: {
-                    className: "adm-detail-files",
-                },
-                events: {
-                    click: BX.proxy(showFilesPanel, this),
-                    // click: BX.proxy({editTab.SelectTab('tab_files'); console.log(editTab);}),
+                    className: "adm-detail-tab",
                 },
                 children: [
-                    BX.create({
-                        tag: 'i',
+                    BX.create('div', {
                         props: {
-                            className: "fa fa-files-o",
+                            className: "adm-detail-files",
                         },
-                        text: '',
-                    }),
-                    /*            BX.create({
-                                    tag: 'input',
-                                    props: {id: 'reviewName',type:'text',className:'form-control',placeholder:'Ваше имя',name:'reviewName'}
-                                }),*/
-                ]
-            }),
-            BX.create('div', {
-                props: {
-                    className: "adm-detail-files-wrapper",
-                    id: "tab_files",
-                    style: "display:none;",
-                    // style: "display:none; height:" + files_panel_height.toString() + "px",
-                },
-                children: [
-                    BX.create({
-                        tag: 'div',
-                        props: {
-                            className: "files-panel-title ui-ctl ui-ctl-after-icon",
+                        events: {
+                            click: BX.proxy(this.#showFilesPanel, this),
                         },
                         children: [
                             BX.create({
-                                tag: 'h3',
-                                text: 'Выберите файл для редактирования:'
-                            }),
-                            BX.create({
-                                tag: 'a',
+                                tag: 'i',
                                 props: {
-                                    className: 'files-panel-icon-close ui-ctl-after ui-ctl-icon-clear',
-                                },
-                                events: {
-                                    click: BX.proxy(hideFilesPanel, this),
+                                    className: "fa fa-files-o",
                                 },
                             }),
-                        ],
+                        ]
                     }),
-                    BX.create({
-                        tag: 'div',
+                    BX.create('div', {
                         props: {
-                            className: "adm-detail-files-content",
-                        },
-                    }),
-                    /*BX.create({
-                        tag: 'div',
-                        props: {
-                            className: "adm-detail-title",
-                        },
-                        text: 'Выберите сохраненный файл на сервере:',
-                    }),
-                    BX.create({
-                        tag: 'div',
-                        props: {
-                            className: 'adm-detail-content-item-block',
+                            className: "adm-detail-files-wrapper",
+                            id: "tab_files",
+                            style: "display:none;",
                         },
                         children: [
                             BX.create({
                                 tag: 'div',
                                 props: {
-                                    id: 'tab_files_content',
-                                    className: 'adm-detail-content-table',
-                                }
+                                    className: "files-panel-title ui-ctl ui-ctl-after-icon",
+                                },
+                                children: [
+                                    BX.create({
+                                        tag: 'h3',
+                                        text: BX.message('SELECT_FILE_HEADER')
+                                    }),
+                                    BX.create({
+                                        tag: 'a',
+                                        props: {
+                                            className: 'files-panel-icon-close ui-ctl-after ui-ctl-icon-clear',
+                                        },
+                                        events: {
+                                            click: BX.proxy(this.#hideFilesPanel, this),
+                                        },
+                                    }),
+                                ],
                             }),
+                            this.#filesList,
                         ],
-                    }),*/
-                ],
-            }),
-        ]
-    });
-    $('#editTab_tabs').prepend(tab);
+                    }),
+                ]
+            })
+        );
 
-    $('.adm-detail-content-wrap .adm-detail-content:not(#tab_plus) .adm-detail-content-item-block').each((e, elm) => {
-        createItemBlockToolbar(elm);
-    });
+        $('.adm-detail-content-wrap .adm-detail-content:not(#tab_plus) .adm-detail-content-item-block').each((e, elm) => {
+            this.#createItemBlockToolbar(elm);
+        });
 
+        $('.adm-info-message-wrap').hide();
+    }
+/*
+
+    async loadLogViewerIndex(path) {
+        try {
+            return await BX.ajax.runComponentAction(
+                'wlcomponents:logviewer',
+                'loadIndex', {
+                    mode: 'class',
+                    data: {
+                        PATH: path,
+                    },
+                });
+        } catch (e) {
+            alert('Connection error');
+            console.error(e);
+        }
+    }
+
+    async loadLogViewerFile(path, fileId) {
+        try {
+            return await BX.ajax.runComponentAction(
+                'wlcomponents:logviewer',
+                'loadLog', {
+                    mode: 'class',
+                    data: {
+                        PATH: path,
+                        FILE_ID: fileId
+                    },
+                });
+        } catch (e) {
+            alert('Connection error');
+            console.error(e);
+        }
+    }
+
+    async logViewerIndex(path) {
+        let obIndex = await loadLogViewerIndex(path);
+        let indexHtml = obIndex.data.html;
+        $('#log_viewer').html(indexHtml);
+    }
+
+    async logViewerGotoFile(path, fileId) {
+        let obLog = await loadLogViewerFile(path, fileId);
+        let logHtml = obLog.data.html;
+        $('#log_viewer').html(logHtml);
+    }
+
+    logViewerCheckAll() {
+        $('.log_viewer__index_item_checkbox').prop('checked', true);
+        return false;
+    }
+
+    logViewerCheckNone() {
+        $('.log_viewer__index_item_checkbox').prop('checked', false);
+        return false;
+    }
+
+    async logViewerDelete(path, arFileIds) {
+        try {
+            await BX.ajax.runComponentAction(
+                'wlcomponents:logviewer',
+                'deleteLog', {
+                    mode: 'class',
+                    data: {
+                        PATH: path,
+                        FILE_IDS: arFileIds
+                    },
+                });
+        } catch (e) {
+            alert('Connection error');
+            console.error(e);
+        } finally {
+            await logViewerIndex(path);
+        }
+    }
+
+    logViewerCheckDelete(path) {
+        let arFileIds = [];
+        $('.log_viewer__index_item_checkbox:checked').each((index, listItem) => {
+            arFileIds.push($(listItem).attr('data-file_id'));
+        });
+        if (arFileIds.length)
+            logViewerDelete(path, arFileIds);
+        return false;
+    }
+*/
+
+    #getEditorContent(bxceId) {
+        return top.BXCodeEditors[bxceId].GetValue();
+    }
+
+    #setEditorContent(bxceId, content) {
+        top.BXCodeEditors[bxceId].SetValue(content);
+        top.BXCodeEditors[bxceId].UpdateDisplay(true);
+    }
+
+    #getContentVars(content) {
+        let title = '';
+        let fileId = '';
+        let arContent = content.split("\n");
+        let titleRegex = /^\s*\/\/title:\s*(.*)\s*$/;
+        let arTitle = arContent[0].match(titleRegex);
+        if (arTitle) {
+            title = arTitle[1].trim();
+            arContent.shift();
+        }
+        let fileIdRegex = /^\s*\/\/fileId:\s*(.*)\s*$/;
+        let arFileId = arContent[0].match(fileIdRegex);
+        if (arFileId) {
+            fileId = arFileId[1].trim();
+            arContent.shift();
+        }
+        return {
+            'TITLE': title,
+            'FILE_ID': fileId,
+            'CONTENT': arContent.join('\n')
+        };
+    }
+
+    #setContentVars(content, title, fileId) {
+        let obContent = this.#getContentVars(content);
+        let arParts = [];
+        if (title.trim())
+            arParts.push('//title: ' + title.trim());
+        if (fileId.trim())
+            arParts.push('//fileId: ' + fileId.trim());
+        arParts.push(obContent.CONTENT);
+        return arParts.join('\n');
+    }
+
+
+    #showFilesPanel() {
+        // console.log(BX.proxy_context);
+        $('#tab_files').show();
+    }
+
+    #hideFilesPanel() {
+        // console.log(BX.proxy_context);
+        console.log('clicked');
+        $('#tab_files').hide();
+    }
+
+    async #fileReload() {
+        let bxceId = this.#getEditorId($(BX.proxy_context).parent().parent());
+        let content = this.#getEditorContent(bxceId);
+        let obContent = this.#getContentVars(content);
+        if (obContent.FILE_ID) {
+            try {
+                let response = await BX.ajax.runComponentAction(
+                    this.#component,
+                    'loadFile', {
+                        mode: 'class',
+                        data: {
+                            FILE_ID: obContent.FILE_ID
+                        },
+                    }
+                );
+                this.#setEditorContent(bxceId, response.data);
+            } catch (e) {
+                console.error(e);
+                alert(e.errors[0].message);
+            }
+        }
+    }
+
+    async #fileSave() {
+        let bxceId = this.#getEditorId($(BX.proxy_context).parent().parent());
+        let content = this.#getEditorContent(bxceId);
+        let obContent = this.#getContentVars(content);
+        if (!obContent.TITLE) {
+            let newTitle = prompt(BX.message("SET_NAME_PROMPT") + ":", obContent.TITLE);
+            if (newTitle) {
+                content = this.#setContentVars(obContent.CONTENT, newTitle, obContent.FILE_ID)
+            } else {
+                alert(BX.message('SAVE_FILE_ERROR_NO_FILE_NAME'));
+                return;
+            }
+        }
+        try {
+            let response = await BX.ajax.runComponentAction(
+                this.#component,
+                'saveFile', {
+                    mode: 'class',
+                    data: {
+                        FILE_DATA: content
+                    },
+                }
+            );
+            content = response.data;
+        } catch (e) {
+            console.error(e);
+            let code = e.errors[0].code;
+            if (code === 5) {
+                if (confirm(e.errors[0].message + '. ' + BX.message('SAVE_AS_NEW_FILE_PROMPT'))) {
+                    obContent = this.#getContentVars(content);
+                    content = this.#setContentVars(obContent.CONTENT, obContent.TITLE, '');
+                    try {
+                        let response = await BX.ajax.runComponentAction(
+                            this.#component,
+                            'saveFile', {
+                                mode: 'class',
+                                data: {
+                                    FILE_DATA: content
+                                },
+                            }
+                        );
+                        content = response.data;
+                    } catch (e) {
+                        console.error(e);
+                        alert(e.errors[0].message);
+                    } finally {
+                        this.#setEditorContent(bxceId, content);
+                    }
+                }
+            } else {
+                alert(e.errors[0].message);
+            }
+        } finally {
+            this.#setEditorContent(bxceId, content);
+        }
+    }
+
+    #fileDelete() {
+        // console.log(BX.proxy_context);
+        console.log('delete');
+    }
+
+    #getEditorId($contentItemBlock) {
+        let res = $contentItemBlock.find('.edit-table > tbody > tr > td > script')[0].innerText;
+        let bxceIdRegex = /JCCodeEditor\(\{'id':'(bxce-\d+)'/m;
+        return res.match(bxceIdRegex)[1];
+    }
+
+    #fileRename() {
+        let bxceId = this.#getEditorId($(BX.proxy_context).parent().parent());
+        let content = this.#getEditorContent(bxceId);
+        let obContent = this.#getContentVars(content);
+        let newTitle = prompt(BX.message("SET_NAME_PROMPT") + ":", obContent.TITLE);
+        if (newTitle) {
+            content = this.#setContentVars(obContent.CONTENT, newTitle, obContent.FILE_ID);
+            this.#setEditorContent(bxceId, content);
+        }
+    }
+
+    #fileDescription() {
+        console.log('description');
+    }
+
+    #createItemBlockToolbar(itemBlock) {
+        let actions = BX.create('p', {
+            props: {
+                className: "adm-detail-file-actions",
+            },
+            children: [
+                BX.create('a', {
+                    props: {
+                        className: "adm-detail-file-action adm-detail-file-action-reload",
+
+                    },
+                    attrs: {
+                        href: "#",
+                    },
+                    events: {
+                        click: BX.proxy(this.#fileReload, this),
+                    },
+                    children: [
+                        BX.create({
+                            tag: 'i',
+                            props: {
+                                className: "fa fa-repeat",
+                            },
+                        }),
+                        BX.create({
+                            tag: 'span',
+                            text: ' ' + BX.message("CONTENT_LOAD"),
+                        }),
+                    ]
+                }),
+                BX.create('a', {
+                    props: {
+                        className: "adm-detail-file-action adm-detail-file-action-save",
+                    },
+                    events: {
+                        click: BX.proxy(this.#fileSave, this),
+                    },
+                    children: [
+                        BX.create({
+                            tag: 'i',
+                            props: {
+                                className: "fa fa-upload",
+                            },
+                        }),
+                        BX.create({
+                            tag: 'span',
+                            text: ' ' + BX.message("CONTENT_SAVE"),
+                        }),
+                    ]
+                }),
+                BX.create('a', {
+                    props: {
+                        className: "adm-detail-file-action adm-detail-file-action-rename",
+                    },
+                    events: {
+                        click: BX.proxy(this.#fileRename, this),
+                    },
+                    children: [
+                        BX.create({
+                            tag: 'i',
+                            props: {
+                                className: "fa fa-edit",
+                            },
+                        }),
+                        BX.create({
+                            tag: 'span',
+                            text: ' ' + BX.message("FILE_NAME"),
+                        }),
+                    ]
+                }),
+                BX.create('a', {
+                    props: {
+                        className: "adm-detail-file-action adm-detail-file-action-description",
+                    },
+                    events: {
+                        click: BX.proxy(this.#fileDescription, this),
+                    },
+                    children: [
+                        BX.create({
+                            tag: 'i',
+                            props: {
+                                className: "fa fa-file-text-o",
+                            },
+                        }),
+                        BX.create({
+                            tag: 'span',
+                            text: ' ' + BX.message("FILE_DESCRIPTION"),
+                        }),
+                    ]
+                }),
+                BX.create('a', {
+                    props: {
+                        className: "adm-detail-file-action adm-detail-file-action-delete",
+                    },
+                    events: {
+                        click: BX.proxy(this.#fileDelete, this),
+                    },
+                    children: [
+                        BX.create({
+                            tag: 'i',
+                            props: {
+                                className: "fa fa-unlink",
+                            },
+                        }),
+                        BX.create({
+                            tag: 'span',
+                            text: ' ' + BX.message("FILE_DELETE"),
+                        }),
+                    ]
+                }),
+            ]
+        });
+        itemBlock.prepend(actions);
+
+        let descriptionPanel = BX.create('div', {
+            props: {
+                className: "adm-detail-file-description",
+            },
+            children: [
+                BX.create('textarea', {
+                    props: {
+                        className: "adm-detail-file-description-content",
+                    },
+                }),
+                BX.create('a', {
+                    props: {
+                        className: "adm-detail-file-description-action adm-detail-file-description-action-save",
+                    },
+                    events: {
+                        click: BX.proxy(this.#descriptionSave, this),
+                    },
+                    children: [
+                        BX.create({
+                            tag: 'i',
+                            props: {
+                                className: "fa fa-upload",
+                            },
+                        }),
+                        BX.create({
+                            tag: 'span',
+                            text: ' ' + BX.message('DESCRIPTION_SAVE'),
+                        }),
+                    ]
+                }),
+                BX.create('a', {
+                    props: {
+                        className: "adm-detail-file-description-action adm-detail-file-description-action-cancel",
+                    },
+                    events: {
+                        click: BX.proxy(this.#descriptionCancel, this),
+                    },
+                    children: [
+                        BX.create({
+                            tag: 'i',
+                            props: {
+                                className: "fa fa-edit",
+                            },
+                        }),
+                        BX.create({
+                            tag: 'span',
+                            text: ' ' + BX.message('DESCRIPTION_CANCEL'),
+                        }),
+                    ]
+                }),
+            ]
+        });
+        itemBlock.prepend(descriptionPanel);
+
+
+        let editorId = this.#getEditorId($(itemBlock));
+        this.#editorPanels[editorId] = actions;
+        this.#descriptionPanels[editorId] = descriptionPanel;
+    }
+}
+
+BX.ready(() => {
+    phpconsole = new Phpconsole();
 });
