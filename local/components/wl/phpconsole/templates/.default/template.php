@@ -12,6 +12,3 @@ $MESS = Loc::LoadLanguageFile($_SERVER["DOCUMENT_ROOT"] . $this->GetFolder() . "
 Asset::getInstance()->AddString("<script>BX.message(" . CUtil::PhpToJSObject($MESS) . ")</script>");
 ?>
 <script src="/local/php_interface/include/admin_header/php_console.js"></script>
-<script>
-    console.log('<?= $this->GetFolder(); ?>');
-</script>

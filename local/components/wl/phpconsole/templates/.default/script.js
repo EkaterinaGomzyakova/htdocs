@@ -12,6 +12,7 @@ class Phpconsole {
     constructor() {
         this.#component = 'wl:phpconsole';
         this.#editorPanels = {};
+        this.#descriptionPanels = {};
 
         this.#filesList = BX.create({
             tag: 'div',
@@ -83,92 +84,93 @@ class Phpconsole {
 
         $('.adm-info-message-wrap').hide();
     }
-/*
 
-    async loadLogViewerIndex(path) {
-        try {
-            return await BX.ajax.runComponentAction(
-                'wlcomponents:logviewer',
-                'loadIndex', {
-                    mode: 'class',
-                    data: {
-                        PATH: path,
-                    },
-                });
-        } catch (e) {
-            alert('Connection error');
-            console.error(e);
+    /*
+
+        async loadLogViewerIndex(path) {
+            try {
+                return await BX.ajax.runComponentAction(
+                    'wlcomponents:logviewer',
+                    'loadIndex', {
+                        mode: 'class',
+                        data: {
+                            PATH: path,
+                        },
+                    });
+            } catch (e) {
+                alert('Connection error');
+                console.error(e);
+            }
         }
-    }
 
-    async loadLogViewerFile(path, fileId) {
-        try {
-            return await BX.ajax.runComponentAction(
-                'wlcomponents:logviewer',
-                'loadLog', {
-                    mode: 'class',
-                    data: {
-                        PATH: path,
-                        FILE_ID: fileId
-                    },
-                });
-        } catch (e) {
-            alert('Connection error');
-            console.error(e);
+        async loadLogViewerFile(path, fileId) {
+            try {
+                return await BX.ajax.runComponentAction(
+                    'wlcomponents:logviewer',
+                    'loadLog', {
+                        mode: 'class',
+                        data: {
+                            PATH: path,
+                            FILE_ID: fileId
+                        },
+                    });
+            } catch (e) {
+                alert('Connection error');
+                console.error(e);
+            }
         }
-    }
 
-    async logViewerIndex(path) {
-        let obIndex = await loadLogViewerIndex(path);
-        let indexHtml = obIndex.data.html;
-        $('#log_viewer').html(indexHtml);
-    }
-
-    async logViewerGotoFile(path, fileId) {
-        let obLog = await loadLogViewerFile(path, fileId);
-        let logHtml = obLog.data.html;
-        $('#log_viewer').html(logHtml);
-    }
-
-    logViewerCheckAll() {
-        $('.log_viewer__index_item_checkbox').prop('checked', true);
-        return false;
-    }
-
-    logViewerCheckNone() {
-        $('.log_viewer__index_item_checkbox').prop('checked', false);
-        return false;
-    }
-
-    async logViewerDelete(path, arFileIds) {
-        try {
-            await BX.ajax.runComponentAction(
-                'wlcomponents:logviewer',
-                'deleteLog', {
-                    mode: 'class',
-                    data: {
-                        PATH: path,
-                        FILE_IDS: arFileIds
-                    },
-                });
-        } catch (e) {
-            alert('Connection error');
-            console.error(e);
-        } finally {
-            await logViewerIndex(path);
+        async logViewerIndex(path) {
+            let obIndex = await loadLogViewerIndex(path);
+            let indexHtml = obIndex.data.html;
+            $('#log_viewer').html(indexHtml);
         }
-    }
 
-    logViewerCheckDelete(path) {
-        let arFileIds = [];
-        $('.log_viewer__index_item_checkbox:checked').each((index, listItem) => {
-            arFileIds.push($(listItem).attr('data-file_id'));
-        });
-        if (arFileIds.length)
-            logViewerDelete(path, arFileIds);
-        return false;
-    }
-*/
+        async logViewerGotoFile(path, fileId) {
+            let obLog = await loadLogViewerFile(path, fileId);
+            let logHtml = obLog.data.html;
+            $('#log_viewer').html(logHtml);
+        }
+
+        logViewerCheckAll() {
+            $('.log_viewer__index_item_checkbox').prop('checked', true);
+            return false;
+        }
+
+        logViewerCheckNone() {
+            $('.log_viewer__index_item_checkbox').prop('checked', false);
+            return false;
+        }
+
+        async logViewerDelete(path, arFileIds) {
+            try {
+                await BX.ajax.runComponentAction(
+                    'wlcomponents:logviewer',
+                    'deleteLog', {
+                        mode: 'class',
+                        data: {
+                            PATH: path,
+                            FILE_IDS: arFileIds
+                        },
+                    });
+            } catch (e) {
+                alert('Connection error');
+                console.error(e);
+            } finally {
+                await logViewerIndex(path);
+            }
+        }
+
+        logViewerCheckDelete(path) {
+            let arFileIds = [];
+            $('.log_viewer__index_item_checkbox:checked').each((index, listItem) => {
+                arFileIds.push($(listItem).attr('data-file_id'));
+            });
+            if (arFileIds.length)
+                logViewerDelete(path, arFileIds);
+            return false;
+        }
+    */
 
     #getEditorContent(bxceId) {
         return top.BXCodeEditors[bxceId].GetValue();
@@ -226,7 +228,7 @@ class Phpconsole {
     }
 
     async #fileReload() {
-        let bxceId = this.#getEditorId($(BX.proxy_context).parent().parent());
+        let bxceId = this.#getEditorId(BX.proxy_context);
         let content = this.#getEditorContent(bxceId);
         let obContent = this.#getContentVars(content);
         if (obContent.FILE_ID) {
@@ -249,7 +251,7 @@ class Phpconsole {
     }
 
     async #fileSave() {
-        let bxceId = this.#getEditorId($(BX.proxy_context).parent().parent());
+        let bxceId = this.#getEditorId(BX.proxy_context);
         let content = this.#getEditorContent(bxceId);
         let obContent = this.#getContentVars(content);
         if (!obContent.TITLE) {
@@ -310,14 +312,45 @@ class Phpconsole {
         console.log('delete');
     }
 
-    #getEditorId($contentItemBlock) {
-        let res = $contentItemBlock.find('.edit-table > tbody > tr > td > script')[0].innerText;
+    async #descriptionSave() {
+        let bxceId = this.#getEditorId(BX.proxy_context);
+        let content = this.#getEditorContent(bxceId);
+        let obContent = this.#getContentVars(content);
+        try {
+            await BX.ajax.runComponentAction(
+                this.#component,
+                'saveMeta', {
+                    mode: 'class',
+                    data: {
+                        FILE_ID: obContent.FILE_ID,
+                        DESCRIPTION: $(this.#descriptionPanels[bxceId]).find('.adm-detail-file-description-content').val(),
+                    },
+                }
+            );
+        } catch (e) {
+            console.error(e);
+            alert(e.errors[0].message);
+        } finally {
+            $(this.#descriptionPanels[bxceId]).hide();
+        }
+    }
+
+    #descriptionCancel() {
+        let bxceId = this.#getEditorId(BX.proxy_context);
+        $(this.#descriptionPanels[bxceId]).hide();
+    }
+
+    #getEditorId(element) {
+        let $parentElement = $(element);
+        if (!$parentElement.hasClass('adm-detail-content-item-block'))
+            $parentElement = $parentElement.parents('.adm-detail-content-item-block');
+        let res = $parentElement.find('.edit-table > tbody > tr > td > script')[0].innerText;
         let bxceIdRegex = /JCCodeEditor\(\{'id':'(bxce-\d+)'/m;
         return res.match(bxceIdRegex)[1];
     }
 
     #fileRename() {
-        let bxceId = this.#getEditorId($(BX.proxy_context).parent().parent());
+        let bxceId = this.#getEditorId(BX.proxy_context);
         let content = this.#getEditorContent(bxceId);
         let obContent = this.#getContentVars(content);
         let newTitle = prompt(BX.message("SET_NAME_PROMPT") + ":", obContent.TITLE);
@@ -327,8 +360,29 @@ class Phpconsole {
         }
     }
 
-    #fileDescription() {
-        console.log('description');
+    async #fileDescription() {
+        let bxceId = this.#getEditorId(BX.proxy_context);
+        let content = this.#getEditorContent(bxceId);
+        let obContent = this.#getContentVars(content);
+        if ($(this.#descriptionPanels[bxceId]).css('display') === 'none') {
+            try {
+                let response = await BX.ajax.runComponentAction(
+                    this.#component,
+                    'loadMeta', {
+                        mode: 'class',
+                        data: {
+                            FILE_ID: obContent.FILE_ID
+                        },
+                    }
+                );
+                let meta = JSON.parse(response.data);
+                $(this.#descriptionPanels[bxceId]).find('.adm-detail-file-description-content').val(meta.DESCRIPTION);
+            } catch (e) {
+                console.error(e);
+                alert(e.errors[0].message);
+            }
+        }
+        $(this.#descriptionPanels[bxceId]).toggle();
     }
 
     #createItemBlockToolbar(itemBlock) {
@@ -448,6 +502,7 @@ class Phpconsole {
         let descriptionPanel = BX.create('div', {
             props: {
                 className: "adm-detail-file-description",
+                style: "display: none;",
             },
             children: [
                 BX.create('textarea', {
@@ -455,57 +510,67 @@ class Phpconsole {
                         className: "adm-detail-file-description-content",
                     },
                 }),
-                BX.create('a', {
+                BX.create('p', {
                     props: {
-                        className: "adm-detail-file-description-action adm-detail-file-description-action-save",
-                    },
-                    events: {
-                        click: BX.proxy(this.#descriptionSave, this),
+                        className: "adm-detail-file-description-panel",
                     },
                     children: [
-                        BX.create({
-                            tag: 'i',
+                        BX.create('a', {
                             props: {
-                                className: "fa fa-upload",
+                                className: "adm-detail-file-description-action adm-detail-file-description-action-save",
                             },
+                            events: {
+                                click: BX.proxy(this.#descriptionSave, this),
+                            },
+                            children: [
+                                BX.create({
+                                    tag: 'i',
+                                    props: {
+                                        className: "fa fa-check",
+                                    },
+                                }),
+                                BX.create({
+                                    tag: 'span',
+                                    text: ' ' + BX.message('DESCRIPTION_SAVE'),
+                                }),
+                            ]
                         }),
-                        BX.create({
-                            tag: 'span',
-                            text: ' ' + BX.message('DESCRIPTION_SAVE'),
-                        }),
-                    ]
-                }),
-                BX.create('a', {
-                    props: {
-                        className: "adm-detail-file-description-action adm-detail-file-description-action-cancel",
-                    },
-                    events: {
-                        click: BX.proxy(this.#descriptionCancel, this),
-                    },
-                    children: [
-                        BX.create({
-                            tag: 'i',
+                        BX.create('a', {
                             props: {
-                                className: "fa fa-edit",
+                                className: "adm-detail-file-description-action adm-detail-file-description-action-cancel",
                             },
+                            events: {
+                                click: BX.proxy(this.#descriptionCancel, this),
+                            },
+                            children: [
+                                BX.create({
+                                    tag: 'i',
+                                    props: {
+                                        className: "fa fa-ban",
+                                    },
+                                }),
+                                BX.create({
+                                    tag: 'span',
+                                    text: ' ' + BX.message('DESCRIPTION_CANCEL'),
+                                }),
+                            ]
                         }),
-                        BX.create({
-                            tag: 'span',
-                            text: ' ' + BX.message('DESCRIPTION_CANCEL'),
-                        }),
-                    ]
+                    ],
                 }),
             ]
         });
         itemBlock.prepend(descriptionPanel);
 
-
-        let editorId = this.#getEditorId($(itemBlock));
+        let editorId = this.#getEditorId(itemBlock);
         this.#editorPanels[editorId] = actions;
         this.#descriptionPanels[editorId] = descriptionPanel;
     }
 }
 
-BX.ready(() => {
-    phpconsole = new Phpconsole();
-});
+BX
+    .ready(
+        () => {
+            phpconsole = new Phpconsole();
+        }
+    )
+;
