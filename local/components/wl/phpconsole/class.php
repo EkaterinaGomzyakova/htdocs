@@ -165,6 +165,37 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
     }
 
     /**
+     * Unlink file action
+     * @return void
+     * @throws Exception
+     * @global $_REQUEST =
+     * [
+     *   'FILE_ID' => file ID,
+     * ]
+     */
+    public function unlinkAction(): void
+    {
+        $this->checkAccess();
+        $request = Application::getInstance()->getContext()->getRequest();
+
+        if (!isset($request['FILE_ID'])) {
+            throw new Exception(Loc::getMessage('REQUIRED_REQUEST_ARGUMENTS_MISSING'), 4);
+        }
+
+        $index = self::getIndex();
+        if ($index[$request['FILE_ID']]) {
+            unset($index[$request['FILE_ID']]);
+            self::setIndex($index);
+            if (self::checkFileById($request['FILE_ID'], $fileName)) {
+                unlink($fileName);
+            }
+            return;
+        }
+
+        throw new Exception(Loc::getMessage('FILE_ID_NOT_FOUND'), 3);
+    }
+
+    /**
      * Create file ID
      * @return string
      */

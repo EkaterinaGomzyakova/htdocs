@@ -6,13 +6,15 @@ class Phpconsole {
 
     #component;
     #filesList;
+    #discardedBxceIds;
     #editorPanels;
     #descriptionPanels;
+    #BXCodeEditors;
 
     constructor() {
         this.#component = 'wl:phpconsole';
-        this.#editorPanels = {};
-        this.#descriptionPanels = {};
+        this.#discardedBxceIds = [];
+        this.#BXCodeEditors = {};
 
         this.#filesList = BX.create({
             tag: 'div',
@@ -78,107 +80,19 @@ class Phpconsole {
             })
         );
 
-        $('.adm-detail-content-wrap .adm-detail-content:not(#tab_plus) .adm-detail-content-item-block').each((e, elm) => {
-            this.#createItemBlockToolbar(elm);
-        });
+        this.afterTabUpdate();
+        this.#refreshPanels();
 
         $('.adm-info-message-wrap').hide();
     }
 
-    /*
-
-        async loadLogViewerIndex(path) {
-            try {
-                return await BX.ajax.runComponentAction(
-                    'wlcomponents:logviewer',
-                    'loadIndex', {
-                        mode: 'class',
-                        data: {
-                            PATH: path,
-                        },
-                    });
-            } catch (e) {
-                alert('Connection error');
-                console.error(e);
-            }
-        }
-
-        async loadLogViewerFile(path, fileId) {
-            try {
-                return await BX.ajax.runComponentAction(
-                    'wlcomponents:logviewer',
-                    'loadLog', {
-                        mode: 'class',
-                        data: {
-                            PATH: path,
-                            FILE_ID: fileId
-                        },
-                    });
-            } catch (e) {
-                alert('Connection error');
-                console.error(e);
-            }
-        }
-
-        async logViewerIndex(path) {
-            let obIndex = await loadLogViewerIndex(path);
-            let indexHtml = obIndex.data.html;
-            $('#log_viewer').html(indexHtml);
-        }
-
-        async logViewerGotoFile(path, fileId) {
-            let obLog = await loadLogViewerFile(path, fileId);
-            let logHtml = obLog.data.html;
-            $('#log_viewer').html(logHtml);
-        }
-
-        logViewerCheckAll() {
-            $('.log_viewer__index_item_checkbox').prop('checked', true);
-            return false;
-        }
-
-        logViewerCheckNone() {
-            $('.log_viewer__index_item_checkbox').prop('checked', false);
-            return false;
-        }
-
-        async logViewerDelete(path, arFileIds) {
-            try {
-                await BX.ajax.runComponentAction(
-                    'wlcomponents:logviewer',
-                    'deleteLog', {
-                        mode: 'class',
-                        data: {
-                            PATH: path,
-                            FILE_IDS: arFileIds
-                        },
-                    });
-            } catch (e) {
-                alert('Connection error');
-                console.error(e);
-            } finally {
-                await logViewerIndex(path);
-            }
-        }
-
-        logViewerCheckDelete(path) {
-            let arFileIds = [];
-            $('.log_viewer__index_item_checkbox:checked').each((index, listItem) => {
-                arFileIds.push($(listItem).attr('data-file_id'));
-            });
-            if (arFileIds.length)
-                logViewerDelete(path, arFileIds);
-            return false;
-        }
-    */
-
     #getEditorContent(bxceId) {
-        return top.BXCodeEditors[bxceId].GetValue();
+        return this.#BXCodeEditors[bxceId].GetValue();
     }
 
     #setEditorContent(bxceId, content) {
-        top.BXCodeEditors[bxceId].SetValue(content);
-        top.BXCodeEditors[bxceId].UpdateDisplay(true);
+        this.#BXCodeEditors[bxceId].SetValue(content);
+        this.#BXCodeEditors[bxceId].UpdateDisplay(true);
     }
 
     #getContentVars(content) {
@@ -215,16 +129,100 @@ class Phpconsole {
         return arParts.join('\n');
     }
 
+    #refreshPanels() {
+        this.#editorPanels = {};
+        this.#descriptionPanels = {};
+        $('.adm-detail-content-wrap .adm-detail-content:not(#tab_plus) .adm-detail-content-item-block').each((e, elm) => {
+            this.#createItemBlockToolbar(elm);
+        });
+    }
 
-    #showFilesPanel() {
-        // console.log(BX.proxy_context);
-        $('#tab_files').show();
+
+    #fileLoaded(newContent) {
+        return;
+        /*setTimeout(() => {
+            this.#refreshPanels();
+
+            let obNewContent = this.#getContentVars(newContent);
+            let contentFound = false;
+
+            for (const bxceId in this.#editorPanels) {
+                console.log(bxceId);
+                /!*
+                let content = this.#getEditorContent(bxceId);
+                let obContent = this.#getContentVars(content);
+                if (obContent.FILE_ID === obNewContent.FILE_ID) {
+                    this.#setEditorContent(bxceId, newContent);
+                    contentFound = true;
+                    break;
+                }*!/
+            }
+
+            if (!contentFound) {
+                $('#tab_cont_tab_plus').click();
+                setTimeout(() => {
+                    this.#refreshPanels();
+
+                    let bxceId = this.#getEditorId(elm);
+                    console.log(bxceId);
+                    this.#setEditorContent(bxceId, newContent);
+                }, 200);
+            }
+
+        }, 200);*/
+    }
+
+
+    async #showFilesPanel() {
+        try {
+            let response = await BX.ajax.runComponentAction(
+                this.#component,
+                'loadIndex', {
+                    mode: 'class',
+                }
+            );
+            $(this.#filesList).html(response.data.html);
+        } catch (e) {
+            console.error(e);
+            alert(e.errors[0].message);
+        } finally {
+            $('#tab_files').show();
+        }
     }
 
     #hideFilesPanel() {
-        // console.log(BX.proxy_context);
-        console.log('clicked');
         $('#tab_files').hide();
+    }
+
+    async loadFile(fileId) {
+        try {
+            let editorContent = await this.#loadFile(fileId);
+            console.log(editorContent);
+            this.#fileLoaded(editorContent);
+        } catch (e) {
+            console.error(e);
+            alert(e.errors[0].message);
+        } finally {
+            $('#tab_files').hide();
+        }
+    }
+
+    async #loadFile(fileId) {
+        try {
+            let response = await BX.ajax.runComponentAction(
+                this.#component,
+                'loadFile', {
+                    mode: 'class',
+                    data: {
+                        FILE_ID: fileId
+                    },
+                }
+            );
+            return response.data;
+        } catch (e) {
+            console.error(e);
+            alert(e.errors[0].message);
+        }
     }
 
     async #fileReload() {
@@ -232,21 +230,8 @@ class Phpconsole {
         let content = this.#getEditorContent(bxceId);
         let obContent = this.#getContentVars(content);
         if (obContent.FILE_ID) {
-            try {
-                let response = await BX.ajax.runComponentAction(
-                    this.#component,
-                    'loadFile', {
-                        mode: 'class',
-                        data: {
-                            FILE_ID: obContent.FILE_ID
-                        },
-                    }
-                );
-                this.#setEditorContent(bxceId, response.data);
-            } catch (e) {
-                console.error(e);
-                alert(e.errors[0].message);
-            }
+            let editorContent = await this.#loadFile(obContent.FILE_ID);
+            this.#setEditorContent(bxceId, editorContent);
         }
     }
 
@@ -307,9 +292,29 @@ class Phpconsole {
         }
     }
 
-    #fileDelete() {
-        // console.log(BX.proxy_context);
-        console.log('delete');
+    async #fileDelete() {
+        let bxceId = this.#getEditorId(BX.proxy_context);
+        let content = this.#getEditorContent(bxceId);
+        let obContent = this.#getContentVars(content);
+        if (obContent.FILE_ID) {
+            try {
+                let response = await BX.ajax.runComponentAction(
+                    this.#component,
+                    'unlink', {
+                        mode: 'class',
+                        data: {
+                            FILE_ID: obContent.FILE_ID
+                        },
+                    }
+                );
+            } catch (e) {
+                console.error(e);
+                alert(e.errors[0].message);
+            } finally {
+                let content = this.#setContentVars(obContent.CONTENT, obContent.TITLE, '');
+                this.#setEditorContent(bxceId, content);
+            }
+        }
     }
 
     async #descriptionSave() {
@@ -340,14 +345,45 @@ class Phpconsole {
         $(this.#descriptionPanels[bxceId]).hide();
     }
 
+
+    afterTabUpdate() {
+        let bxceId = '';
+        let discarded = [];
+        this.#BXCodeEditors = {};
+        for (bxceId in top.BXCodeEditors) {
+            if (!this.#discardedBxceIds.includes(bxceId)) {
+                this.#BXCodeEditors[bxceId] = top.BXCodeEditors[bxceId];
+            }
+            discarded.push(bxceId);
+        }
+        this.#discardedBxceIds = discarded;
+    }
+
+
+    #getEditorId2(element) {
+        let $parentElement = $(element);
+        if (!$parentElement.hasClass('adm-detail-content'))
+            $parentElement = $parentElement.parents('.adm-detail-content');
+        let tabId = $parentElement.attr('id');
+        let idRegex = /tab(\d+)/;
+        tabId = tabId.match(idRegex)[1];
+        console.log(tabId);
+    }
+
+
     #getEditorId(element) {
+        this.#getEditorId2(element);
+
+
         let $parentElement = $(element);
         if (!$parentElement.hasClass('adm-detail-content-item-block'))
             $parentElement = $parentElement.parents('.adm-detail-content-item-block');
+        console.log($parentElement);
         let res = $parentElement.find('.edit-table > tbody > tr > td > script')[0].innerText;
         let bxceIdRegex = /JCCodeEditor\(\{'id':'(bxce-\d+)'/m;
         return res.match(bxceIdRegex)[1];
     }
+
 
     #fileRename() {
         let bxceId = this.#getEditorId(BX.proxy_context);
@@ -567,10 +603,18 @@ class Phpconsole {
     }
 }
 
-BX
-    .ready(
-        () => {
-            phpconsole = new Phpconsole();
-        }
-    )
-;
+$(() => {
+    phpconsole = new Phpconsole();
+
+    $(document).on('click', '.adm-detail-tab-close', () => {
+        setTimeout(() => {
+            phpconsole.afterTabUpdate();
+        }, 100);
+    });
+
+    $(document).on('click', '.adm-detail-tab-plus', () => {
+        setTimeout(() => {
+            phpconsole.afterTabUpdate();
+        }, 100);
+    });
+});

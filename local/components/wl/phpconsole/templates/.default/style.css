@@ -108,3 +108,9 @@
     text-decoration: none;
     cursor: pointer;
 }
+
+.adm-detail-content-item-block .adm-detail-file-description .adm-detail-file-description-panel .adm-detail-file-description-action:hover {
+    text-decoration: none;
+    color: #000;
+    border-color: #bbb;
+}
