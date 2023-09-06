@@ -63,19 +63,6 @@ class Phpconsole {
         return arParts.join('\n');
     }
 
-
-    #fileLoaded(newContent) {
-        $('#tab_cont_tab_plus').click();
-        setTimeout(() => {
-            this.afterTabUpdate();
-            let keys = Object.keys(this.#detailContentIdToBxceId);
-            let key = keys[keys.length -1];
-            let bxceId = this.#detailContentIdToBxceId[key];
-            this.#setEditorContent(bxceId, newContent);
-        }, 250);
-    }
-
-
     async #showFilesPanel() {
         try {
             let response = await BX.ajax.runComponentAction(
@@ -99,8 +86,15 @@ class Phpconsole {
 
     async loadFile(fileId) {
         try {
-            let editorContent = await this.#loadFile(fileId);
-            this.#fileLoaded(editorContent);
+            let newContent = await this.#loadFile(fileId);
+            $('#tab_cont_tab_plus').click();
+            setTimeout(() => {
+                this.afterTabUpdate();
+                let keys = Object.keys(this.#detailContentIdToBxceId);
+                let key = keys[keys.length -1];
+                let bxceId = this.#detailContentIdToBxceId[key];
+                this.#setEditorContent(bxceId, newContent);
+            }, 250);
         } catch (e) {
             console.error(e);
             alert(e.errors[0].message);
@@ -333,6 +327,10 @@ class Phpconsole {
                 ]
             })
         );
+
+        //TODO: добавить проверку текущей вкладки на предмет ограничения функций панели
+
+
     }
 
     #getEditorId(element) {
@@ -372,12 +370,14 @@ class Phpconsole {
                 );
                 let meta = JSON.parse(response.data);
                 $(this.#descriptionPanels[bxceId]).find('.adm-detail-file-description-content').val(meta.DESCRIPTION);
+                $(this.#descriptionPanels[bxceId]).show();
             } catch (e) {
                 console.error(e);
                 alert(e.errors[0].message);
             }
+        } else {
+            $(this.#descriptionPanels[bxceId]).hide();
         }
-        $(this.#descriptionPanels[bxceId]).toggle();
     }
 
     #createItemBlockToolbar(itemBlock) {
