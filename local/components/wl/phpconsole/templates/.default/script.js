@@ -15,76 +15,9 @@ class Phpconsole {
     constructor() {
         this.#component = 'wl:phpconsole';
         this.#discardedBxceIds = [];
-        this.#BXCodeEditors = {};
-
-        this.#filesList = BX.create({
-            tag: 'div',
-            props: {
-                className: "adm-detail-files-content",
-            },
-        });
-
-        $('#editTab_tabs').prepend(
-            BX.create('div', {
-                props: {
-                    className: "adm-detail-tab",
-                },
-                children: [
-                    BX.create('div', {
-                        props: {
-                            className: "adm-detail-files",
-                        },
-                        events: {
-                            click: BX.proxy(this.#showFilesPanel, this),
-                        },
-                        children: [
-                            BX.create({
-                                tag: 'i',
-                                props: {
-                                    className: "fa fa-files-o",
-                                },
-                            }),
-                        ]
-                    }),
-                    BX.create('div', {
-                        props: {
-                            className: "adm-detail-files-wrapper",
-                            id: "tab_files",
-                            style: "display:none;",
-                        },
-                        children: [
-                            BX.create({
-                                tag: 'div',
-                                props: {
-                                    className: "files-panel-title ui-ctl ui-ctl-after-icon",
-                                },
-                                children: [
-                                    BX.create({
-                                        tag: 'h3',
-                                        text: BX.message('SELECT_FILE_HEADER')
-                                    }),
-                                    BX.create({
-                                        tag: 'a',
-                                        props: {
-                                            className: 'files-panel-icon-close ui-ctl-after ui-ctl-icon-clear',
-                                        },
-                                        events: {
-                                            click: BX.proxy(this.#hideFilesPanel, this),
-                                        },
-                                    }),
-                                ],
-                            }),
-                            this.#filesList,
-                        ],
-                    }),
-                ]
-            })
-        );
+        $('.adm-info-message-wrap').hide();
 
         this.afterTabUpdate();
-        this.#refreshPanels();
-
-        $('.adm-info-message-wrap').hide();
     }
 
     #getEditorContent(bxceId) {
@@ -130,47 +63,16 @@ class Phpconsole {
         return arParts.join('\n');
     }
 
-    #refreshPanels() {
-        this.#editorPanels = {};
-        this.#descriptionPanels = {};
-        $('.adm-detail-content-wrap .adm-detail-content:not(#tab_plus) .adm-detail-content-item-block').each((e, elm) => {
-            this.#createItemBlockToolbar(elm);
-        });
-    }
-
 
     #fileLoaded(newContent) {
-        return;
-        /*setTimeout(() => {
-            this.#refreshPanels();
-
-            let obNewContent = this.#getContentVars(newContent);
-            let contentFound = false;
-
-            for (const bxceId in this.#editorPanels) {
-                console.log(bxceId);
-                /!*
-                let content = this.#getEditorContent(bxceId);
-                let obContent = this.#getContentVars(content);
-                if (obContent.FILE_ID === obNewContent.FILE_ID) {
-                    this.#setEditorContent(bxceId, newContent);
-                    contentFound = true;
-                    break;
-                }*!/
-            }
-
-            if (!contentFound) {
-                $('#tab_cont_tab_plus').click();
-                setTimeout(() => {
-                    this.#refreshPanels();
-
-                    let bxceId = this.#getEditorId(elm);
-                    console.log(bxceId);
-                    this.#setEditorContent(bxceId, newContent);
-                }, 200);
-            }
-
-        }, 200);*/
+        $('#tab_cont_tab_plus').click();
+        setTimeout(() => {
+            this.afterTabUpdate();
+            let keys = Object.keys(this.#detailContentIdToBxceId);
+            let key = keys[keys.length -1];
+            let bxceId = this.#detailContentIdToBxceId[key];
+            this.#setEditorContent(bxceId, newContent);
+        }, 250);
     }
 
 
@@ -198,7 +100,6 @@ class Phpconsole {
     async loadFile(fileId) {
         try {
             let editorContent = await this.#loadFile(fileId);
-            console.log(editorContent);
             this.#fileLoaded(editorContent);
         } catch (e) {
             console.error(e);
@@ -362,6 +263,76 @@ class Phpconsole {
             discarded.push(bxceId);
         }
         this.#discardedBxceIds = discarded;
+
+        this.#editorPanels = {};
+        this.#descriptionPanels = {};
+        $('.adm-detail-content-wrap .adm-detail-content:not(#tab_plus) .adm-detail-content-item-block').each((e, elm) => {
+            this.#createItemBlockToolbar(elm);
+        });
+
+        this.#filesList = BX.create({
+            tag: 'div',
+            props: {
+                className: "adm-detail-files-content",
+            },
+        });
+
+        $('#editTab_tabs').prepend(
+            BX.create('div', {
+                props: {
+                    className: "adm-detail-tab",
+                },
+                children: [
+                    BX.create('div', {
+                        props: {
+                            className: "adm-detail-files",
+                        },
+                        events: {
+                            click: BX.proxy(this.#showFilesPanel, this),
+                        },
+                        children: [
+                            BX.create({
+                                tag: 'i',
+                                props: {
+                                    className: "fa fa-files-o",
+                                },
+                            }),
+                        ]
+                    }),
+                    BX.create('div', {
+                        props: {
+                            className: "adm-detail-files-wrapper",
+                            id: "tab_files",
+                            style: "display:none;",
+                        },
+                        children: [
+                            BX.create({
+                                tag: 'div',
+                                props: {
+                                    className: "files-panel-title ui-ctl ui-ctl-after-icon",
+                                },
+                                children: [
+                                    BX.create({
+                                        tag: 'h3',
+                                        text: BX.message('SELECT_FILE_HEADER')
+                                    }),
+                                    BX.create({
+                                        tag: 'a',
+                                        props: {
+                                            className: 'files-panel-icon-close ui-ctl-after ui-ctl-icon-clear',
+                                        },
+                                        events: {
+                                            click: BX.proxy(this.#hideFilesPanel, this),
+                                        },
+                                    }),
+                                ],
+                            }),
+                            this.#filesList,
+                        ],
+                    }),
+                ]
+            })
+        );
     }
 
     #getEditorId(element) {
@@ -597,12 +568,12 @@ $(() => {
     $(document).on('click', '.adm-detail-tab-close', () => {
         setTimeout(() => {
             phpconsole.afterTabUpdate();
-        }, 100);
+        }, 80);
     });
 
     $(document).on('click', '.adm-detail-tab-plus', () => {
         setTimeout(() => {
             phpconsole.afterTabUpdate();
-        }, 100);
+        }, 200);
     });
 });
