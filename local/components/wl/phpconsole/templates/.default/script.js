@@ -10,6 +10,7 @@ class Phpconsole {
     #editorPanels;
     #descriptionPanels;
     #BXCodeEditors;
+    #detailContentIdToBxceId;
 
     constructor() {
         this.#component = 'wl:phpconsole';
@@ -350,38 +351,25 @@ class Phpconsole {
         let bxceId = '';
         let discarded = [];
         this.#BXCodeEditors = {};
+        this.#detailContentIdToBxceId = {};
+        let idRegex = /query(\d+)/;
         for (bxceId in top.BXCodeEditors) {
             if (!this.#discardedBxceIds.includes(bxceId)) {
                 this.#BXCodeEditors[bxceId] = top.BXCodeEditors[bxceId];
+                let tabId = 'tab' + this.#BXCodeEditors[bxceId].arConfig.textareaId.match(idRegex)[1];
+                this.#detailContentIdToBxceId[tabId] = bxceId;
             }
             discarded.push(bxceId);
         }
         this.#discardedBxceIds = discarded;
     }
 
-
-    #getEditorId2(element) {
+    #getEditorId(element) {
         let $parentElement = $(element);
         if (!$parentElement.hasClass('adm-detail-content'))
             $parentElement = $parentElement.parents('.adm-detail-content');
         let tabId = $parentElement.attr('id');
-        let idRegex = /tab(\d+)/;
-        tabId = tabId.match(idRegex)[1];
-        console.log(tabId);
-    }
-
-
-    #getEditorId(element) {
-        this.#getEditorId2(element);
-
-
-        let $parentElement = $(element);
-        if (!$parentElement.hasClass('adm-detail-content-item-block'))
-            $parentElement = $parentElement.parents('.adm-detail-content-item-block');
-        console.log($parentElement);
-        let res = $parentElement.find('.edit-table > tbody > tr > td > script')[0].innerText;
-        let bxceIdRegex = /JCCodeEditor\(\{'id':'(bxce-\d+)'/m;
-        return res.match(bxceIdRegex)[1];
+        return this.#detailContentIdToBxceId[tabId];
     }
 
 
