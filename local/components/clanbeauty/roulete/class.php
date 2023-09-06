@@ -24,21 +24,21 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
     }
 
     protected function listKeysSignedParameters()
-    {			
+    {
         return [
             'IBLOCK_ID',
+            'USER_ID'
         ];
     }
 
     private function prepareData()
     {
-        global $USER;
-
-        $userId = $USER->getId();
+        $arUser = \CUser::GetById($this->arParams['USER_ID'])->Fetch();
+        $this->arResult['USER_NAME'] = implode(' ', [$arUser['NAME'], $arUser['LAST_NAME']]);
         $dateFrom = \COption::GetOptionString("wl.snailshop", "roulete_order_date_payed", "01.01.3000");
         $this->sumFrom = \COption::GetOptionString("wl.snailshop", "roulete_order_sum", 2_000);
 
-        $arOrdersByUser = $this->getUserOrders($userId, $dateFrom);
+        $arOrdersByUser = $this->getUserOrders($this->arParams['USER_ID'], $dateFrom);
         $arPrizes = $this->getPrizes();
 
         $arTotalWinnersOrdersList = [];
@@ -85,30 +85,35 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
 
     private function isRouleteActive()
     {
-        global $USER;
-        $isRouleteActiveByOption = \COption::GetOptionString("wl.snailshop", "roulete_is_active", "N");
+        $isRouleteActiveByOption = false;
+        $rouleteActiveToDate = \COption::GetOptionString("wl.snailshop", "roulete_date_active_to", "01.01.2022");
+        if(strtotime(date('d.m.Y')) < strtotime($rouleteActiveToDate)) {
+            $isRouleteActiveByOption = true;
+        }
+
         $isRouleteActiveByCookie = false;
         $isPrizesEnough = false;
 
-        
-        if($isRouleteActiveByOption === "Y") {
+
+        if ($isRouleteActiveByOption === "Y") {
             $request = \Bitrix\Main\Application::getInstance()->getContext()->getRequest();
             $isRouleteActiveByCookie = ($request->getCookieRaw($this->cookieName) == false);
 
             CModule::IncludeModule("iblock");
             $dbPrizes = \CIBlockElement::GetList([], ['IBLOCK_ID' => $this->arParams['IBLOCK_ID'], 'ACTIVE' => 'Y']);
-            while($obPrize = $dbPrizes->GetNextElement()) {
+            while ($obPrize = $dbPrizes->GetNextElement()) {
                 $arPrize = [];
                 $arPrize['PROPERTIES'] = $obPrize->GetProperties();
-                if(count($arPrize['PROPERTIES']['WINNERS']['VALUE']) < $arPrize['PROPERTIES']['COUNT_PRODUCTS']['VALUE']) {
+                if (count($arPrize['PROPERTIES']['WINNERS']['VALUE']) < $arPrize['PROPERTIES']['COUNT_PRODUCTS']['VALUE']) {
                     $isPrizesEnough = true;
                 }
             }
         }
 
-         return $USER->isAdmin();
+        global $USER;
+        return $USER->isAdmin();
 
-        // return ($isRouleteActiveByCookie && $isRouleteActiveByOption === "Y" && $USER->isAuthorized() && $isPrizesEnough);
+        // return ($isRouleteActiveByCookie && $isRouleteActiveByOption && $this->arParams['USER_ID'] > 0 && $isPrizesEnough);
     }
 
     private function getPrizes()
@@ -143,14 +148,14 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
     {
         $arAvaliableUserOrder = [];
         foreach ($arOrdersByUsers as $userOrderId) {
-            
+
             $order = \Bitrix\Sale\Order::load($userOrderId);
             $orderSum = $order->getSumPaid();
-        
+
             // = (Количество возможных игр по конкретному заказу) - (количество сыгранных игр по конкретному заказу)
             $gamesCountAvailable = floor($orderSum / $this->sumFrom) - count(array_keys($arTotalWinnersOrdersList, $userOrderId));
 
-            if($gamesCountAvailable > 0) {
+            if ($gamesCountAvailable > 0) {
                 $arAvaliableUserOrder = array_merge($arAvaliableUserOrder, array_fill(0, $gamesCountAvailable, $userOrderId));
             }
         }
@@ -169,7 +174,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
         }
 
         $prizeFound = false;
-        while(!$prizeFound) {
+        while (!$prizeFound) {
             $rand = mt_rand(1, $probabilitySum);
             foreach ($this->arResult['PRIZES']['ITEMS'] as $arPrize) {
                 if ($rand > $arPrize['PROBABILITY_FROM'] && $rand <= $arPrize['PROBABILITY_TO'] && intval($arPrize['PROPERTIES']['COUNT_PRODUCTS']['VALUE']) > 0) {
@@ -181,7 +186,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
 
         if (intval($chosenPrize['ID']) > 0) {
             $arWinnerOrders = [];
-            foreach($chosenPrize['PROPERTIES']['WINNERS']['VALUE'] as $key => $value) {
+            foreach ($chosenPrize['PROPERTIES']['WINNERS']['VALUE'] as $key => $value) {
                 $arWinnerOrders[] = [
                     'VALUE' => $value,
                     'DESCRIPTION' => $chosenPrize['PROPERTIES']['WINNERS']['DESCRIPTION'][$key]
@@ -193,7 +198,8 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
             ];
 
             \CIBlockElement::SetPropertyValuesEx(
-                $chosenPrize['ID'], $this->arParams['IBLOCK_ID'],
+                $chosenPrize['ID'],
+                $this->arParams['IBLOCK_ID'],
                 [
                     'WINNERS' => $arWinnerOrders,
                     'COUNT_PRODUCTS' => intval($chosenPrize['PROPERTIES']['COUNT_PRODUCTS']['VALUE']) - 1
@@ -227,13 +233,13 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
             if (!empty($this->arResult['ORDER_ID'])) {
                 $arPrize = $this->chooseAndSavePrize();
 
-                if(!empty($arPrize)) {
+                if (!empty($arPrize)) {
                     $arMessage['id'] = $arPrize['ID'];
                     $arMessage['status'] = "win";
                     $arMessage['ordersLeft'] = $ordersLeft;
                     $arMessage['message'] = "Поздравляем!<br>Вы выиграли \"" . $arPrize['NAME'] . "\".<br>Мы свяжемся с вами в ближайшее время.";
 
-                    if($arMessage['ordersLeft'] > 0) {
+                    if ($arMessage['ordersLeft'] > 0) {
                         $countDeclension = new Declension('раз', 'раза', 'раз');
                         $arMessage['ordersLeftText'] = "<small>Вы можете крутить еще " . $ordersLeft . " " . $countDeclension->get($ordersLeft) . ". Приз добавится к вашим выигранным призам!</small>";
                     }

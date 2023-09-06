@@ -4,7 +4,7 @@
 <div class="roulete-container">
     <div class="roulete-form">
         <a class="close" href="#" onclick="roulete.closeWindow(event);">X</a>
-        <div class="roulete-heading">Вы участвуете в розыгрыше приза за ваш заказ!</div>
+        <div class="roulete-heading"><?= $arResult['USER_NAME'] ?>, Вы участвуете в розыгрыше приза за ваш заказ!</div>
         <div id="order-id" class="roulete-heading">Участвует заказ №<?= $arResult['ORDER_ID']?></div>
         
         <form id="agreement-form">

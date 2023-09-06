@@ -22,6 +22,7 @@ class MainHandlers
             Asset::getInstance()->addJs("/local/admin/js/sale_order.js");
             self::showMsgCourier($items);
             self::showConsentProcessingPersonalData($items);
+            self::showRouleteButton($items);
         }
 
         if ($strCurPage == '/bitrix/admin/iblock_element_edit.php'
@@ -47,7 +48,7 @@ class MainHandlers
         $items[] = array(
             "TEXT" => "Сообщение курьеру",
             "LINK" => "javascript:showCourierMsgDialog($orderID)",
-            "TITLE" => "Сформировать сообщение курьеру",
+            "TITLE" => "Сообщение курьеру",
         );
     }
 
@@ -67,10 +68,33 @@ class MainHandlers
                 $items[] = array(
                     "TEXT" => "Согласие на обработку",
                     "LINK" => "javascript:showConsentProcesssingPersonalDataDialog($userID)",
-                    "TITLE" => "Согласие на обработку персональных данных",
+                    "TITLE" => "Согласие на персданные",
                     "LINK_PARAM" =>  'style="color: #bf4444;"'
                 );
             }
+        }
+    }
+
+    public static function showRouleteButton(&$items) {
+        $orderId = $_REQUEST['ID'];
+        $order = \Bitrix\Sale\Order::load($orderId);
+        $isOrderPayed = $order->getField('PAYED');
+        $userId = $order->getUserId();
+
+
+
+        $isRouleteActiveByOption = false;
+        $rouleteActiveToDate = \COption::GetOptionString("wl.snailshop", "roulete_date_active_to", "01.01.2022");
+        if(strtotime(date('d.m.Y')) < strtotime($rouleteActiveToDate)) {
+            $isRouleteActiveByOption = true;
+        }
+
+        if($isRouleteActiveByOption && $isOrderPayed) {
+            $items[] = array(
+                "TEXT" => "Рулетка",
+                "LINK" => "/roulete-retail/?USER_ID=" . $userId,
+                "TITLE" => "Рулетка",
+            );
         }
     }
 }
