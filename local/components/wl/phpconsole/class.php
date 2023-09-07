@@ -405,6 +405,7 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
                 break;
             case 'index':
                 $this->arResult['INDEX'] = self::getIndex();
+                uasort($this->arResult['INDEX'], fn($a, $b) => $a['TITLE'] <=> $b['TITLE']);
                 break;
             default:
                 break;
