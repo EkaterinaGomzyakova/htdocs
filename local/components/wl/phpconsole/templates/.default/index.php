@@ -12,11 +12,7 @@ if (is_array($arResult['INDEX'])) {
         ?>
         <ul class="adm-detail-files-content__index_list">
             <li class="adm-detail-files-content__index_item">
-                <a href="#"
-                   onclick="phpconsole.loadFile('<?= $fileKey ?>'); return false;"
-                   title="<?= $arIndex['DESCRIPTION'] ?>">
-                    <?= $arIndex['TITLE'] ?>
-                </a>
+                <a href="#" data-filekey="<?= $fileKey ?>" title="<?= $arIndex['DESCRIPTION'] ?>"><?= $arIndex['TITLE'] ?></a>
             </li>
         </ul>
         <?php

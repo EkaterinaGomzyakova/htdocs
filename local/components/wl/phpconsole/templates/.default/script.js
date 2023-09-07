@@ -41,6 +41,28 @@ class Phpconsole {
         tabId = tabId[1];
         $detailContent = $('#' + tabId);
 
+        $(document).on('click', '.adm-detail-files-content__index_list .adm-detail-files-content__index_item a', (e) => {
+            phpconsole.loadFile($(e.target).attr('data-filekey'));
+        });
+
+        $(document).on('click', '.adm-detail-tab', (e) => {
+            setTimeout(() => {
+                phpconsole.afterTabChange(e);
+            }, 150);
+        });
+
+        $(document).on('click', '.adm-detail-tab-close', () => {
+            setTimeout(() => {
+                phpconsole.afterTabUpdate(false);
+            }, 80);
+        });
+
+        $(document).on('click', '.adm-detail-tab-plus', () => {
+            setTimeout(() => {
+                phpconsole.afterTabUpdate(true);
+            }, 350);
+        });
+
         if ($detailContent)
             setTimeout(() => this.#tabAlter($detailContent), 400);
     }
@@ -411,8 +433,7 @@ class Phpconsole {
         tabId = tabId.match(idRegex);
         if (!tabId)
             return;
-        tabId = tabId[1];
-        let $detailContent = $('#' + tabId);
+        let $detailContent = $('#' + tabId[1]);
 
         if (!$detailContent[0]) {
             $detailContent = $('#editTab_layout .adm-detail-tab.adm-detail-tab-active');
@@ -424,8 +445,7 @@ class Phpconsole {
             tabId = tabId.match(idRegex);
             if (!tabId)
                 return;
-            tabId = tabId[1];
-            $detailContent = $('#' + tabId);
+            $detailContent = $('#' + tabId[1]);
         }
 
         if ($detailContent)
@@ -847,22 +867,4 @@ class Phpconsole {
 
 $(() => {
     phpconsole = new Phpconsole();
-
-    $(document).on('click', '.adm-detail-tab', (e) => {
-        setTimeout(() => {
-            phpconsole.afterTabChange(e);
-        }, 150);
-    });
-
-    $(document).on('click', '.adm-detail-tab-close', () => {
-        setTimeout(() => {
-            phpconsole.afterTabUpdate(false);
-        }, 80);
-    });
-
-    $(document).on('click', '.adm-detail-tab-plus', () => {
-        setTimeout(() => {
-            phpconsole.afterTabUpdate(true);
-        }, 350);
-    });
 });
