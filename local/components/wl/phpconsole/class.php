@@ -1,53 +1,73 @@
 <?php if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
 
 use Bitrix\Main\Application;
+use Bitrix\Main\Context;
+use Bitrix\Main\Engine\ActionFilter\Base;
 use Bitrix\Main\Engine\ActionFilter\Csrf;
 use Bitrix\Main\Engine\Contract\Controllerable;
 use Bitrix\Main\Engine\Response\Component;
 use Bitrix\Main\Error;
 use Bitrix\Main\Errorable;
 use Bitrix\Main\ErrorCollection;
+use Bitrix\Main\Event;
+use Bitrix\Main\EventResult;
 use Bitrix\Main\Localization\Loc;
 use Bitrix\Main\Web\Json;
 
 global $APPLICATION, $USER;
 
+class AuthConsole extends Base
+{
+    public function __construct()
+    {
+        parent::__construct();
+    }
+
+    public function onBeforeAction(Event $event)
+    {
+        global $USER;
+        $hasAccess = $USER->isAdmin();
+        if (!$hasAccess) {
+            return new EventResult(EventResult::ERROR, null, null, $this);
+        }
+        return null;
+    }
+}
+
+
 class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Errorable
 {
-    private const COMPONENT_NAME = 'wl:phpconsole';
     private static string $dataPath;
     protected ErrorCollection $errorCollection;
-    private bool $hasAccess;
+    protected $request;
+    private static array $exceptionCodes = [
+        'FILE_ID_NOT_FOUND' => 1,
+        'FILE_CONTENTS_NOT_FOUND' => 2,
+        'REQUIRED_REQUEST_ARGUMENTS_MISSING' => 3,
+    ];
 
     public function __construct($component = null)
     {
-        global $USER;
-        $this->hasAccess = $USER->isAdmin();
-
-        $this->errorCollection = new ErrorCollection();
-
-        self::$dataPath = __DIR__ . "/files";
-
-        //$class_path = substr(__DIR__, strlen($_SERVER["DOCUMENT_ROOT"]));
-        //$class_path = $this->GetPath();
-
+        self::$dataPath = $_SERVER["DOCUMENT_ROOT"] . "/local/php_console";
         parent::__construct($component);
     }
 
     public function configureActions(): array
     {
         return [
-            'loadIndex' => ['prefilters' => [new Csrf()]],
-            'loadFile' => ['prefilters' => [new Csrf()]],
-            'saveFile' => ['prefilters' => [new Csrf()]],
-            'loadMeta' => ['prefilters' => [new Csrf()]],
-            'saveMeta' => ['prefilters' => [new Csrf()]],
-            'unlink' => ['prefilters' => [new Csrf()]],
+            'loadIndex' => ['prefilters' => [new Csrf(), new AuthConsole()]],
+            'loadFile' => ['prefilters' => [new Csrf(), new AuthConsole()]],
+            'saveFile' => ['prefilters' => [new Csrf(), new AuthConsole()]],
+            'loadMeta' => ['prefilters' => [new Csrf(), new AuthConsole()]],
+            'saveMeta' => ['prefilters' => [new Csrf(), new AuthConsole()]],
+            'unlink' => ['prefilters' => [new Csrf(), new AuthConsole()]],
         ];
     }
 
     public function onPrepareComponentParams($arParams): array
     {
+        $this->errorCollection = new ErrorCollection();
+        $this->request = Application::getInstance()->getContext()->getRequest();
         return $arParams;
     }
 
@@ -58,27 +78,13 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
      */
     public function loadIndexAction(): Component
     {
-        $this->checkAccess();
-
         return new Component(
-            self::COMPONENT_NAME,
+            $this->getName(),
             '',
             [
                 'PAGE' => 'index',
             ]
         );
-    }
-
-    /**
-     * Check access
-     * @return void
-     * @throws Exception
-     */
-    private function checkAccess(): void
-    {
-        if (!$this->hasAccess) {
-            throw new Exception(Loc::getMessage('ACCESS_DENIED'), 1);
-        }
     }
 
     /**
@@ -92,18 +98,17 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
      */
     public function loadMetaAction(): string
     {
-        $this->checkAccess();
-        $request = Application::getInstance()->getContext()->getRequest();
-
-        if (!isset($request['FILE_ID'])) {
-            throw new Exception(Loc::getMessage('REQUIRED_REQUEST_ARGUMENTS_MISSING'), 4);
+        if (!isset($this->request['FILE_ID'])) {
+            throw new Exception(Loc::getMessage('REQUIRED_REQUEST_ARGUMENTS_MISSING'),
+                self::$exceptionCodes['REQUIRED_REQUEST_ARGUMENTS_MISSING']);
         }
 
         $index = self::getIndex();
-        if ($res = $index[$request['FILE_ID']]) {
+        if ($res = $index[$this->request['FILE_ID']]) {
             return Json::encode($res);
         }
-        throw new Exception(Loc::getMessage('FILE_ID_NOT_FOUND'), 3);
+        throw new Exception(Loc::getMessage('FILE_ID_NOT_FOUND'),
+            self::$exceptionCodes['FILE_ID_NOT_FOUND']);
     }
 
     /**
@@ -143,25 +148,24 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
      */
     public function saveMetaAction(): void
     {
-        $this->checkAccess();
-        $request = Application::getInstance()->getContext()->getRequest();
-
-        if (!isset($request['FILE_ID']) || !(isset($request['TITLE']) || isset($request['DESCRIPTION']))) {
-            throw new Exception(Loc::getMessage('REQUIRED_REQUEST_ARGUMENTS_MISSING'), 4);
+        if (!isset($this->request['FILE_ID']) || !(isset($this->request['TITLE']) || isset($this->request['DESCRIPTION']))) {
+            throw new Exception(Loc::getMessage('REQUIRED_REQUEST_ARGUMENTS_MISSING'),
+                self::$exceptionCodes['REQUIRED_REQUEST_ARGUMENTS_MISSING']);
         }
 
         $index = self::getIndex();
-        if ($index[$request['FILE_ID']]) {
-            if (isset($request['TITLE']) && ($title = trim($request['TITLE']))) {
-                $index[$request['FILE_ID']]['TITLE'] = $title;
+        if ($index[$this->request['FILE_ID']]) {
+            if (isset($this->request['TITLE']) && ($title = trim($this->request['TITLE']))) {
+                $index[$this->request['FILE_ID']]['TITLE'] = $title;
             }
-            if (isset($request['DESCRIPTION']) && ($description = trim($request['DESCRIPTION']))) {
-                $index[$request['FILE_ID']]['DESCRIPTION'] = $description;
+            if (isset($this->request['DESCRIPTION']) && ($description = trim($this->request['DESCRIPTION']))) {
+                $index[$this->request['FILE_ID']]['DESCRIPTION'] = $description;
             }
             self::setIndex($index);
             return;
         }
-        throw new Exception(Loc::getMessage('FILE_ID_NOT_FOUND'), 3);
+        throw new Exception(Loc::getMessage('FILE_ID_NOT_FOUND'),
+            self::$exceptionCodes['FILE_ID_NOT_FOUND']);
     }
 
     /**
@@ -175,24 +179,23 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
      */
     public function unlinkAction(): void
     {
-        $this->checkAccess();
-        $request = Application::getInstance()->getContext()->getRequest();
-
-        if (!isset($request['FILE_ID'])) {
-            throw new Exception(Loc::getMessage('REQUIRED_REQUEST_ARGUMENTS_MISSING'), 4);
+        if (!isset($this->request['FILE_ID'])) {
+            throw new Exception(Loc::getMessage('REQUIRED_REQUEST_ARGUMENTS_MISSING'),
+                self::$exceptionCodes['REQUIRED_REQUEST_ARGUMENTS_MISSING']);
         }
 
         $index = self::getIndex();
-        if ($index[$request['FILE_ID']]) {
-            unset($index[$request['FILE_ID']]);
+        if ($index[$this->request['FILE_ID']]) {
+            unset($index[$this->request['FILE_ID']]);
             self::setIndex($index);
-            if (self::checkFileById($request['FILE_ID'], $fileName)) {
+            if (self::checkFileById($this->request['FILE_ID'], $fileName)) {
                 unlink($fileName);
             }
             return;
         }
 
-        throw new Exception(Loc::getMessage('FILE_ID_NOT_FOUND'), 3);
+        throw new Exception(Loc::getMessage('FILE_ID_NOT_FOUND'),
+            self::$exceptionCodes['FILE_ID_NOT_FOUND']);
     }
 
     /**
@@ -226,18 +229,17 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
      */
     public function loadFileAction(): string
     {
-        $this->checkAccess();
-        $request = Application::getInstance()->getContext()->getRequest();
-
-        if (!isset($request['FILE_ID'])) {
-            throw new Exception(Loc::getMessage('REQUIRED_REQUEST_ARGUMENTS_MISSING'), 4);
+        if (!isset($this->request['FILE_ID'])) {
+            throw new Exception(Loc::getMessage('REQUIRED_REQUEST_ARGUMENTS_MISSING'), 
+                self::$exceptionCodes['REQUIRED_REQUEST_ARGUMENTS_MISSING']);
         }
 
-        $file = self::getFileDataById($request['FILE_ID']);
+        $file = self::getFileDataById($this->request['FILE_ID']);
         if ($file !== false) {
             return $file['CONTENT'];
         }
-        throw new Exception(Loc::getMessage('FILE_ID_NOT_FOUND'), 3);
+        throw new Exception(Loc::getMessage('FILE_ID_NOT_FOUND'),
+            self::$exceptionCodes['FILE_ID_NOT_FOUND']);
     }
 
     /**
@@ -252,7 +254,8 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
         if ($res = $index[$fileId]) {
             $contents = self::getFileById($fileId);
             if ($contents === false) {
-                throw new Exception(Loc::getMessage('FILE_CONTENTS_NOT_FOUND'), 2);
+                throw new Exception(Loc::getMessage('FILE_CONTENTS_NOT_FOUND'),
+                    self::$exceptionCodes['FILE_CONTENTS_NOT_FOUND']);
             }
 
             $file = [];
@@ -289,7 +292,7 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
      */
     private static function checkFileById(string $fileId, string|null &$fileName = ''): bool
     {
-        $fileName = self::$dataPath . '/' . $fileId . '.txt';
+        $fileName = self::$dataPath . '/' . $fileId . '.phpcons';
         return file_exists($fileName);
     }
 
@@ -304,20 +307,19 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
      */
     public function saveFileAction(): string
     {
-        $this->checkAccess();
-        $request = Application::getInstance()->getContext()->getRequest();
-
-        if (!isset($request['FILE_DATA'])) {
-            throw new Exception(Loc::getMessage('REQUIRED_REQUEST_ARGUMENTS_MISSING'), 4);
+        if (!isset($this->request['FILE_DATA'])) {
+            throw new Exception(Loc::getMessage('REQUIRED_REQUEST_ARGUMENTS_MISSING'), 
+                self::$exceptionCodes['REQUIRED_REQUEST_ARGUMENTS_MISSING']);
         }
 
-        $arContentVars = self::getContentVars($request['FILE_DATA']);
+        $arContentVars = self::getContentVars($this->request['FILE_DATA']);
         $title = $arContentVars['TITLE'] ?: Loc::getMessage('NEW_FILE_TITLE');
         $fileId = $arContentVars['FILE_ID'];
 
         $index = self::getIndex();
         if ($fileId && !isset($index[$fileId])) {
-            throw new Exception(Loc::getMessage('FILE_ID_NOT_FOUND'), 5);
+            throw new Exception(Loc::getMessage('FILE_ID_NOT_FOUND'), 
+                self::$exceptionCodes['FILE_ID_NOT_FOUND']);
         }
         if ($fileId && isset($index[$fileId])) {
             $index[$fileId]['TITLE'] = $title;
@@ -344,13 +346,11 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
         $arContent = explode("\n", $content);
         $strTitle = current($arContent);
         if (preg_match('~^\s*//title:\s*(.*)\s*$~', $strTitle, $matches)) {
-            $hasTitle = true;
             $title = trim($matches[1]);
             array_shift($arContent);
         }
         $strFileId = current($arContent);
         if (preg_match('~^\s*//fileId:\s*(.*)\s*$~', $strFileId, $matches)) {
-            $hasFileId = true;
             $fileId = trim($matches[1]);
             array_shift($arContent);
         }
@@ -362,53 +362,19 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
     }
 
     /**
-     * Delete log files
-     * @return bool
-     * @throws Exception
-     * @global $_REQUEST = [
-     *   'PATH' => log folder for LogManager logger
-     *   'FILE_IDS' => [] log file IDs for LogManager logger
-     * ]
-     */
-    public function deleteLogAction(): bool
-    {
-        if (!$this->hasAccess) {
-            return false;
-        }
-
-        $request = Application::getInstance()->getContext()->getRequest();
-
-        if (!LogManager::checkFolder($request['PATH'])) {
-            throw new Exception("Log folder does not exist", 1);
-        }
-        LogManager::deleteLogById($request['PATH'], $request['FILE_IDS']);
-        return true;
-    }
-
-    /**
      * Component run
      * @return void
      * @throws \Bitrix\Main\ArgumentException
      */
     public function executeComponent(): void
     {
-        if (!$this->hasAccess) {
+        global $USER;
+        if (!$USER->isAdmin()) {
             return;
         }
-        switch ($this->arParams['PAGE']) {
-            case 'log':
-                /*$this->arResult['LOG'] = LogManager::loadLogFile(
-                    $this->arParams['PATH'],
-                    $this->arParams['FILE_ID'],
-                    true
-                );*/
-                break;
-            case 'index':
-                $this->arResult['INDEX'] = self::getIndex();
-                uasort($this->arResult['INDEX'], fn($a, $b) => $a['TITLE'] <=> $b['TITLE']);
-                break;
-            default:
-                break;
+        if ($this->arParams['PAGE'] ===  'index') {
+            $this->arResult['INDEX'] = self::getIndex();
+            uasort($this->arResult['INDEX'], fn($a, $b) => $a['TITLE'] <=> $b['TITLE']);
         }
         $this->includeComponentTemplate($this->arParams['PAGE'] ?? '');
     }

@@ -11,13 +11,19 @@ class Phpconsole {
     #descriptionPanels;
     #BXCodeEditors;
     #detailContentIdToBxceId;
+    #exceptionCodes;
 
     // public
-    logErrorsToConsole = false;
+    logErrorsToConsole = true;
 
     constructor() {
         this.#component = 'wl:phpconsole';
         this.#discardedBxceIds = [];
+        this.#exceptionCodes = {
+            'FILE_ID_NOT_FOUND': 1,
+            'FILE_CONTENTS_NOT_FOUND': 2,
+            'REQUIRED_REQUEST_ARGUMENTS_MISSING': 3
+        };
         $('.adm-info-message-wrap').hide();
 
         this.afterTabUpdate(false);
@@ -94,7 +100,10 @@ class Phpconsole {
                     mode: 'class',
                 }
             );
-            $(this.#filesList).html(response.data.html);
+            if (response.data)
+                $(this.#filesList).html(response.data.html);
+            else
+                alert(BX.message('AUTH_FAIL'));
         } catch (e) {
             this.logErr(e);
             alert(e.errors[0].message);
@@ -139,7 +148,10 @@ class Phpconsole {
                     },
                 }
             );
-            return response.data;
+            if (response.data)
+                return response.data;
+            else
+                alert(BX.message('AUTH_FAIL'));
         } catch (e) {
             this.logErr(e);
             alert(e.errors[0].message);
@@ -184,11 +196,14 @@ class Phpconsole {
                     },
                 }
             );
-            content = response.data;
+            if (response.data)
+                content = response.data;
+            else
+                alert(BX.message('AUTH_FAIL'));
         } catch (e) {
             this.logErr(e);
             let code = e.errors[0].code;
-            if (code === 5) {
+            if (code === this.#exceptionCodes['FILE_ID_NOT_FOUND']) {
                 if (confirm(e.errors[0].message + '. ' + BX.message('SAVE_AS_NEW_FILE_PROMPT'))) {
                     obContent = this.#getContentVars(content);
                     content = this.#setContentVars(obContent.CONTENT, obContent.TITLE, '');
@@ -202,7 +217,10 @@ class Phpconsole {
                                 },
                             }
                         );
-                        content = response.data;
+                        if (response.data)
+                            content = response.data;
+                        else
+                            alert(BX.message('AUTH_FAIL'));
                     } catch (e) {
                         this.logErr(e);
                         alert(e.errors[0].message);
@@ -227,7 +245,7 @@ class Phpconsole {
 
         if (obContent.FILE_ID) {
             try {
-                await BX.ajax.runComponentAction(
+                let response = await BX.ajax.runComponentAction(
                     this.#component,
                     'unlink', {
                         mode: 'class',
@@ -236,6 +254,8 @@ class Phpconsole {
                         },
                     }
                 );
+                if (!response.data)
+                    alert(BX.message('AUTH_FAIL'));
             } catch (e) {
                 this.logErr(e);
                 alert(e.errors[0].message);
@@ -252,7 +272,7 @@ class Phpconsole {
         let content = this.#getEditorContent(bxceId);
         let obContent = this.#getContentVars(content);
         try {
-            await BX.ajax.runComponentAction(
+            let response = await BX.ajax.runComponentAction(
                 this.#component,
                 'saveMeta', {
                     mode: 'class',
@@ -262,6 +282,8 @@ class Phpconsole {
                     },
                 }
             );
+            if (!response.data)
+                alert(BX.message('AUTH_FAIL'));
         } catch (e) {
             this.logErr(e);
             alert(e.errors[0].message);
@@ -430,7 +452,7 @@ class Phpconsole {
 
         if (obContent.FILE_ID) {
             try {
-                await BX.ajax.runComponentAction(
+                let response = await BX.ajax.runComponentAction(
                     this.#component,
                     'loadMeta', {
                         mode: 'class',
@@ -439,7 +461,10 @@ class Phpconsole {
                         },
                     }
                 );
-                hasFileEntry = true;
+                if (response.data)
+                    hasFileEntry = true;
+                else
+                    alert(BX.message('AUTH_FAIL'));
             } catch (e) {
                 hasFileEntry = false;
             }
@@ -623,9 +648,12 @@ class Phpconsole {
                         },
                     }
                 );
-                let meta = JSON.parse(response.data);
-                $(this.#descriptionPanels[bxceId]).find('.adm-detail-file-description-content').val(meta.DESCRIPTION);
-                $(this.#descriptionPanels[bxceId]).show();
+                if (response.data) {
+                    let meta = JSON.parse(response.data);
+                    $(this.#descriptionPanels[bxceId]).find('.adm-detail-file-description-content').val(meta.DESCRIPTION);
+                    $(this.#descriptionPanels[bxceId]).show();
+                } else
+                    alert(BX.message('AUTH_FAIL'));
             } catch (e) {
                 this.logErr(e);
                 alert(e.errors[0].message);

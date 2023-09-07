@@ -11,3 +11,4 @@ $MESS['SELECT_FILE_HEADER'] = 'Выберите файл для редактирования:';
 $MESS['SAVE_AS_NEW_FILE_PROMPT'] = 'Сохранить файл как новый?';
 $MESS['DESCRIPTION_SAVE'] = 'сохранить';
 $MESS['DESCRIPTION_CANCEL'] = 'отмена';
+$MESS['AUTH_FAIL'] = 'У вас нет доступа к функциям консоли';
