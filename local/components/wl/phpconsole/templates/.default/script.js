@@ -42,24 +42,24 @@ class Phpconsole {
         $detailContent = $('#' + tabId);
 
         $(document).on('click', '.adm-detail-files-content__index_list .adm-detail-files-content__index_item a', (e) => {
-            phpconsole.loadFile($(e.target).attr('data-filekey'));
+            this.loadFile($(e.target).attr('data-filekey'));
         });
 
         $(document).on('click', '.adm-detail-tab', (e) => {
             setTimeout(() => {
-                phpconsole.afterTabChange(e);
+                this.afterTabChange(e);
             }, 150);
         });
 
         $(document).on('click', '.adm-detail-tab-close', () => {
             setTimeout(() => {
-                phpconsole.afterTabUpdate(false);
+                this.afterTabUpdate(false);
             }, 80);
         });
 
         $(document).on('click', '.adm-detail-tab-plus', () => {
             setTimeout(() => {
-                phpconsole.afterTabUpdate(true);
+                this.afterTabUpdate(true);
             }, 350);
         });
 
