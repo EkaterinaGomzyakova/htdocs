@@ -49,7 +49,7 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
     {
         self::$dataPath = $_SERVER["DOCUMENT_ROOT"] . "/local/php_console";
         if (!is_dir(self::$dataPath)) {
-            mkdir(self::$dataPath, 0777, true);
+            mkdir(self::$dataPath, 0755, true);
         }
         parent::__construct($component);
     }
