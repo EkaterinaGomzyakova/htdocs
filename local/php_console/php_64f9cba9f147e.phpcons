@@ -1,0 +1,72 @@
+require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/classes/general/csv_data.php");
+
+$filePath = $_SERVER['DOCUMENT_ROOT'] . '/upload/pricetags.csv';
+$fp = fopen($filePath, 'w+');
+@fclose($fp);
+
+$csvFile = new \CCSVData('R', false);
+$csvFile->SetFieldsType('R');
+$csvFile->SetDelimiter(";");
+$csvFile->SetFirstHeader(true);
+
+$arBrands = [];
+$dbBrands = CIBlockElement::GetList([], ['CODE' => ['shik', 'blithe', 'davines', 'dr_ceuracle'], 'IBLOCK_ID' => BRANDS_IBLOCK_ID], false, false, ['ID', 'NAME']);
+while($arBrand = $dbBrands->Fetch()) {
+	$arBrands[$arBrand['ID']][] = $arBrand;
+}
+
+$arElements = [];
+$arHeaders = ['NAME' => 'NAME', 'ALT_NAME' => 'ALT_NAME', 'ID' => 'ID', 'BARCODE' => 'BARCODE', 'PRICE' => 'PRICE', 'OLD_PRICE' => 'OLD_PRICE', 'VOLUME' => 'VOLUME'];
+$arElements[] = $arHeaders;
+
+$dbElements = CIblockElement::GetList(
+	[],
+	[
+		'IBLOCK_ID' => GOODS_IBLOCK_ID,
+		'ACITVE' => 'Y',
+		'CATALOG_AVAILABLE' =>'Y',
+		'!SECTION_ID' => [152, 171, 188, 154, 167],
+		'GLOBAL_ACTIVE' => 'Y',
+		'PROPERTY_BRAND' => array_keys($arBrands),
+	],
+	false,
+	false,
+	['ID', 'IBLOCK_ID', 'NAME', 'PROPERTY_BARCODE', 'PROPERTY_ALT_NAME', 'PROPERTY_VOLUME']
+);
+while($arElement = $dbElements->Fetch()) {
+
+	$price = 0.0;
+	$oldPrice = '';
+
+	$arDiscountPrice = CCatalogProduct::GetOptimalPrice($arElement['ID'], 1, [2], 'N', [], 's1');
+	if($arDiscountPrice['RESULT_PRICE']['DISCOUNT'] > 0) {
+		$price  = $arDiscountPrice['RESULT_PRICE']['DISCOUNT_PRICE'];
+		$oldPrice = $arDiscountPrice['RESULT_PRICE']['BASE_PRICE'];
+	} else {
+		$price  = $arDiscountPrice['RESULT_PRICE']['DISCOUNT_PRICE'];
+	}
+
+	$arElements[] = [
+		'NAME' => $arElement['NAME'],
+		'ALT_NAME' => $arElement['PROPERTY_ALT_NAME_VALUE'],
+		'ID' => $arElement['ID'],
+		'BARCODE' => $arElement['PROPERTY_BARCODE_VALUE'],
+		'PRICE' => $price,
+		'OLD_PRICE' => $oldPrice,
+		'VOLUME' => $arElement['PROPERTY_VOLUME_VALUE']
+	];
+}
+
+
+foreach ($arElements as $element)
+{
+	$row = [];
+	foreach ($arHeaders as $header)
+	{
+		$row[] = $element[$header];
+	}
+
+	$csvFile->SaveFile($filePath, $row);
+}
+
+
