@@ -1,7 +1,6 @@
 <?php if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
 
 use Bitrix\Main\Application;
-use Bitrix\Main\Context;
 use Bitrix\Main\Engine\ActionFilter\Base;
 use Bitrix\Main\Engine\ActionFilter\Csrf;
 use Bitrix\Main\Engine\Contract\Controllerable;
@@ -49,6 +48,9 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
     public function __construct($component = null)
     {
         self::$dataPath = $_SERVER["DOCUMENT_ROOT"] . "/local/php_console";
+        if (!is_dir(self::$dataPath)) {
+            mkdir(self::$dataPath, BX_DIR_PERMISSIONS, true);
+        }
         parent::__construct($component);
     }
 
@@ -137,7 +139,7 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
 
     /**
      * Save metadata action
-     * @return void
+     * @return bool
      * @throws Exception
      * @global $_REQUEST =
      * [
@@ -146,7 +148,7 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
      *   'DESCRIPTION' => file description
      * ]
      */
-    public function saveMetaAction(): void
+    public function saveMetaAction(): bool
     {
         if (!isset($this->request['FILE_ID']) || !(isset($this->request['TITLE']) || isset($this->request['DESCRIPTION']))) {
             throw new Exception(Loc::getMessage('REQUIRED_REQUEST_ARGUMENTS_MISSING'),
@@ -162,7 +164,7 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
                 $index[$this->request['FILE_ID']]['DESCRIPTION'] = $description;
             }
             self::setIndex($index);
-            return;
+            return true;
         }
         throw new Exception(Loc::getMessage('FILE_ID_NOT_FOUND'),
             self::$exceptionCodes['FILE_ID_NOT_FOUND']);
@@ -170,14 +172,14 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
 
     /**
      * Unlink file action
-     * @return void
+     * @return bool
      * @throws Exception
      * @global $_REQUEST =
      * [
      *   'FILE_ID' => file ID,
      * ]
      */
-    public function unlinkAction(): void
+    public function unlinkAction(): bool
     {
         if (!isset($this->request['FILE_ID'])) {
             throw new Exception(Loc::getMessage('REQUIRED_REQUEST_ARGUMENTS_MISSING'),
@@ -191,7 +193,7 @@ class PhpconsoleComponent extends CBitrixComponent implements Controllerable, Er
             if (self::checkFileById($this->request['FILE_ID'], $fileName)) {
                 unlink($fileName);
             }
-            return;
+            return true;
         }
 
         throw new Exception(Loc::getMessage('FILE_ID_NOT_FOUND'),
