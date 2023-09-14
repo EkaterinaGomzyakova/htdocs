@@ -112,6 +112,8 @@ class CAllSalePaySystemAction
 		if(!isset($GLOBALS["SALE_INPUT_PARAMS"]) || !is_array($GLOBALS["SALE_INPUT_PARAMS"]))
 			return false;
 
+		/* WL Custom */
+		/* Убрать оповещение в админке, что есть проблема с оплатами
 		if(!array_key_exists($key, $GLOBALS["SALE_CORRESPONDENCE"]))
 		{
 			if($defaultValue !== null)
@@ -126,6 +128,8 @@ class CAllSalePaySystemAction
 			self::alarm( $key, $message	);
 			throw new \Bitrix\Main\SystemException($message, self::GET_PARAM_VALUE);
 		}
+		*/
+		/* WL Custom end */
 
 		$type = $GLOBALS["SALE_CORRESPONDENCE"][$key]["TYPE"];
 		$value = $GLOBALS["SALE_CORRESPONDENCE"][$key]["VALUE"];
