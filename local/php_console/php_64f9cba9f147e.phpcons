@@ -10,7 +10,7 @@ $csvFile->SetDelimiter(";");
 $csvFile->SetFirstHeader(true);
 
 $arBrands = [];
-$dbBrands = CIBlockElement::GetList([], ['ID' => [], 'IBLOCK_ID' => BRANDS_IBLOCK_ID], false, false, ['ID', 'NAME']);
+$dbBrands = CIBlockElement::GetList([], ['CODE' => ['manyo_factory'], 'IBLOCK_ID' => BRANDS_IBLOCK_ID], false, false, ['ID', 'NAME']);
 while($arBrand = $dbBrands->Fetch()) {
 	$arBrands[$arBrand['ID']][] = $arBrand;
 }
@@ -27,8 +27,8 @@ $dbElements = CIblockElement::GetList(
 		'CATALOG_AVAILABLE' =>'Y',
 		'!SECTION_ID' => [152, 171, 188, 154, 167],
 		'GLOBAL_ACTIVE' => 'Y',
-		//'PROPERTY_BRAND' => array_keys($arBrands),
-		'ID' => [1158, 993, 1250, 17388, 3030, 17389, 1031, 15838, 10350, 11658, 15839, 14417, 17241, 17261, 641, 10061, 10127, 988, 1265, 2439, 8947, 1248, 1249, 4962, 6021, 16033, 19056, 19057,  19055, 1440, 9531, 17100, 8428, 8429, 10497, 10498, 14146, 12329, 15973, 15974, 15977, 15978, 20260, 20261, 15948, 1350, 4497, 4499, 4501, 4184, 1390]
+		'PROPERTY_BRAND' => array_keys($arBrands),
+		//'ID' => [1158, 993, 1250, 17388, 3030, 17389, 1031, 15838, 10350, 11658, 15839, 14417, 17241, 17261, 641, 10061, 10127, 988, 1265, 2439, 8947, 1248, 1249, 4962, 6021, 16033, 19056, 19057,  19055, 1440, 9531, 17100, 8428, 8429, 10497, 10498, 14146, 12329, 15973, 15974, 15977, 15978, 20260, 20261, 15948, 1350, 4497, 4499, 4501, 4184, 1390]
 	],
 	false,
 	false,
