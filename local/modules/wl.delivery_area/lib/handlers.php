@@ -47,7 +47,7 @@ class Handlers
             || $APPLICATION->GetCurPage() == '/bitrix/admin/sale_order_create.php'
         ) {
             Asset::getInstance()->addString('<link rel="stylesheet" type="text/css" href="/local/modules/wl.delivery_area/assets/css/admin_edit.css">', true);
-            Asset::getInstance()->addJs('https://api-maps.yandex.ru/2.1/?apikey=' . Option::get('wl.delivery_area', 'yandex_api_key') . '&lang=ru_RU');
+            Asset::getInstance()->addJs('https://api-maps.yandex.ru/2.1/?apikey=' . Option::get('wl.delivery_area', 'yandex_api_key') . '&lang=ru_RU&suggest_apikey=' . Option::get('wl.delivery_area', 'yandex_suggests_api_key'));
             Asset::getInstance()->addJs('/local/modules/wl.delivery_area/assets/js/admin_edit.js');
         }
     }
