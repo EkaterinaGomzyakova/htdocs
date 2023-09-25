@@ -3218,7 +3218,7 @@ class CNext{
 			}
 
             $totalHTMLs ='<div class="item-stock" '.($arItemIDs["STORE_QUANTITY"] ? "id=".$arItemIDs["STORE_QUANTITY"] : "").'>';
-            if (($totalCount == 0) && !empty($arItemIDs['CATALOG_ITEM_ID'])) {
+            if (($totalCount == 0) && !empty($arItemIDs['CATALOG_ITEM_ID']) && !$isAvailableOnNotDefaultStore) {
                 $arArrival = self::checkCommigSoonArrivals($arItemIDs['CATALOG_ITEM_ID']);
                 if (!empty($arArrival[$arItemIDs['CATALOG_ITEM_ID']])) {
                     $totalText = $arArrival[$arItemIDs['CATALOG_ITEM_ID']]['MESSAGE'];
