@@ -4,6 +4,7 @@ class Roulete {
 	signedParameters = '';
 	agreementCheckbox = document.querySelector('.roulete-form #roulete_agreement');
 
+
 	constructor(signedParameters) {
 		this.signedParameters = signedParameters;
 	}
@@ -11,35 +12,36 @@ class Roulete {
 	closeWindow(e) {
 		e.preventDefault();
 		BX.setCookie("roulete_disabled", "true", { expires: 60, path: '/' });
-		$('.roulete-container').hide();
+		document.querySelector('.roulete-container').style.display = "none";
 		return false;
 	}
 
 	roll() {
-		if(!this.agreementCheckbox.checkValidity()) {
+		if (!this.agreementCheckbox.checkValidity()) {
 			this.agreementCheckbox.reportValidity();
 			return false;
 		}
 
-		$('#roll-btn').hide();
-		$('.roulete-order-count').hide();
-		$('.again').hide();
-		$('#agreement-form').hide();
-		$('#order-id').hide();
+		document.querySelector('#roll-btn').style.display = "none";
+		document.querySelector('.roulete-order-count').style.display = "none";
+		document.querySelector('.again').style.display = "none";
+		document.querySelector('#agreement-form').style.display = "none";
+		document.querySelector('#order-id').style.display = "none";
 
 
 		BX.ajax.runComponentAction("clanbeauty:roulete", 'getRouleteResult', {
 			mode: 'class',
 			signedParameters: this.signedParameters
 		}).then((response) => {
-			if(response.data.id) {
+			if (response.data.id) {
 				this.rotateRoulete(response.data.id);
 				window.setTimeout(() => {
 					this.showMessage(response.data.status, response.data.message);
-					if(parseInt(response.data.ordersLeft) > 0) {
-						$('.again').show();
-						$('.roulete-order-count').show();
-						$('.roulete-order-count').html(response.data.ordersLeftText);
+					if (parseInt(response.data.ordersLeft) > 0) {
+						document.querySelector('.again').style.display = "block";
+
+						document.querySelector('.roulete-order-count').innerHTML = response.data.ordersLeftText;
+						document.querySelector('.roulete-order-count').style.display = "block";
 					}
 				}, 6000);
 			} else {
@@ -50,23 +52,24 @@ class Roulete {
 	rotateRoulete(id) {
 		let wonSlice = {};
 
-		this.pieSeries.slices.each(function(slice) { 
-			if(slice.dataItem.id == id) {
+		this.pieSeries.slices.each(function (slice) {
+			if (slice.dataItem.id == id) {
 				wonSlice = slice;
 			}
 		});
 
-		if(wonSlice) {
-			let angle = wonSlice.startAngle + (wonSlice.arc / 2) + 90;
-			angle += this.randomIntFromInterval(-20, 20);
+		if (wonSlice) {
+			let angle = -90 - wonSlice.startAngle - (wonSlice.arc / 2);
 			angle += 360 * 10; //360 deg * 10 turns
-			$('#roulete-circle').css('transform', 'rotate(' + angle + 'deg)'); 
+			document.querySelector('#roulete-circle').style.transform = 'rotate(' + angle + 'deg)';
 		}
 	}
 
 	showMessage(status, message) {
-		$('#roulete-message').show();
-		$('#roulete-message').addClass(status).html(message);
+		let messageEl = document.querySelector('#roulete-message');
+		messageEl.style.display = "block";
+		messageEl.classList.add(status);
+		messageEl.innerHTML = message;
 	}
 
 	initChart(prizes) {
@@ -76,7 +79,7 @@ class Roulete {
 
 		this.chart = am4core.create("roulete-circle", am4charts.PieChart);
 		this.chart.radius = am4core.percent(100);
-		
+
 		this.chart.logo.disabled = true;
 		this.chart.data = prizes;
 
@@ -89,11 +92,16 @@ class Roulete {
 		this.pieSeries.tooltip.opacity = 1;
 		this.pieSeries.ticks.template.disabled = true;
 		this.pieSeries.alignLabels = false;
-		this.pieSeries.labels.template.fontsize = 14;
-		this.pieSeries.labels.template.radius = am4core.percent(-90);
+		this.pieSeries.labels.template.fontsize = 12;
+		this.pieSeries.labels.template.radius = -120; //px
+		if(window.innerWidth < 768) {
+			this.pieSeries.labels.template.fontsize = 10;
+			this.pieSeries.labels.template.radius = -110; //px			
+		}
 		this.pieSeries.labels.template.fill = "text_color";
-		this.pieSeries.labels.template.relativeRotation = 90;
-		this.pieSeries.labels.template.maxWidth = 150;
+		this.pieSeries.labels.template.relativeRotation = 0;
+		this.pieSeries.labels.template.maxWidth = 50;
+		this.pieSeries.labels.template.padding(1, 1, 1, 1);
 
 		let slice = this.pieSeries.slices.template;
 		slice.propertyFields.fill = "color";
@@ -109,9 +117,10 @@ class Roulete {
 
 				el.html = `<p>${el.dataItem.dataContext.name}</p><img src='${el.dataItem.dataContext.image}'/>`;
 			});
+			roulete.pieSeries.reinit();
 			document.querySelector('.roulete-container').style = "display: block";
 		});
-		
+
 	}
 
 	randomIntFromInterval(min, max) { // min and max included 

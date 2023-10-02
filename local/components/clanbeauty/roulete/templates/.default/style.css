@@ -3,7 +3,7 @@
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 999999;
+    z-index: 5;
     width: 100%;
     text-align: center;
     max-width: 600px;
@@ -17,9 +17,10 @@
     max-width: 90%;
     font-size: 12px;
     margin: 0 auto;
-    transform: rotate(1110deg);
+    transform: rotate(0deg);
     transform-origin: 50%;
     transition: transform 6s ease-in-out;
+    pointer-events: none;
 }
 
 .roulete-container #roulete-circle::before {
@@ -55,6 +56,7 @@
     margin-top: 3px;
     font-size: 14px;
     font-weight: 600;
+    line-height: 1.2em;
 }
 
 .roulete-container .hero-heading {
@@ -135,6 +137,7 @@
     font-weight: 600;
     line-height: 1.2em;
     margin-top: 10px;
+    margin-bottom: 10px;
 }
 
 .roulete-container #roulete-message.win {
@@ -159,30 +162,26 @@
 
 .clanRoulete-Label p {
     margin: 0;
-    max-width: 100px;
+    max-width: 98px;
     white-space: normal;
     flex: 0 0 auto;
-    margin-right: 5px;
-    margin-left: 30px;
-    text-align: left;
+    text-align: center;
     line-height: 1.2;
     color: white;
-}
-
-.clanRoulete-Label-group:nth-child(n+6) .clanRoulete-Label p {
-    margin-right: 30px;
-    margin-left: 5px;
+    margin-bottom: 8px;
 }
 
 .clanRoulete-Label img {
-    max-height: 50px;
+    height: 65px;
     flex: 0 0 auto;
 }
 
 .clanRoulete-Label div {
     display: flex !important;
-    flex-wrap: nowrap;
     align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
 }
 
 .clanRoulete-Label-group:nth-child(n+6) .clanRoulete-Label div {
@@ -204,8 +203,43 @@
     stroke-width: 3px;
 }
 
+.roulete-order-count {
+    line-height: 1.2em;
+    margin-top: 10px;
+}
+
 @media (max-width: 767px) {
     .roulete-container {
         padding-bottom: 70px;
+    }
+
+    .roulete-container .roulete-circle-container {
+        margin-top: 10px;
+    }
+
+    .roulete-container .roulete-circle-container::before {
+        width: 30px;
+        height: 40px;
+        top: 0px;
+    }
+
+    .roulete-container #roulete-circle {
+        max-width: 95%;
+    }
+
+    .roulete-container #roulete-circle::before {
+        width: calc(100% + 30px);
+        height: calc(100% + 30px);
+        left: -15px;
+        top: -15px;
+    }
+
+    .clanRoulete-Label p {
+        max-width: 63px;
+        font-size: 10px;
+    }
+
+    .clanRoulete-Label img {
+        height: 50px;
     }
 }
