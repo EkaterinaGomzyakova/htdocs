@@ -86,5 +86,4 @@ $MESS["SOPD_TPL_RESTRICTED_PAID_MESSAGE"] = "<b>Обратите внимание:</b> оплата за
 $MESS["SPOD_CHECK_TITLE"] = "Список чеков";
 $MESS["SPOD_CHECK_NUM"] = "Чек №#CHECK_NUMBER#";
 $MESS["SPOD_ORDER_DESC"] = "Комментарии к заказу";
-
-?>
+$MESS['ROULETE_PRIZES'] = 'Призы Бьюти-аттракциона';

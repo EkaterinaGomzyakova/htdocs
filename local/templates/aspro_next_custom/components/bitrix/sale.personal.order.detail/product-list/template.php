@@ -195,7 +195,7 @@ if (!empty($arResult['ERRORS']['FATAL'])) {
 	}
 	?>
 	<? if (!empty($arPrizes)) { ?>
-		<h3>Призы Рулетки</h3>
+		<h3><?= Loc::getMessage('ROULETE_PRIZES');?></h3>
 		<div class="row sale-order-detail-payment-options-order-content">
 			<div class="sale-order-detail-order-item-tr">
 				<? foreach ($arPrizes as $arPrize) { ?>
