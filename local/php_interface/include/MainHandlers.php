@@ -26,7 +26,6 @@ class MainHandlers
         }
 
         if ($strCurPage == '/bitrix/admin/iblock_element_edit.php'
-            && SnailShop::userIsShopAdmin()
             && in_array($request->get('IBLOCK_ID'), [
                 \WL\Iblock::getIblockIDByCode('cosmetics', 'catalog'),
                 \WL\Iblock::getIblockIDByCode('cosmetics_sku', 'catalog')

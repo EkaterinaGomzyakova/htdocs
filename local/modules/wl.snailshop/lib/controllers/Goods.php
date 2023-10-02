@@ -25,7 +25,7 @@ class Goods extends Controller
 
     function flushReserveAction(int $productId)
     {
-        if (!SnailShop::userIsShopAdmin()) {
+        if (!SnailShop::userIsStaff()) {
             throw new Exception('Доступ запрещен');
         }
 
