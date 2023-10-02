@@ -29,15 +29,6 @@ CModule::IncludeModule("wl.snailshop");
 
 <div class="maxwidth-theme index-banner">
 	<? global $USER; ?>
-	<? $APPLICATION->IncludeComponent(
-		"clanbeauty:roulete", 
-		"", 
-		[
-			"IBLOCK_ID" => WL\Iblock::getIblockIDByCode("roulete"),
-			"USER_ID" => $USER->getId(),
-		],
-		false
-	); ?>
 
 	<? $APPLICATION->IncludeComponent(
 		"aspro:com.banners.next",
