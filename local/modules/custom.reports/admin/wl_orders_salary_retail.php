@@ -138,6 +138,7 @@ foreach ($arResult as $key => $sum) {
 		"ORDER_COUNT" => $sum['ORDERS_COUNT'],
 		"MEDIAN_CHECK" => $sum['SUM_TOTAL'] / $sum['ORDERS_COUNT'],
 		"MEDIAN_QUANTITY" => $sum['PRODUCT_QUANTITY'] / $sum['ORDERS_COUNT'],
+		"PRODUCT_QUANTITY" => $sum['PRODUCT_QUANTITY'],
 	];
 }
 
@@ -147,6 +148,7 @@ $arHeaders = array(
 	array("id" => "ORDER_COUNT", "content" => "Кол-во заказов",  "sort" => "ORDER_COUNT", "default" => true, "align" => "left"),
 	array("id" => "MEDIAN_CHECK", "content" => "Средний чек",  "sort" => "MEDIAN_CHECK", "default" => true, "align" => "left"),
 	array("id" => "MEDIAN_QUANTITY", "content" => "Среднее кол-во товаров в заказе",  "sort" => "MEDIAN_QUANTITY", "default" => true, "align" => "left"),
+	array("id" => "PRODUCT_QUANTITY", "content" => "Кол-во товаров",  "sort" => "PRODUCT_QUANTITY", "default" => true, "align" => "left"),
 );
 
 $lAdmin->AddHeaders($arHeaders);
@@ -171,6 +173,7 @@ while ($arResult = $dbResult->GetNext()) {
 		$row->AddViewField("SUM_TOTAL", CurrencyFormat($arResult['SUM_TOTAL'], "RUB"));
 		$row->AddViewField("MEDIAN_CHECK", CurrencyFormat($arResult['MEDIAN_CHECK'], "RUB"));
 		$row->AddViewField("MEDIAN_QUANTITY", round($arResult['MEDIAN_QUANTITY'], 2));
+		$row->AddViewField("PRODUCT_QUANTITY", $arResult['PRODUCT_QUANTITY']);
 		$priceOnPage += $arResult['SUM_TOTAL'];
 	}
 	$key++;
