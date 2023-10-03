@@ -237,7 +237,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
                     $arMessage['id'] = $arPrize['ID'];
                     $arMessage['status'] = "win";
                     $arMessage['ordersLeft'] = $ordersLeft;
-                    $arMessage['message'] = "Поздравляем!<br>Вы выиграли \"" . $arPrize['NAME'] . "\".<br>Мы свяжемся с вами в ближайшее время.";
+                    $arMessage['message'] = "Поздравляем!<br>Вы выиграли \"" . $arPrize['NAME'] . "\"";
 
                     if ($arMessage['ordersLeft'] > 0) {
                         $countDeclension = new Declension('раз', 'раза', 'раз');
