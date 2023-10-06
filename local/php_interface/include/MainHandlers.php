@@ -75,12 +75,11 @@ class MainHandlers
     }
 
     public static function showRouleteButton(&$items) {
+        global $USER;
         $orderId = $_REQUEST['ID'];
         $order = \Bitrix\Sale\Order::load($orderId);
         $isOrderPayed = $order->getField('PAYED');
         $userId = $order->getUserId();
-
-
 
         $isRouleteActiveByOption = false;
         $rouleteActiveToDate = \COption::GetOptionString("wl.snailshop", "roulete_date_active_to", "01.01.2022");
@@ -88,7 +87,7 @@ class MainHandlers
             $isRouleteActiveByOption = true;
         }
 
-        if($isRouleteActiveByOption && $isOrderPayed) {
+        if(($isRouleteActiveByOption || $USER->isAdmin()) && $isOrderPayed) {
             $items[] = array(
                 "TEXT" => "Рулетка",
                 "LINK" => "/roulete-retail/?USER_ID=" . $userId,

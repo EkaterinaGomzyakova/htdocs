@@ -41,7 +41,7 @@ global $sort_by;
 $sort_order = 'desc';
 $sort_by = 'ORDER_ID';
 
-if(!empty($_REQUEST['order']) && !empty($_REQUEST['by'])) {
+if (!empty($_REQUEST['order']) && !empty($_REQUEST['by'])) {
 	$sort_order = $_REQUEST['order'];
 	$sort_by = $_REQUEST['by'];
 }
@@ -61,19 +61,23 @@ while ($obPrize = $dbPrizes->GetNextElement()) {
 		$arWinner['DATE'] = $arPrize['PROPERTIES']['WINNERS']['DESCRIPTION'][$key];
 
 		$order = Bitrix\Sale\Order::load($value);
-		$userId = $order->getUserId();
-		$arUser = Bitrix\Main\UserTable::getList([
-			'filter' => ['ID' => $userId],
-			'select' => ['ID', 'NAME', 'LAST_NAME']
-		])->fetch();
+		if ($order) {
+			$userId = $order->getUserId();
+			$arUser = Bitrix\Main\UserTable::getList([
+				'filter' => ['ID' => $userId],
+				'select' => ['ID', 'NAME', 'LAST_NAME']
+			])->fetch();
 
-		$arWinner['USER_NAME'] = $arUser['NAME'] . " " . $arUser['LAST_NAME'];
-		$arWinner['USER_NAME_LINK'] = '/bitrix/admin/user_edit.php?lang=ru&ID=' . $arUser['ID'];
+			$arWinner['USER_NAME'] = $arUser['NAME'] . " " . $arUser['LAST_NAME'];
+			$arWinner['USER_NAME_LINK'] = '/bitrix/admin/user_edit.php?lang=ru&ID=' . $arUser['ID'];
 
-		$arWinner['PRIZE'] = $arPrize['NAME'];
-		$arWinner['PRIZE_LINK'] = CIBlock::GetAdminElementEditLink($arPrize['IBLOCK_ID'], $arPrize['ID']);
+			$arWinner['PRIZE'] = $arPrize['NAME'];
+			$arWinner['PRIZE_LINK'] = CIBlock::GetAdminElementEditLink($arPrize['IBLOCK_ID'], $arPrize['ID']);
 
-		$arWinners[] = $arWinner;
+			$arWinners[] = $arWinner;
+		} else {
+			die('Заказ с номером ' . $value . ' не найден. Нужно разобраться куда он делся.');
+		}
 	}
 }
 
