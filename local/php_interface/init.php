@@ -3,6 +3,11 @@
 use Bitrix\Main\EventManager;
 use Bitrix\Main\Loader;
 
+//disable webp optimize for admin panel
+if(strpos($_SERVER['REQUEST_URI'], '/bitrix/') === 0) {
+	$_SERVER['HTTP_ACCEPT'] = str_replace('image/webp', '', $_SERVER['HTTP_ACCEPT']);
+}
+
 Loader::includeModule('sale');
 Loader::includeModule('wl.snailshop');
 Loader::includeModule('wl.delivery_area');
