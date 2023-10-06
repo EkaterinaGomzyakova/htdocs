@@ -186,27 +186,19 @@ if (!empty($arResult['ERRORS']['FATAL'])) {
 		</div>
 	</div>
 
-	<?
-	$arPrizes = [];
-	$roulete_iblock_id = WL\Iblock::getIblockIDByCode("roulete");
-	$dbWinnerProducts = CIBlockElement::GetList([], ['PROPERTY_WINNERS' => $arResult['ID'], 'IBLOCK_ID' => $roulete_iblock_id], false, false, ['NAME', 'PREVIEW_PICTURE']);
-	while ($arProduct = $dbWinnerProducts->Fetch()) {
-		$arPrizes[] = $arProduct;
-	}
-	?>
-	<? if (!empty($arPrizes)) { ?>
-		<h3><?= Loc::getMessage('ROULETE_PRIZES');?></h3>
-		<div class="row sale-order-detail-payment-options-order-content">
-			<div class="sale-order-detail-order-item-tr">
-				<? foreach ($arPrizes as $arPrize) { ?>
-					<div class="sale-order-detail-order-item-td sale-order-detail-order-item-img-block">
+	<? if (!empty($arResult['ROULETE_PRIZES'])) { ?>
+		<h3><?= Loc::getMessage('ROULETE_PRIZES'); ?></h3>
+		<div class="row roulete-prizes">
+			<? foreach ($arResult['ROULETE_PRIZES'] as $arPrize) { ?>
+				<div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 roulete-prizes__item">
+					<div class="col-xs-3">
 						<img style="max-width: 100%;" class="sale-order-detail-order-item-block" src="<?= CFile::GetPath($arPrize['PREVIEW_PICTURE']) ?>" />
 					</div>
-					<div class="sale-order-detail-order-item-td">
+					<div class="col-xs-9">
 						<div class="sale-order-detail-order-item-title"><?= $arPrize['NAME'] ?></div>
 					</div>
-				<? } ?>
-			</div>
+				</div>
+			<? } ?>
 		</div>
 	<? } ?>
 

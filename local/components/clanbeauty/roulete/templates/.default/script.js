@@ -11,7 +11,6 @@ class Roulete {
 
 	closeWindow(e) {
 		e.preventDefault();
-		BX.setCookie("roulete_disabled", "true", { expires: 60, path: '/' });
 		document.querySelector('.roulete-container').style.display = "none";
 		return false;
 	}
@@ -96,7 +95,7 @@ class Roulete {
 		this.pieSeries.labels.template.radius = -120; //px
 		if(window.innerWidth < 768) {
 			this.pieSeries.labels.template.fontsize = 10;
-			this.pieSeries.labels.template.radius = -110; //px			
+			this.pieSeries.labels.template.radius = -95; //px			
 		}
 		this.pieSeries.labels.template.fill = "text_color";
 		this.pieSeries.labels.template.relativeRotation = 0;

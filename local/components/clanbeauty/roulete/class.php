@@ -8,7 +8,6 @@ use Bitrix\Main\Grid\Declension;
 
 class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\Controllerable
 {
-    private $cookieName = 'roulete_disabled';
     private $sumFrom = 0.00;
     public $arResult = [];
 
@@ -91,13 +90,10 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
             $isRouleteActiveByOption = true;
         }
 
-        $isRouleteActiveByCookie = false;
         $isPrizesEnough = false;
-
 
         if ($isRouleteActiveByOption === "Y") {
             $request = \Bitrix\Main\Application::getInstance()->getContext()->getRequest();
-            $isRouleteActiveByCookie = ($request->getCookieRaw($this->cookieName) == false);
 
             CModule::IncludeModule("iblock");
             $dbPrizes = \CIBlockElement::GetList([], ['IBLOCK_ID' => $this->arParams['IBLOCK_ID'], 'ACTIVE' => 'Y']);
@@ -113,7 +109,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
         global $USER;
         return $USER->isAdmin();
 
-        // return ($isRouleteActiveByCookie && $isRouleteActiveByOption && $this->arParams['USER_ID'] > 0 && $isPrizesEnough);
+        // return ($isRouleteActiveByOption && $this->arParams['USER_ID'] > 0 && $isPrizesEnough);
     }
 
     private function getPrizes()

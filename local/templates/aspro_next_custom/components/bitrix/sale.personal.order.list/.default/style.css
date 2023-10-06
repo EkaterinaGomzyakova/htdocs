@@ -324,6 +324,7 @@ div.sale-order-list-repeat-container {
 
 .sale-order-list-about-link {
 	font: bold 14px "Helvetica Neue", Helvetica, Arial, sans-serif;
+	margin-right: 15px !important;
 }
 
 .sale-order-list-status-restricted,

@@ -28837,7 +28837,7 @@ body .filter.label_block input+label {
 #bx-soa-order .bx-soa-pp-company-graf-container .bx-soa-pp-company-image {
     position: relative;
     width: 98px;
-    height: 50px;
+    height: 63px;
     margin-left: 30px;
     top: auto;
     right: auto;
@@ -30075,10 +30075,6 @@ body .ymaps-2-1-50-listbox__button-icon.ymaps-2-1-50-_icon_layers {
     display: inline-block
 }
 
-.personal_wrapper div[class*="col-xs"] {
-    padding: 0 15px
-}
-
 .personal_wrapper .row div.sale-order-list-inner-row-template, .personal_wrapper .row div.sale-order-detail-payment-inner-row-template {
     display: none;
     text-align: left;
@@ -30099,54 +30095,6 @@ body .ymaps-2-1-50-listbox__button-icon.ymaps-2-1-50-_icon_layers {
 
 .personal_wrapper .row div.sale-order-detail-about-order-inner-container-details, .personal_wrapper .row div.sale-order-detail-payment-options-shipment-composition-map {
     display: none
-}
-
-.personal_wrapper .col-md-12 {
-    width: 100%
-}
-
-.personal_wrapper .col-md-11 {
-    width: 91.66666667%
-}
-
-.personal_wrapper .col-md-10 {
-    width: 83.33333333%
-}
-
-.personal_wrapper .col-md-9 {
-    width: 75%
-}
-
-.personal_wrapper .col-md-8 {
-    width: 66.66666667%
-}
-
-.personal_wrapper .col-md-7 {
-    width: 58.33333333%
-}
-
-.personal_wrapper .col-md-6 {
-    width: 50%
-}
-
-.personal_wrapper .col-md-5 {
-    width: 41.66666667%
-}
-
-.personal_wrapper .col-md-4 {
-    width: 33.33%
-}
-
-.personal_wrapper .col-md-3 {
-    width: 25%
-}
-
-.personal_wrapper .col-md-2 {
-    width: 16.66666667%
-}
-
-.personal_wrapper .col-md-1 {
-    width: 8.33333333%
 }
 
 .orders_wrapper .visible-xs, .orders_wrapper .visible-sm, .orders_wrapper .visible-md, .orders_wrapper .visible-lg {
@@ -30258,7 +30206,7 @@ body .sale-order-link, body .sale-order-history-link {
 }
 
 .personal_wrapper .orders_wrapper .sale-order-list-inner-row {
-    padding: 0 14px 5px
+    padding: 0 15px 5px;
 }
 
 .personal_wrapper .orders_wrapper .sale-order-list-inner-accomplished .sale-order-list-inner-row {
@@ -30267,7 +30215,6 @@ body .sale-order-link, body .sale-order-history-link {
 
 .personal_wrapper .orders_wrapper .sale-order-list-inner-row>div {
     width: auto;
-    padding: 0 8px;
     flex-grow: 0;
     flex-shrink: 0;
 }
@@ -30278,7 +30225,7 @@ body .sale-order-link, body .sale-order-history-link {
 
 .personal_wrapper .orders_wrapper .sale-order-list-inner-title-line {
     border-top: 1px solid #f2f2f2;
-    padding: 20px 23px 8px;
+    padding: 15px 15px 8px;
     margin: 10px 0 0
 }
 

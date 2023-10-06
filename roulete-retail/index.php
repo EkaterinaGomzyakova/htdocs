@@ -1,8 +1,8 @@
-<? require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php"); ?>
+<? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php"); ?>
 
 <? global $USER; ?>
 <? if ($USER->isAdmin() && $_REQUEST['USER_ID'] > 0) { ?>
-<? $APPLICATION->IncludeComponent(
+    <? $APPLICATION->IncludeComponent(
         "clanbeauty:roulete",
         "",
         [
@@ -16,7 +16,20 @@
 <? } ?>
 
 <style>
-    #header, .page-top-wrapper {
+    #header,
+    .page-top-wrapper {
         display: none;
+    }
+
+    body {
+        background-image: url('/local/components/clanbeauty/roulete/templates/.default/img/background.png') !important;
+    }
+
+    #panel {
+        display: none;
+    }
+
+    .wraps>.wrapper_inner {
+        background: transparent !important;
     }
 </style>
