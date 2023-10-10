@@ -162,7 +162,7 @@
 
 .clanRoulete-Label p {
     margin: 0;
-    max-width: 98px;
+    max-width: 86px;
     white-space: normal;
     flex: 0 0 auto;
     text-align: center;
@@ -172,7 +172,7 @@
 }
 
 .clanRoulete-Label img {
-    height: 65px;
+    height: 55px;
     flex: 0 0 auto;
 }
 
