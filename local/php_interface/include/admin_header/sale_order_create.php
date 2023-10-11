@@ -36,6 +36,10 @@ use WL\SnailShop;
                     this.remove();
                 }
             });
+        } else {
+            if(!confirm('Ваш пользователь - не консультант. Вы точно хотите продолжить?')) {
+                location.href = '/bitrix/admin/sale_order.php';
+            }
         }
     });
 </script>
