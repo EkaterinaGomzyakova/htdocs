@@ -463,9 +463,9 @@ $APPLICATION->IncludeComponent(
     "wl:basket.discount.advice",
     "",
     [
-		"THRESHOLD_PERCENT" => 60,
 		"TARGETS" => [
 			"DOLYAMI_PAYMENT" => 5_000,
+			"PLATI_CHASTYAMI_PAYMENT" => 5_000,
 			"FREE_DELIVERY_LIPETSK" => 2_500,
 			"FREE_DELIVERY_RUSSIA" => 7_000,
 			"FREE_DELIVERY_LIPETSK_REGION" => 5_000,

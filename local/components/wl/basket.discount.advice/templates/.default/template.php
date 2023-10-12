@@ -6,7 +6,7 @@
             <p><strong><?= GetMessage("ADD_TO_BASKET")?></strong></p>
             <ul>
             <? foreach ($arResult['TARGETS'] as $arTarget) { ?>
-                <li><?= GetMessage($arTarget['CODE'], ['#PRICE#' => CurrencyFormat($arTarget['PRICE_DIFF'], "RUB")]);?></li>
+                <li><?= GetMessage($arTarget['CODE'], ['#PRICE#' => CurrencyFormat($arTarget['PRICE'], "RUB")]);?></li>
             <? } ?>
             </ul>
         </div>

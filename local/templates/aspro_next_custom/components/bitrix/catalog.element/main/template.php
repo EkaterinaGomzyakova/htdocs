@@ -821,8 +821,16 @@ $without_tags = trim($without_tags);
         <? endif; ?>
 
         <? if(empty($arResult['PROPERTIES']['GIFT_CERTIFICATE']['VALUE'])) {?>
-            <a href="/info/dolyami/" target="_blank">
-                <div class="dolyami-wrapper" >
+            <div class="dolyami-wrapper">
+                <div class="left">
+                    <a href="/info/dolyami/" target="_blank">
+                        <img src="<?= SITE_TEMPLATE_PATH?>/images/dolyami-logo-white.svg" alt="" />
+                    </a>
+                    <a href="/info/plati-chastyami/" target="_blank">
+                        <img src="<?= SITE_TEMPLATE_PATH?>/images/chastyami-logo-white.svg" alt="" />
+                    </a>
+                </div>
+                <div class="right">
                     <?if(!empty($arResult['OFFERS'])) {?>
                         <p class="heading">4 платежа по <?= CurrencyFormat(ceil($arResult['OFFERS'][0]['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
                     <? } else { ?>
@@ -830,7 +838,7 @@ $without_tags = trim($without_tags);
                     <? } ?>
                     <p class="small">При заказе от 5 000 руб.</p>
                 </div>
-            </a>
+            </div>
         <? } ?>
 
         <div class="element_detail_text wrap_md">

@@ -12,10 +12,11 @@ class BasketDiscountAdviceComponent extends CBitrixComponent
         $basketPrice = $basket->getPrice();
 
         foreach($this->arParams['TARGETS'] as $target => $price) {
-            if($basketPrice < $price && $basketPrice > $price * ($this->arParams['THRESHOLD_PERCENT'] / 100)) {
+            if($basketPrice < $price) {
                 $this->arResult['TARGETS'][] = [
                     'CODE' => $target,
                     'PRICE_DIFF' => $price - $basketPrice,
+                    'PRICE' => $price,
                 ];
             }
         }

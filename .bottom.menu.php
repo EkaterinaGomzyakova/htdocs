@@ -15,6 +15,13 @@ $aMenuLinks = Array(
 		"" 
 	),
 	Array(
+		"Оплата \"Плати частями\"",
+		"/info/plati-chastyami/",
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
 		"Контакты",
 		"/contacts/",
 		Array(),

@@ -779,10 +779,21 @@
 
 .dolyami-wrapper {
     margin-bottom: 10px;
-    padding: 3px 34px 3px 105px;
+    padding: 3px 34px 3px 0px;
     position: relative;
     border-radius: 4px;
     color: black;
+    display: flex;
+}
+
+.dolyami-wrapper .left{
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.dolyami-wrapper .right{
+    padding-left: 10px;
 }
 
 .dolyami-wrapper .heading {
@@ -804,20 +815,16 @@
     line-height: 1.2em;
 }
 
-.dolyami-wrapper::before {
+.dolyami-wrapper img {
     content: '';
     display: block;
-    position: absolute;
-    width: 94px;
-    height: 15px;
-    background-image: url(../images/dolyami-logo-white.svg);
-    left: 0px;
-    top: 7px;
+    width: 100px;
+    max-height: 22px;
     background-size: 80px;
     background-repeat: no-repeat;
     background-color: #235C4E;
     background-position: center;
-    padding: 10px;
+    padding: 6px;
     border-radius: 4px;
 }
 
@@ -859,10 +866,6 @@
     margin-top: 30px;
 }
 
-#mobilemenu .menu ul>li a[title="????? ???"] {
-    color: red;
-}
-
 .menu-item.new_year .wrap {
     background: red;
 }
@@ -873,17 +876,6 @@
 
 .menu-item.new_year.active .wrap a {
     color: red !important;
-}
-
-#mobilemenu .menu ul>li a[title="????? ???"]::before {
-    content: "\f1bb";
-    display: inline-block;
-    font: normal normal normal 14px/1 FontAwesome;
-    font-size: inherit;
-    text-rendering: auto;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    background: transparent;
 }
 
 .btn.new_year {
