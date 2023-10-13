@@ -6990,7 +6990,7 @@ h2.feedback_title {
 }
 
 .bx_filter_vertical .bx_filter_container_title i.arr {
-    background: #fafafa url(https://clanbeauty.ru/local/templates/images/arrows_small.png) -15px -21px no-repeat
+    background: #fafafa url(images/arrows_small.png) -15px -21px no-repeat
 }
 
 .bx_filter_vertical .for_button {
@@ -11306,10 +11306,9 @@ body .menu-row .mega-menu table td.wide_menu>.wrap>.dropdown-menu>li>.dropdown-m
 }
 
 .menu-row.middle-block:not(.bglight) .mega-menu table td.icon.sale_icon:hover .wrap>a:before,
-.menu-row.middle-block:not(.bglight) .mega-menu table td.icon.sale_icon.active .wrap>a:before
-{
+.menu-row.middle-block:not(.bglight) .mega-menu table td.icon.sale_icon.active .wrap>a:before {
     background: url(images/svg/Sale_colored.svg) 0 0 no-repeat;
- }
+}
 
 .logo_and_menu-row .logo-row .menu-row .mega-menu {
     height: 104px
@@ -29586,7 +29585,15 @@ body #bx-soa-order .bx-soa-cart-total-line.bx-soa-cart-total-line-highlighted {
     position: relative;
     display: block;
     margin: 0 auto;
-    max-width: 730px
+    max-width: 730px;
+}
+
+.sale_order_full_table.paysystem {
+    background: white;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    padding: 25px;
 }
 
 .sale_order_full_table:first-of-type {
@@ -29605,15 +29612,6 @@ body #bx-soa-order .bx-soa-cart-total-line.bx-soa-cart-total-line-highlighted {
     width: 70px;
     height: 70px;
     background: url(images/order_ext.png) -103px -5px no-repeat
-}
-
-.sale_order_full_table:last-of-type {
-    border: 1px solid #f2f2f2;
-    padding: 34px 39px
-}
-
-.sale_order_full_table:last-of-type tr:last-child td:first-child {
-    padding-top: 20px
 }
 
 .sale_order_full_table tbody {
@@ -29641,14 +29639,17 @@ body #bx-soa-order .bx-soa-cart-total-line.bx-soa-cart-total-line-highlighted {
 }
 
 .sale_order_full_table .ps_logo .image {
-    margin: 0 25px 0 0;
+    margin: 0 10px 0 0;
     display: inline-block;
     vertical-align: middle;
-    width: 120px;
-    height: 72px;
-    line-height: 68px;
+    width: 50px;
+    height: 50px;
     text-align: center;
-    border: 1px solid #f2f2f2
+}
+
+.sale_order_full_table .ps_logo .image img {
+    max-width: 100%;
+    max-height: 100%;
 }
 
 .sale_order_full_table .ps_logo .paysystem_name {
@@ -29656,7 +29657,8 @@ body #bx-soa-order .bx-soa-cart-total-line.bx-soa-cart-total-line-highlighted {
     vertical-align: middle;
     font-size: 14px;
     line-height: 20px;
-    color: #333
+    color: #333;
+    font-weight: 600;
 }
 
 .sale_order_full_table td>.tablebodytext {
