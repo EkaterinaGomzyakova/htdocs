@@ -84,32 +84,35 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
 
     private function isRouleteActive()
     {
-        $isRouleteActiveByOption = false;
+        $isRouleteActiveByDate = false;
+        $rouleteActiveFromDate = \COption::GetOptionString("wl.snailshop", "roulete_date_active_from", "01.01.2022");
         $rouleteActiveToDate = \COption::GetOptionString("wl.snailshop", "roulete_date_active_to", "01.01.2022");
-        if(strtotime(date('d.m.Y')) < strtotime($rouleteActiveToDate)) {
-            $isRouleteActiveByOption = true;
+        $today = strtotime(date('d.m.Y'));
+
+        if($today <= strtotime($rouleteActiveToDate) && $today >= strtotime($rouleteActiveFromDate)) {
+            $isRouleteActiveByDate = true;
         }
 
         $isPrizesEnough = false;
 
-        if ($isRouleteActiveByOption === "Y") {
-            $request = \Bitrix\Main\Application::getInstance()->getContext()->getRequest();
-
+        if ($isRouleteActiveByDate) {
             CModule::IncludeModule("iblock");
-            $dbPrizes = \CIBlockElement::GetList([], ['IBLOCK_ID' => $this->arParams['IBLOCK_ID'], 'ACTIVE' => 'Y']);
+            $dbPrizes = \CIBlockElement::GetList([], ['IBLOCK_ID' => $this->arParams['IBLOCK_ID'], 'ACTIVE' => 'Y', 'ACTIVE_DATE' => 'Y']);
             while ($obPrize = $dbPrizes->GetNextElement()) {
                 $arPrize = [];
                 $arPrize['PROPERTIES'] = $obPrize->GetProperties();
+
+                if(!is_array($arPrize['PROPERTIES']['WINNERS']['VALUE'])) {
+                    $arPrize['PROPERTIES']['WINNERS']['VALUE'] = [];
+                }
+
                 if (count($arPrize['PROPERTIES']['WINNERS']['VALUE']) < $arPrize['PROPERTIES']['COUNT_PRODUCTS']['VALUE']) {
                     $isPrizesEnough = true;
                 }
             }
         }
 
-        global $USER;
-        return $USER->isAdmin();
-
-        // return ($isRouleteActiveByOption && $this->arParams['USER_ID'] > 0 && $isPrizesEnough);
+        return ($isRouleteActiveByDate && $this->arParams['USER_ID'] > 0 && $isPrizesEnough);
     }
 
     private function getPrizes()

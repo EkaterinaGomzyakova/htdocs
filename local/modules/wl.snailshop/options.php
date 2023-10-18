@@ -20,6 +20,7 @@ $aTabs = [
         "TITLE" => "Общие настройки",
         "ICON" => 'tbIcon',
         "OPTIONS" => [
+            ['roulete_date_active_from', '[Рулетка] Активна с', '30.10.2022', ['date', 10]],
             ['roulete_date_active_to', '[Рулетка] Активна до', '30.10.2022', ['date', 10]],
             ['roulete_order_date_payed', '[Рулетка] Начальная дата Оплаты заказов', '30.10.2022', ['date', 10]],
             ['roulete_order_sum', '[Рулетка] Сумма заказа для участия', '2000', ['text', 10]],

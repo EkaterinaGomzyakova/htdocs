@@ -25,6 +25,9 @@ class Check extends CBitrixComponent
 		$this->arResult["CHECKS_WITH_ERRORS"]["NAME"] = "Чеки с ошибками";
 		$this->arResult["CHECKS_WITH_ERRORS"]["VALUE"] = $this->checkReceiptsWithErrors();
 
+		$this->arResult["ORDERS_UNSHIPPED_IN_TWO_DAYS"]["NAME"] = "Заказы не отгружены в течение двух дней после оплаты";
+		$this->arResult["ORDERS_UNSHIPPED_IN_TWO_DAYS"]["VALUE"] = $this->checkOrdersUnshippedInTwoDays();
+
 		$this->arResult["UNPUBLISHED_COMMENTS"]["NAME"] = "Неопубликованные комментарии";
 		$this->arResult["UNPUBLISHED_COMMENTS"]["VALUE"] = $this->checkUnpublishedComments();
 
@@ -115,6 +118,49 @@ class Check extends CBitrixComponent
 
 		while ($arReceipt = $dbReceipts->fetch()) {
 			$arItems[] = ['name' => "Чек по заказу " . $arReceipt['ORDER_ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $arReceipt['ORDER_ID']];
+		}
+		$result = [
+			'isSuccess' => empty($arItems),
+			'items' => $arItems
+		];
+
+		return $result;
+	}
+
+
+	/**
+	 * Не отгруженные выполненные заказы
+	 * @return array
+	 */
+	public static function checkOrdersUnshippedInTwoDays()
+	{
+		$arItems = [];
+		$arDeliveryServices = [];
+		$dbDeliveryServices = \Bitrix\Sale\Delivery\Services\Table::getList([
+			'filter' => [
+				'ACTIVE' => 'Y',
+				'=CLASS_NAME' => [
+					'\Bitrix\Sale\Delivery\Services\AutomaticProfile',
+					'\Sale\Handlers\Delivery\RussianpostHandler',
+					'\Sale\Handlers\Delivery\RussianpostProfile',
+					'\Sale\Handlers\Delivery\AreaDeliveryHandler'
+				]
+			],
+			'select' => ['ID'],
+		]);
+
+		while ($arDelivery = $dbDeliveryServices->fetch()) {
+			$arDeliveryServices[] = $arDelivery['ID'];
+		}
+
+		$arSelect = ["ID"];
+		$arFilter = ["DEDUCTED" => "N", '>DATE_INSERT' => date('d.m.Y', strtotime('-2 days')), 'PAYED' => 'Y', 'DELIVERY_ID' => $arDeliveryServices];
+		$db_sales = \Bitrix\Sale\Order::getList([
+			'filter' => $arFilter,
+			'select' => $arSelect,
+		]);
+		while ($ob = $db_sales->Fetch()) {
+			$arItems[] = ['name' => $ob['ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $ob['ID']];
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
@@ -686,7 +732,7 @@ class Check extends CBitrixComponent
 				'filter' => ['ORDER_ID' => $arPayment['ORDER_ID']],
 				'count_total' => true,
 			]);
-			
+
 			if ($arCheck->getCount() == 0) {
 				$arItems[] = [
 					'name' => $arPayment['ORDER_ID'],
