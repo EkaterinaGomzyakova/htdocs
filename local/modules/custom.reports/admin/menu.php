@@ -6,6 +6,7 @@ if (WL\SnailShop::userIsShopAdmin()) {
     $aMenu = array();
     $salary_filter = '?set_filter=Y&filter_status_date_from_FILTER_PERIOD=month&filter_status_date_from_FILTER_DIRECTION=current&filter_status_date_from=' . date('01.m.Y');
     $order_coupons_filter = '?set_filter=Y&filter_status_date_from_FILTER_PERIOD=month&filter_status_date_from_FILTER_DIRECTION=current&filter_status_date_from=' . date('01.m.Y') . '&by=DATE_INSERT&order=desc';
+    $profit_filter = '?set_filter=Y&filter_date_payed_from=' . date('01.m.Y');
     $shipments_filter = $salary_filter;
     $payment_filter = $salary_filter;
 
@@ -157,6 +158,13 @@ if (WL\SnailShop::userIsShopAdmin()) {
                 'text'        => "Подписки покупателей на складах",
                 'title'       => "Подписки покупателей на складах",
                 'url'         => 'wl_buyer_products_subscription.php',
+                'module_id'      => 'custom.reports',
+            ),
+            6 => array(
+                'sort'        => 100,
+                'text'        => "Доходность по товарам за период",
+                'title'       => "Доходность по товарам за период",
+                'url'         => 'wl_profit_by_goods.php' . $profit_filter,
                 'module_id'      => 'custom.reports',
             ),
         )
