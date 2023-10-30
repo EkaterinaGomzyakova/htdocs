@@ -38,10 +38,11 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
         $this->sumFrom = \COption::GetOptionString("wl.snailshop", "roulete_order_sum", 2_000);
 
         $arOrdersByUser = $this->getUserOrders($this->arParams['USER_ID'], $dateFrom);
-        $arPrizes = $this->getPrizes();
+        $arAvailablePrizes = $this->getPrizes();
+        $arAllPrizes = $this->getAllPrizes();
 
         $arTotalWinnersOrdersList = [];
-        foreach ($arPrizes as $arPrize) {
+        foreach ($arAllPrizes as $arPrize) {
             if (empty($arPrize['PROPERTIES']['WINNERS']['VALUE'])) {
                 continue;
             }
@@ -63,7 +64,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
             $this->arResult['ORDERS_TOTAL_COUNT'] = count($availableOrders);
 
             $jsChartData = [];
-            foreach ($arPrizes as $arPrize) {
+            foreach ($arAvailablePrizes as $arPrize) {
                 $color = $arPrize['PROPERTIES']['COLOR']['VALUE'] ? "#" . $arPrize['PROPERTIES']['COLOR']['VALUE'] : "#F1D302";
                 $textColor = $arPrize['PROPERTIES']['TEXT_COLOR']['VALUE'] ? "#" . $arPrize['PROPERTIES']['TEXT_COLOR']['VALUE'] : "#000";
                 $image = \CFile::ResizeImageGet($arPrize['PREVIEW_PICTURE'], ['width' => 200, 'height' => 200], \BX_RESIZE_IMAGE_PROPORTIONAL_ALT);
@@ -77,7 +78,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
                 ];
             }
 
-            $this->arResult['PRIZES']['ITEMS'] = $arPrizes;
+            $this->arResult['PRIZES']['ITEMS'] = $arAvailablePrizes;
             $this->arResult['PRIZES']['JS_DATA'] = $jsChartData;
         }
     }
@@ -121,6 +122,20 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
 
         $arPrizes = [];
         $dbPrizes = \CIBlockElement::GetList(['SORT' => 'ASC'], ['IBLOCK_ID' => $this->arParams['IBLOCK_ID'], 'ACTIVE' => 'Y', 'ACTIVE_DATE' => 'Y']);
+        while ($obPrize = $dbPrizes->GetNextElement()) {
+            $arPrize = $obPrize->GetFields();
+            $arPrize['PROPERTIES'] = $obPrize->GetProperties();
+            $arPrizes[$arPrize['ID']] = $arPrize;
+        }
+
+        return $arPrizes;
+    }
+
+    private function getAllPrizes() {
+        CModule::IncludeModule("iblock");
+
+        $arPrizes = [];
+        $dbPrizes = \CIBlockElement::GetList(['SORT' => 'ASC'], ['IBLOCK_ID' => $this->arParams['IBLOCK_ID']]);
         while ($obPrize = $dbPrizes->GetNextElement()) {
             $arPrize = $obPrize->GetFields();
             $arPrize['PROPERTIES'] = $obPrize->GetProperties();
@@ -234,6 +249,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
 
                 if (!empty($arPrize)) {
                     $arMessage['id'] = $arPrize['ID'];
+                    $arMessage['orderId'] = $this->arResult['ORDER_ID'];
                     $arMessage['status'] = "win";
                     $arMessage['ordersLeft'] = $ordersLeft;
                     $arMessage['message'] = "Поздравляем!<br>Вы выиграли \"" . $arPrize['NAME'] . "\"";
@@ -253,7 +269,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
             $arMessage['message'] = "К сожалению, розыгрыш закончился";
         }
 
-        \Bitrix\Main\Diag\Debug::dumpToFile([$this->arResult, $arMessage], '', 'roulete_log.txt');
+        \Bitrix\Main\Diag\Debug::dumpToFile($arMessage, '', 'roulete_log.txt');
 
         return $arMessage;
     }
