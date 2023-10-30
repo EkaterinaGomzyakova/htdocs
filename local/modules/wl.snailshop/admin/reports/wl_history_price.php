@@ -30,7 +30,8 @@ global $sort_order;
 $sort_order = $_REQUEST['order'];
 
 $arFilterFields = array(
-    "filter_product_name"
+    "filter_product_name",
+    "filter_product_id"
 );
 
 if ($lAdmin->IsDefaultFilter()) {
@@ -44,6 +45,9 @@ $filter = [
 ];
 if (!empty($filter_product_name)) {
     $filter['%NAME'] = $filter_product_name;
+}
+if (!empty($filter_product_id)) {
+    $filter['ID'] = $filter_product_id;
 }
 
 $rows = CIBlockElement::GetList([], $filter, false, false, ['ID', 'NAME']);
@@ -122,7 +126,7 @@ $arResult['REPORT'] = [];
 foreach ($report as $reportItem) {
     $arResult['REPORT'][] = [
         'PRODUCT_ID' => $reportItem['ID'],
-        'NAME' => $reportItem['NAME'],
+        'NAME' => $reportItem['NAME'] . ' [' . $reportItem['ID'] . ']',
         'PRICE_TYPE' => '',
         'PRICE' => '',
         'DIFF' => '',
@@ -201,6 +205,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
         $sTableID . "_filter",
         array(
             "Наименование товара",
+            "ID товара",
         )
     );
 
@@ -210,6 +215,12 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
         <td>Наименование товара:</td>
         <td>
             <input type="text" name="filter_product_name" value="<?= $filter_product_name ?>" size="40" class="adm-input">
+        </td>
+    </tr>
+    <tr>
+        <td>ID товара:</td>
+        <td>
+            <input type="text" name="filter_product_id" value="<?= $filter_product_id ?>" size="5" class="adm-input">
         </td>
     </tr>
     <?

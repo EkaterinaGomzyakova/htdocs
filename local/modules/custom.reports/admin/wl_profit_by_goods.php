@@ -133,7 +133,7 @@ while ($arOrder = $dbOrders->Fetch()) {
 		}
 
 		$productName = $basketItem->getField('NAME');
-		$arResult['ITEMS'][$productId]['QUANTITY'] = $basketItem->getQuantity();
+		$arResult['ITEMS'][$productId]['QUANTITY'] += $basketItem->getQuantity();
 
 		$productRetailSum = $basketItem->getPrice() * $basketItem->getQuantity();
 		/**
@@ -171,14 +171,14 @@ if (isset($_REQUEST['by'])) {
 	});
 }
 
-$totalString = "Розница: " . CurrencyFormat($totalRetailSum, "RUB") . ",<br>Закупка: " . CurrencyFormat($totalPurchasingSum, 'RUB') . ',<br>Прибыль: ' . CurrencyFormat($totalMarginSum, 'RUB');
+$totalString = "Розница: " . CurrencyFormat($totalRetailSum, "RUB") . ",<br>Закупка: " . CurrencyFormat($totalPurchasingSum, 'RUB') . ',<br>Маржинальность: ' . CurrencyFormat($totalMarginSum, 'RUB');
 
 $arHeaders = [
 	["id" => "NAME", "content" => "Товар", "sort" => "NAME", "default" => true],
 	["id" => "QUANTITY", "content" => "Количество",  "sort" => "QUANTITY", "default" => true, "align" => "left"],
 	["id" => "SUM_RETAIL", "content" => "Сумма в розницу",  "sort" => "SUM_RETAIL", "default" => true, "align" => "left"],
 	["id" => "SUM_PURCHASING", "content" => "Сумма в закупке",  "sort" => "SUM_PURCHASING", "default" => true, "align" => "left"],
-	["id" => "MARGIN", "content" => "Прибыль",  "sort" => "MARGIN", "default" => true, "align" => "left"],
+	["id" => "MARGIN", "content" => "Маржинальность",  "sort" => "MARGIN", "default" => true, "align" => "left"],
 	["id" => "PROFIT", "content" => "Рентабельность, %",  "sort" => "PROFIT", "default" => true, "align" => "left"],
 	["id" => "SUMMARY", "content" => $totalString,  "sort" => "PROFIT", "default" => true, "align" => "left"],
 ];
@@ -262,7 +262,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 			<select name="filter_company_id">
 				<option value="">Не выбрано</option>
 				<? foreach ($arCompanies as $arCompany) { ?>
-					<option value="<?= $arCompany['ID'] ?>" <?if($filter_company_id == $arCompany['ID']){?>selected<?}?>><?= $arCompany['NAME'] ?></option>
+					<option value="<?= $arCompany['ID'] ?>" <? if ($filter_company_id == $arCompany['ID']) { ?>selected<? } ?>><?= $arCompany['NAME'] ?></option>
 				<? } ?>
 			</select>
 		</td>
@@ -288,6 +288,43 @@ $lAdmin->DisplayList();
 
 function getPurchasingPrice($productId, $date)
 {
-	$items = \WL\HL::table('HistoryPrice')->filter(['UF_PRODUCT_ID' => $productId, 'UF_PRICE_TYPE' => false])->sort(['UF_TIMESTAMP' => 'DESC'])->all();
-	return current($items)['UF_PRICE'];
+	$date = strtotime($date);
+
+	$arPurchasingPrices = [];
+	$arPurchasingPrices[] = [
+		"PRICE" => 0.00,
+		'DATE' => strtotime('01.01.1970')
+	];
+
+	$items = \WL\HL::table('HistoryPrice')
+		->filter(['UF_PRODUCT_ID' => $productId, 'UF_PRICE_TYPE' => false])
+		->sort(['UF_TIMESTAMP' => 'ASC'])
+		->select(['UF_PRICE', 'UF_TIMESTAMP', 'UF_PRODUCT_ID'])->all();
+
+	foreach ($items as $item) {
+		unset($item['ID']);
+		$item['DATE'] = strtotime($item['UF_TIMESTAMP']);
+		$item['DATE_FORMAT'] = $item['UF_TIMESTAMP']->format('d.m.Y');
+		$item['PRICE'] = $item['UF_PRICE'];
+		$item['PRODUCT_ID'] = $item['UF_PRODUCT_ID'];
+		$arPurchasingPrices[] = $item;
+	}
+
+	$arPurchasingPrices[] = [
+		"PRICE" => 0.00,
+		'DATE' => strtotime('31.12.9999')
+	];
+
+
+	foreach ($arPurchasingPrices as $key => $arPrice) {
+		if ($key < 1) {
+			continue;
+		}
+
+		if ($date >= $arPrice['DATE'] && $date < $arPurchasingPrices[$key + 1]['DATE']) {
+			return $arPrice['PRICE'];
+		}
+	}
+	
+	return 0;
 }
