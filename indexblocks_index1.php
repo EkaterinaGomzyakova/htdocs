@@ -77,7 +77,7 @@ CModule::IncludeModule("wl.snailshop");
 		<a class="btn social-btn social-btn-wa" target="_blank" href="https://api.whatsapp.com/send?phone=79202488898">WA</a>
 	</div>
 </div>
-<hr>
+
 <? if ($USER->isAdmin()) { ?>
 	<div class="maxwidth-theme">
 		<h3 class="mt-0">Подборки по типам кожи</h3>
@@ -141,7 +141,7 @@ CModule::IncludeModule("wl.snailshop");
 		); ?>
 	</div>
 <? } ?>
-<hr>
+
 <? if ($isShowCatalogSections || $isShowCatalogElements || $isShowMiddleAdvBottomBanner) : ?>
 	<div class="maxwidth-theme">
 		<h1>Косметика</h1>
