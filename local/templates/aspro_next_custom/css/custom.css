@@ -790,6 +790,16 @@
     display: flex;
     flex-direction: column;
     gap: 3px;
+    flex-shrink: 1;
+    flex-grow: 0;
+    flex-basis: 100px;
+}
+.dolyami-wrapper .left a {
+    width: 100%;
+    display: block;
+    background-color: #235C4E;
+    border-radius: 4px;
+    padding: 6px;
 }
 
 .dolyami-wrapper .right{
@@ -816,16 +826,9 @@
 }
 
 .dolyami-wrapper img {
-    content: '';
     display: block;
-    width: 100px;
-    max-height: 22px;
-    background-size: 80px;
-    background-repeat: no-repeat;
-    background-color: #235C4E;
-    background-position: center;
-    padding: 6px;
-    border-radius: 4px;
+    height: 9px;
+    width: 100%;
 }
 
 .catalog_detail .props_list .char_value p {

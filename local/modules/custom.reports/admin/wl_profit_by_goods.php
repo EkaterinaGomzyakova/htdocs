@@ -49,7 +49,9 @@ if ($lAdmin->IsDefaultFilter()) {
 
 $lAdmin->InitFilter($arFilterFields);
 
-$arFilter = [];
+$arFilter = [
+	'!PAY_SYSTEM_ID' => [20]
+];
 
 if (strlen($filter_date_payed_from) > 0) {
 	$arFilter[">=DATE_PAYED"] = Trim($filter_date_payed_from);
@@ -106,22 +108,25 @@ if (!empty($filter_company_id)) {
 		$arFilter['=PROPERTY.CODE'] = 'ORDER_CREATED_BY_BUYER';
 		$arFilter['=PROPERTY.VALUE'] = 'Y';
 	} elseif ($filter_company_id == $arCompanies['PROSPEKT_61']['ID']) {
+		$arFilter['COMPANY_ID'] = $filter_company_id;
 		$arFilter['=PROPERTY.CODE'] = 'ORDER_CREATED_BY_BUYER';
-		$arFilter['!PROPERTY.VALUE'] = 'Y';
+		$arFilter['PROPERTY.VALUE'] = 'N';
 	} else {
 		$arFilter['COMPANY_ID'] = $filter_company_id;
 	}
 }
 
 $arSelectedFields = ["ID"];
-$dbOrders =  \Bitrix\Sale\Order::getList([
-	'select' => $arSelectedFields,
-	'filter' => $arFilter,
-]);
+
 
 $totalRetailSum = 0.00;
 $totalPurchasingSum = 0.00;
 $totalMarginSum = 0.00;
+
+$dbOrders =  \Bitrix\Sale\Order::getList([
+	'select' => $arSelectedFields,
+	'filter' => $arFilter,
+]);
 
 while ($arOrder = $dbOrders->Fetch()) {
 	$order = \Bitrix\Sale\Order::load($arOrder['ID']);
@@ -135,13 +140,16 @@ while ($arOrder = $dbOrders->Fetch()) {
 		$productName = $basketItem->getField('NAME');
 		$arResult['ITEMS'][$productId]['QUANTITY'] += $basketItem->getQuantity();
 
-		$productRetailSum = $basketItem->getPrice() * $basketItem->getQuantity();
-		/**
-		 * TODO: Посчитать закупочную цену по-честному
-		 */
-		$productPurchasingSum = getPurchasingPrice($productId, $order->getField('DATE_INSERT')) * $basketItem->getQuantity();
+		$purchasingPrice = getPurchasingPrice($productId, $order->getField('DATE_INSERT'));
+
+		$arResult['ITEMS'][$productId]['PRICE_RETAIL'] = $basketItem->getPrice();
+		$arResult['ITEMS'][$productId]['PRICE_PURCHASING'] = $purchasingPrice;
+		$arResult['ITEMS'][$productId]['MARGIN_BY_PIECE'] = $basketItem->getPrice() - $purchasingPrice;
+
+		$productPurchasingSum = $purchasingPrice * $basketItem->getQuantity();
 		$arResult['ITEMS'][$productId]['NAME'] = $productName . ' [' . $productId . ']';
 
+		$productRetailSum = $basketItem->getPrice() * $basketItem->getQuantity();
 		$arResult['ITEMS'][$productId]['SUM_RETAIL'] += $productRetailSum;
 		$arResult['ITEMS'][$productId]['SUM_PURCHASING'] += $productPurchasingSum;
 
@@ -175,7 +183,10 @@ $totalString = "Розница: " . CurrencyFormat($totalRetailSum, "RUB") . ",<br>Заку
 
 $arHeaders = [
 	["id" => "NAME", "content" => "Товар", "sort" => "NAME", "default" => true],
-	["id" => "QUANTITY", "content" => "Количество",  "sort" => "QUANTITY", "default" => true, "align" => "left"],
+	["id" => "PRICE_RETAIL", "content" => "Розница",  "sort" => "PRICE_RETAIL", "default" => true, "align" => "left"],
+	["id" => "PRICE_PURCHASING", "content" => "Закупка",  "sort" => "PRICE_PURCHASING", "default" => true, "align" => "left"],
+	["id" => "MARGIN_BY_PIECE", "content" => "Наценка за шт.",  "sort" => "MARGIN_BY_PIECE", "default" => true, "align" => "left"],
+	["id" => "QUANTITY", "content" => "Кол-во",  "sort" => "QUANTITY", "default" => true, "align" => "left"],
 	["id" => "SUM_RETAIL", "content" => "Сумма в розницу",  "sort" => "SUM_RETAIL", "default" => true, "align" => "left"],
 	["id" => "SUM_PURCHASING", "content" => "Сумма в закупке",  "sort" => "SUM_PURCHASING", "default" => true, "align" => "left"],
 	["id" => "MARGIN", "content" => "Маржинальность",  "sort" => "MARGIN", "default" => true, "align" => "left"],
@@ -197,6 +208,8 @@ $lAdmin->NavText($dbResult->GetNavPrint(""));
 while ($arResult = $dbResult->GetNext()) {
 	$row = &$lAdmin->AddRow($arResult["NAME"], $arResult);
 	if (!empty($dbResult->arResult)) {
+		$row->AddViewField("PRICE_RETAIL", CurrencyFormat($arResult['PRICE_RETAIL'], "RUB"));
+		$row->AddViewField("PRICE_PURCHASING", CurrencyFormat($arResult['PRICE_PURCHASING'], "RUB"));
 		$row->AddViewField("QUANTITY", $arResult['QUANTITY']);
 		$row->AddViewField("SUM_RETAIL", CurrencyFormat($arResult['SUM_RETAIL'], "RUB"));
 		$row->AddViewField("SUM_PURCHASING", CurrencyFormat($arResult['SUM_PURCHASING'], "RUB"));
@@ -325,6 +338,6 @@ function getPurchasingPrice($productId, $date)
 			return $arPrice['PRICE'];
 		}
 	}
-	
+
 	return 0;
 }

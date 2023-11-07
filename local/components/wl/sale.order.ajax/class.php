@@ -127,7 +127,7 @@ class WLSaleOrderAjax extends \SaleOrderAjax
         parent::obtainPaySystem();
         
         foreach($this->arResult['PAY_SYSTEM'] as $key => $paysystem) {
-            if($paysystem['CODE'] == "DOLYAMI") {
+            if(in_array($paysystem['CODE'], ["DOLYAMI", "CHASTYAMI"])) {
                 $this->arResult['PAY_SYSTEM'][$key]['CAN_PAY_BONUS'] = "N";
             } else {
                 $this->arResult['PAY_SYSTEM'][$key]['CAN_PAY_BONUS'] = "Y";

@@ -28789,7 +28789,7 @@ body .filter.label_block input+label {
     padding: 0;
     border: 1px solid #fbfbfb;
     border-radius: 0;
-    height: 72px;
+    height: 50px;
     background: white;
     cursor: pointer
 }
@@ -28797,7 +28797,7 @@ body .filter.label_block input+label {
 #bx-soa-order .bx-soa-pp-item-container .bx-soa-pp-company-graf-container {
     display: table-cell;
     vertical-align: middle;
-    padding: 3px;
+    padding: 3px 10px 3px 3px;
     border-radius: 16px;
 }
 
@@ -28812,10 +28812,6 @@ body .filter.label_block input+label {
     background: #fff;
     border-radius: 100%;
     z-index: 1
-}
-
-#bx-soa-order .bx-soa-pp-item-container:hover .bx-soa-pp-company-graf-container:before {
-    border: none
 }
 
 #bx-soa-order .bx-soa-pp-item-container .bx-soa-pp-company.bx-selected .bx-soa-pp-company-graf-container:before {
@@ -28835,8 +28831,8 @@ body .filter.label_block input+label {
 
 #bx-soa-order .bx-soa-pp-company-graf-container .bx-soa-pp-company-image {
     position: relative;
-    width: 98px;
-    height: 63px;
+    width: 100px;
+    height: 40px;
     margin-left: 30px;
     top: auto;
     right: auto;
