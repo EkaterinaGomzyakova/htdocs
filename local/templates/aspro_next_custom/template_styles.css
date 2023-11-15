@@ -30528,12 +30528,6 @@ body .sale-order-link, body .sale-order-history-link {
     color: #333
 }
 
-.sale-order-detail-payment-options-title, .sale-order-detail-payment-options-shipment-composition-title, .sale-order-detail-payment-options-order-content-title, .sale-order-detail-payment-options-order-content-title {
-    border: 1px solid #f2f2f2;
-    border-left-width: 0;
-    border-right-width: 0
-}
-
 .sale-order-detail-payment-options-inner-container {
     border: none
 }

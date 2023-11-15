@@ -262,6 +262,7 @@
 
             <div class="address">
                 <p>г. Липецк, пр. Победы, 61 Б</p>
+                <p>г. Липецк, ул. Зегеля, 2</p>
                 <p><a href="tel:+79202488898">+7 920 248 88 98</a></p>
                 <p><a href="mailto:sales@clanbeauty.ru">sales@clanbeauty.ru</a></p>
             </div>
