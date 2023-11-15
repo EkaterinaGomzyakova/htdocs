@@ -73,7 +73,8 @@ $filterFields = [
 	'filter_pay_voucher_num',
 	'filter_user_id',
 	'filter_user_login',
-	'filter_user_email'
+	'filter_user_email',
+	'filter_paid_by_user'
 ];
 
 $currentFilter = $lAdmin->InitFilter($filterFields);
@@ -128,22 +129,36 @@ if (
 ) {
 	$arFilter['PAY_SYSTEM_ID'] = $currentFilter['filter_pay_system_id'];
 }
-if ($currentFilter['filter_company_id'] !== '' && $currentFilter['filter_company_id'] !== 'NOT_REF') {
 
-	if($currentFilter['filter_company_id'] == "eshop") {
+if ($currentFilter['filter_paid_by_user'] == "Y") {
+	$arFilter['=ORDER.PROPERTY.CODE'] = 'ORDER_CREATED_BY_BUYER';
+	$arFilter['=ORDER.PROPERTY.VALUE'] = 'Y';
+} else {
+	$arFilter['=ORDER.PROPERTY.CODE'] = 'ORDER_CREATED_BY_BUYER';
+	$arFilter['=ORDER.PROPERTY.VALUE'] = 'N';
+}
+
+if (!empty($currentFilter['filter_company_id'])) {
+	if ($currentFilter['filter_company_id'] == "eshop") {
 		$arFilter['COMPANY_ID'] = 1;
 		$arFilter['=ORDER.PROPERTY.CODE'] = 'ORDER_CREATED_BY_BUYER';
 		$arFilter['=ORDER.PROPERTY.VALUE'] = 'Y';
-
-	} elseif($currentFilter['filter_company_id'] == 1) {
+	} elseif ($currentFilter['filter_company_id'] == 1) {
 		$arFilter['COMPANY_ID'] = 1;
 		$arFilter['=ORDER.PROPERTY.CODE'] = 'ORDER_CREATED_BY_BUYER';
 		$arFilter['=ORDER.PROPERTY.VALUE'] = 'N';
 	} else {
 		$arFilter['COMPANY_ID'] = $currentFilter['filter_company_id'];
+		unset($arFilter['=ORDER.PROPERTY.CODE']);
+		unset($arFilter['=ORDER.PROPERTY.VALUE']);
 	}
+} elseif ($currentFilter['filter_paid_by_user'] == "Y") {
+	$arFilter['=ORDER.PROPERTY.CODE'] = 'ORDER_CREATED_BY_BUYER';
+	$arFilter['=ORDER.PROPERTY.VALUE'] = 'Y';
+} else {
+	$arFilter['=ORDER.PROPERTY.CODE'] = 'ORDER_CREATED_BY_BUYER';
+	$arFilter['=ORDER.PROPERTY.VALUE'] = 'N';
 }
-
 
 $res = \Bitrix\Sale\Internals\CompanyTable::getList([]);
 $companies = $res->fetchAll();
@@ -240,21 +255,6 @@ if ($saleModulePermissions == "P") {
 		'=RESPONSIBLE_ID' => intval($USER->GetID())
 	);
 }
-
-
-// if($saleModulePermissions < "W")
-// {
-// 	$statusList = array();
-// 	if (!empty($allowedStatusesView) && is_array($allowedStatusesView))
-// 	{
-// 		$statusList = $allowedStatusesView;
-// 	}
-// 	if (!empty($allowedStatusesUpdate) && is_array($allowedStatusesUpdate))
-// 	{
-// 		$statusList = array_merge($statusList, $allowedStatusesUpdate);
-// 	}
-// 	$arFilter["=ORDER.STATUS_ID"] = array_unique($statusList);
-// }
 
 if (($ids = $lAdmin->GroupAction()) && !$bReadOnly) {
 	$payments = array();
@@ -618,7 +618,8 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 		"filter_pay_voucher_num" => "Номер платежного документа",
 		"filter_user_id" => "Код покупателя",
 		"filter_user_login" => "Логин покупателя",
-		"filter_user_email" => "Email покупателя"
+		"filter_user_email" => "Email покупателя",
+		"filter_paid_by_user" => "Оплачено на сайте",
 	);
 
 	$oFilter = new CAdminFilter(
@@ -768,8 +769,8 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 							$personTypeString = ' (' . join(', ', $psPt) . ')';
 					}
 				?><option title="<?= htmlspecialcharsbx($paySystem["NAME"] . $personTypeString); ?>" value="<?= htmlspecialcharsbx($paySystem["ID"]); ?>" <?= (in_array($paySystem["ID"], $currentFilter['filter_pay_system_id']) ? ' selected' : ''); ?>>[<?= htmlspecialcharsbx($paySystem["ID"]); ?>] <?= htmlspecialcharsbx($paySystem["NAME"] . $personTypeString); ?></option><?php
-																																																																																											endforeach;
-																																																																																												?>
+																																																																																												endforeach;
+																																																																																													?>
 			</select>
 		</td>
 	</tr>
@@ -824,6 +825,17 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 		<td>Email покупателя:</td>
 		<td>
 			<input type="text" name="filter_user_email" value="<?= htmlspecialcharsbx($currentFilter['filter_user_email']); ?>" size="40">
+		</td>
+	</tr>
+	<tr>
+		<td>Оплачено на сайте:</td>
+		<td>
+			<? $checked = false;
+			if ($currentFilter['filter_paid_by_user'] == "Y") {
+				$checked = true;
+			}
+			?>
+			<input type="checkbox" name="filter_paid_by_user" value="Y" <?= $checked ? "checked" : "" ?>size="40">
 		</td>
 	</tr>
 	<?php

@@ -201,7 +201,7 @@ if (WL\SnailShop::userIsShopAdmin()) {
 
     $aMenu[] = [
         'parent_menu' => 'global_menu_store',
-        'sort'        => 100,
+        'sort'        => 200,
         'text'        => "Отчеты по заказам",
         'title'       => "Отчеты по заказам",
         'icon'        => 'sale_menu_icon_orders',
