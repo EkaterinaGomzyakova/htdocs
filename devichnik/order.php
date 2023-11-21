@@ -13,6 +13,7 @@ use Bitrix\Main\Context,
 
 Bitrix\Main\Loader::includeModule("sale");
 Bitrix\Main\Loader::includeModule("catalog");
+Bitrix\Main\Loader::includeModule("wl.snailshop");
 
 global $USER;
 $request = Context::getCurrent()->getRequest();
@@ -24,6 +25,8 @@ $name = iconv('UTF-8', 'WINDOWS-1251', $request["NAME"]);
 $phone = str_replace(['(', ')', '-'], '', $request["PHONE"]);
 $email = $request["EMAIL"];
 $userId = false;
+
+$productId = 22050;
 
 global $USER;
 if (!$USER->isAuthorized()) {
@@ -49,6 +52,7 @@ if (!$USER->isAuthorized()) {
 
         if ($newUserId) {
             $userId = $newUserId;
+            $USER->Authorize($newUserId);
         } else {
             die(JSON::encode([
                 'ERROR' => 'Y',
@@ -61,14 +65,17 @@ if (!$USER->isAuthorized()) {
 }
 
 try {
+    $companyID = \Bitrix\Sale\Internals\CompanyTable::getList(['filter' => ['CODE' => 'PROSPEKT_61']])->Fetch()['ID'];
+
     $order = Order::create($siteId, $userId);
     $order->setPersonTypeId(1);
     $order->setField('CURRENCY', $currencyCode);
     $order->setField('USER_DESCRIPTION', 'Девичник');
+    $order->setField('COMPANY_ID', $companyID);
 
 
     $basket = Basket::create($siteId);
-    $item = $basket->createItem('catalog', 22050); // Товар Девичник из служебного каталога
+    $item = $basket->createItem('catalog', $productId); // Товар Девичник из служебного каталога
     $item->setFields(array(
         'QUANTITY' => 1,
         'CURRENCY' => $currencyCode,
@@ -84,18 +91,22 @@ try {
     $shipment->setFields(array(
         'DELIVERY_ID' => $service['ID'],
         'DELIVERY_NAME' => $service['NAME'],
+        'COMPANY_ID' => $companyID,
     ));
     $shipmentItemCollection = $shipment->getShipmentItemCollection();
     $shipmentItem = $shipmentItemCollection->createItem($item);
     $shipmentItem->setQuantity($item->getQuantity());
 
 
+    $arPrice = CCatalogProduct::GetOptimalPrice($productId, 1, $USER->GetUserGroupArray());
     $paymentCollection = $order->getPaymentCollection();
     $payment = $paymentCollection->createItem();
     $paySystemService = PaySystem\Manager::getObjectById(16); //Банковской картой на сайте
     $payment->setFields(array(
         'PAY_SYSTEM_ID' => $paySystemService->getField("PAY_SYSTEM_ID"),
         'PAY_SYSTEM_NAME' => $paySystemService->getField("NAME"),
+        'SUM' => $arPrice['RESULT_PRICE']['DISCOUNT_PRICE'],
+        'COMPANY_ID' => $companyID,
     ));
 
     $propertyCollection = $order->getPropertyCollection();
