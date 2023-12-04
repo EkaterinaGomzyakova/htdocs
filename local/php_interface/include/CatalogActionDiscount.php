@@ -51,7 +51,6 @@ function CalculateDiscountProperty()
             if (!in_array(CATALOG_DISCOUNT_ACTION_VALUE_ID, $arProperties['HIT'])) {
                 $arProperties['HIT'][] = CATALOG_DISCOUNT_ACTION_VALUE_ID;
                 CIBlockElement::SetPropertyValuesEx($arElement['ID'], GOODS_IBLOCK_ID, $arProperties);
-                \Bitrix\Iblock\PropertyIndex\Manager::updateElementIndex(GOODS_IBLOCK_ID, $arElement['ID']);
             }
         } else {
             if (!empty($arProperties['HIT']) && in_array(CATALOG_DISCOUNT_ACTION_VALUE_ID, $arProperties['HIT'])) {
@@ -61,7 +60,6 @@ function CalculateDiscountProperty()
                         $arProperties['HIT'] = false;
                     }
                     CIBlockElement::SetPropertyValuesEx($arElement['ID'], GOODS_IBLOCK_ID, $arProperties);
-                    \Bitrix\Iblock\PropertyIndex\Manager::updateElementIndex(GOODS_IBLOCK_ID, $arElement['ID']);
                 }
             }
         }
@@ -70,4 +68,5 @@ function CalculateDiscountProperty()
     Bitrix\Main\Data\Cache::clearCache(true);
 
     $_SESSION['CATALOG_USER_COUPONS'] = $arCurrentCoupons;
+    return "CalculateDiscountProperty();";
 }

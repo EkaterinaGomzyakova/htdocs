@@ -15,7 +15,7 @@ CModule::IncludeModule("wl.snailshop");
 
 <div class="maxwidth-theme">
 	<div class="visible-xs mobile-search">
-		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/top_page/search.title.catalog.php"); ?>
+		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/top_page/search.title.catalog.page.php"); ?>
 	</div>
 
 	<div class="move-to-catalog visible-xs visible-sm">
