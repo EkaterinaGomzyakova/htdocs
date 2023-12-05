@@ -2,6 +2,7 @@
 
 namespace WL;
 
+use Bitrix\Main\Application;
 use Bitrix\Main\Loader;
 use Bitrix\Main\Page\Asset;
 use Bitrix\Main\UserTable;
@@ -9,27 +10,48 @@ use CUtil;
 
 class MainHandlers
 {
-    function OnAdminContextMenuShow(&$items)
+    public static function OnAdminContextMenuShow(&$items)
     {
-        if ($_SERVER['PHP_SELF'] == '/bitrix/admin/sale_order_view.php' || $_SERVER['PHP_SELF'] == '/bitrix/admin/sale_order_edit.php') {
+        global $APPLICATION;
+
+        $strCurPage = $APPLICATION->GetCurPage();
+        $request = Application::getInstance()->getContext()->getRequest();
+
+        if ($strCurPage == '/bitrix/admin/sale_order_view.php' || $strCurPage == '/bitrix/admin/sale_order_edit.php') {
             CUtil::InitJSCore(array('window'));
             Asset::getInstance()->addJs("/local/admin/js/sale_order.js");
             self::showMsgCourier($items);
             self::showConsentProcessingPersonalData($items);
+            self::showRouleteButton($items);
+        }
+
+        if ($strCurPage == '/bitrix/admin/iblock_element_edit.php'
+            && in_array($request->get('IBLOCK_ID'), [
+                \WL\Iblock::getIblockIDByCode('cosmetics', 'catalog'),
+                \WL\Iblock::getIblockIDByCode('cosmetics_sku', 'catalog')
+            ])
+            && $request->get('ID') > 0)
+        {
+            Asset::getInstance()->addJs("/local/admin/js/goods_flush_reserve.js");
+            $items[] = [
+                'TEXT' => 'Сбросить резерв',
+                'LINK' => '#',
+                'LINK_PARAM' => 'onclick="goodsFlushReserve(' . $request->get('ID') . ')"',
+            ];
         }
     }
 
-    static function showMsgCourier(&$items)
+    public static function showMsgCourier(&$items)
     {
         $orderID = $_REQUEST['ID'];
         $items[] = array(
             "TEXT" => "Сообщение курьеру",
             "LINK" => "javascript:showCourierMsgDialog($orderID)",
-            "TITLE" => "Сформировать сообщение курьеру",
+            "TITLE" => "Сообщение курьеру",
         );
     }
 
-    static function showConsentProcessingPersonalData(&$items)
+    public static function showConsentProcessingPersonalData(&$items)
     {
         if ($_REQUEST['ID'] > 0) {
             $orderID = $_REQUEST['ID'];
@@ -45,10 +67,32 @@ class MainHandlers
                 $items[] = array(
                     "TEXT" => "Согласие на обработку",
                     "LINK" => "javascript:showConsentProcesssingPersonalDataDialog($userID)",
-                    "TITLE" => "Согласие на обработку персональных данных",
+                    "TITLE" => "Согласие на персданные",
                     "LINK_PARAM" =>  'style="color: #bf4444;"'
                 );
             }
+        }
+    }
+
+    public static function showRouleteButton(&$items) {
+        global $USER;
+        $orderId = $_REQUEST['ID'];
+        $order = \Bitrix\Sale\Order::load($orderId);
+        $isOrderPayed = $order->getField('PAYED');
+        $userId = $order->getUserId();
+
+        $isRouleteActiveByOption = false;
+        $rouleteActiveToDate = \COption::GetOptionString("wl.snailshop", "roulete_date_active_to", "01.01.2022");
+        if(strtotime(date('d.m.Y')) < strtotime($rouleteActiveToDate)) {
+            $isRouleteActiveByOption = true;
+        }
+
+        if(($isRouleteActiveByOption || $USER->isAdmin()) && $isOrderPayed) {
+            $items[] = array(
+                "TEXT" => "Рулетка",
+                "LINK" => "/roulete-retail/?USER_ID=" . $userId,
+                "TITLE" => "Рулетка",
+            );
         }
     }
 }

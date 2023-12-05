@@ -12,7 +12,7 @@ $lang = LANGUAGE_ID;
 $url = "{$APPLICATION->getCurPage()}?mid={$module_id}&lang={$lang}";
 Loader::includeModule($module_id);
 Asset::getInstance()->addJs('/local/modules/wl.delivery_area/assets/js/options.js');
-if (Option::get($module_id, 'yandex_api_key')) {
+if (Option::get($module_id, 'yandex_api_key') && Option::get($module_id, 'yandex_suggests_api_key')) {
     Asset::getInstance()->addString('<script src="https://api-maps.yandex.ru/2.1/?apikey=' . Option::get($module_id, 'yandex_api_key') . '&lang=ru_RU" type="text/javascript"></script>');
 }
 
@@ -33,6 +33,7 @@ $aTabs = [
         "TITLE" => "Служебные данные",
         "OPTIONS" => [
             ['yandex_api_key', 'Ключ Yandex.Карты:', '', ['text', 80]],
+            ['yandex_suggests_api_key', 'Ключ Подсказок Yandex.Карты:', '', ['text', 80]],
             ['property_address_delivery', 'Символьный код свойства с адресом доставки', 'WL_DELIVERY_ADDRESS', ['text', 80]],
         ]
     ]

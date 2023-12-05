@@ -1,8 +1,76 @@
 var ItemObj = {};
+var historyActive = false;
 
 $(document).on('click', ".item-stock .store_view", function(){
 	scroll_block($('.tabs_section'));
 });
+
+// SKU Id to Code and push history
+$(".bx_size_scroller_container ul li").click(event => {
+	if (historyActive)
+		return;
+	let skuId = $(event.currentTarget).data('onevalue');
+	skuId = skuId ? parseInt(skuId) : 0;
+	let skuCode = '';
+	if (skuIdToCodeMap.IdToCode.hasOwnProperty(skuId))
+		skuCode = skuIdToCodeMap.IdToCode[skuId];
+
+	let newURL = window.location.pathname + "?";
+
+	let params = window.location.search.slice(1).split('&');
+
+	let data = [];
+	let isModified = false;
+	params.forEach(d => {
+		let pair = d.split('=');
+		if (pair[0] == 'variant') {
+			pair[1] = skuCode.toString();
+			isModified = true;
+		}
+		if (pair[0])
+			data.push({key: pair[0], value: pair[1]});
+	});
+	if (!isModified) {
+		data.push({key: 'variant', value: skuCode});
+	}
+
+	params = [];
+	data.forEach(d => {
+		if (d.value)
+			params.push(d.key + '=' + d.value);
+		else
+			params.push(d.key);
+	});
+	newURL += params.join('&');
+
+	window.history.pushState(newURL, '', newURL);
+});
+
+// Pop history and SKU Code to Id, force click on SKU item
+async function historyOnPopState (event) {
+	historyActive = true;
+	let params = window.location.search.slice(1).split('&');
+	let skuCode = '';
+	params.forEach(d => {
+		let pair = d.split('=');
+		if (pair[0] == 'variant') {
+			skuCode = pair[1];
+		}
+	});
+	let skuId = 0;
+	if (skuCode && skuIdToCodeMap.CodeToId.hasOwnProperty(skuCode))
+		skuId = skuIdToCodeMap.CodeToId[skuCode];
+	if (skuId)
+		await $(".bx_size_scroller_container ul li[data-onevalue=\"" + skuId.toString() + "\"]").click();
+	else {
+		let firstSkuItem = $(".bx_size_scroller_container ul li:first-child");
+		if (firstSkuItem)
+			await firstSkuItem.click();
+	}
+	historyActive = false;
+}
+
+addEventListener("popstate", historyOnPopState);
 
 $(document).ready(function (){
 	$(".owl-carousel").owlCarousel({
@@ -37,6 +105,8 @@ $(document).ready(function (){
 	$('body').on('click', '.owl-carousel .owl-item', function(e) {
 		$('.offers_img img').attr('src', $(this).find('li').data('image'));
 	})
+	// Sku CODE to ID - click after browser page loaded
+	historyOnPopState();
 
 	$('.tab_slider_wrapp .tabs > li').first().addClass('cur');
 	$('.tab_slider_wrapp .slider_navigation > li').first().addClass('cur');
@@ -115,18 +185,18 @@ $(document).ready(function (){
 	}
 
 	$(".hint .icon").click(function(e){
-		var tooltipWrapp = $(this).parents(".hint");
-		tooltipWrapp.click(function(e){e.stopPropagation();})
-		if(tooltipWrapp.is(".active")){
-			tooltipWrapp.removeClass("active").find(".tooltip").slideUp(200);
+		var tooltipWrap = $(this).parents(".hint");
+		tooltipWrap.click(function(e){e.stopPropagation();})
+		if(tooltipWrap.is(".active")){
+			tooltipWrap.removeClass("active").find(".tooltip").slideUp(200);
 		}
 		else{
-			tooltipWrapp.addClass("active").find(".tooltip").slideDown(200);
-			tooltipWrapp.find(".tooltip_close").click(function(e){
-				e.stopPropagation(); tooltipWrapp.removeClass("active").find(".tooltip").slideUp(100);
+			tooltipWrap.addClass("active").find(".tooltip").slideDown(200);
+			tooltipWrap.find(".tooltip_close").click(function(e){
+				e.stopPropagation(); tooltipWrap.removeClass("active").find(".tooltip").slideUp(100);
 			});
 			$(document).click(function(){
-				tooltipWrapp.removeClass("active").find(".tooltip").slideUp(100);
+				tooltipWrap.removeClass("active").find(".tooltip").slideUp(100);
 			});
 		}
 	});
@@ -1013,7 +1083,7 @@ window.JCCatalogElement.prototype.initConfig = function()
 	this.visual.ID = this.params.VISUAL.ID;
 	this.basketLinkURL = this.params.BASKET.BASKET_URL;
 	this.defaultCount = this.params.DEFAULT_COUNT;
-	this.storeQuanity = BX(this.params.STORE_QUANTITY);
+	this.storeQuantity = BX(this.params.STORE_QUANTITY);
 	this.initVisualParams('main');
 	if (this.config.showQuantity)
 	{
@@ -2700,7 +2770,6 @@ window.JCCatalogElement.prototype.ChangeInfo = function()
 	{
 		for (i = 0; i < this.offers.length; i++)
 		{
-
 			if (this.config.showOfferGroup && this.offers[i].OFFER_GROUP)
 			{
 				if (i !== index)
@@ -2824,8 +2893,10 @@ window.JCCatalogElement.prototype.ChangeInfo = function()
 
 		this.offerNum = index;
 		this.QuantitySet(this.offerNum);
+
 		this.setStoreBlock(this.offers[index].ID);
-		this.setQuantityStore(this.offers[index].MAX_QUANTITY, this.offers[index].AVAILIABLE.TEXT);
+
+		this.setQuantityStoreHtml(this.offers[index].AVAILABLE.BY_STORE);
 
 		this.incViewedCounter();
 		BX.onCustomEvent('onCatalogStoreProductChange', [this.offers[this.offerNum].ID]);
@@ -3256,11 +3327,20 @@ window.JCCatalogElement.prototype.setStoreBlock = function(id)
 window.JCCatalogElement.prototype.setQuantityStore = function(quantity, text)
 {
 	if(parseFloat(quantity)>0){
-		$(this.storeQuanity).find('.icon').removeClass('order').addClass('stock');
+		$(this.storeQuantity).find('.icon').removeClass('order').addClass('stock');
 	}else{
-		$(this.storeQuanity).find('.icon').removeClass('stock').addClass('order');
+		$(this.storeQuantity).find('.icon').removeClass('stock').addClass('order');
 	}
-	$(this.storeQuanity).find('.icon + span').html(text);
+	$(this.storeQuantity).find('.icon + span').html(text);
+	if(!$(".stores_tab").length){
+		$('.item-stock .store_view').removeClass('store_view');
+	}
+}
+
+
+window.JCCatalogElement.prototype.setQuantityStoreHtml = function(html)
+{
+	$(this.storeQuantity).html(html);
 	if(!$(".stores_tab").length){
 		$('.item-stock .store_view').removeClass('store_view');
 	}
@@ -3397,11 +3477,6 @@ window.JCCatalogElement.prototype.BasketStateRefresh = function(buy_basket)
 				touchBasket('.cart:not(.empty_cart) .basket_block .link');
 			}
 			reloadTopBasket('add', $('#basket_line'), 200, 2000, 'Y');
-			/*if($(window).outerWidth() > 520){
-				//if(arNextOptions['THEME']['SHOW_BASKET_ONADDTOCART'] !== 'N'){
-					preAnimateBasketPopup('', $('.card_popup_frame'), 0, 200);
-				//}
-			};*/
 		}
 		animateBasketLine(200);
 	}

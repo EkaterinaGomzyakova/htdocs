@@ -75,20 +75,6 @@ foreach ($result['items'] as $key => &$item) {
 unset($item);
 
 $grid_options = new Bitrix\Main\Grid\Options('wl_maximum_quantity_goods_grid');
-$sort = $grid_options->getSorting();
-$sort_order = SORT_ASC;
-if (current($sort['sort']) == 'desc') {
-    $sort_order = SORT_DESC;
-}
-if (isset($sort['sort']['NAME'])) {
-    array_multisort($array_name, $sort_order, $result['items']);
-} elseif (isset($sort['sort']['quantity'])) {
-    array_multisort($array_quantity, $sort_order, $result['items']);
-} elseif (isset($sort['sort']['min_quantity'])) {
-    array_multisort($array_min_quantity, $sort_order, $result['items']);
-} else {
-    array_multisort($array_status_code, SORT_DESC, $array_name, SORT_ASC, $result['items']);
-}
 
 $list = [];
 foreach ($result['items'] as $item) {
@@ -114,8 +100,8 @@ $APPLICATION->IncludeComponent('bitrix:main.ui.grid', '', [
     ],
     'ROWS' => $list,
     'SHOW_ROW_CHECKBOXES' => false,
-    'ALLOW_COLUMNS_SORT' => true,
-    'ALLOW_SORT' => true,
+    'ALLOW_COLUMNS_SORT' => false,
+    'ALLOW_SORT' => false,
     'SHOW_SELECTED_COUNTER' => false,
     'SHOW_TOTAL_COUNTER' => false,
     'ALLOW_PIN_HEADER' => true,

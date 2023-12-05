@@ -86,7 +86,7 @@ class HL
      */
     public function select($params): HL
     {
-        $this->arSelect = $params;
+        $this->arSelect = array_merge(['ID'], $params);
         return $this;
     }
 

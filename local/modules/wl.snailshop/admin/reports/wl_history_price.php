@@ -30,7 +30,8 @@ global $sort_order;
 $sort_order = $_REQUEST['order'];
 
 $arFilterFields = array(
-    "filter_product_name"
+    "filter_product_name",
+    "filter_product_id"
 );
 
 if ($lAdmin->IsDefaultFilter()) {
@@ -39,10 +40,16 @@ if ($lAdmin->IsDefaultFilter()) {
 
 $lAdmin->InitFilter($arFilterFields);
 
-$filter = [];
+$filter = [
+    'IBLOCK_ID' => [GOODS_IBLOCK_ID, SKU_IBLOCK_ID],
+];
 if (!empty($filter_product_name)) {
     $filter['%NAME'] = $filter_product_name;
 }
+if (!empty($filter_product_id)) {
+    $filter['ID'] = $filter_product_id;
+}
+
 $rows = CIBlockElement::GetList([], $filter, false, false, ['ID', 'NAME']);
 $arResult['PRODUCTS'] = [];
 while ($row = $rows->fetch()) {
@@ -56,15 +63,16 @@ $arResult['PRICE_TYPE'][0] = [
     'CATALOG_GROUP_ID' => 0,
     'NAME' => 'Закупочная цена',
 ];
+
 $rows = GroupLangTable::getList(['filter' => ['LANG' => 'ru']])->fetchAll();
 foreach ($rows as $row) {
     $arResult['PRICE_TYPE'][$row['CATALOG_GROUP_ID']] = $row;
 }
 
-
 foreach ($arResult['PRODUCTS'] as $product) {
     $report[$product['ID']] = $product;
     $report[$product['ID']]['PRICES'] = [];
+
     foreach ($arResult['PRICE_TYPE'] as $priceType) {
         $report[$product['ID']]['PRICES'][$priceType['CATALOG_GROUP_ID']] = [
             'NAME' => $priceType['NAME'],
@@ -88,29 +96,37 @@ foreach ($report as $rowKey => &$reportItem) {
     if(empty($reportItem['PRICES'])){
         unset($report[$rowKey]);
     }
+
     foreach ($reportItem['PRICES'] as &$priceType) {
         if(empty($priceType['ITEMS'])){
-            unset($report[$rowKey]);
+            unset($priceType);
         }
+
         foreach ($priceType['ITEMS'] as $key => &$item) {
             $nextValue = $priceType['ITEMS'][$key + 1];
             if($nextValue){
                 $item['PREV_VALUE'] = $nextValue['VALUE'];
                 $item['DIFF'] = $item['VALUE'] - $item['PREV_VALUE'];
-                $item['DIFF_PERCENT'] = round($item['DIFF'] / $item['PREV_VALUE']  * 100);
+                $item['DIFF_PERCENT'] = $item['PREV_VALUE'] ? round($item['DIFF'] / $item['PREV_VALUE']  * 100) : 100;
             }
         }
         unset($item);
     }
+
+    if(empty($reportItem['PRICES'])) {
+        unset($reportItem);
+    }
+
     unset($priceType);
 }
+
 unset($reportItem);
 
 $arResult['REPORT'] = [];
 foreach ($report as $reportItem) {
     $arResult['REPORT'][] = [
         'PRODUCT_ID' => $reportItem['ID'],
-        'NAME' => $reportItem['NAME'],
+        'NAME' => $reportItem['NAME'] . ' [' . $reportItem['ID'] . ']',
         'PRICE_TYPE' => '',
         'PRICE' => '',
         'DIFF' => '',
@@ -189,6 +205,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
         $sTableID . "_filter",
         array(
             "Наименование товара",
+            "ID товара",
         )
     );
 
@@ -198,6 +215,12 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
         <td>Наименование товара:</td>
         <td>
             <input type="text" name="filter_product_name" value="<?= $filter_product_name ?>" size="40" class="adm-input">
+        </td>
+    </tr>
+    <tr>
+        <td>ID товара:</td>
+        <td>
+            <input type="text" name="filter_product_id" value="<?= $filter_product_id ?>" size="5" class="adm-input">
         </td>
     </tr>
     <?

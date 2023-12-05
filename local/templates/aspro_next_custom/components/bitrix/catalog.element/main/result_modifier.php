@@ -8,6 +8,25 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 /** @var array $arParams */
 /** @var array $arResult */
 
+// get array relation for SKU ID and CODE
+$arSkuIdToCode = array_column(
+    array_map(
+        'current',
+        array_column(
+            array_column(
+                array_column(
+                    $arResult['OFFERS']
+                    , 'DISPLAY_PROPERTIES'
+                )
+                , 'VARIANT'
+            )
+            , 'LINK_ELEMENT_VALUE'
+        )
+    ), 'CODE', 'ID'
+);
+if (count($arSkuIdToCode))
+    $arResult['SKU_ID_TO_CODE'] = $arSkuIdToCode;
+
 $displayPreviewTextMode = array(
 	'H' => true,
 	'E' => true,
@@ -176,7 +195,6 @@ $arResult['CATALOG'] = false;
 if (!isset($arResult['CATALOG_SUBSCRIPTION']) || 'Y' != $arResult['CATALOG_SUBSCRIPTION'])
 	$arResult['CATALOG_SUBSCRIPTION'] = 'N';
 
-
 if ($arResult['PREVIEW_PICTURE'] && 'Y' == $arParams['ADD_DETAIL_TO_SLIDER'] && count($arResult['OFFERS']) == 0) {
 	$productSlider = CNext::getSliderForItemExt($arResult, $arParams['ADD_PICT_PROP'], 'Y' == $arParams['ADD_DETAIL_TO_SLIDER']);
 } else if (count($arResult['OFFERS']) > 0 && strlen(current($arResult['OFFERS'])['PREVIEW_PICTURE']['SRC']) > 0) {
@@ -194,15 +212,25 @@ if ($arResult['PREVIEW_PICTURE'] && 'Y' == $arParams['ADD_DETAIL_TO_SLIDER'] && 
 $arResult['SHOW_SLIDER'] = true;
 if ($productSlider) {
 	foreach ($productSlider as $i => $arImage) {
-		$productSlider[$i] = array_merge(
-			$arImage,
-			array(
+		
+		if(!empty($arImage["ID"])) {
+			$productSlider[$i] = array_merge(
+				$arImage,
+				array(
+					"TYPE" => "image",
+					"BIG" => CFile::ResizeImageGet($arImage["ID"], array("width" => 1500, "height" => 1500), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
+					"SMALL" => CFile::ResizeImageGet($arImage["ID"], array("width" => 400, "height" => 400), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
+					"THUMB" => CFile::ResizeImageGet($arImage["ID"], array("width" => 100, "height" => 100), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
+				)
+			);
+		} else {
+			$productSlider[$i] = array(
 				"TYPE" => "image",
-				"BIG" => CFile::ResizeImageGet($arImage["ID"], array("width" => 1000, "height" => 1000), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
-				"SMALL" => CFile::ResizeImageGet($arImage["ID"], array("width" => 400, "height" => 400), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
-				"THUMB" => CFile::ResizeImageGet($arImage["ID"], array("width" => 100, "height" => 100), BX_RESIZE_IMAGE_PROPORTIONAL, true, array()),
-			)
-		);
+				"BIG" => ['src' => $arImage],
+				"SMALL" => ['src' => $arImage],
+				"THUMB" => ['src' => $arImage],
+			);
+		}
 	}
 	if(!empty($arResult['PROPERTIES']['VIDEO_YOUTUBE']['VALUE'])) {
 		if (preg_match("~^((?:https?:)?\/\/)?((?:www|m)\.)?((?:youtube(-nocookie)?\.com|youtu.be))(\/(?:[\w\-]+\?v=|embed\/|v\/)?)([\w\-]+)(\S+)?$~", $arResult['PROPERTIES']['VIDEO_YOUTUBE']['VALUE'], $matches)) {
@@ -341,6 +369,10 @@ if ($arResult['CATALOG'] && isset($arResult['OFFERS']) && !empty($arResult['OFFE
 		unset($arOffer);
 
 		CIBlockPriceTools::getTreePropertyValues($arSKUPropList, $arNeedValues);
+        // add CODE to props
+        foreach ($arSKUPropList['VARIANT']['VALUES'] as $skuId => &$skuPropertyValue) {
+            $skuPropertyValue['CODE'] = $arSkuIdToCode[$skuId];
+        }
 		$arResult["TMP_OFFERS_PROP"] = $arSKUPropList;
 	}
 
@@ -496,7 +528,10 @@ if ($arResult['CATALOG'] && isset($arResult['OFFERS']) && !empty($arResult['OFFE
 	$arResult['MIN_PRICE'] = false;
 	$arResult['MIN_BASIS_PRICE'] = false;
 	$arPropsSKU = array();
-	$arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
+
+	if(!empty($arParams['OFFERS_CART_PROPERTIES'])) {
+		$arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
+	}
 
 	$postfix = '';
 	global $arSite;
@@ -1004,28 +1039,6 @@ if (isset($arResult['DISPLAY_PROPERTIES']['BRAND'])) {
 	$arResult['DISPLAY_PROPERTIES']['BRAND']['DISPLAY_VALUE'] = '<a href="' . $brand['DETAIL_PAGE_URL'] . '">' . $brand['NAME'] . '<br><span class="small pops_list_brand_link">' . GetMessage('ALL_BRAND_PRODUCTS_TEXT') . '</span></a>';
 }
 
-/*stores product*/
-$arStores = CNextCache::CCatalogStore_GetList(array(), array("ACTIVE" => "Y"), false, false, array());
-
-$inStockStoreCount = 0;
-foreach ($arStores as $arStore) {
-	$rsStoreProducts = CCatalogStoreProduct::GetList(
-		[],
-		[
-			'PRODUCT_ID' => $arResult['ID'],
-			'STORE_ID' => $arStore['ID']
-		],
-		false,
-		false,
-		['AMOUNT']
-	);
-	if ($arStoreProducts = $rsStoreProducts->Fetch())
-		$inStockStoreCount += $arStoreProducts['AMOUNT'] > 0 ?: 0;
-}
-
-$arResult["STORES_COUNT"] = count($arStores);
-$arResult["STORES_IN_STOCK_COUNT"] = $inStockStoreCount;
-
 /*get tizers section*/
 if (is_array($arParams["SECTION_TIZER"]) && $arParams["SECTION_TIZER"]) {
 	$arTizersData = array();
@@ -1102,72 +1115,77 @@ if ($arResult["PRODUCT"]["QUANTITY"] > 0) {
     $arResult["COUNT_PRODUCT_IN_BASKET"] = WL\Basket::countProductInBaskets($arResult["ID"]);
 }
 
-// + Определение наличия товара не только в дефолтном складе
-$dbStores = CCatalogStore::GetList(
-	['IS_DEFAULT' => 'DESC'],
-	[
-		'ACTIVE' => 'Y',
-		'SITE_ID' => 's1',
-		'!IS_DEFAULT' => 'Y',
-	],
-	false,
-	false,
-	['ID']
-);
-$notDefaultStoreHasAmount = false;
-while($arStore = $dbStores->Fetch()) {
-	$dbStoreProduct = CCatalogStoreProduct::GetList(
-		[],
-		[
-			'PRODUCT_ID' => $arParams['ELEMENT_ID'],
-			'STORE_ID' => $arStore['ID'],
-			'>AMOUNT' => 0
-		],
-		false,
-		false,
-		['ID']
-	);
-	if($dbStoreProduct->SelectedRowsCount()) {
-		$notDefaultStoreHasAmount = true;
-		break;
-	}
-}
-if ($notDefaultStoreHasAmount) {
-	$arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"] = [];
-	$dbStores = CCatalogStore::GetList(
-		[
-			'IS_DEFAULT' => 'DESC',
-			'SORT' => 'ASC'
-		],
-		[
-			'ACTIVE' => 'Y',
-			'SITE_ID' => 's1',
-		],
-		false,
-		false,
-		['ID', 'TITLE', 'ADDRESS', 'IS_DEFAULT']
-	);
-	while ($arStore = $dbStores->Fetch()) {
-		$dbStoreProduct = CCatalogStoreProduct::GetList(
-			[],
-			[
-				'PRODUCT_ID' => $arParams['ELEMENT_ID'],
-				'STORE_ID' => $arStore['ID'],
-				'>AMOUNT' => 0
-			],
-			false,
-			false,
-			['ID', 'AMOUNT']
-		);
-		while ($arStoreProduct = $dbStoreProduct->Fetch()) {
-			$arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"][] = [
-				'STORE_ID' => $arStore['ID'],
-				'STORE_TITLE' => trim($arStore['TITLE']),
-				'STORE_ADDRESS' => trim($arStore['ADDRESS']),
-				'AMOUNT' => $arStoreProduct['AMOUNT'],
-			];
-		}
-	}
-}
-// ~ Определение наличия товара не только в дефолтном складе
 
+//// + Determine availability of products in stores, including SKU
+
+// fetch stores
+$dbStores = CCatalogStore::GetList(
+    [
+        'IS_DEFAULT' => 'DESC',
+        'SORT' => 'DESC'
+    ],
+    [
+        'ACTIVE' => 'Y'
+    ],
+    false,
+    false,
+    ['ID', 'TITLE', 'ADDRESS', 'IS_DEFAULT']
+);
+$defaultStore = 0;
+while($arStore = $dbStores->Fetch()) {
+    $arResult['AMOUNT']['STORES'][$arStore['ID']] = $arStore;
+    if ($arStore['IS_DEFAULT'] == 'Y') {
+        $defaultStore = $arStore['ID'];
+    }
+}
+
+// make common list of product and SKUs
+$itemIds = [$arResult['ID']];
+if (is_array($arResult['OFFERS'])) {
+    $itemIds = array_merge(
+        $itemIds,
+        array_column($arResult['OFFERS'], 'ID')
+    );
+}
+
+// fetch quantity reserved for common product list
+$dbCatalogProduct = CCatalogProduct::GetList(
+    [],
+    [
+        'ID' => $itemIds
+    ],
+    false,
+    false,
+    ['ID', 'QUANTITY_RESERVED']
+);
+$catalogProduct = [];
+while ($arCatalogProduct = $dbCatalogProduct->Fetch()) {
+    $catalogProduct[$arCatalogProduct['ID']] = $arCatalogProduct['QUANTITY_RESERVED'];
+}
+
+// fetch storage amounts for common product list
+$dbStoreProduct = CCatalogStoreProduct::GetList(
+    [],
+    [
+        'PRODUCT_ID' => $itemIds,
+        'STORE_ID' => array_keys($arResult['AMOUNT']['STORES']),
+    ],
+    false,
+    false,
+    ['ID', 'STORE_ID', 'PRODUCT_ID', 'AMOUNT']
+);
+while ($arStoreProduct = $dbStoreProduct->Fetch()) {
+    if (!isset($arResult['AMOUNT']['PRODUCTS'][$arStoreProduct['PRODUCT_ID']])) {
+        $arResult['AMOUNT']['PRODUCTS'][$arStoreProduct['PRODUCT_ID']] = [
+            'IS_SKU' => $arStoreProduct['PRODUCT_ID'] == $arResult['ID'] ? 'N' : 'Y',
+            'NOT_DEFAULT_STORE_HAS_AMOUNT' => 'N',
+            'AMOUNT_RESERVED' => $catalogProduct[$arStoreProduct['PRODUCT_ID']],
+            'AMOUNT_IN_STORE' => []
+        ];
+    }
+    $arResult['AMOUNT']['PRODUCTS'][$arStoreProduct['PRODUCT_ID']]['AMOUNT_IN_STORE'][$arStoreProduct['STORE_ID']] = $arStoreProduct['AMOUNT'];
+    if ($arStoreProduct['STORE_ID'] != $defaultStore && $arStoreProduct['AMOUNT'] > 0) {
+        $arResult['AMOUNT']['PRODUCTS'][$arStoreProduct['PRODUCT_ID']]['NOT_DEFAULT_STORE_HAS_AMOUNT'] = 'Y';
+    }
+}
+//// ~ Determine availability of products in stores, including SKU

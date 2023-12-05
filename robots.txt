@@ -91,5 +91,5 @@ Disallow: /personal/*
 Disallow: /order/*
 Disallow: /auth/*
 Disallow: /form/*
-Clean-param: section_id&display&sort&order&how&ORDER_ID&access /*
+Clean-param: section_id&display&sort&order&how&ORDER_ID&access&etext /*
 Clean-param: q /catalog/*

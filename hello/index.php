@@ -21,6 +21,7 @@
     <? $APPLICATION->ShowHead(); ?>
     <?
     CModule::IncludeModule("aspro.next");
+    CModule::IncludeModule("wl.snailshop");
     CNext::SetJSOptions();
     ?>
 </head>
@@ -142,56 +143,30 @@
 
             <div class="davines-price">
                 <h2>Прайс</h2>
-                <table>
-                    <tr>
-                        <td>Услуги</td>
-                        <td>Короткие</td>
-                        <td>Средние</td>
-                        <td>Длинные</td>
-                    </tr>
-                    <tr>
-                        <td>Абсолютная красота волос</td>
-                        <td>990</td>
-                        <td>1490</td>
-                        <td>1990</td>
-                    </tr>
-                    <tr>
-                        <td>Абсолютная красота волос INTENSE</td>
-                        <td>1390</td>
-                        <td>1790</td>
-                        <td>2290</td>
-                    </tr>
-                    <tr>
-                        <td>Кератиновое чудо</td>
-                        <td>1490</td>
-                        <td>2190</td>
-                        <td>2850</td>
-                    </tr>
-                    <tr>
-                        <td>Кератиновое чудо INTENSE</td>
-                        <td>1790</td>
-                        <td>2590</td>
-                        <td>3190</td>
-                    </tr>
-                    <tr>
-                        <td>Кератиновое чудо MORE INTENSE</td>
-                        <td>2190</td>
-                        <td>3090</td>
-                        <td>3990</td>
-                    </tr>
-                    <tr>
-                        <td>Уплотнение и объем REPLUMPING</td>
-                        <td>990</td>
-                        <td>1590</td>
-                        <td>1790</td>
-                    </tr>
-                    <tr>
-                        <td>Мультимаскинг</td>
-                        <td>890</td>
-                        <td>990</td>
-                        <td>1090</td>
-                    </tr>
-                </table>
+
+                <? $APPLICATION->IncludeComponent(
+                    "bitrix:news.list",
+                    "davines-price-table",
+                    array(
+                        "IBLOCK_TYPE" => "catalog",
+                        "IBLOCK_ID" => WL\Iblock::getIblockIDByCode('davines_price'),
+                        "NEWS_COUNT" => "1000",
+                        "SORT_BY1" => "SORT",
+                        "SORT_ORDER1" => "ASC",
+                        "SORT_BY2" => "NAME",
+                        "SORT_ORDER2" => "ASC",
+                        "PROPERTY_CODE" => ["PRICE_LENGTH_SHORT", "PRICE_LENGTH_MEDIUM", "PRICE_LENGTH_LONG"],
+                        "AJAX_MODE" => "N",
+                        "SET_TITLE" => "N",
+                        "SET_META_KEYWORDS" => "N",
+                        "SET_META_DESCRIPTION" => "N",
+                        "SET_LAST_MODIFIED" => "N",
+                        "CACHE_TYPE" => "A",
+                        "CACHE_TIME" => "86400",
+                        "DISPLAY_TOP_PAGER" => "N",
+                        "DISPLAY_BOTTOM_PAGER" => "N",
+                    )
+                ); ?>
 
                 <p>В финале получаем классную лёгкую укладку и потрясающе красивые волосы!</p>
                 <p><strong>Хотите записаться на уход для волос Davines?</strong></p>
@@ -247,7 +222,7 @@
                     Срок получения заказа зависят от способ доставки.
                     <ul>
                         <li>Курьером по Липецку — в день заказ или на следующий день <small>(в период продаж сроки доставки могут увеличиться)</small></li>
-                        <li>Доставка до пункта самовывоза СДЭК, Boxberry или Почта России обычно занимает 2-3 дня по ЦФО и 4-6 по России</li>
+                        <li>Доставка до пункта самовывоза СДЭК или Почта России обычно занимает 2-3 дня по ЦФО и 4-6 по России</li>
                         <li>Также вы можете забрать свой заказ из нашего магазина по адресу г. Липецк, пр. Победы, 61 Б</li>
                     </ul>
                     </p>
@@ -287,6 +262,7 @@
 
             <div class="address">
                 <p>г. Липецк, пр. Победы, 61 Б</p>
+                <p>г. Липецк, ул. Зегеля, 2</p>
                 <p><a href="tel:+79202488898">+7 920 248 88 98</a></p>
                 <p><a href="mailto:sales@clanbeauty.ru">sales@clanbeauty.ru</a></p>
             </div>

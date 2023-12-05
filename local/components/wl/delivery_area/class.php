@@ -9,7 +9,7 @@ class DeliveryAreaComponent extends CBitrixComponent
 {
     public function executeComponent()
     {
-        Asset::getInstance()->addJs('https://api-maps.yandex.ru/2.1/?apikey=' . Option::get('wl.delivery_area', 'yandex_api_key') . '&lang=ru_RU');
+        Asset::getInstance()->addJs('https://api-maps.yandex.ru/2.1/?apikey=' . Option::get('wl.delivery_area', 'yandex_api_key') . '&lang=ru_RU&suggest_apikey=' . Option::get('wl.delivery_area', 'yandex_suggests_api_key'));
         $this->includeComponentTemplate();
     }
 }

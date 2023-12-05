@@ -99,7 +99,10 @@ if (!empty($arResult['ITEMS'])){
 	$boolSKU = false;
 	$strBaseCurrency = '';
 	$boolConvert = isset($arResult['CONVERT_CURRENCY']['CURRENCY_ID']);
-	$arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
+
+	if(is_array($arParams['OFFERS_CART_PROPERTIES'])) {
+		$arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
+	}
 
 	if ($arResult['MODULES']['catalog'])
 	{
@@ -155,7 +158,10 @@ if (!empty($arResult['ITEMS'])){
 			$productPictures['SECOND_PICT'] = $productPictures['PICT'];
 
 		$productPictures['PICT'] = CFile::ResizeImageGet(CFile::GetFileArray($productPictures['PICT']['ID']), array('width'=>340, 'height'=>340), BX_RESIZE_IMAGE_PROPORTIONAL_ALT);
-		$productPictures['PICT'] = array_change_key_case($productPictures['PICT'], CASE_UPPER);
+		
+		if(!empty($productPictures['PICT'])) {
+			$productPictures['PICT'] = array_change_key_case($productPictures['PICT'], CASE_UPPER);
+		}
 
 		$arItem['PREVIEW_PICTURE'] = $productPictures['PICT'];
 		$arItem['PREVIEW_PICTURE_SECOND'] = $productPictures['SECOND_PICT'];

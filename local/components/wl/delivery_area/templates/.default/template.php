@@ -22,4 +22,3 @@ if ($arParams['SHOW_TEMPLATE']) {
     </div>
     <?php
 }
-

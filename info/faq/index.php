@@ -1,15 +1,16 @@
 <?
-require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
+require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
 $APPLICATION->SetTitle("¬опросы и ответы");
-?><div style="margin-top: 10px">
+?>
+<div style="margin-top: 10px">
 	¬ данном разделе приведены ответа на часто задаваемые вопросы посетителей сайта. ≈сли вы не нашли ответа на свой вопрос, напишите нам в WhatsApp на номер +7 920 248 88 98.
 </div>
 <div>
- <br>
+	<br>
 </div>
-<?$APPLICATION->IncludeComponent(
-	"bitrix:news.list", 
-	"faq", 
+<? $APPLICATION->IncludeComponent(
+	"bitrix:news.list",
+	"faq",
 	array(
 		"ADD_ELEMENT_CHAIN" => "N",
 		"ADD_SECTIONS_CHAIN" => "N",
@@ -116,4 +117,5 @@ $APPLICATION->SetTitle("¬опросы и ответы");
 		"FILE_404" => "/404.php"
 	),
 	false
-);?><?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
+); ?>
+<? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/footer.php"); ?>

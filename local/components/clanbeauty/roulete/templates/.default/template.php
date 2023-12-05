@@ -3,8 +3,9 @@
 
 <div class="roulete-container">
     <div class="roulete-form">
-        <a class="close" href="#" onclick="roulete.closeWindow();">X</a>
-        <div class="roulete-heading">Вы участвуете в розыгрыше приза за ваш заказ!</div>
+        <a class="close" href="#" onclick="roulete.closeWindow(event);">X</a>
+        <div class="hero-heading"></div>
+        <div class="roulete-heading"><?= $arResult['USER_NAME'] ?>, Вы участвуете в розыгрыше приза за ваш заказ!</div>
         <div id="order-id" class="roulete-heading">Участвует заказ №<?= $arResult['ORDER_ID']?></div>
         
         <form id="agreement-form">
@@ -30,7 +31,12 @@
     </div>
 </div>
 <script defer>
-    let roulete = new Roulete('<?= $this->getComponent()->getSignedParameters()?>');
-    const prizes = <?= CUtil::PhpToJSObject($arResult['PRIZES']['JS_DATA']); ?>;
-    roulete.initChart(prizes);
+    let roulete;
+    $(document).ready(function() {
+        setTimeout(function() {
+            roulete = new Roulete('<?= $this->getComponent()->getSignedParameters()?>');
+            const prizes = <?= CUtil::PhpToJSObject($arResult['PRIZES']['JS_DATA']); ?>;
+            roulete.initChart(prizes);
+        }, 1500);
+    });
 </script>

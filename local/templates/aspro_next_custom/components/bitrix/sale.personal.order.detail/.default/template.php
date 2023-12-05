@@ -371,13 +371,6 @@ else
 																	"refresh_prices" => $arParams['REFRESH_PRICES'],
 																	"path_to_payment" => $arParams['PATH_TO_PAYMENT']
 																);
-																$paymentSubTitle = Loc::getMessage('SPOD_TPL_BILL')." ".Loc::getMessage('SPOD_NUM_SIGN').$payment['ACCOUNT_NUMBER'];
-																if(isset($payment['DATE_BILL']))
-																{
-																	$paymentSubTitle .= " ".Loc::getMessage('SPOD_FROM')." ".$payment['DATE_BILL_FORMATED'];
-																}
-																$paymentSubTitle .=",";
-																echo htmlspecialcharsbx($paymentSubTitle);
 																?>
 																<span class="sale-order-list-payment-title-element"><?=$payment['PAY_SYSTEM_NAME']?></span>
 																<?
@@ -574,33 +567,12 @@ else
 																		{
 																			$shipment['PRICE_DELIVERY_FORMATED'] = 0;
 																		}
-																		$shipmentRow = Loc::getMessage('SPOD_SUB_ORDER_SHIPMENT')." ".Loc::getMessage('SPOD_NUM_SIGN').$shipment["ACCOUNT_NUMBER"];
-																		if ($shipment["DATE_DEDUCTED"])
-																		{
-																			$shipmentRow .= " ".Loc::getMessage('SPOD_FROM')." ".$shipment["DATE_DEDUCTED_FORMATED"];
-																		}
-																		$shipmentRow = htmlspecialcharsbx($shipmentRow);
-																		$shipmentRow .= ", ".Loc::getMessage('SPOD_SUB_PRICE_DELIVERY', array(
+
+																		$shipmentRow = Loc::getMessage('SPOD_SUB_PRICE_DELIVERY', array(
 																				'#PRICE_DELIVERY#' => $shipment['PRICE_DELIVERY_FORMATED']
 																			));
-																		echo $shipmentRow;
+																		echo $shipment["DELIVERY_NAME"] . ', '. $shipmentRow;
 																	?>
-																</div>
-																<?
-																if($shipment["DELIVERY_NAME"] <> '')
-																{
-																	?>
-																	<div
-																		class="sale-order-detail-payment-options-methods-shipment-list-item">
-																		<?= Loc::getMessage('SPOD_ORDER_DELIVERY') ?>
-																		: <?= htmlspecialcharsbx($shipment["DELIVERY_NAME"]) ?>
-																	</div>
-																	<?
-																}
-																?>
-																<div class="sale-order-detail-payment-options-methods-shipment-list-item">
-																	<?= Loc::getMessage('SPOD_ORDER_SHIPMENT_STATUS')?>:
-																	<?= htmlspecialcharsbx($shipment['STATUS_NAME'])?>
 																</div>
 																<?
 																if($shipment['TRACKING_NUMBER'] <> '')
@@ -879,15 +851,13 @@ else
 											</div>
 											<?
 											foreach ($arResult['BASKET'] as $basketItem)
-											{
-												?>
+											{?>
 												<div class="sale-order-detail-order-item-tr sale-order-detail-order-basket-info sale-order-detail-order-item-tr-first">
 													<div class="sale-order-detail-order-item-td" style="min-width: 300px;">
 														<div class="sale-order-detail-order-item-block">
 															<div class="sale-order-detail-order-item-img-block">
 																<a href="<?=$basketItem['DETAIL_PAGE_URL']?>">
-																	<?
-																	if($basketItem['PICTURE']['SRC'] <> '')
+																	<?if($basketItem['PICTURE']['SRC'] <> '')
 																	{
 																		$imageSrc = $basketItem['PICTURE']['SRC'];
 																	}
@@ -897,9 +867,7 @@ else
 																	}
 																	?>
 																	<div class="sale-order-detail-order-item-imgcontainer"
-																		 style="background-image: url(<?=$imageSrc?>);
-																			 background-image: -webkit-image-set(url(<?=$imageSrc?>) 1x,
-																			 url(<?=$imageSrc?>) 2x)">
+																		 style="background-image: url(<?=\CFile::GetFileArray($basketItem['DETAIL_PICTURE'])['SRC']?>);">
 																	</div>
 																</a>
 															</div>

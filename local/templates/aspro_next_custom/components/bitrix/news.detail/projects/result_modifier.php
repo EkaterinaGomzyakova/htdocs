@@ -1,13 +1,4 @@
 <?
-if(is_array($arResult['DETAIL_PICTURE'])){
-	CNext::getFieldImageData($arResult, array('DETAIL_PICTURE'));
-	$arResult['GALLERY'][] = array(
-		'DETAIL' => $arResult['DETAIL_PICTURE'],
-		'PREVIEW' => CFile::ResizeImageGet($arResult['DETAIL_PICTURE'] , array('width' => 1000, 'height' => 1000), BX_RESIZE_IMAGE_PROPORTIONAL_ALT, true),
-		'TITLE' => (strlen($arResult['DETAIL_PICTURE']['DESCRIPTION']) ? $arResult['DETAIL_PICTURE']['DESCRIPTION'] : (strlen($arResult['DETAIL_PICTURE']['TITLE']) ? $arResult['DETAIL_PICTURE']['TITLE'] : $arResult['NAME'])),
-		'ALT' => (strlen($arResult['DETAIL_PICTURE']['DESCRIPTION']) ? $arResult['DETAIL_PICTURE']['DESCRIPTION'] : (strlen($arResult['DETAIL_PICTURE']['ALT']) ? $arResult['DETAIL_PICTURE']['ALT'] : $arResult['NAME'])),
-	);
-}
 if($arResult['DISPLAY_PROPERTIES']){
 	$arResult['VIDEO'] = array();
 

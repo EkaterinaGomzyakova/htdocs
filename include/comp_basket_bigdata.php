@@ -63,7 +63,7 @@ $arFilter = [
 		"SHOW_PRODUCTS_20" => "Y",
 		"SHOW_RATING" => "N",
 		"STIKERS_PROP" => $arParams["STIKERS_PROP"],
-		"STORES" => $arParams["STORES"],
+		"STORES" => ["1"],
 		"TEMPLATE_THEME" => "blue",
 		"USE_PRODUCT_QUANTITY" => "N",
 		"USE_REGION" => "N",
@@ -78,6 +78,7 @@ $arFilter = [
 		"SET_META_KEYWORDS" => "N",
 		"SEF_MODE" => "Y",
 		"DETAIL_URL" => "",
+		'COMPATIBLE_MODE' => 'Y',
 	),
 false,
 Array(

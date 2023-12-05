@@ -2,14 +2,15 @@
     text-align: center;
     padding: 4px 0;
     height: 104px;
-    position: relative
+    position: relative;
+    display: flex;
 }
 
 .top-description strong {
-    font-size: 14px;
+    font-size: 12px;
     margin-top: 18px;
     display: block;
-    margin-bottom: 5px
+    margin-bottom: 5px;
 }
 
 .item-title p {
@@ -25,10 +26,6 @@
 
 .element_subtitle {
     margin-bottom: 10px
-}
-
-.contacts.contacts-page-map-overlay {
-    background: #f7f7f7
 }
 
 .basket-item-amount-btn-plus, .basket-item-amount-btn-minus {
@@ -181,7 +178,7 @@
 }
 
 .bx-ui-sls-input-block {
-    background: #fff8dd !important
+    background: white
 }
 
 .sale_order_full_table form input[type="submit"] {
@@ -370,35 +367,6 @@
 
 .news.detail img {
     max-height: 400px;
-}
-
-.js-boxberry-pvz {
-    margin-top: 20px;
-    display: block;
-    font-weight: 600;
-    font-size: 15px;
-}
-
-.bx-soa-pp-list-description a[onclick*=boxberry] {
-    font-size: 13px;
-    line-height: 18px;
-    font-weight: normal;
-    text-transform: none;
-    text-decoration: none;
-    margin: 0px;
-    border: 1px solid;
-    border-radius: 2px;
-    padding: 7px 18px 9px;
-    overflow: hidden;
-    transition: background-color 0.3s ease;
-    -moz-transition: background-color 0.3s ease;
-    -ms-transition: background-color 0.3s ease;
-    -o-transition: background-color 0.3s ease;
-    -webkit-transition: background-color 0.3s ease;
-    background: #285b4d;
-    border-color: #285b4d;
-    color: #ffffff;
-    margin-top: 10px;
 }
 
 .title-v3 .page-top.maxwidth-theme, .title-v4 .page-top.maxwidth-theme {
@@ -811,10 +779,31 @@
 
 .dolyami-wrapper {
     margin-bottom: 10px;
-    padding: 3px 34px 3px 105px;
+    padding: 3px 34px 3px 0px;
     position: relative;
     border-radius: 4px;
     color: black;
+    display: flex;
+}
+
+.dolyami-wrapper .left{
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex-shrink: 1;
+    flex-grow: 0;
+    flex-basis: 100px;
+}
+.dolyami-wrapper .left a {
+    width: 100%;
+    display: block;
+    background-color: #235C4E;
+    border-radius: 4px;
+    padding: 6px;
+}
+
+.dolyami-wrapper .right{
+    padding-left: 10px;
 }
 
 .dolyami-wrapper .heading {
@@ -836,21 +825,10 @@
     line-height: 1.2em;
 }
 
-.dolyami-wrapper::before {
-    content: '';
+.dolyami-wrapper img {
     display: block;
-    position: absolute;
-    width: 94px;
-    height: 15px;
-    background-image: url(../images/dolyami-logo-white.svg);
-    left: 0px;
-    top: 7px;
-    background-size: 80px;
-    background-repeat: no-repeat;
-    background-color: #235C4E;
-    background-position: center;
-    padding: 10px;
-    border-radius: 4px;
+    height: 9px;
+    width: 100%;
 }
 
 .catalog_detail .props_list .char_value p {
@@ -891,14 +869,6 @@
     margin-top: 30px;
 }
 
-.nav+.form.comment {
-    margin-top: 10px;
-}
-
-#mobilemenu .menu ul>li a[title="????? ???"] {
-    color: red;
-}
-
 .menu-item.new_year .wrap {
     background: red;
 }
@@ -909,17 +879,6 @@
 
 .menu-item.new_year.active .wrap a {
     color: red !important;
-}
-
-#mobilemenu .menu ul>li a[title="????? ???"]::before {
-    content: "\f1bb";
-    display: inline-block;
-    font: normal normal normal 14px/1 FontAwesome;
-    font-size: inherit;
-    text-rendering: auto;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    background: transparent;
 }
 
 .btn.new_year {
@@ -1057,6 +1016,17 @@
     margin-top: 40px;
 }
 
+#headerfixed .logo-row .logo a {
+    display: block;
+    margin-top: 7px;
+}
+
+.yandex-rating {
+    display: block;
+    max-width: 150px;
+    margin: 10px 0px;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding: 0 15px
@@ -1143,5 +1113,9 @@
     .basket-items-list-wrapper-compact .basket-item-block-image {
         margin-right: 10px;
         flex: 0 0 50px;
+    }
+    
+    .yandex-rating {
+        margin: 10px auto;
     }
 }

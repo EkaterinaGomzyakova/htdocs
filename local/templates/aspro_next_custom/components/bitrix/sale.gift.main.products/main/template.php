@@ -120,6 +120,7 @@ $signedTemplate = $signer->sign($arResult['RCM_TEMPLATE'], 'bx.sale.gift.main.pr
 					"HIDE_SECTION_DESCRIPTION" => "Y",
 					"SHOW_ALL_WO_SECTION" => "Y",
 					"PAGER_BASE_LINK" => "/bitrix/components/bitrix/sale.gift.main.products/ajax.php",
+					'COMPATIBLE_MODE' => 'Y',
 				),
 				$component,
 				array('HIDE_ICONS' => 'Y')

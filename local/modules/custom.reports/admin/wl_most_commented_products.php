@@ -86,7 +86,7 @@ $APPLICATION->IncludeComponent('bitrix:main.ui.grid', '', [
     'GRID_ID' => 'wl_most_commented_products_grid',
     'COLUMNS' => [
         ['id' => 'name', 'name' => 'Название', 'sort' => 'NAME', 'align' => 'left', 'default' => true],
-        ['id' => 'count', 'name' => 'Количество на складе', 'sort' => 'count', 'align' => 'left', 'default' => true],
+        ['id' => 'count', 'name' => 'Количество комментариев', 'sort' => 'count', 'align' => 'left', 'default' => true],
     ],
     'ROWS' => $list,
     'SHOW_ROW_CHECKBOXES' => false,

@@ -28,7 +28,7 @@ if($arParams["DISPLAY_PICTURE"] != "N"){
 		"catalog_block", 
 		array(
 			"USE_REGION" => "N",
-			"STORES" => "",
+			"STORES" => ["1"],
 			"IBLOCK_TYPE" => "catalog",
 			"IBLOCK_ID" => "2",
 			"SECTION_ID" => "",

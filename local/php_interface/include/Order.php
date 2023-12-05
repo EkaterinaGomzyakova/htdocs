@@ -10,6 +10,8 @@ class Order
 {
 
     private static $orderChanged = false;
+
+    private static $orderDeliveryBonusesEnrolled = false;
     /**
      * Начисление бонусов за заказ
      * @param $orderID - ID заказа
@@ -129,6 +131,42 @@ class Order
                         }
                     }
                 }
+            }
+        }
+    }
+
+    public static function AddBonusesForOrderDelivery(\Bitrix\Sale\Order $order)
+    {
+        if (!$order->isPaid() || self::$orderDeliveryBonusesEnrolled) {
+            return;
+        }
+
+        $bonusPointsFromOrderDeliveryAmount = \Bitrix\Main\Config\Option::get('wl.snailshop', 'bonus_points_from_order_delivery_amount');
+        $bonusPointsFromOrderDeliveryAmountMinOrderSum = \Bitrix\Main\Config\Option::get('wl.snailshop', 'bonus_points_from_order_delivery_amount_min_order_sum');
+        $bonusPointsFromOrderDeliveryAmountDateBeginning = strtotime(\Bitrix\Main\Config\Option::get('wl.snailshop', 'bonus_points_from_order_delivery_amount_date_beginning'));
+        $bonusPointsFromOrderDeliveryAmountDateEnd = strtotime(\Bitrix\Main\Config\Option::get('wl.snailshop', 'bonus_points_from_order_delivery_amount_date_end'));
+
+        $today = strtotime(date("d.m.y"));
+    
+        if ($bonusPointsFromOrderDeliveryAmount == "Y" && $today >= $bonusPointsFromOrderDeliveryAmountDateBeginning && $today <= $bonusPointsFromOrderDeliveryAmountDateEnd) {
+
+            
+            $orderPrice = $order->getPrice();
+            $orderDeliveryPrice = $order->getDeliveryPrice();
+            $orderPriceWithoutDelivery = $orderPrice - $orderDeliveryPrice;
+
+            if($orderPriceWithoutDelivery >= $bonusPointsFromOrderDeliveryAmountMinOrderSum && $order->getSumPaid() == $order->getPrice() && $orderDeliveryPrice != 0) {
+                $descriptionForUpdateAccount = "Начислять бонусные баллы равные сумме доставки заказа";
+
+                \CSaleUserAccount::UpdateAccount(
+                    $order->getUserId(),
+                    $orderDeliveryPrice,
+                    "RUB",
+                    $descriptionForUpdateAccount,
+                    $order->getId()
+                );
+
+                self::$orderDeliveryBonusesEnrolled = true;
             }
         }
     }

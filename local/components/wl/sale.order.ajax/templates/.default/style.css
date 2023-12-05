@@ -79,10 +79,6 @@
     color: #000;
 }
 
-.bx-soa-section.bx-step-warning {
-    border: 1px solid #CCBE71;
-}
-
 .bx-soa-section.bx-step-warning .bx-soa-section-title-count:before {
     display: block;
     background-position: center -37px;
@@ -131,7 +127,6 @@
     -o-transition: all .3s ease;
     transition: all .3s ease;
     padding-top: 3px;
-    /*padding-left:0;*/
 }
 
 .bx-soa-section.bx-selected .bx-soa-section-title {
@@ -263,9 +258,6 @@
     background-repeat: no-repeat;
     background-size: contain;
 }
-
-.bx-soa-item-content {}
-
 .bx-soa-item-title {
     font-weight: bold;
     padding-bottom: 5px;
@@ -567,8 +559,6 @@
     padding-top: 0;
     line-height: 20px;
 }
-
-.bx-soa-coupon-item {}
 
 .bx-soa-coupon-item strong:first-child {
     margin-left: 10px;
@@ -964,8 +954,6 @@
     max-width: 200px;
 }
 
-.bx-scu-block {}
-
 .bx-scu-list {
     margin: 0;
     padding: 0 5px;
@@ -1129,9 +1117,6 @@
     clear: both;
 }
 
-/*.bx-scu-container .bx-soa-item-td-title:after{
-    content:": ";
-}*/
 @media (min-width: 768px) {
     .bx-scu-container .bx-soa-item-td-title, .bx-scu-container .bx-soa-item-td-text {
         padding-bottom: 0;
@@ -1313,7 +1298,6 @@
     background: #fff;
     width: auto;
     height: 0;
-    /*margin-bottom: 10px;*/
     padding-top: 50%;
 }
 
@@ -1494,17 +1478,9 @@ ul.bx-soa-pp-list li {
         display: none;
     }
 
-    /*    .bx-soa-pp-company-smalltitle {
-            font-weight: bold;
-            color: #000;
-            font-size: 14px;
-        }*/
     .bx-soa-pp-item-container {
         border-right: none;
     }
-
-    .bx-soa-pp-desc-container {}
-
     .bx-soa-pp-desc-container .bx-soa-pp-company-logo {
         width: 100%;
         padding-top: 0
@@ -1516,16 +1492,6 @@ ul.bx-soa-pp-list li {
 
     .bx-soa-pp-list-termin {
         width: 40%;
-    }
-
-    /*  .bx-soa-pp-list-description {
-            margin-left: 45%;
-        }*/
-}
-
-@media only screen and (-webkit-min-device-pixel-ratio: 2), @media only screen and (min--moz-device-pixel-ratio: 2), @media only screen and (-moz-min-device-pixel-ratio: 2), @media only screen and (-o-min-device-pixel-ratio: 2/1), @media only screen and (min-device-pixel-ratio: 2), @media only screen and (min-resolution: 192dpi), @media only screen and (min-resolution: 2dppx) {
-    .bx-soa-location-input-container {
-        border-width: .5px;
     }
 }
 
@@ -2279,5 +2245,9 @@ label[data-bx-user-consent] input {
 
 #bx-soa-order .bx-step-completed .bx-soa-pp-company-selected {
     position: relative;
-    margin-left: 25px;
+    margin-left: 30px;
+}
+
+#bx-soa-paysystem .bx-soa-pp-company-selected + .bx-soa-pp-company-selected {
+    margin-top: 10px;
 }

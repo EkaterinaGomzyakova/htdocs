@@ -17,7 +17,7 @@ class Catalog
      * Событие изменения цены продукта
      * @param \Bitrix\Main\Event $event
      */
-    public function onPriceUpdate(Event $event)
+    public static function onPriceUpdate(Event $event)
     {
         $id = $event->getParameter('id');
         try {
@@ -36,7 +36,7 @@ class Catalog
         }
     }
 
-    public function onProductUpdate(Event $event)
+    public static function onProductUpdate(Event $event)
     {
         $id = $event->getParameter('id');
         try {

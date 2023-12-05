@@ -3,70 +3,28 @@
 use Bitrix\Main\EventManager;
 use Bitrix\Main\Loader;
 
+//disable webp optimize for admin panel
+if(strpos($_SERVER['REQUEST_URI'], '/bitrix/') === 0) {
+	$_SERVER['HTTP_ACCEPT'] = str_replace('image/webp', '', $_SERVER['HTTP_ACCEPT']);
+}
+
 Loader::includeModule('sale');
 Loader::includeModule('wl.snailshop');
 Loader::includeModule('wl.delivery_area');
 Loader::includeModule('shestpa.lastmodified');
 
-
-if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/const.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/const.php';
-}
-
-if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/CatalogActionDiscount.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/CatalogActionDiscount.php';
-}
-
-if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/fillBarcodeProperty.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/fillBarcodeProperty.php';
-}
-
-if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/paymentRestrictions.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/paymentRestrictions.php';
-}
-
-if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/discountRestrictions.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/discountRestrictions.php';
-}
-
-if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/adminAdditionalMenus.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/adminAdditionalMenus.php';
-}
-
-if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/offDiscountsForNonCatalogProducts.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/offDiscountsForNonCatalogProducts.php';
-}
-
-if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/fixShipmentQuantity.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/fixShipmentQuantity.php';
-}
-
-if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/catalogElementsHandlers.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/catalogElementsHandlers.php';
-}
-
-if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/fixArticlesSpecialChars.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/fixArticlesSpecialChars.php';
-}
-
-if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/searchTweaks.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/searchTweaks.php';
-}
-
-if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/seoFunctions.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/seoFunctions.php';
-}
-
-if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/eventsLog.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/eventsLog.php';
-}
-
-if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/restrictMoreThanOneCoupon.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/restrictMoreThanOneCoupon.php';
+$include_files = ['const', 'CatalogActionDiscount', 'fillBarcodeProperty', 'paymentRestrictions',
+	'discountRestrictions', 'adminAdditionalMenus', 'offDiscountsForNonCatalogProducts',
+	'fixShipmentQuantity', 'catalogElementsHandlers', 'fixArticlesSpecialChars', 'searchTweaks',
+	'seoFunctions', 'eventsLog', 'restrictMoreThanOneCoupon', 'onSdekSend'];
+foreach ($include_files as $include_file) {
+	if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/' . $include_file . '.php')) {
+		require_once $_SERVER['DOCUMENT_ROOT'] . '/local/php_interface/include/' . $include_file . '.php';
+	}
 }
 
 if (file_exists($_SERVER["DOCUMENT_ROOT"] . '/local/vendor/autoload.php')) {
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/local/vendor/autoload.php';
+	require_once $_SERVER['DOCUMENT_ROOT'] . '/local/vendor/autoload.php';
 }
 
 require_once 'autoload.php';

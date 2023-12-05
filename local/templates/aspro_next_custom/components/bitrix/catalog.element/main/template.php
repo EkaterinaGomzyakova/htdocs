@@ -3,7 +3,17 @@
 use Bitrix\Main\Localization\Loc;
 use Bitrix\Main\Grid\Declension;
 
-if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
+if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
+
+$arSkuIdCodeMap = [
+    'IdToCode' => $arResult['SKU_ID_TO_CODE'] ?? [],
+    'CodeToId' => array_flip($arResult['SKU_ID_TO_CODE'] ?? []),
+];
+$jsobSkuIdCodeMap = \Bitrix\Main\Web\Json::encode($arSkuIdCodeMap);
+?>
+<script language="JavaScript">
+    var skuIdToCodeMap = <?= $jsobSkuIdCodeMap ?>;
+</script>
 <div class="basket_props_block" id="bx_basket_div_<?= $arResult["ID"]; ?>" style="display: none;">
     <? if (!empty($arResult['PRODUCT_PROPERTIES_FILL'])) {
         foreach ($arResult['PRODUCT_PROPERTIES_FILL'] as $propID => $propInfo) {
@@ -95,19 +105,43 @@ $arItemIDs = CNext::GetItemsIDs($arResult, "Y");
 $totalCount = CNext::GetTotalCount($arResult, $arParams);
 
 $arQuantityData = CNext::GetQuantityArray($totalCount, $arItemIDs["ALL_ITEM_IDS"], "N");
-if (isset($arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"])) {
-    $arQuantityDataHtml = '';
-    foreach ($arResult["NOT_DEFAULT_STORE_HAS_AMOUNT"] as $storeInfo) {
-        $tmp = CNext::GetQuantityArray($storeInfo['AMOUNT'], $arItemIDs["ALL_ITEM_IDS"])['HTML'];
-        $tmp = '<div class="store-amount-details-title">' . $storeInfo['STORE_TITLE'] . '</div> '
-            . '<div class="store-amount-details-quantity">' .  $tmp . '</div>';
-        $arQuantityDataHtml .= '<div class="store-amount-details">' . $tmp . '</div>';
+
+$storeItemAmountHtml = function (int $itemId) use ($arItemIDs, $arResult): string {
+    $useItemIds = [
+        'CATALOG_ITEM_ID' => $arItemIDs['ALL_ITEM_IDS']['CATALOG_ITEM_ID'],
+        'STORE_QUANTITY' => 0,
+    ];
+    $res = '';
+    if ($arResult['AMOUNT']['PRODUCTS'][$itemId]['NOT_DEFAULT_STORE_HAS_AMOUNT'] == 'Y') {
+        foreach ($arResult['AMOUNT']['PRODUCTS'][$itemId]['AMOUNT_IN_STORE'] as $storeKey => $amount) {
+            if ($arResult['AMOUNT']['STORES'][$storeKey]['IS_DEFAULT'] == "Y") {
+                $amount -= $arResult['AMOUNT']['PRODUCTS'][$itemId]['AMOUNT_RESERVED'];
+                if ($amount <= 0) {
+                    continue;
+                }
+            }
+            $quantityHtml = CNext::GetQuantityArray($amount, $useItemIds)['HTML'];
+            $quantityHtml = '<div class="store-amount-details-title">'
+                . $arResult['AMOUNT']['STORES'][$storeKey]['TITLE']
+                . '</div> <div class="store-amount-details-quantity">'
+                . $quantityHtml
+                . '</div>';
+            $res .= '<div class="store-amount-details">'
+                . $quantityHtml
+                . '</div>';
+        }
+        $res = '<div class="store-amount-details-caption"><span>'
+            . Loc::getMessage('AVAILABILITY_IN_RETAIL_TITLE')
+            . '</span></div>'
+            . $res;
     }
-    $arQuantityData['HTML'] = $arQuantityDataHtml;
-}
+    return $res;
+};
 
 $arParams["BASKET_ITEMS"] = ($arParams["BASKET_ITEMS"] ? $arParams["BASKET_ITEMS"] : array());
-$useStores = $arParams["USE_STORE"] == "Y" && $arResult["STORES_COUNT"] && $arQuantityData["RIGHTS"]["SHOW_QUANTITY"];
+$useStores = $arParams["USE_STORE"] == "Y"
+    && count($arResult['AMOUNT']['STORES'])
+    && $arQuantityData["RIGHTS"]["SHOW_QUANTITY"];
 $showCustomOffer = (($arResult['OFFERS'] && $arParams["TYPE_SKU"] != "N") ? true : false);
 if ($showCustomOffer) {
     $templateData['JS_OBJ'] = $strObName;
@@ -127,7 +161,10 @@ if ($arResult["OFFERS"]) {
     }
     $arAddToBasketData = CNext::GetAddToBasketArray($arResult, $totalCount, $arParams["DEFAULT_COUNT"], $arParams["BASKET_URL"], false, $arItemIDs["ALL_ITEM_IDS"], 'btn-lg w_icons', $arParams);
 }
-$arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
+
+if(is_array($arParams['OFFERS_CART_PROPERTIES'])) {
+    $arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
+}
 
 // save item viewed
 $arFirstPhoto = reset($arResult['MORE_PHOTO']);
@@ -282,7 +319,7 @@ $without_tags = trim($without_tags);
                                                 ?>
                                                 <a href="<?= ($viewImgType == "POPUP" ? $arImage["BIG"]["src"] : "javascript:void(0)"); ?>" <?= ($bIsOneImage ? '' : 'data-fancybox-group="item_slider"') ?>
                                                    class="<?= ($viewImgType == "POPUP" ? "popup_link fancy" : "line_link"); ?>" title="<?= $title; ?>">
-                                                    <img src="<?= $arImage["SMALL"]["src"] ?>" <?= ($viewImgType == "MAGNIFIER" ? "class='zoom_picture'" : ""); ?> <?= ($viewImgType == "MAGNIFIER" ? 'xoriginal="' . $arImage["BIG"]["src"] . '" xpreview="' . $arImage["THUMB"]["src"] . '"' : ""); ?>
+                                                    <img src="<?= $arImage["BIG"]["src"] ?>" <?= ($viewImgType == "MAGNIFIER" ? "class='zoom_picture'" : ""); ?> <?= ($viewImgType == "MAGNIFIER" ? 'xoriginal="' . $arImage["BIG"]["src"] . '" xpreview="' . $arImage["THUMB"]["src"] . '"' : ""); ?>
                                                          alt="<?= $alt; ?>" title="<?= $title; ?>"<?= (!$i ? ' itemprop="image"' : '') ?>/>
                                                     <div class="zoom"></div>
                                                 </a>
@@ -530,7 +567,7 @@ $without_tags = trim($without_tags);
                                             </div>
                                             <div class="char_value">
 												<span itemprop="value">
-													<? if (count($arProp["DISPLAY_VALUE"]) > 1): ?>
+													<? if (is_array($arProp["DISPLAY_VALUE"]) && count($arProp["DISPLAY_VALUE"]) > 1): ?>
                                                         <? if($arProp['CODE'] == "SCOPE") {
                                                             foreach($arProp["DISPLAY_VALUE"] as $value) {
                                                                 echo "<p>" . $value ."</p>";
@@ -648,25 +685,30 @@ $without_tags = trim($without_tags);
                 <? endif; ?>
                 <? } ?>
                 <div class="quantity_block_wrapper">
-                    <? if ($useStores){ ?>
-                    <div class="p_block">
-                        <? } ?>
-                        <?= $arQuantityData["HTML"]; ?>
-                        <? if ($useStores){ ?>
-                    </div>
-                <? } ?>
-                    <? if ($arParams["SHOW_CHEAPER_FORM"] == "Y"): ?>
+                    <?
+                    $amountHtml = $storeItemAmountHtml($arResult["ID"]);
+                    if ($amountHtml) {
+                        $arQuantityData['BY_STORE'] = $amountHtml;
+                    } else {
+                        $arQuantityData['BY_STORE'] = $arQuantityData['HTML'];
+                    }
+                    if ($useStores) {
+                        echo '<div class="p_block">' . $arQuantityData["BY_STORE"] . '</div>';
+                    } else {
+                        echo $arQuantityData["BY_STORE"];
+                    }
+                    if ($arParams["SHOW_CHEAPER_FORM"] == "Y") { ?>
                         <div class="cheaper_form">
                             <span class="animate-load" data-event="jqm" data-param-form_id="CHEAPER" data-name="cheaper" data-autoload-product_name="<?= $arResult["NAME"]; ?>"
                                   data-autoload-product_id="<?= $arResult["ID"]; ?>"><?= ($arParams["CHEAPER_FORM_NAME"] ? $arParams["CHEAPER_FORM_NAME"] : GetMessage("CHEAPER")); ?></span>
                         </div>
-                    <? endif; ?>
+                    <? } ?>
                 </div>
                 <? if ($arResult["COUNT_PRODUCT_IN_BASKET"]) { ?>
                     <div class="count-product-baskets-wrapper">
                         <?= Loc::getMessage('COUNT_PRODUCT_IN_BASKET') ?>
                         <?
-                        $countDeclension = new Declension('человек', 'человека', 'человек');
+                        $countDeclension = new Declension('человека', 'человек', 'человек');
                         $declension = $countDeclension->get($arResult["COUNT_PRODUCT_IN_BASKET"]);
                         ?>
                         <?= $arResult["COUNT_PRODUCT_IN_BASKET"] . " " . $declension?>
@@ -685,7 +727,17 @@ $without_tags = trim($without_tags);
                                 } ?>
                             </div>
                         <? } ?>
-                        <? $arItemJSParams = CNext::GetSKUJSParams($arResult, $arParams, $arResult, "Y"); ?>
+                        <? $arItemJSParams = CNext::GetSKUJSParams($arResult, $arParams, $arResult, "Y");
+                        foreach ($arItemJSParams['OFFERS'] as &$jsOffer) {
+                            $amountHtml = $storeItemAmountHtml($jsOffer['ID']);
+                            if ($amountHtml) {
+                                $jsOffer['AVAILIABLE']['BY_STORE'] = $amountHtml;
+                            } else {
+                                $jsOffer['AVAILIABLE']['BY_STORE'] = $jsOffer['AVAILIABLE']['HTML'];
+                            }
+                        }
+                        ?>
+
                         <script type="text/javascript">
                             var <? echo $arItemIDs["strObName"]; ?> =
                             new JCCatalogElement(<? echo CUtil::PhpToJSObject($arItemJSParams, false, true); ?>);
@@ -769,8 +821,16 @@ $without_tags = trim($without_tags);
         <? endif; ?>
 
         <? if(empty($arResult['PROPERTIES']['GIFT_CERTIFICATE']['VALUE'])) {?>
-            <a href="/info/dolyami/" target="_blank">
-                <div class="dolyami-wrapper" >
+            <div class="dolyami-wrapper">
+                <div class="left">
+                    <a href="/info/dolyami/" target="_blank">
+                        <img src="<?= SITE_TEMPLATE_PATH?>/images/dolyami-logo-white.svg" alt="" />
+                    </a>
+                    <a href="/info/plati-chastyami/" target="_blank">
+                        <img src="<?= SITE_TEMPLATE_PATH?>/images/chastyami-logo-white.svg" alt="" />
+                    </a>
+                </div>
+                <div class="right">
                     <?if(!empty($arResult['OFFERS'])) {?>
                         <p class="heading">4 платежа по <?= CurrencyFormat(ceil($arResult['OFFERS'][0]['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
                     <? } else { ?>
@@ -778,7 +838,7 @@ $without_tags = trim($without_tags);
                     <? } ?>
                     <p class="small">При заказе от 5 000 руб.</p>
                 </div>
-            </a>
+            </div>
         <? } ?>
 
         <div class="element_detail_text wrap_md">
@@ -831,7 +891,6 @@ $without_tags = trim($without_tags);
 			</span>
     <? endif; ?>
 <? endif; ?>
-<div class="clearleft"></div>
 <? if ($arResult["TIZERS_ITEMS"]) { ?>
     <div class="tizers_block_detail tizers_block">
         <div class="row">
@@ -1602,7 +1661,7 @@ $without_tags = trim($without_tags);
                                                             </div>
                                                         </div>
                                                         <div class="char_value" itemprop="value">
-                                                            <? if (count($arProp["DISPLAY_VALUE"]) > 1): ?>
+                                                            <? if (is_array($arProp["DISPLAY_VALUE"]) && count($arProp["DISPLAY_VALUE"]) > 1): ?>
                                                                 <?= implode(', ', $arProp["DISPLAY_VALUE"]); ?>
                                                             <? else: ?>
                                                                 <?= $arProp["DISPLAY_VALUE"]; ?>
@@ -1734,7 +1793,7 @@ $without_tags = trim($without_tags);
         </div>
 
         <div class="product-detail-feedback">
-            <img src="<?= SITE_TEMPLATE_PATH?>/images/detail-feedback.svg" alt="" />
+            <img src="<?= SITE_TEMPLATE_PATH?>/images/detail-feedback.svg" alt="feedback" />
             <p class="heading1">Нужна консультация?</p>
             <p class="heading2">Наши специалисты ответят на любой вопрос</p>
             <div class="messengers">

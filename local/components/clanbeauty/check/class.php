@@ -22,8 +22,17 @@ class Check extends CBitrixComponent
 		$this->arResult["ORDERS_WITHOUT_RECEIPTS"]["NAME"] = "Заказы без чеков";
 		$this->arResult["ORDERS_WITHOUT_RECEIPTS"]["VALUE"] = $this->checkOrdersWithoutReceipts();
 
+		$this->arResult["CHECKS_WITH_ERRORS"]["NAME"] = "Чеки с ошибками";
+		$this->arResult["CHECKS_WITH_ERRORS"]["VALUE"] = $this->checkReceiptsWithErrors();
+
+		$this->arResult["ORDERS_UNSHIPPED_IN_TWO_DAYS"]["NAME"] = "Заказы не отгружены в течение двух дней после оплаты";
+		$this->arResult["ORDERS_UNSHIPPED_IN_TWO_DAYS"]["VALUE"] = $this->checkOrdersUnshippedInTwoDays();
+
 		$this->arResult["UNPUBLISHED_COMMENTS"]["NAME"] = "Неопубликованные комментарии";
 		$this->arResult["UNPUBLISHED_COMMENTS"]["VALUE"] = $this->checkUnpublishedComments();
+		
+		$this->arResult["UNPUBLISHED_COMMENTS"]["NAME"] = "Товары без закупочной цены";
+		$this->arResult["UNPUBLISHED_COMMENTS"]["VALUE"] = $this->checkProductsWithoutPurchasingPrice();
 
 		$this->arResult["ARTICLES_LATE_PUBLISHING"]["NAME"] = "Статьи не публиковались больше недели";
 		$this->arResult["ARTICLES_LATE_PUBLISHING"]["VALUE"] = $this->checkArticlesLong();
@@ -101,6 +110,74 @@ class Check extends CBitrixComponent
 	 * Активные Товары без розничных цен
 	 * @return array
 	 */
+	public static function checkReceiptsWithErrors()
+	{
+		$arItems = [];
+
+		$dbReceipts = \Bitrix\Sale\Cashbox\Internals\CashboxCheckTable::getList([
+			'filter' => ['!STATUS' => ['Y', 'N']],
+			'select' => ['ID', 'ORDER_ID']
+		]);
+
+		while ($arReceipt = $dbReceipts->fetch()) {
+			$arItems[] = ['name' => "Чек по заказу " . $arReceipt['ORDER_ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $arReceipt['ORDER_ID']];
+		}
+		$result = [
+			'isSuccess' => empty($arItems),
+			'items' => $arItems
+		];
+
+		return $result;
+	}
+
+
+	/**
+	 * Не отгруженные выполненные заказы
+	 * @return array
+	 */
+	public static function checkOrdersUnshippedInTwoDays()
+	{
+		$arItems = [];
+		$arDeliveryServices = [];
+		$dbDeliveryServices = \Bitrix\Sale\Delivery\Services\Table::getList([
+			'filter' => [
+				'ACTIVE' => 'Y',
+				'=CLASS_NAME' => [
+					'\Bitrix\Sale\Delivery\Services\AutomaticProfile',
+					'\Sale\Handlers\Delivery\RussianpostHandler',
+					'\Sale\Handlers\Delivery\RussianpostProfile',
+					'\Sale\Handlers\Delivery\AreaDeliveryHandler'
+				]
+			],
+			'select' => ['ID'],
+		]);
+
+		while ($arDelivery = $dbDeliveryServices->fetch()) {
+			$arDeliveryServices[] = $arDelivery['ID'];
+		}
+
+		$arSelect = ["ID"];
+		$arFilter = ["DEDUCTED" => "N", '<=DATE_PAYED' => date('d.m.Y', strtotime('-2 days')), 'PAYED' => 'Y', 'DELIVERY_ID' => $arDeliveryServices];
+		$db_sales = \Bitrix\Sale\Order::getList([
+			'filter' => $arFilter,
+			'select' => $arSelect,
+		]);
+		while ($ob = $db_sales->Fetch()) {
+			$arItems[] = ['name' => $ob['ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $ob['ID']];
+		}
+		$result = [
+			'isSuccess' => empty($arItems),
+			'items' => $arItems
+		];
+
+		return $result;
+	}
+
+
+	/**
+	 * Активные Товары без розничных цен
+	 * @return array
+	 */
 	public static function checkGoodsWithWrongSymbolsInName()
 	{
 		$arItems = [];
@@ -136,6 +213,28 @@ class Check extends CBitrixComponent
 
 			$arItems[] = ['name' => $arComment['NAME'] . $productName, 'url' => CIBlock::GetAdminElementEditLink($arComment['IBLOCK_ID'], $arComment['ID'])];
 		}
+		$result = [
+			'isSuccess' => empty($arItems),
+			'items' => $arItems
+		];
+
+		return $result;
+	}
+
+	public static function checkProductsWithoutPurchasingPrice() {
+		$arItems = [];
+
+		$arElements = [];
+		$dbElements = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, "ACTIVE" => "Y"], false, false, ['ID', 'IBLOCK_ID', 'NAME']);
+		while($arElement = $dbElements->Fetch()) {
+			$arElements[$arElement['ID']] = $arElement;
+		}
+
+		$dbProducts = CCatalogProduct::GetList([], ['PURCHASING_PRICE' => false, 'ID' => array_keys($arElements)], false, false, ['ID']);
+		while($arProduct = $dbProducts->Fetch()) {
+			$arItems[] = ['name' => $arElements[$arProduct['ID']]['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arElements[$arProduct['ID']]['IBLOCK_ID'], $arProduct['ID'])];
+		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems
@@ -658,7 +757,7 @@ class Check extends CBitrixComponent
 				'filter' => ['ORDER_ID' => $arPayment['ORDER_ID']],
 				'count_total' => true,
 			]);
-			
+
 			if ($arCheck->getCount() == 0) {
 				$arItems[] = [
 					'name' => $arPayment['ORDER_ID'],

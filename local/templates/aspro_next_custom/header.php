@@ -1,4 +1,4 @@
-<?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();?>
+<? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
 
 <?
 IncludeTemplateLangFile(__FILE__);
@@ -8,12 +8,13 @@ $htmlClass = ($_REQUEST && isset($_REQUEST['print']) ? 'print' : false);
 \Bitrix\Main\Loader::includeModule("aspro.next");
 ?>
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="<?=LANGUAGE_ID?>" lang="<?=LANGUAGE_ID?>" <?=($htmlClass ? 'class="'.$htmlClass.'"' : '')?>>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="<?= LANGUAGE_ID ?>" lang="<?= LANGUAGE_ID ?>" <?= ($htmlClass ? 'class="' . $htmlClass . '"' : '') ?>>
+
 <head>
-	<title><?$APPLICATION->ShowTitle()?></title>
+	<title><? $APPLICATION->ShowTitle() ?></title>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-	<?$APPLICATION->ShowMeta("HandheldFriendly");?>
-	<?$APPLICATION->ShowMeta("SKYPE_TOOLBAR");?>
+	<? $APPLICATION->ShowMeta("HandheldFriendly"); ?>
+	<? $APPLICATION->ShowMeta("SKYPE_TOOLBAR"); ?>
 
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
@@ -35,7 +36,7 @@ $htmlClass = ($_REQUEST && isset($_REQUEST['print']) ? 'print' : false);
 	<link rel="apple-touch-icon" sizes="144x144" href="/favicons/apple-icon-144x144.png">
 	<link rel="apple-touch-icon" sizes="152x152" href="/favicons/apple-icon-152x152.png">
 	<link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-icon-180x180.png">
-	<link rel="icon" type="image/png" sizes="192x192"  href="/favicons/android-icon-192x192.png">
+	<link rel="icon" type="image/png" sizes="192x192" href="/favicons/android-icon-192x192.png">
 	<link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
 	<link rel="icon" type="image/png" sizes="96x96" href="/favicons/favicon-96x96.png">
 	<link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
@@ -44,120 +45,131 @@ $htmlClass = ($_REQUEST && isset($_REQUEST['print']) ? 'print' : false);
 	<meta name="msapplication-TileImage" content="/favicons/ms-icon-144x144.png">
 	<meta name="theme-color" content="#ffffff">
 
-	<?$APPLICATION->ShowHead();?>
-	<?$APPLICATION->AddHeadString('<script>BX.message('.CUtil::PhpToJSObject( $MESS, false ).')</script>', true);?>
-	<? $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/fastclick.js'); ?>
-	<? $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/bootstrap.toast.js'); ?>
-    <? $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH.'/js/owl.carousel.js');?>
-    <? $APPLICATION->SetAdditionalCSS(SITE_TEMPLATE_PATH.'/css/owl.carousel.css');?>
-	<? CNext::Start(SITE_ID);?>
+	<? $APPLICATION->ShowHead(); ?>
+	<? $APPLICATION->AddHeadString('<script>BX.message(' . CUtil::PhpToJSObject($MESS, false) . ')</script>', true); ?>
+	<? $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH . '/js/fastclick.js'); ?>
+	<? $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH . '/js/bootstrap.toast.js'); ?>
+	<? $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH . '/js/owl.carousel.js'); ?>
+	<? $APPLICATION->SetAdditionalCSS(SITE_TEMPLATE_PATH . '/css/owl.carousel.css'); ?>
+	<? CNext::Start(SITE_ID); ?>
 </head>
-<body class="fill_bg_<?= strtolower(CNext::GetFrontParametrValue('SHOW_BG_BLOCK'))?>" id="main">
-	<div id="panel"><?$APPLICATION->ShowPanel();?></div>
 
-	<?$arTheme = $APPLICATION->IncludeComponent("aspro:theme.next", ".default", array("COMPONENT_TEMPLATE" => ".default"), false, array("HIDE_ICONS" => "Y"));?>
-	<?include_once('defines.php');?>
-	<?CNext::SetJSOptions();?>
+<body class="fill_bg_<?= strtolower(CNext::GetFrontParametrValue('SHOW_BG_BLOCK')) ?>" id="main">
+	<div id="panel"><? $APPLICATION->ShowPanel(); ?></div>
 
-	<? include($_SERVER['DOCUMENT_ROOT'] . "/include/menu/mobileappmenu.php");?>
+	<? $arTheme = $APPLICATION->IncludeComponent("aspro:theme.next", ".default", array("COMPONENT_TEMPLATE" => ".default"), false, array("HIDE_ICONS" => "Y")); ?>
+	<? include_once('defines.php'); ?>
+	<? CNext::SetJSOptions(); ?>
 
-	<div class="wrapper1 <?=($isIndex && $isShowIndexLeftBlock ? "with_left_block" : "");?> <?=CNext::getCurrentPageClass();?> <?=CNext::getCurrentThemeClasses();?>">
-		<?CNext::get_banners_position('TOP_HEADER');?>
+	<? include($_SERVER['DOCUMENT_ROOT'] . "/include/menu/mobileappmenu.php"); ?>
 
-		<div class="header_wrap visible-lg visible-md title-v<?=$arTheme["PAGE_TITLE"]["VALUE"];?><?=($isIndex ? ' index' : '')?>">
+	<? if ($APPLICATION->GetCurDir() == "/") { ?>
+		<? $APPLICATION->IncludeComponent(
+			"clanbeauty:roulete",
+			"",
+			[
+				"IBLOCK_ID" => WL\Iblock::getIblockIDByCode("roulete"),
+				"USER_ID" => $USER->getId(),
+			],
+			false
+		); ?>
+	<? } ?>
+
+	<div class="wrapper1 <?= ($isIndex && $isShowIndexLeftBlock ? "with_left_block" : ""); ?> <?= CNext::getCurrentPageClass(); ?> <?= CNext::getCurrentThemeClasses(); ?>">
+		<? CNext::get_banners_position('TOP_HEADER'); ?>
+
+		<div class="header_wrap visible-lg visible-md title-v<?= $arTheme["PAGE_TITLE"]["VALUE"]; ?><?= ($isIndex ? ' index' : '') ?>">
 			<header id="header">
-				<?CNext::ShowPageType('header');?>
+				<? CNext::ShowPageType('header'); ?>
 			</header>
 		</div>
-		<?CNext::get_banners_position('TOP_UNDERHEADER');?>
+		<? CNext::get_banners_position('TOP_UNDERHEADER'); ?>
 
-		<?if($arTheme["TOP_MENU_FIXED"]["VALUE"] == 'Y'):?>
+		<? if ($arTheme["TOP_MENU_FIXED"]["VALUE"] == 'Y') : ?>
 			<div id="headerfixed">
-				<?CNext::ShowPageType('header_fixed');?>
+				<? CNext::ShowPageType('header_fixed'); ?>
 			</div>
-		<?endif;?>
+		<? endif; ?>
 		<?
-			global $USER;
-			$userId = $USER->GetId();
-			$userTotalOrderCount = 0;
+		global $USER;
+		$userId = $USER->GetId();
+		$userTotalOrderCount = 0;
 
-			if(intval($userId) > 0) {
-				$dbBuyerStatistic = \Bitrix\Sale\Internals\BuyerStatisticTable::getList([
-					'select' => ['USER_ID'],
-					'count_total' => true,
-					'filter' => ['USER_ID' => $userId],
-					'limit' => 1
-				]);
-				$userTotalOrderCount = $dbBuyerStatistic->getCount();
-			}
+		if (intval($userId) > 0) {
+			$dbBuyerStatistic = \Bitrix\Sale\Internals\BuyerStatisticTable::getList([
+				'select' => ['USER_ID'],
+				'count_total' => true,
+				'filter' => ['USER_ID' => $userId],
+				'limit' => 1
+			]);
+			$userTotalOrderCount = $dbBuyerStatistic->getCount();
+		}
 		?>
 
-		<?if(!$USER->isAuthorized() || $userTotalOrderCount == 0) {?>
+		<? if (!$USER->isAuthorized() || $userTotalOrderCount == 0) { ?>
 			<div class="top-mobile-banner">
-				<span><?= GetMessage('DISCOUNT_COUPON_FIRST');?></span>
+				<span><?= GetMessage('DISCOUNT_COUPON_FIRST'); ?></span>
 			</div>
 		<? } ?>
 		<?/*
 		<div class="top-mobile-banner">
 			<span><?= GetMessage('IMPORTANT_INFO');?></span>
 		</div>
-		*/?>
+		*/ ?>
 
 		<div id="mobileheader" class="visible-xs visible-sm">
-			<?CNext::ShowPageType('header_mobile');?>
-			<div id="mobilemenu" class="<?=($arTheme["HEADER_MOBILE_MENU_OPEN"]["VALUE"] == '1' ? 'leftside':'dropdown')?>">
-				<?CNext::ShowPageType('header_mobile_menu');?>
+			<? CNext::ShowPageType('header_mobile'); ?>
+			<div id="mobilemenu" class="<?= ($arTheme["HEADER_MOBILE_MENU_OPEN"]["VALUE"] == '1' ? 'leftside' : 'dropdown') ?>">
+				<? CNext::ShowPageType('header_mobile_menu'); ?>
 			</div>
 		</div>
 
 		<?/*filter for contacts*/
-		if($arRegion)
-		{
-			if($arRegion['LIST_STORES'] && !in_array('component', $arRegion['LIST_STORES']))
-			{
-				if($arTheme['STORES_SOURCE']['VALUE'] != 'IBLOCK')
+		if ($arRegion) {
+			if ($arRegion['LIST_STORES'] && !in_array('component', $arRegion['LIST_STORES'])) {
+				if ($arTheme['STORES_SOURCE']['VALUE'] != 'IBLOCK')
 					$GLOBALS['arRegionality'] = array('ID' => $arRegion['LIST_STORES']);
 				else
 					$GLOBALS['arRegionality'] = array('PROPERTY_STORE_ID' => $arRegion['LIST_STORES']);
 			}
 		}
-		if($isIndex)
-		{
+		if ($isIndex) {
 			$GLOBALS['arrPopularSections'] = array('UF_POPULAR' => 1);
 			$GLOBALS['arrFrontElements'] = array('PROPERTY_SHOW_ON_INDEX_PAGE_VALUE' => 'Y');
-		}?>
+		} ?>
 
-		<div class="wraps hover_<?=$arTheme["HOVER_TYPE_IMG"]["VALUE"];?>" id="content">
-			<?if(!$is404 && !$isForm && !$isIndex):?>
-				<?$APPLICATION->ShowViewContent('section_bnr_content');?>
-				<?if($APPLICATION->GetProperty("HIDETITLE") !== 'Y'):?>
+		<div class="wraps hover_<?= $arTheme["HOVER_TYPE_IMG"]["VALUE"]; ?>" id="content">
+			<? if (!$is404 && !$isForm && !$isIndex) : ?>
+				<? $APPLICATION->ShowViewContent('section_bnr_content'); ?>
+				<? if ($APPLICATION->GetProperty("HIDETITLE") !== 'Y') : ?>
 					<!--title_content-->
-					<?CNext::ShowPageType('page_title');?>
+					<? CNext::ShowPageType('page_title'); ?>
 					<!--end-title_content-->
-				<?endif;?>
-				<?$APPLICATION->ShowViewContent('top_section_filter_content');?>
-			<?endif;?>
+				<? endif; ?>
+				<? $APPLICATION->ShowViewContent('top_section_filter_content'); ?>
+			<? endif; ?>
 
-			<?if($isIndex):?>
-				<div class="wrapper_inner front <?=($isShowIndexLeftBlock ? "" : "wide_page");?>">
-			<?elseif(!$isWidePage):?>
-				<div class="wrapper_inner <?=($isHideLeftBlock ? "wide_page" : "");?>">
-			<?endif;?>
+			<? if ($isIndex) : ?>
+				<div class="wrapper_inner front <?= ($isShowIndexLeftBlock ? "" : "wide_page"); ?>">
+				<? elseif (!$isWidePage) : ?>
+					<div class="wrapper_inner <?= ($isHideLeftBlock ? "wide_page" : ""); ?>">
+					<? endif; ?>
 
-				<?if(($isIndex && $isShowIndexLeftBlock) || (!$isIndex && !$isHideLeftBlock) && !$isBlog):?>
-					<div class="right_block <?=(defined("ERROR_404") ? "error_page" : "");?> wide_<?=CNext::ShowPageProps("HIDE_LEFT_BLOCK");?>">
-				<?endif;?>
-					<div class="middle <?=($is404 ? 'error-page' : '');?>">
-						<?CNext::get_banners_position('CONTENT_TOP');?>
-						<?if(!$isIndex):?>
-							<div class="container">
-								<?//h1?>
-								<?if($isHideLeftBlock && !$isWidePage):?>
-									<div class="maxwidth-theme">
-								<?endif;?>
-								<?if($isBlog):?>
-									<div class="row">
-										<div class="col-md-9 col-sm-12 col-xs-12 content-md <?=CNext::ShowPageProps("ERROR_404");?>">
-								<?endif;?>
-						<?endif;?>
-						<?CNext::checkRestartBuffer();?>
+					<? if (($isIndex && $isShowIndexLeftBlock) || (!$isIndex && !$isHideLeftBlock) && !$isBlog) : ?>
+						<div class="right_block <?= (defined("ERROR_404") ? "error_page" : ""); ?> wide_<?= CNext::ShowPageProps("HIDE_LEFT_BLOCK"); ?>">
+						<? endif; ?>
+						<div class="middle <?= ($is404 ? 'error-page' : ''); ?>">
+							<? CNext::get_banners_position('CONTENT_TOP'); ?>
+							<? if (!$isIndex) : ?>
+								<div class="container">
+									<? //h1
+									?>
+									<? if ($isHideLeftBlock && !$isWidePage) : ?>
+										<div class="maxwidth-theme">
+										<? endif; ?>
+										<? if ($isBlog) : ?>
+											<div class="row">
+												<div class="col-md-9 col-sm-12 col-xs-12 content-md <?= CNext::ShowPageProps("ERROR_404"); ?>">
+												<? endif; ?>
+											<? endif; ?>
+											<? CNext::checkRestartBuffer(); ?>

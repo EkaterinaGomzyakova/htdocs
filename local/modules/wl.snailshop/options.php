@@ -20,8 +20,9 @@ $aTabs = [
         "TITLE" => "Общие настройки",
         "ICON" => 'tbIcon',
         "OPTIONS" => [
-            ['roulete_is_active', '[Рулетка] Активность', '', ['checkbox', '']],
-            ['roulete_order_date_status', '[Рулетка] Начальная дата статуса Выполнен у заказов', '30.10.2022', ['date', 10]],
+            ['roulete_date_active_from', '[Рулетка] Активна с', '30.10.2022', ['date', 10]],
+            ['roulete_date_active_to', '[Рулетка] Активна до', '30.10.2022', ['date', 10]],
+            ['roulete_order_date_payed', '[Рулетка] Начальная дата Оплаты заказов', '30.10.2022', ['date', 10]],
             ['roulete_order_sum', '[Рулетка] Сумма заказа для участия', '2000', ['text', 10]],
         ]
     ],
@@ -35,6 +36,18 @@ $aTabs = [
             ['referal_xml_id_basket_rule', 'Внешний код правила корзины, учивствующий в реферальной программе', '', ['text', 20]],
             ['referal_minimum_order_amount', 'Минимальная сумма заказа от которой начисляются баллы', '', ['text', 10]],
             ['referal_number_points', 'Количество начисляемых баллов', '', ['text', 10]],
+        ]
+    ],
+    [
+        "DIV" => "edit_3",
+        "TAB" => "Начислять бонусные баллы равные сумме доставки заказа",
+        "TITLE" => "Начислять бонусные баллы равные сумме доставки заказа",
+        "ICON" => 'tbIcon',
+        "OPTIONS" => [
+            ['bonus_points_from_order_delivery_amount', 'Начислять бонусные баллы равные сумме доставки заказа', '', ['checkbox', '']],
+            ['bonus_points_from_order_delivery_amount_min_order_sum', 'Минимальная сумма заказа', '', ['text', 10]],
+            ['bonus_points_from_order_delivery_amount_date_beginning', 'Дата начала акции', '', ['date', 10]],
+            ['bonus_points_from_order_delivery_amount_date_end', 'Дата окончания акции', '', ['date', 10]],
         ]
     ],
 ];
@@ -56,8 +69,8 @@ $tabControl = new CAdminTabControl("tabControl", $aTabs);
         foreach($aTab['OPTIONS'] as $option) {
             if($option[3][0] == 'date') { ?>
                 <tr>
-                    <td width="40%" nowrap>[Рулетка] Начальная дата статуса Выполнен у заказов</td>
-                    <td width="60%"><? echo CalendarDate("roulete_order_date_status", COption::GetOptionString("wl.snailshop", "roulete_order_date_status", ""), "cleanupform", "10") ?></td>
+                    <td width="40%" nowrap><?=$option[1]?></td>
+                    <td width="60%"><? echo CalendarDate($option[0], COption::GetOptionString("wl.snailshop", $option[0], ""), "cleanupform", $option[3][1]) ?></td>
                 </tr>
             <? } else {
                 __AdmSettingsDrawRow($module_id, $option);

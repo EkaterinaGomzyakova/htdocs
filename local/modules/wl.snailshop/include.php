@@ -8,6 +8,7 @@ $arClasses = array(
     'WL\IblockUtils' => 'lib/IblockUtils.php',
 
     'SnailShop\\Controller\\Price' => 'lib/controllers/Price.php',
+    'SnailShop\\Controller\\Goods' => 'lib/controllers/Goods.php',
     'SnailShop\\Controller\\GenerateCertificate' => 'lib/controllers/generatecertificate.php',
 );
 

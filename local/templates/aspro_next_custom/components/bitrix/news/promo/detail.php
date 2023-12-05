@@ -64,9 +64,9 @@ if($arParams["SHOW_NEXT_ELEMENT"] == "Y")
 	);?>
 	<div class="detail <?=($templateName = $component->{'__template'}->{'__name'})?> fixed_wrapper">
 		<?if($arParams["USE_SHARE"] == "Y" && $arElement):?>
-			<div class="line_block share top <?=($arParams['USE_RSS'] !== 'N' ? 'rss-block' : '');?>">
-				<?$APPLICATION->IncludeFile(SITE_DIR."include/share_buttons.php", Array(), Array("MODE" => "html", "NAME" => GetMessage('CT_BCE_CATALOG_SOC_BUTTON')));?>
-			</div>
+            <div class="line_block share top <?=($arParams['USE_RSS'] !== 'N' ? 'rss-block' : '');?>">
+                <?$APPLICATION->IncludeFile(SITE_DIR."include/share_buttons.php", Array(), Array("MODE" => "html", "NAME" => GetMessage('CT_BCE_CATALOG_SOC_BUTTON')));?>
+            </div>
 			<style type="text/css">h1{padding-right:300px;}</style>
 			<script type="text/javascript">
 				$('h1').addClass('shares-block');
@@ -102,19 +102,6 @@ if($arParams["SHOW_NEXT_ELEMENT"] == "Y")
 				<?if($arElementNext):?>
 					<a class="next-url url-block" href="<?=$arElementNext['DETAIL_PAGE_URL']?>"><i class="fa fa-angle-right"></i><span><?=($arParams["T_NEXT_LINK"] ? $arParams["T_NEXT_LINK"] : GetMessage('NEXT_LINK'));?></span></a>
 				<?endif;?>
-			</div>
-		</div>
-	<?else:?>
-		<div class="row">
-			<div class="col-md-6 share">
-				<?if($arParams["USE_SHARE"] == "Y" && $arElement):?>
-					<div class="line_block">
-						<?$APPLICATION->IncludeFile(SITE_DIR."include/share_buttons.php", Array(), Array("MODE" => "html", "NAME" => GetMessage('CT_BCE_CATALOG_SOC_BUTTON')));?>
-					</div>
-				<?endif;?>
-			</div>
-			<div class="col-md-6">
-				<a class="back-url url-block" href="<?=$arResult['FOLDER'].$arResult['URL_TEMPLATES']['news']?>"><i class="fa fa-angle-left"></i><span><?=($arParams["T_PREV_LINK"] ? $arParams["T_PREV_LINK"] : GetMessage('BACK_LINK'));?></span></a>
 			</div>
 		</div>
 	<?endif;?>

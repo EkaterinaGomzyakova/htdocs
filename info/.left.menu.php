@@ -22,6 +22,13 @@ $aMenuLinks = Array(
 		"" 
 	),
 	Array(
+		"Сервис \"Плати частями\"", 
+		"/info/plati-chastyami/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
 		"Пользовательское соглашение", 
 		"/include/licenses_detail.php", 
 		Array(), 

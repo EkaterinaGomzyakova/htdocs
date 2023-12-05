@@ -29,9 +29,9 @@
 }
 
 .owl-carousel.owl-carousel-reviews.owl-loaded.owl-drag .owl-item {
-    background: #f3f3f5;
+    background: white;
     padding: 15px 10px;
-    border-radius: 3px;
+    border-radius: 4px;
     min-height: 112px;
     max-height: 125px;
 }
@@ -50,7 +50,8 @@
 .owl-dots {
     display: flex;
     justify-content: center;
-    margin-top: 20px;}
+    margin-top: 20px;
+}
 
 .owl-carousel-reviews {
     margin-bottom: 50px;

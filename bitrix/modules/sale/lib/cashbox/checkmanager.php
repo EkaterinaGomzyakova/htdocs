@@ -89,7 +89,6 @@ final class CheckManager
 						'SETTINGS' => [
 							'FAILURE' => 'Y',
 							'PRINTED' => 'N',
-							'ERROR_TEXT' => Loc::getMessage('SALE_CASHBOX_ERROR_CHECK_NOT_CREATED'),
 						],
 						'BINDINGS' => \Bitrix\Crm\Order\BindingsMaker\TimelineBindingsMaker::makeByOrder($order),
 					]
@@ -196,7 +195,7 @@ final class CheckManager
 			}
 
 			$cashbox = Manager::getObjectById($item['ID']);
-			if ($cashbox->isCorrection())
+			if ($cashbox && $cashbox->isCorrection())
 			{
 				return true;
 			}
@@ -440,14 +439,18 @@ final class CheckManager
 		}
 		else
 		{
-			$updateResult = CashboxCheckTable::update(
-				$checkId,
-				array(
-					'STATUS' => 'Y',
-					'LINK_PARAMS' => $data['LINK_PARAMS'],
-					'DATE_PRINT_END' => new Main\Type\DateTime()
-				)
-			);
+			$updateParams = [
+				'STATUS' => 'Y',
+				'LINK_PARAMS' => $data['LINK_PARAMS'],
+				'DATE_PRINT_END' => new Main\Type\DateTime(),
+			];
+
+			if (isset($data['EXTERNAL_UUID']))
+			{
+				$updateParams['EXTERNAL_UUID'] = $data['EXTERNAL_UUID'];
+			}
+
+			$updateResult = CashboxCheckTable::update($checkId, $updateParams);
 
 			if ($updateResult->isSuccess())
 			{
@@ -1030,6 +1033,7 @@ final class CheckManager
 					else
 					{
 						$shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
+						/** @var Sale\Shipment $shipment */
 						foreach ($shipmentCollection as $shipment)
 						{
 							$relatedEntities[Check::SHIPMENT_TYPE_NONE][] = $shipment;
@@ -1040,8 +1044,9 @@ final class CheckManager
 				}
 			}
 		}
-		/*
+		/*		
 		WL custom
+
 		elseif ($entity instanceof Sale\Shipment)
 		{
 			if ($entity->getField('DEDUCTED') !== 'Y')
@@ -1068,13 +1073,13 @@ final class CheckManager
 				$map[] = array("TYPE" => CreditCheck::getType(), "ENTITIES" => $entities, "RELATED_ENTITIES" => $relatedEntities);
 			}
 		}
-		
 		else
 		{
 			throw new Main\NotSupportedException();
 		}
+				
 		WL custom end */
-		
+
 		return $map;
 	}
 

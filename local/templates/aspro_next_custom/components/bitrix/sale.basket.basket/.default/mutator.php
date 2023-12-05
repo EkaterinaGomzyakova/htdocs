@@ -3,6 +3,8 @@
 use Bitrix\Main\Localization\Loc;
 use Bitrix\Sale\PriceMaths;
 
+CModule::IncludeModule("wl.snailshop");
+
 /**
  *
  * This file modifies result for every request (including AJAX).
@@ -20,6 +22,14 @@ $result['BASKET_ITEM_RENDER_DATA'] = array();
 
 foreach ($this->basketItems as $row)
 {
+	// dump(CNext::GetTotalCount(['ID' => $row['PRODUCT_ID']], ['STORES' => 1]));
+	// dump([$row['PRODUCT_ID'], $row['QUANTITY'], $row['CHECK_MAX_QUANTITY']]);
+
+	$availableQuantity = CNext::GetTotalCount(['ID' => $row['PRODUCT_ID']], ['STORES' => \WL\SnailShop::getDefaultStore()['ID']]);
+	if(!$availableQuantity) {
+		$row['NOT_AVAILABLE'] = true;
+	}
+
 	$rowData = array(
 		'ID' => $row['ID'],
 		'PRODUCT_ID' => $row['PRODUCT_ID'],
@@ -48,7 +58,7 @@ foreach ($this->basketItems as $row)
 		'SUM_DISCOUNT_PRICE_FORMATED' => $row['SUM_DISCOUNT_PRICE_FORMATED'],
 		'MEASURE_RATIO' => isset($row['MEASURE_RATIO']) ? $row['MEASURE_RATIO'] : 1,
 		'MEASURE_TEXT' => $row['MEASURE_TEXT'],
-		'AVAILABLE_QUANTITY' => $row['AVAILABLE_QUANTITY'],
+		'AVAILABLE_QUANTITY' => $availableQuantity,
 		'CHECK_MAX_QUANTITY' => $row['CHECK_MAX_QUANTITY'],
 		'MODULE' => $row['MODULE'],
 		'PRODUCT_PROVIDER_CLASS' => $row['PRODUCT_PROVIDER_CLASS'],
@@ -453,12 +463,11 @@ $APPLICATION->IncludeComponent(
     "wl:basket.discount.advice",
     "",
     [
-		"THRESHOLD_PERCENT" => 60,
 		"TARGETS" => [
 			"DOLYAMI_PAYMENT" => 5_000,
 			"FREE_DELIVERY_LIPETSK" => 2_500,
-			"FREE_DELIVERY_RUSSIA" => 7_000,
 			"FREE_DELIVERY_LIPETSK_REGION" => 5_000,
+			"FREE_DELIVERY_RUSSIA" => 7_000,
 		],
 	]
 );

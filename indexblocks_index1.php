@@ -4,33 +4,35 @@ global $isShowSale, $isShowCatalogSections, $isShowCatalogElements, $isShowMiddl
 CModule::IncludeModule("wl.snailshop");
 ?>
 
+<? $APPLICATION->IncludeComponent(
+	"wl:flashsale",
+	".default",
+	[
+		'XML_ID' => 'BANNER',
+	]
+); ?>
+
+
 <div class="maxwidth-theme">
 	<div class="visible-xs mobile-search">
-		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/top_page/search.title.catalog.php"); ?>
+		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/top_page/search.title.catalog.page.php"); ?>
 	</div>
 
 	<div class="move-to-catalog visible-xs visible-sm">
 		<a class="btn btn-lg btn-default" href="/catalog/">Каталог</a>
 		<a class="btn btn-lg btn-default" href="/promo/">Акции</a>
-		<?/*<a class="btn btn-lg btn-default new_year" href="/catalog/new_year/"><span class="fa fa-tree"></span> Новый год</a>*/?>
+		<?/*<a class="btn btn-lg btn-default new_year" href="/catalog/new_year/"><span class="fa fa-tree"></span> Новый год</a>*/ ?>
 		<a class="btn btn-lg btn-default" href="/info/brands/">Бренды</a>
-		<? /*<a class="btn btn-lg btn-default" href="/promo/">Акции</a> */?>
+		<? /*<a class="btn btn-lg btn-default" href="/promo/">Акции</a> */ ?>
 	</div>
 </div>
 
 <div class="maxwidth-theme index-banner">
-	<? $APPLICATION->IncludeComponent(
-		"clanbeauty:roulete", 
-		"", 
-		[
-			"IBLOCK_ID" => WL\Iblock::getIblockIDByCode("roulete"),
-		],
-		false
-	); ?>
+	<? global $USER; ?>
 
 	<? $APPLICATION->IncludeComponent(
-		"aspro:com.banners.next", 
-		"top_big_banners", 
+		"aspro:com.banners.next",
+		"top_big_banners",
 		array(
 			"IBLOCK_TYPE" => "aspro_next_adv",
 			"IBLOCK_ID" => "6",
@@ -75,13 +77,14 @@ CModule::IncludeModule("wl.snailshop");
 		<a class="btn social-btn social-btn-wa" target="_blank" href="https://api.whatsapp.com/send?phone=79202488898">WA</a>
 	</div>
 </div>
-<hr>
-<? if($USER->isAdmin()) {?>
+
+<? if ($USER->isAdmin()) { ?>
 	<div class="maxwidth-theme">
 		<h3 class="mt-0">Подборки по типам кожи</h3>
-		<?$APPLICATION->IncludeComponent("bitrix:news.list",
+		<? $APPLICATION->IncludeComponent(
+			"bitrix:news.list",
 			"skin-types",
-			Array(
+			array(
 				"DISPLAY_DATE" => "Y",
 				"DISPLAY_NAME" => "Y",
 				"DISPLAY_PICTURE" => "Y",
@@ -95,8 +98,8 @@ CModule::IncludeModule("wl.snailshop");
 				"SORT_BY2" => "ID",
 				"SORT_ORDER2" => "DESC",
 				"FILTER_NAME" => "",
-				"FIELD_CODE" => Array("ID"),
-				"PROPERTY_CODE" => Array("DESCRIPTION"),
+				"FIELD_CODE" => array("ID"),
+				"PROPERTY_CODE" => array("DESCRIPTION"),
 				"CHECK_DATES" => "Y",
 				"DETAIL_URL" => "",
 				"PREVIEW_TRUNCATE_LEN" => "",
@@ -135,13 +138,13 @@ CModule::IncludeModule("wl.snailshop");
 				"AJAX_OPTION_HISTORY" => "N",
 				"AJAX_OPTION_ADDITIONAL" => ""
 			)
-		);?>
+		); ?>
 	</div>
 <? } ?>
-<hr>
+
 <? if ($isShowCatalogSections || $isShowCatalogElements || $isShowMiddleAdvBottomBanner) : ?>
 	<div class="maxwidth-theme">
-		<h1>Косметика</h1>	
+		<h1>Косметика</h1>
 		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/mainpage/comp_catalog_hit.php"); ?>
 		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/mainpage/comp_adv_middle.php"); ?>
 	</div>
@@ -159,7 +162,7 @@ CModule::IncludeModule("wl.snailshop");
 
 <? if ($isShowBlog) : ?>
 	<div class="maxwidth-theme">
-	<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_blog.php"); ?>
+		<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_blog.php"); ?>
 	</div>
 <? endif; ?>
 
@@ -185,5 +188,6 @@ CModule::IncludeModule("wl.snailshop");
 	<? endif; ?>
 	<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_brands.php"); ?>
 
-	<?// include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_instagram.php");?>
+	<? // include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_instagram.php");
+	?>
 </div>

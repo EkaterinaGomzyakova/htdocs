@@ -311,6 +311,16 @@ if (!empty($arResult['ERRORS']['FATAL'])) {
 
 
                         <div class="sale-order-list-inner-row buttons-line">
+                            
+                            <? $APPLICATION->IncludeComponent(
+                                "clanbeauty:roulete",
+                                "button",
+                                [
+                                    "IBLOCK_ID" => WL\Iblock::getIblockIDByCode("roulete"),
+                                    "USER_ID" => $USER->getId(),
+                                ],
+                                false
+                            ); ?>
 
                             <div class="sale-order-list-about-container">
                                 <a class="sale-order-list-about-link"

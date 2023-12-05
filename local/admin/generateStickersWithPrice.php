@@ -8,6 +8,13 @@ global $USER;
 if (WL\SnailShop::userIsStaff()) {
     $arRawIds = $_REQUEST['ID'];
 
+    if(!empty($_REQUEST['IDS'])) {
+        $arRawIds = explode(",", $_REQUEST['IDS']);
+        foreach($arRawIds as $key => $id) {
+            $arRawIds[$key] = trim($id);
+        }
+    }
+
     if (!empty($arRawIds)) {
         $arIds = [];
         $arIds = str_replace('E', '', $arRawIds);

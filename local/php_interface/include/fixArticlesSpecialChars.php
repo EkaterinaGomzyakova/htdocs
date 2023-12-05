@@ -5,7 +5,7 @@ AddEventHandler("iblock", "OnBeforeIBlockElementAdd", ["ArticlesReplace", "repla
 
 class ArticlesReplace
 {
-    function replaceArticleWrongCharacters(&$arFields)
+    public static function replaceArticleWrongCharacters(&$arFields)
     {
         if ($arFields['IBLOCK_ID'] == ARTICLES_IBLOCK_ID) {
             if(!empty($arFields['PREVIEW_TEXT'])) {
@@ -18,7 +18,7 @@ class ArticlesReplace
         }
     }
 
-    function replaceWrongChar($string) {
+    public static function replaceWrongChar($string) {
         static $replaceTable = [
             'è&#774;' => "é",
             'å&#776;' => "¸",

@@ -19,13 +19,15 @@ use Bitrix\Sale as BitrixSale;
 
 class Sale
 {
+    private static $isShipmentsDeducted = false;
+
     /**
      * Происходит в самом начале процесса сохранения.
      * @param Event $event
      * @return void
      * @throws Exception
      */
-    public function OnSaleOrderBeforeSaved(Event $event)
+    public static function OnSaleOrderBeforeSaved(Event $event)
     {
         global $USER;
         Loader::includeModule('wl.snailshop');
@@ -36,34 +38,18 @@ class Sale
         $shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
 
         $orderId = $order->getId();
+        $userId = $order->getField('USER_ID');
         $request = Context::getCurrent()->getRequest();
+
+        $userStoreId = SnailShop::getUserStoreId();
+        $defaultStore = SnailShop::getDefaultStore();
 
         if ($orderId == 0) {
             if (!$request->isAdminSection()) {
 
                 $obUser = new CUser();
-                $userId = $USER->GetID();
-                if($userId > 0) {
-                    $obUser->Update($userId, ['UF_CONSENT_PROCESSING' => 1]);
+                $obUser->Update($userId, ['UF_CONSENT_PROCESSING' => 1]);
 
-                    $dbBuyerStatistic = \Bitrix\Sale\Internals\BuyerStatisticTable::getList([
-                        'select' => ['USER_ID'],
-                        'count_total' => true,
-                        'filter' => ['USER_ID' => $userId],
-                        'limit' => 1
-                    ]);
-
-                    $userTotalOrderCount = $dbBuyerStatistic->getCount();
-
-                    if($userTotalOrderCount == 0) {
-                        foreach ($propertyCollection as $property) {
-                            if ($property->getField('CODE') == "IS_FIRST_ORDER") {
-                                $property->setValue('Y');
-                            }
-                        }
-                    }
-                }
-                
                 foreach ($propertyCollection as $property) {
                     if ($property->getField('CODE') == "ORDER_CREATED_BY_BUYER") {
                         $property->setValue('Y');
@@ -74,16 +60,54 @@ class Sale
                         Context::getCurrent()->getResponse()->addCookie(new Cookie('utm_source', '', time() - 86400));
                     }
                 }
+
+                $order->setField('COMPANY_ID', $defaultStore['ID']);
+
+                foreach ($shipmentCollection as $shipment) {
+                    $shipmentItemCollection = $shipment->getShipmentItemCollection();
+
+                    foreach ($shipmentItemCollection as $shipmentItem) {
+                        $storeItemCollection = $shipmentItem->getShipmentItemStoreCollection();
+
+                        $storeItem = $storeItemCollection->createItem($shipmentItem->getBasketItem());
+                        $quantity = $shipmentItem->getBasketItem()->getField('QUANTITY');
+                        $storeItem->setFields(['STORE_ID' => $defaultStore['ID'], 'QUANTITY' => $quantity]);
+                    }
+                }
+            } elseif ($request->isAdminSection() && $order->getField('STATUS_ID') != "F" && $userStoreId > 0) {
+                foreach ($shipmentCollection as $shipment) {
+                    $shipmentItemCollection = $shipment->getShipmentItemCollection();
+
+                    foreach ($shipmentItemCollection as $shipmentItem) {
+                        $storeItemCollection = $shipmentItem->getShipmentItemStoreCollection();
+
+                        $storeItem = $storeItemCollection->createItem($shipmentItem->getBasketItem());
+                        $quantity = $shipmentItem->getBasketItem()->getField('QUANTITY');
+                        $storeItem->setFields(['STORE_ID' => $userStoreId, 'QUANTITY' => $quantity]);
+                    }
+                }
             }
 
-            
+            $dbBuyerStatistic = \Bitrix\Sale\Internals\BuyerStatisticTable::getList([
+                'select' => ['USER_ID'],
+                'count_total' => true,
+                'filter' => ['USER_ID' => $userId],
+                'limit' => 1
+            ]);
+
+            $userTotalOrderCount = $dbBuyerStatistic->getCount();
+
+            if ($userTotalOrderCount == 0) {
+                foreach ($propertyCollection as $property) {
+                    if ($property->getField('CODE') == "IS_FIRST_ORDER") {
+                        $property->setValue('Y');
+                    }
+                }
+            }
+
             if ($order->getField('STATUS_ID') == "F") {
                 foreach ($paymentCollection as $payment) {
                     $payment->setPaid("Y");
-                }
-
-                foreach ($shipmentCollection as $shipment) {
-                    $shipment->setField('DEDUCTED', 'Y');
                 }
             }
 
@@ -122,17 +146,44 @@ class Sale
      * @return void
      * @throws Exception
      */
-    function OnSaleOrderPaid(Event $event)
+    public static function OnSaleOrderPaid(Event $event)
     {
         $order = $event->getParameter("ENTITY");
         Loader::includeModule('sale');
-        Order::earnPoints($order);
 
-        //Отправка купона при покупке сертификата
+        Order::earnPoints($order);
         Order::sendCoupon($order);
+        Order::AddBonusesForOrderDelivery($order);
+
+        $order = \Bitrix\Sale\Order::load($order->getId());
+
+        if ($order->getField('STATUS_ID') == "F" && !self::$isShipmentsDeducted) {
+            Loader::includeModule('wl.snailshop');
+
+            $userStoreId = SnailShop::getUserStoreId();
+            $shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
+
+            foreach ($shipmentCollection as $shipment) {
+                $shipmentItemCollection = $shipment->getShipmentItemCollection();
+
+                foreach ($shipmentItemCollection as $shipmentItem) {
+                    $storeItemCollection = $shipmentItem->getShipmentItemStoreCollection();
+
+                    $storeItem = $storeItemCollection->createItem($shipmentItem->getBasketItem());
+                    $quantity = $shipmentItem->getBasketItem()->getField('QUANTITY');
+                    $storeItem->setFields(['STORE_ID' => $userStoreId, 'QUANTITY' => $quantity]);
+                }
+
+                $shipment->setField('DEDUCTED', 'Y');
+            }
+
+            self::$isShipmentsDeducted = true;
+            $order->save();
+        }
     }
 
-    public static function OnSaleStatusOrder($orderID, $statusID) {
+    public static function OnSaleStatusOrder($orderID, $statusID)
+    {
         if ($statusID == "F") {
             $referalActive = Option::get('wl.snailshop', 'referal_is_active');
             $referalXmlIDBasketRule = Option::get('wl.snailshop', 'referal_xml_id_basket_rule');
@@ -167,7 +218,7 @@ class Sale
                                 $couponPrefix = '';
                                 $userId = 0;
                                 list($couponPrefix, $userId) = explode("-", $coupon['DATA']['COUPON']);
-                                if($couponPrefix == "REF" && intval($userId) > 0) {
+                                if ($couponPrefix == "REF" && intval($userId) > 0) {
                                     CSaleUserAccount::UpdateAccount(
                                         $userId,
                                         $referalNumberPoints,
