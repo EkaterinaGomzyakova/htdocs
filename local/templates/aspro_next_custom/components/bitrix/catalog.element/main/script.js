@@ -30,7 +30,7 @@ $(".bx_size_scroller_container ul li").click(event => {
 		if (pair[0])
 			data.push({key: pair[0], value: pair[1]});
 	});
-	if (!isModified) {
+	if (!isModified && skuCode) {
 		data.push({key: 'variant', value: skuCode});
 	}
 
@@ -135,6 +135,35 @@ $(document).ready(function (){
 			$(this).closest('.flex-viewport').stop().css({'height': tabsContentUnhoverHover});
 		}
 	}, '.tabs_slider > li');
+
+	$(document).on('click', '.fancy_offer', function(e){
+		e.preventDefault();
+		var arPict=[];
+		$('.item_main_info .slides .popup_link').each(function(){
+			var obImg = {};
+			obImg = {
+				'title': $(this).find('img').attr('alt'),
+				'href': $(this).find('img').attr('src')
+			}
+			if($(this).hasClass('current')){
+				arPict.unshift(obImg);
+			}else{
+				arPict.push(obImg);
+			}
+		})
+		$.fancybox(arPict, {
+			openEffect  : 'fade',
+			closeEffect : 'fade',
+			nextEffect : 'fade',
+			prevEffect : 'fade',
+			type : 'image',
+			tpl:{
+				closeBtn : '<a title="'+BX.message('FANCY_CLOSE')+'" class="fancybox-item fancybox-close" href="javascript:;"></a>',
+				next     : '<a title="'+BX.message('FANCY_NEXT')+'" class="fancybox-nav fancybox-next" href="javascript:;"><span></span></a>',
+				prev     : '<a title="'+BX.message('FANCY_PREV')+'" class="fancybox-nav fancybox-prev" href="javascript:;"><span></span></a>'
+			},
+		});
+	});
 
 	$(".opener").click(function(){
 		$(this).find(".opener_icon").toggleClass("opened");
@@ -2824,10 +2853,6 @@ window.JCCatalogElement.prototype.ChangeInfo = function()
 		this.SetSliderPict(this.offers[index], this.offers[index].SLIDER, this.config);
 		/*set slider images end*/
 
-		/*set mobile slider images start*/
-		this.SetSliderPictMobile(this.offers[index], this.offers[index].SLIDER, this.config);
-		/*set mobile slider images end*/
-
 		if (this.config.showSkuProps && !!this.obSkuProps)
 		{
 			var html ='',
@@ -3151,43 +3176,6 @@ window.JCCatalogElement.prototype.SetSliderPict = function(obj, slider, config)
 	}else{
 		container.hide();
 	}
-}
-
-/*set mobile slider offers*/
-window.JCCatalogElement.prototype.SetSliderPictMobile = function(obj, slider)
-{
-	var container=$('.item_slider.flex'),
-		slideHtml='';
-		countPhoto=obj.SLIDER_COUNT;
-
-	slideHtml='<ul class="slides">';
-	if(!slider.length){
-		slideHtml+='<li data-value="">'+
-			'<span rel="item_slider" class="fancy" title="'+obj.NAME+'"><img border="0" src="'+obj.NO_PHOTO.SRC+'" alt="'+obj.NAME+'" title="'+obj.NAME+'" /></span>'+
-			'</li>';
-	}else{
-		for(var i in slider){
-			slideHtml+='<li data-value="'+obj.ID+'_'+slider[i].ID+'">'+
-			'<a href="'+slider[i].BIG.src+'" rel="item_slider" class="fancy" title="'+slider[i].TITLE+'"><img border="0" src="'+slider[i].SMALL.src+'" alt="'+slider[i].ALT+'" title="'+slider[i].TITLE+'" /></a>'+
-			'</li>';
-		}
-	}
-	slideHtml+='</ul>';
-
-	container.html(slideHtml);
-
-	/* init flexslider start */
-	container.removeData("flexslider");
-	container.flexslider({
-		animation: "slide",
-		slideshow: false,
-		slideshowSpeed: 10000,
-		animationSpeed: 600,
-		directionNav: false,
-		pauseOnHover: true,
-		animationLoop: false,
-	});
-	/* init flexslider end */
 }
 
 /*set compare/wish*/

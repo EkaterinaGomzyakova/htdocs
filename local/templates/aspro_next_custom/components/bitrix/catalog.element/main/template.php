@@ -731,9 +731,9 @@ $without_tags = trim($without_tags);
                         foreach ($arItemJSParams['OFFERS'] as &$jsOffer) {
                             $amountHtml = $storeItemAmountHtml($jsOffer['ID']);
                             if ($amountHtml) {
-                                $jsOffer['AVAILIABLE']['BY_STORE'] = $amountHtml;
+                                $jsOffer['AVAILABLE']['BY_STORE'] = $amountHtml;
                             } else {
-                                $jsOffer['AVAILIABLE']['BY_STORE'] = $jsOffer['AVAILIABLE']['HTML'];
+                                $jsOffer['AVAILABLE']['BY_STORE'] = $jsOffer['AVAILABLE']['HTML'];
                             }
                         }
                         ?>
@@ -1108,7 +1108,7 @@ $without_tags = trim($without_tags);
                                data-toggle="tab"><span><?= ($arParams["TAB_OFFERS_NAME"] ? $arParams["TAB_OFFERS_NAME"] : GetMessage("OFFER_PRICES")); ?></span></a>
                         </li>
                     <? endif; ?>
-                    <? if ($arResult["DETAIL_TEXT"] || count($arResult["STOCK"]) || $arResult['ADDITIONAL_GALLERY'] || count($arResult["SERVICES"]) || ((count($arResult["PROPERTIES"][$instr_prop]["VALUE"]) && is_array($arResult["PROPERTIES"][$instr_prop]["VALUE"])) || count($arResult["SECTION_FULL"]["UF_FILES"])) || ($showProps && $arParams["PROPERTIES_DISPLAY_LOCATION"] != "TAB")): ?>
+                    <? if ($arResult["DETAIL_TEXT"] || ((is_array($arResult["PROPERTIES"][$instr_prop]["VALUE"]) && count($arResult["PROPERTIES"][$instr_prop]["VALUE"]))) || ($showProps && $arParams["PROPERTIES_DISPLAY_LOCATION"] != "TAB")): ?>
                         <li class="<?= (!($iTab++) ? ' active' : '') ?>">
                             <a href="#descr" data-toggle="tab"><span><?= ($arParams["TAB_DESCR_NAME"] ? $arParams["TAB_DESCR_NAME"] : GetMessage("DESCRIPTION_TAB")); ?></span></a>
                         </li>
@@ -1452,7 +1452,7 @@ $without_tags = trim($without_tags);
                             </div>
                         </div>
                     <? endif; ?>
-                    <? if ($arResult["DETAIL_TEXT"] || count($arResult["STOCK"]) || count($arResult["SERVICES"]) || ((count($arResult["PROPERTIES"][$instr_prop]["VALUE"]) && is_array($arResult["PROPERTIES"][$instr_prop]["VALUE"])) || $arResult['ADDITIONAL_GALLERY'] || count($arResult["SECTION_FULL"]["UF_FILES"])) || ($showProps && $arParams["PROPERTIES_DISPLAY_LOCATION"] != "TAB")): ?>
+                    <? if ($arResult["DETAIL_TEXT"] || ((is_array($arResult["PROPERTIES"][$instr_prop]["VALUE"]) && count($arResult["PROPERTIES"][$instr_prop]["VALUE"]))) || ($showProps && $arParams["PROPERTIES_DISPLAY_LOCATION"] != "TAB")): ?>
                         <div class="tab-pane <?= (!($iTab++) ? ' active' : '') ?>" id="descr">
                             <div class="title-tab-heading visible-xs"><?= ($arParams["TAB_DESCR_NAME"] ? $arParams["TAB_DESCR_NAME"] : GetMessage("DESCRIPTION_TAB")); ?></div>
                             <div>
@@ -1599,7 +1599,7 @@ $without_tags = trim($without_tags);
                                                                         <? if (!$arResult['OFFERS'] || 'TYPE_1' !== $arParams['TYPE_SKU']): ?>
                                                                             <? foreach ($arResult['ADDITIONAL_GALLERY'] as $arPhoto): ?>
                                                                                 <li class="item">
-                                                                                    <img class="img-responsive inline" border="0" src="<?= $arPhoto['THUMB']['src'] ?>"
+                                                                                    <img class="img-responsive inline" src="<?= $arPhoto['THUMB']['src'] ?>"
                                                                                          title="<?= $arPhoto['TITLE'] ?>" alt="<?= $arPhoto['ALT'] ?>"/>
                                                                                 </li>
                                                                             <? endforeach; ?>
@@ -1987,8 +1987,8 @@ $without_tags = trim($without_tags);
 <? endif; ?>
 <script type="text/javascript">
     BX.message({
-        QUANTITY_AVAILIABLE: '<? echo COption::GetOptionString("aspro.next", "EXPRESSION_FOR_EXISTS", GetMessage("EXPRESSION_FOR_EXISTS_DEFAULT"), SITE_ID); ?>',
-        QUANTITY_NOT_AVAILIABLE: '<? echo COption::GetOptionString("aspro.next", "EXPRESSION_FOR_NOTEXISTS", GetMessage("EXPRESSION_FOR_NOTEXISTS"), SITE_ID); ?>',
+        QUANTITY_AVAILABLE: '<? echo COption::GetOptionString("aspro.next", "EXPRESSION_FOR_EXISTS", GetMessage("EXPRESSION_FOR_EXISTS_DEFAULT"), SITE_ID); ?>',
+        QUANTITY_NOT_AVAILABLE: '<? echo COption::GetOptionString("aspro.next", "EXPRESSION_FOR_NOTEXISTS", GetMessage("EXPRESSION_FOR_NOTEXISTS"), SITE_ID); ?>',
         ADD_ERROR_BASKET: '<? echo GetMessage("ADD_ERROR_BASKET"); ?>',
         ADD_ERROR_COMPARE: '<? echo GetMessage("ADD_ERROR_COMPARE"); ?>',
         ONE_CLICK_BUY: '<? echo GetMessage("ONE_CLICK_BUY"); ?>',

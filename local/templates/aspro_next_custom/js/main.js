@@ -4516,34 +4516,6 @@ $(document).ready(function(){
 				hoveredTrs.removeClass('hovered');
 		}
 	}, '.bx_compare .data_table_props tbody>tr');
-	$(document).on('click', '.fancy_offer', function(e){
-		e.preventDefault();
-		var arPict=[];
-		$('.sliders .slides_block li').each(function(){
-			var obImg = {};
-			obImg = {
-				'title': $(this).find('img').attr('alt'),
-				'href': $(this).data('big')
-			}
-			if($(this).hasClass('current')){
-				arPict.unshift(obImg);
-			}else{
-				arPict.push(obImg);
-			}
-		})
-		$.fancybox(arPict, {
-			openEffect  : 'fade',
-			closeEffect : 'fade',
-			nextEffect : 'fade',
-			prevEffect : 'fade',
-			type : 'image',
-			tpl:{
-				closeBtn : '<a title="'+BX.message('FANCY_CLOSE')+'" class="fancybox-item fancybox-close" href="javascript:;"></a>',
-				next     : '<a title="'+BX.message('FANCY_NEXT')+'" class="fancybox-nav fancybox-next" href="javascript:;"><span></span></a>',
-				prev     : '<a title="'+BX.message('FANCY_PREV')+'" class="fancybox-nav fancybox-prev" href="javascript:;"><span></span></a>'
-			},
-		});
-	})
 
 	/*tabs*/
 	$(".tabs_section .tabs-head li").on("click", function(){

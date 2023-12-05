@@ -1484,6 +1484,7 @@ body .breadcrumbs .dropdown {
 .catalog_detail .item_main_info .right_info {
     position: relative;
     flex: 0 0 50%;
+    width: 50%;
 }
 
 .catalog_detail .item_main_info .right_info .info_item {
@@ -16755,7 +16756,6 @@ div[id^="wait_comp"] {
 }
 
 .popup div.form-control, .form_body div.form-control, .middle_info .sku_props .form-control {
-    background-color: #fff;
     border: 0 solid #d5dadc;
     box-shadow: none;
     border-radius: 0;
