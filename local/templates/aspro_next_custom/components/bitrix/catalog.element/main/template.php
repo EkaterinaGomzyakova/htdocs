@@ -1113,7 +1113,7 @@ $without_tags = trim($without_tags);
                             <a href="#descr" data-toggle="tab"><span><?= ($arParams["TAB_DESCR_NAME"] ? $arParams["TAB_DESCR_NAME"] : GetMessage("DESCRIPTION_TAB")); ?></span></a>
                         </li>
                     <? endif; ?>
-                    <? if ($showProps): ?>
+                    <? if ($showProps && ($arResult['ORIGINAL_PARAMETERS']['ELEMENT_CODE'] != 'gift-certificate')): ?>
                         <li class="<?= (!($iTab++) ? ' active' : '') ?>">
                             <a href="#props" data-toggle="tab"><span><?= ($arParams["TAB_CHAR_NAME"] ? $arParams["TAB_CHAR_NAME"] : GetMessage("PROPERTIES_TAB")); ?></span></a>
                         </li>

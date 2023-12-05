@@ -11,8 +11,6 @@
 }
 
 .bx_order_list .bx_order_list_table tr td {
-	-webkit-box-sizing: border-box;
-	-moz-box-sizing: border-box;
 	box-sizing: border-box;
 }
 
@@ -23,16 +21,8 @@
 	color: #3d4345;
 	border-bottom: 1px solid #d9d9d9;
 	box-shadow: 0 -1px 1px 0 rgba(255, 255, 255, 1);
-
 	background: rgb(255, 255, 255);
-	background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlM2UzZTMiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
-	background: -moz-linear-gradient(top, rgba(255, 255, 255, 1) 0%, rgba(227, 227, 227, 1) 100%);
-	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, rgba(255, 255, 255, 1)), color-stop(100%, rgba(227, 227, 227, 1)));
-	background: -webkit-linear-gradient(top, rgba(255, 255, 255, 1) 0%, rgba(227, 227, 227, 1) 100%);
-	background: -o-linear-gradient(top, rgba(255, 255, 255, 1) 0%, rgba(227, 227, 227, 1) 100%);
-	background: -ms-linear-gradient(top, rgba(255, 255, 255, 1) 0%, rgba(227, 227, 227, 1) 100%);
 	background: linear-gradient(to bottom, rgba(255, 255, 255, 1) 0%, rgba(227, 227, 227, 1) 100%);
-	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffffff', endColorstr='#e3e3e3', GradientType=0);
 }
 
 .bx_order_list .bx_order_list_table tbody tr td {
@@ -61,8 +51,6 @@
 }
 
 .bx_order_list .bx_order_list_table_order tr td {
-	-webkit-box-sizing: border-box;
-	-moz-box-sizing: border-box;
 	box-sizing: border-box;
 }
 
@@ -73,16 +61,8 @@
 	color: #3d4345;
 	border-bottom: 1px solid #d9d9d9;
 	box-shadow: 0 -1px 1px 0 rgba(255, 255, 255, 1);
-
 	background: rgb(255, 255, 255);
-	background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlM2UzZTMiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
-	background: -moz-linear-gradient(top, rgba(255, 255, 255, 1) 0%, rgba(227, 227, 227, 1) 100%);
-	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, rgba(255, 255, 255, 1)), color-stop(100%, rgba(227, 227, 227, 1)));
-	background: -webkit-linear-gradient(top, rgba(255, 255, 255, 1) 0%, rgba(227, 227, 227, 1) 100%);
-	background: -o-linear-gradient(top, rgba(255, 255, 255, 1) 0%, rgba(227, 227, 227, 1) 100%);
-	background: -ms-linear-gradient(top, rgba(255, 255, 255, 1) 0%, rgba(227, 227, 227, 1) 100%);
 	background: linear-gradient(to bottom, rgba(255, 255, 255, 1) 0%, rgba(227, 227, 227, 1) 100%);
-	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffffff', endColorstr='#e3e3e3', GradientType=0);
 }
 
 .bx_order_list .bx_order_list_table_order tbody tr td {
@@ -258,14 +238,7 @@
 .bx_order_list .bx_bt_button_type_2 {
 	border: 1px solid #e9e9e9;
 	background: #fcfcfc;
-	background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZjZmNmYyIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNmMWYxZjEiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
-	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #fcfcfc), color-stop(100%, #f1f1f1));
-	background: -webkit-linear-gradient(top, #fcfcfc 0%, #f1f1f1 100%);
-	background: -moz-linear-gradient(top, #fcfcfc 0%, #f1f1f1 100%);
-	background: -ms-linear-gradient(top, #fcfcfc 0%, #f1f1f1 100%);
-	background: -o-linear-gradient(top, #fcfcfc 0%, #f1f1f1 100%);
 	background: linear-gradient(to bottom, #fcfcfc 0%, #f1f1f1 100%);
-	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#fcfcfc', endColorstr='#f1f1f1', GradientType=0);
 	color: #656565;
 	text-shadow: 0 1px 0 #fff;
 }
@@ -276,14 +249,7 @@
 
 .bx_order_list .bx_bt_button_type_2:active {
 	background: #f1f1f1;
-	background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2YxZjFmMSIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNmY2ZjZmMiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
-	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #f1f1f1), color-stop(100%, #fcfcfc));
-	background: -webkit-linear-gradient(top, #f1f1f1 0%, #fcfcfc 100%);
-	background: -moz-linear-gradient(top, #f1f1f1 0%, #fcfcfc 100%);
-	background: -ms-linear-gradient(top, #f1f1f1 0%, #fcfcfc 100%);
-	background: -o-linear-gradient(top, #f1f1f1 0%, #fcfcfc 100%);
 	background: linear-gradient(to bottom, #f1f1f1 0%, #fcfcfc 100%);
-	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#f1f1f1', endColorstr='#fcfcfc', GradientType=0);
 	box-shadow: inset 0 2px 2px 0 rgba(0, 0, 0, .05);
 }
 
@@ -505,11 +471,7 @@ div.sale-order-detail-about-order-inner-container-repeat {
 .sale-order-detail-about-order-inner-container-repeat-button {
 	display: block;
 	height: 38px;
-	/*padding: 8px 4px 10px 4px;*/
 	background: #70bb18;
-	-webkit-border-radius: 2px;
-	-moz-border-radius: 2px;
-	-o-border-radius: 2px;
 	border-radius: 2px;
 	font: bold 12px/38px "Helvetica Neue", Helvetica, Arial, sans-serif;
 	color: #fff;
@@ -625,8 +587,6 @@ div.sale-order-detail-payment-options-methods-image-container {
 
 .sale-order-detail-payment-options-info-image {
 	display: inline-block;
-	/*max-width: 46px;*/
-	/*width: 46px;*/
 	height: 54px;
 	background: url("images/sale-personal-order-payment-options-order-number.svg") center no-repeat;
 }
@@ -656,8 +616,6 @@ div.sale-order-detail-payment-options-methods-image-container {
 
 .sale-order-detail-payment-options-methods-information-block {
 	position: static;
-	-webkit-transition: opacity .5s .3s ease;
-	-moz-transition: opacity .5s .3s ease;
 	transition: opacity .5s .3s ease;
 	opacity: 1;
 
@@ -694,9 +652,6 @@ div.sale-order-detail-payment-options-methods-image-container {
 	display: inline-block;
 	padding: 4px 10px 5px 8px;
 	border: 1px solid #eab3b9;
-	-webkit-border-radius: 2px;
-	-moz-border-radius: 2px;
-	-o-border-radius: 2px;
 	border-radius: 2px;
 	background: #ffe5e8;
 	font: bold 12px "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -746,10 +701,7 @@ div.sale-order-detail-payment-options-methods-button-container {
 .sale-order-detail-payment-options-methods-button-element-new-window {
 	cursor: pointer;
 	display: block;
-	-webkit-border-radius: 2px;
-	-moz-border-radius: 2px;
 	border-radius: 2px;
-	/*max-width: 115px;*/
 	background: #70bb18;
 	color: #fff;
 	font: bold 13px/38px "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -761,10 +713,6 @@ div.sale-order-detail-payment-options-methods-button-container {
 .sale-order-detail-payment-options-methods-button-element-new-window:hover {
 	color: #fff;
 	background: #7bd314;
-	-webkit-transition: background ease-out 0.5s;
-	-moz-transition: background ease-out 0.5s;
-	-ms-transition: background ease-out 0.5s;
-	-o-transition: background ease-out 0.5s;
 	transition: background ease-out 0.5s;
 }
 
@@ -781,8 +729,6 @@ div.sale-order-detail-payment-options-methods-template {
 	padding: 24px 38px 24px 38px;
 	margin: 0;
 	border: 1px solid #3bc8f5;
-	-webkit-transition: opacity .5s .3s ease;
-	-moz-transition: opacity .5s .3s ease;
 	transition: opacity .5s .3s ease;
 	opacity: 0;
 }
@@ -856,8 +802,6 @@ div.sale-order-detail-payment-options-methods-template {
 .sale-order-detail-hide-link,
 .sale-order-detail-payment-options-methods-info-change-link {
 	border-bottom: 1px dashed #337ab7;
-	-webkit-transition: border-bottom .3s ease;
-	-moz-transition: border-bottom .3s ease;
 	transition: border-bottom .3s ease;
 	cursor: pointer;
 	display: inline;
@@ -1027,9 +971,6 @@ div.sale-order-detail-payment-options-methods-template {
 .sale-order-detail-payment-options-order-content-title,
 .sale-order-detail-payment-options-order-content-title {
 	background: white;
-	-webkit-border-radius: 1px;
-	-moz-border-radius: 1px;
-	-o-border-radius: 1px;
 	border-radius: 10px;
 }
 
@@ -1074,9 +1015,6 @@ div.sale-order-detail-payment-options-methods-template {
 
 /* sale personal order ajax styles */
 .sale-order-detail-order-section {
-	-webkit-transition: border-color .3s ease;
-	-moz-transition: border-color .3s ease;
-	-o-transition: border-color .3s ease;
 	transition: border-color .3s ease;
 	border: 1px solid #e8e9eb;
 }
@@ -1208,9 +1146,6 @@ div.sale-order-detail-payment-options-methods-template {
 .sale-order-detail-order-item-info-container .sale-order-detail-order-item-td {
 	border: none;
 	position: absolute;
-	/*left:20px;*/
-	/*right:20px;*/
-	/*padding:0 20px;*/
 }
 
 .sale-order-detail-order-item-info-container .sale-order-detail-order-item-info-block {
@@ -1275,8 +1210,6 @@ div.sale-order-detail-payment-options-methods-template {
 	width: 18px;
 	height: 18px;
 	background: url(images/sale-personal-order-sprite.svg) 1px 1px no-repeat;
-	-webkit-transition: opacity .3s ease;
-	-moz-transition: opacity .3s ease;
 	transition: opacity .3s ease;
 	opacity: 1;
 	cursor: pointer;
@@ -1284,6 +1217,40 @@ div.sale-order-detail-payment-options-methods-template {
 
 .sale-paysystem-close-item:hover {
 	opacity: .5;
+}
+
+.sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-block {
+	display: flex;
+}
+
+.sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-img-block {
+	min-width: 150px;
+}
+
+.sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-imgcontainer {
+	background-position: 0px 15px;
+}
+
+.sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-title {
+	text-align: left;
+}
+
+.sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-color {
+	display: flex;
+}
+
+.sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-color-name {
+	min-width: 150px;
+	margin-bottom: 5px;
+}
+
+.sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-color-type {
+	font-weight: 600;
+}
+
+.sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-block a {
+	font-weight: 600;
+	font-size: 14px;
 }
 
 .sale-order-detail-general {
