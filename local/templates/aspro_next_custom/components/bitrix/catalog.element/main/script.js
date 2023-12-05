@@ -76,28 +76,25 @@ $(document).ready(function (){
 	$(".owl-carousel").owlCarousel({
 		touchDrag: true,
 		mouseDrag: true,
-		loop: true,
+		loop: false,
 		nav: true,
-		dots: false,
+		navText : ["<i class='fa fa-chevron-left'></i>","<i class='fa fa-chevron-right'></i>"],
+		dots: true,
 		items: 5,
 		autoWidth:true,
+		arrows: true,
 		responsive:{
 			0:{
-				arrows: false,
 				items: 4
 			},
 			1000:{
-				navText : ["<i class='fa fa-chevron-left'></i>","<i class='fa fa-chevron-right'></i>"],
-				arrows: true,
 				items: 4
 			},
 			1400:{
-				navText : ["<i class='fa fa-chevron-left'></i>","<i class='fa fa-chevron-right'></i>"],
-				items: 4
+				items: 6
 			},
 			1920:{
-				navText : ["<i class='fa fa-chevron-left'></i>","<i class='fa fa-chevron-right'></i>"],
-				items: 5
+				items: 8
 			}
 		},
 	});
