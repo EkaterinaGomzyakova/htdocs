@@ -466,7 +466,7 @@ class CNext{
 		if($userID === NULL)
 		{
 			global $USER;
-			$userID = CUser::GetID();
+			$userID = $USER->getId();
 			$userID = ($userID > 0 ? $userID : 0);
 		}
 		return $userID;
@@ -1096,7 +1096,7 @@ class CNext{
 				{
 					if($optionsSiteID)
 					{
-						if($arForms = CNextCache::CForm_GetList($by = array('by' => 's_id', 'CACHE' => array('TAG' => 'forms')), $order = 'asc', array('SITE' => $optionsSiteID, 'SITE_EXACT_MATCH' => 'Y'), $is_filtered))
+						if($arForms = CNextCache::CForm_GetList(array('by' => 's_id', 'CACHE' => array('TAG' => 'forms')), 'asc', array('SITE' => $optionsSiteID, 'SITE_EXACT_MATCH' => 'Y'), $is_filtered))
 						{
 							foreach($arForms as $arForm)
 								$FORMS_GOALS_LIST .= $arForm['NAME'].' - <i>goal_webform_success_'.$arForm['ID'].'</i><br />';
@@ -1376,7 +1376,7 @@ class CNext{
 						$includefile = str_replace('//', '/', str_replace('#SITE_DIR#', $arTab['SITE_DIR'].'/', $includefile));
 						if(strpos($includefile, '#') === false){
 							$template = (isset($arOption['TEMPLATE']) && strlen($arOption['TEMPLATE']) ? 'include_area.php' : $arOption['TEMPLATE']);
-							$href = (!strlen($includefile) ? "javascript:;" : "javascript: new BX.CAdminDialog({'content_url':'/bitrix/admin/public_file_edit.php?site=".$arTab['SITE_ID']."&bxpublic=Y&from=includefile&templateID=".TEMPLATE_NAME."&path=".$includefile."&lang=".LANGUAGE_ID."&template=".$template."&subdialog=Y&siteTemplateId=".TEMPLATE_NAME."','width':'1009','height':'503'}).Show();");
+							$href = (!strlen($includefile) ? "javascript:;" : "javascript: new BX.CAdminDialog({'content_url':'/bitrix/admin/public_file_edit.php?site=".$arTab['SITE_ID']."&bxpublic=Y&from=includefile&path=".$includefile."&lang=".LANGUAGE_ID."&template=".$template."&subdialog=Y','width':'1009','height':'503'}).Show();");
 							?><a class="adm-btn" href="<?=$href?>" name="<?=htmlspecialcharsbx($optionCode)."_".$optionsSiteID?>" title="<?=GetMessage('OPTIONS_EDIT_BUTTON_TITLE')?>"><?=GetMessage('OPTIONS_EDIT_BUTTON_TITLE')?></a>&nbsp;<?
 						}
 					}
@@ -2601,7 +2601,7 @@ class CNext{
 								if($arParams['SHOW_DISCOUNT_PERCENT'] == 'Y' && $arPrice["PRICE"] > $arPrice["DISCOUNT_PRICE"]):?>
 									<?$ratio = (!$bPriceRows ? $arAddToBasketData["MIN_QUANTITY_BUY"] : 1);?>
 									<div class="sale_block">
-										<span class="title"><?=GetMessage("CATALOG_ECONOMY");?></span> <div class="text"><span class="values_wrapper" data-currency="<?=$arPrice["CURRENCY"];?>" data-value="<?=(($arPrice["PRICE"] - $arPrice["DISCOUNT_PRICE"])*$ratio);?>"><?=CAllCurrencyLang::CurrencyFormat(($arPrice["PRICE"] - $arPrice["DISCOUNT_PRICE"]), $arPrice['CURRENCY'])?></span></div>
+										<span class="title"><?=GetMessage("CATALOG_ECONOMY");?></span> <div class="text"><span class="values_wrapper" data-currency="<?=$arPrice["CURRENCY"];?>" data-value="<?=(($arPrice["PRICE"] - $arPrice["DISCOUNT_PRICE"])*$ratio);?>"><?= CurrencyFormat(($arPrice["PRICE"] - $arPrice["DISCOUNT_PRICE"]), $arPrice['CURRENCY'])?></span></div>
 									</div>
 								<?endif;?>
 							<?endif;?>
@@ -2649,7 +2649,6 @@ class CNext{
 									<span class="title"><?=$mess;?></span>
 									<div class="text">
 									<span class="values_wrapper"><?=\Aspro\Functions\CAsproItem::getCurrentPrice("DISCOUNT", $arItem['ITEM_PRICES'][$priceSelected]);?></span></div>
-									<div class="clearfix"></div>
 								</div>
 							</div>
 						<?endif;?>
@@ -3009,7 +3008,7 @@ class CNext{
 
 	public static function GetTotalCount($arItem, $arParams = array()){
 		$totalCount = 0;
-		if($arParams['USE_REGION'] == 'Y' && $arParams['STORES'])
+		if($arParams['STORES'])
 		{
 			$arSelect = array('ID', 'PRODUCT_AMOUNT');
 			$arFilter = array(
@@ -3025,17 +3024,22 @@ class CNext{
 					{
 						$quantity += $arStore['PRODUCT_AMOUNT'];
 					}
-					$totalCount += $quantity;
+					
+					$arProduct = CCatalogProduct::GetByID($arOffer['ID']);
+					$totalCount += $quantity - $arProduct['QUANTITY_RESERVED'];
 				}
 			}
 			else
 			{
+				$quantity = 0;
 				$rsStore = CCatalogStore::GetList(array(), array_merge($arFilter, array('PRODUCT_ID' => $arItem['ID'])), false, false, $arSelect);
 				while($arStore = $rsStore->Fetch())
 				{
 					$quantity += $arStore['PRODUCT_AMOUNT'];
 				}
-				$totalCount = $quantity;
+
+				$arProduct = CCatalogProduct::GetByID($arItem['ID']);
+				$totalCount = $quantity - $arProduct['QUANTITY_RESERVED'];
 			}
 		}
 		else
@@ -3104,7 +3108,6 @@ class CNext{
 		static $arQuantityOptions, $arQuantityRights;
 		if($arQuantityOptions === NULL){
 			$arQuantityOptions = array(
-				"USE_WORD_EXPRESSION" => WL\SnailShop::UserIsStaff() ? "N" : Option::get(self::moduleID, "USE_WORD_EXPRESSION", "Y", SITE_ID),
 				"MAX_AMOUNT" => Option::get(self::moduleID, "MAX_AMOUNT", "10", SITE_ID),
 				"MIN_AMOUNT" => Option::get(self::moduleID, "MIN_AMOUNT", "2", SITE_ID),
 				"EXPRESSION_FOR_MIN" => Option::get(self::moduleID, "EXPRESSION_FOR_MIN", GetMessage("EXPRESSION_FOR_MIN_DEFAULT"), SITE_ID),
@@ -3132,6 +3135,7 @@ class CNext{
 				}
 			}
 		}
+		$arQuantityOptions["USE_WORD_EXPRESSION"]  = WL\SnailShop::UserIsStaff() ? "N" : Option::get(self::moduleID, "USE_WORD_EXPRESSION", "Y", SITE_ID);
 
 		$indicators = 0;
 		$totalAmount = $totalText = $totalHTML = $totalHTMLs = '';
@@ -3162,6 +3166,7 @@ class CNext{
 				$totalHTML = '<span class="null"></span>';
 			}
 
+			$isAvailableOnNotDefaultStore = false;
 			if($totalCount > 0){
 				if($totalCount === 1) {
 					$totalText = GetMessage("CUSTOM_EXPRESSION_FOR_LAST_ONE");
@@ -3172,9 +3177,26 @@ class CNext{
 				if($useStoreClick=="Y"){
 					$totalText = "<span class='store_view'>".$arQuantityOptions["EXPRESSION_FOR_NOTEXISTS"]."</span>";
 				}else{
-					$totalText = $arQuantityOptions["EXPRESSION_FOR_NOTEXISTS"];
+
+					$arStoresId = [];
+					$dbStores = CCatalogStore::GetList([], ['IS_DEFAULT' => 'N', 'ACTIVE' => 'Y'], false, false, ['ID']);
+					while($arStore = $dbStores->Fetch()) {
+						$arStoresId[] = $arStore['ID'];
+					}
+					if(!empty($arStoresId)) {
+						$arStoreProduct = CCatalogStoreProduct::GetList([], ['STORE_ID' => $arStoresId, '>AMOUNT' => 0, 'PRODUCT_ID' => $arItemIDs['CATALOG_ITEM_ID']], false, false, ['ID', 'AMOUNT'])->Fetch();
+						if($arStoreProduct) {
+							$isAvailableOnNotDefaultStore = true;
+							$totalText = GetMessage("CUSTOM_EXPRESSION_AVAILABLE_ON_NOT_DEFAULT_STORE");
+						} else {
+							$totalText = $arQuantityOptions["EXPRESSION_FOR_NOTEXISTS"];
+						}
+					} else {
+						$totalText = $arQuantityOptions["EXPRESSION_FOR_NOTEXISTS"];
+					}
 				}
 			}
+
 
 			if($arQuantityRights["SHOW_QUANTITY_COUNT"] && $totalCount > 0){
 				if($arQuantityOptions["USE_WORD_EXPRESSION"] == "Y"){
@@ -3196,14 +3218,30 @@ class CNext{
 			}
 
             $totalHTMLs ='<div class="item-stock" '.($arItemIDs["STORE_QUANTITY"] ? "id=".$arItemIDs["STORE_QUANTITY"] : "").'>';
-            if (($totalCount == 0) && !empty($arItemIDs['CATALOG_ITEM_ID'])) {
+            if (($totalCount == 0) && !empty($arItemIDs['CATALOG_ITEM_ID']) && !$isAvailableOnNotDefaultStore) {
                 $arArrival = self::checkCommigSoonArrivals($arItemIDs['CATALOG_ITEM_ID']);
                 if (!empty($arArrival[$arItemIDs['CATALOG_ITEM_ID']])) {
                     $totalText = $arArrival[$arItemIDs['CATALOG_ITEM_ID']]['MESSAGE'];
                 }
             }
 
-            $totalHTMLs .= '<span class="icon '.$arClass[1].($totalCount > 0 ? ($totalCount === 1 ? 'last' : 'stock') : ' order').'"></span><span class="value">'.$totalText.'</span>';
+			$iconClass = '';
+			if($totalCount > 0) {
+				if($totalCount === 1) {
+					$iconClass .= 'last';
+				} else {
+					$iconClass .= 'stock';
+				}
+			} else {
+				if($isAvailableOnNotDefaultStore) {
+					$iconClass .= 'last';
+				} else {
+					$iconClass .= 'order';
+				}
+			}
+
+
+            $totalHTMLs .= '<span class="icon '. $iconClass .'"></span><span class="value">'. $totalText .'</span>';
 			$totalHTMLs .='</div>';
 		}
 
@@ -3371,24 +3409,28 @@ class CNext{
 									$isHasPicture = false;
 							}
 						}
-
-						if($isHasPicture) {
+						if($isHasPicture)
+						{
 							$templateRow .= '<div class="bx_item_detail_scu" id="#ITEM#_prop_'.$arProp['ID'].'_cont">'.
 		'<span class="'.$class_title.'">'.$hint_block.'<span>'.htmlspecialcharsex($arProp['NAME']).'</span></span>'.
 		'<div class="bx_scu_scroller_container"><div class="bx_scu"><ul id="#ITEM#_prop_'.$arProp['ID'].'_list">';
-						} else {
+						}
+						else
+						{
 							$templateRow .= '<div class="bx_item_detail_size" id="#ITEM#_prop_'.$arProp['ID'].'_cont">'.
 		'<span class="'.$class_title.'">'.htmlspecialcharsex($arProp['NAME']).'</span>'.
 		'<div class="bx_size_scroller_container"><div class="bx_size"><ul id="#ITEM#_prop_'.$arProp['ID'].'_list">';
 						}
-
 						foreach ($arProp['VALUES'] as $arOneValue){
 							if($arOneValue['ID']>0){
 								$arOneValue['NAME'] = htmlspecialcharsbx($arOneValue['NAME']);
-								if(isset($arOneValue['PICT']['SRC']) && $arOneValue['PICT']['SRC'] && $isHasPicture) {
+								if(isset($arOneValue['PICT']['SRC']) && $arOneValue['PICT']['SRC'] && $isHasPicture)
+								{
 									$templateRow .= '<li data-treevalue="'.$arProp['ID'].'_'.$arOneValue['ID'].'" data-showtype="li" data-onevalue="'.$arOneValue['ID'].'"><i title="'.$arProp['NAME'].': '.$arOneValue['NAME'].'"></i>'.
 			'<span class="cnt1"><span class="cnt_item" style="background-image:url(\''.$arOneValue['PICT']['SRC'].'\');" title="'.$arProp['NAME'].': '.$arOneValue['NAME'].'"></span></span></li>';
-								} else {
+								}
+								else
+								{
 									$templateRow .= '<li data-treevalue="'.$arProp['ID'].'_'.$arOneValue['ID'].'" data-showtype="li" data-onevalue="'.$arOneValue['ID'].'" title="'.$arProp['NAME'].': '.$arOneValue['NAME'].'"><i></i><span class="cnt">'.$arOneValue['NAME'].'</span></li>';
 								}
 							}
@@ -3443,25 +3485,29 @@ class CNext{
 								$isHasPicture = false;
 						}
 					}
-
-					if ($isHasPicture) {
+					if($isHasPicture)
+					{
 						$templateRow .= '<div class="bx_item_detail_scu" id="#ITEM#_prop_'.$arProp['ID'].'_cont">'.
 	'<span class="'.$class_title.'">'.$hint_block.'<span>'.htmlspecialcharsex($arProp['NAME']).'</span></span>'.
-	'<div class="bx_scu_scroller_container"><div class="bx_scu"><ul id="#ITEM#_prop_'.$arProp['ID'].'_list" class="owl-carousel">';
-					} else {
+	'<div class="bx_scu_scroller_container"><div class="bx_scu"><ul id="#ITEM#_prop_'.$arProp['ID'].'_list">';
+					}
+					else
+					{
 						$templateRow .= '<div class="bx_item_detail_size" id="#ITEM#_prop_'.$arProp['ID'].'_cont">'.
 	'<span class="'.$class_title.'">'.htmlspecialcharsex($arProp['NAME']).'</span>'.
 	'<div class="bx_size_scroller_container"><div class="bx_size"><ul id="#ITEM#_prop_'.$arProp['ID'].'_list">';
 
 					}
-
 					foreach ($arProp['VALUES'] as $arOneValue){
 						if($arOneValue['ID']>0){
 							$arOneValue['NAME'] = htmlspecialcharsbx($arOneValue['NAME']);
-							if(isset($arOneValue['PICT']['SRC']) && $arOneValue['PICT']['SRC'] && $isHasPicture) {
-								$templateRow .= '<li class="slide" data-treevalue="'.$arProp['ID'].'_'.$arOneValue['ID'].'" data-image="'.$arOneValue['PICT']['SRC'].'" data-showtype="li" data-onevalue="'.$arOneValue['ID'].'"><i title="'.$arProp['NAME'].': '.$arOneValue['NAME'].'"></i>'.
+							if(isset($arOneValue['PICT']['SRC']) && $arOneValue['PICT']['SRC'] && $isHasPicture)
+							{
+								$templateRow .= '<li data-treevalue="'.$arProp['ID'].'_'.$arOneValue['ID'].'" data-showtype="li" data-onevalue="'.$arOneValue['ID'].'"><i title="'.$arProp['NAME'].': '.$arOneValue['NAME'].'"></i>'.
 		'<span class="cnt1"><span class="cnt_item" style="background-image:url(\''.$arOneValue['PICT']['SRC'].'\');" title="'.$arProp['NAME'].': '.$arOneValue['NAME'].'"></span></span></li>';
-							} else {
+							}
+							else
+							{
 								$templateRow .= '<li data-treevalue="'.$arProp['ID'].'_'.$arOneValue['ID'].'" data-showtype="li" data-onevalue="'.$arOneValue['ID'].'" title="'.$arProp['NAME'].': '.$arOneValue['NAME'].'"><i></i><span class="cnt">'.$arOneValue['NAME'].'</span></li>';
 							}
 						}
@@ -3843,7 +3889,7 @@ class CNext{
 				// price exists
 				if($totalCount > 0){
 					// rest exists
-					if((isset($arItem["CAN_BUY"]) && $arItem["CAN_BUY"]) || (isset($arItem["MIN_PRICE"]) && $arItem["MIN_PRICE"]["CAN_BUY"] == "Y")){
+					if((isset($arItem["CAN_BUY"]) && $arItem["CAN_BUY"])){
 						if($bDetail && $arItem["FRONT_CATALOG"] == "Y"){
 							$buttonACTION = 'MORE';
 							$buttonText = array(GetMessage('EXPRESSION_READ_MORE_OFFERS_DEFAULT'));
@@ -3851,7 +3897,6 @@ class CNext{
 							$buttonHTML = '<a class="btn btn-default transition_bg basket read_more" rel="nofollow" href="'.$arItem["DETAIL_PAGE_URL"].$rid.'" data-item="'.$arItem["ID"].'">'.$buttonText[0].'</a>';
 						}
 						else{
-
 							$arItem["CAN_BUY"] = 1;
 							$buttonACTION = 'ADD';
 							$buttonText = array(GetMessage('EXPRESSION_ADDTOBASKET_BUTTON_DEFAULT'), GetMessage('EXPRESSION_ADDEDTOBASKET_BUTTON_DEFAULT'));
@@ -4757,11 +4802,11 @@ class CNext{
 		return $arTemplate;
 	}
 
-	function __AdmSettingsDrawCustomRow($html){
+	public static function __AdmSettingsDrawCustomRow($html){
 		echo '<tr><td colspan="2">'.$html.'</td></tr>';
 	}
 
-	protected function __ShowFilePropertyField($name, $arOption, $values){
+	protected static function __ShowFilePropertyField($name, $arOption, $values){
 		global $bCopy, $historyId;
 
 		if(!is_array($values)){
