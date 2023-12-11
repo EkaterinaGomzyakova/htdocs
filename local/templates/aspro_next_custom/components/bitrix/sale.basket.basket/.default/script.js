@@ -1420,4 +1420,10 @@ BX.ready(function() {
 
 	if (BX.type.isNotEmptyString(basketJSParams['EVENT_ONCHANGE_ON_START']) && basketJSParams['EVENT_ONCHANGE_ON_START'] == "Y")
 		BX.onCustomEvent('OnBasketChange');
+
+	$('#santa-request').val(BX.getCookie('santa-request'));
+
+	$('#santa-request').on('input', function() {
+		BX.setCookie('santa-request', this.value, {expires: 86400, path: '/'});
+	});
 });

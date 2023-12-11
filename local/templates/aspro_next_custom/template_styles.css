@@ -6167,6 +6167,7 @@ input[type="text"], input[type="password"], input[type="email"], input[type="tel
     width: 100%;
     border: unset;
     border: 1px solid #d3d3d3;
+    border-radius: 4px;
 }
 
 textarea {

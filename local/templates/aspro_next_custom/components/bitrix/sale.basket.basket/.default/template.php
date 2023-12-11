@@ -274,6 +274,14 @@ if (empty($arResult['ERROR_MESSAGE']))
 		}
 		?>
 	</div>
+	<? /*
+	<div class="">
+		<div class="form-group">
+			<label for="santa-request">«А у Деда Мороза я попрошу…»</label>
+			<textarea id="santa-request"></textarea>
+		</div>
+	</div>
+	*/ ?>
 	<?
 	if (!empty($arResult['CURRENCIES']) && Main\Loader::includeModule('currency'))
 	{

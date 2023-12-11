@@ -7149,6 +7149,11 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
                 props: { className: 'bx-soa-customer-label' },
                 html: this.params.MESS_ORDER_DESC
             });
+            
+            if(!this.result.ORDER_DESCRIPTION && BX.getCookie('santa-request')) {
+                this.result.ORDER_DESCRIPTION = "А у Деда Мороза я попрошу: " + BX.getCookie('santa-request');
+            }
+
             input = BX.create('TEXTAREA', {
                 props: {
                     id: 'orderDescription',

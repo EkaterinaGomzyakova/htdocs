@@ -81,8 +81,6 @@
     background: #ffd02e;
     padding: 3px 8px 2px;
     line-height: 16px;
-    -webkit-border-radius: 3px;
-    -moz-border-radius: 3px;
     border-radius: 3px;
     margin: 2px 0 1px 3px;
     vertical-align: top
@@ -251,8 +249,6 @@
     background: #ffd02e;
     padding: 3px 8px 2px;
     line-height: 16px;
-    -webkit-border-radius: 3px;
-    -moz-border-radius: 3px;
     border-radius: 3px;
     margin: 1px 0 1px 3px;
 }
@@ -737,8 +733,7 @@
 }
 
 .mobile-app-menu .icon-basket .count,
-.mobile-app-menu .icon-fav .count
-{
+.mobile-app-menu .icon-fav .count {
     font-size: 11px;
     border-radius: 100%;
     text-align: center;
@@ -786,7 +781,7 @@
     display: flex;
 }
 
-.dolyami-wrapper .left{
+.dolyami-wrapper .left {
     display: flex;
     flex-direction: column;
     gap: 3px;
@@ -794,6 +789,7 @@
     flex-grow: 0;
     flex-basis: 100px;
 }
+
 .dolyami-wrapper .left a {
     width: 100%;
     display: block;
@@ -802,7 +798,7 @@
     padding: 6px;
 }
 
-.dolyami-wrapper .right{
+.dolyami-wrapper .right {
     padding-left: 10px;
 }
 
@@ -815,8 +811,8 @@
 }
 
 .dolyami-wrapper .small {
-  margin-bottom: 0;
-  font-size: 11px;
+    margin-bottom: 0;
+    font-size: 11px;
 }
 
 .dolyami-wrapper .rules {
@@ -891,7 +887,7 @@
     content: unset;
 }
 
-#headerfixed .menu-item.has_color_fill a{
+#headerfixed .menu-item.has_color_fill a {
     color: #fb4b4b;
 }
 
@@ -1114,7 +1110,7 @@
         margin-right: 10px;
         flex: 0 0 50px;
     }
-    
+
     .yandex-rating {
         margin: 10px auto;
     }
