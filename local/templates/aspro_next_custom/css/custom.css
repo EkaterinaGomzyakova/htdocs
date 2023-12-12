@@ -1023,6 +1023,53 @@
     margin: 10px 0px;
 }
 
+.section-new_year .catalog_block .catalog_item {
+    background: #355B4E;
+}
+
+.section-new_year a.dark_link {
+    color: wheat !important;
+}
+
+.section-new_year {
+    color: white;
+}
+
+.section-new_year .catalog_item:hover .item-title a {
+    color: white !important;
+    opacity: 0.9;
+}
+
+.section-new_year .dark_link:hover span {
+    color: white !important;
+}
+
+.section-new_year .item-stock>span {
+    color: white;
+}
+
+.section-new_year .cost.prices .price {
+    color: wheat;
+}
+
+.section-new_year .btn.btn-default {
+    background-color: wheat;
+    color: black;
+    border-radius: 50px;
+}
+
+.catalog .section-new_year .item_wrap:not(.touch):hover {
+    box-shadow: unset !important;
+}
+
+.section-new_year .block .catalog_block .catalog_item_wrapp  .catalog_item {
+    box-shadow: unset;
+}
+
+.section-new_year .footer_button {
+    color: wheat;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding: 0 15px

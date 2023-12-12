@@ -1,43 +1,42 @@
-
-<?if($arSeoItem):?>
+<? if ($arSeoItem) { ?>
 	<div class="seo_block">
-		<?if($arSeoItem["DETAIL_PICTURE"]):?>
-			<img src="<?=CFile::GetPath($arSeoItem["DETAIL_PICTURE"]);?>" alt="" title="" class="img-responsive"/>
-		<?endif;?>
-		<?if($arSeoItem["PREVIEW_TEXT"]):?>
-			<?=$arSeoItem["PREVIEW_TEXT"]?>
-		<?endif;?>
-		<?if($arSeoItem["PROPERTY_FORM_QUESTION_VALUE"]):?>
+		<? if ($arSeoItem["DETAIL_PICTURE"]) { ?>
+			<img src="<?= CFile::GetPath($arSeoItem["DETAIL_PICTURE"]); ?>" alt="" title="" class="img-responsive" />
+		<? } ?>
+		<? if ($arSeoItem["PREVIEW_TEXT"]) { ?>
+			<?= $arSeoItem["PREVIEW_TEXT"] ?>
+		<? } ?>
+		<? if ($arSeoItem["PROPERTY_FORM_QUESTION_VALUE"]) { ?>
 			<table class="order-block noicons">
 				<tbody>
 					<tr>
 						<td class="col-md-9 col-sm-8 col-xs-7 valign">
 							<div class="text">
-								<?$APPLICATION->IncludeComponent(
-									 'bitrix:main.include',
-									 '',
-									 Array(
-										  'AREA_FILE_SHOW' => 'page',
-										  'AREA_FILE_SUFFIX' => 'ask',
-										  'EDIT_TEMPLATE' => ''
-									 )
-								);?>		
+								<? $APPLICATION->IncludeComponent(
+									'bitrix:main.include',
+									'',
+									array(
+										'AREA_FILE_SHOW' => 'page',
+										'AREA_FILE_SUFFIX' => 'ask',
+										'EDIT_TEMPLATE' => ''
+									)
+								); ?>
 							</div>
 						</td>
 						<td class="col-md-3 col-sm-4 col-xs-5 valign">
 							<div class="btns">
-								<span><span class="btn btn-default btn-lg white transparent animate-load" data-event="jqm" data-param-form_id="ASK" data-name="question"><span><?=(strlen($arParams['S_ASK_QUESTION']) ? $arParams['S_ASK_QUESTION'] : GetMessage('S_ASK_QUESTION'))?></span></span></span>
+								<span><span class="btn btn-default btn-lg white transparent animate-load" data-event="jqm" data-param-form_id="ASK" data-name="question"><span><?= (strlen($arParams['S_ASK_QUESTION']) ? $arParams['S_ASK_QUESTION'] : GetMessage('S_ASK_QUESTION')) ?></span></span></span>
 							</div>
 						</td>
 					</tr>
 				</tbody>
 			</table>
-		<?endif;?>
-		<?if($arSeoItem["PROPERTY_TIZERS_VALUE"]):?>
-			<?$GLOBALS["arLandingTizers"] = array("ID" => $arSeoItem["PROPERTY_TIZERS_VALUE"]);?>
-			<?$APPLICATION->IncludeComponent(
-				"bitrix:news.list", 
-				"next", 
+		<? } ?>
+		<? if ($arSeoItem["PROPERTY_TIZERS_VALUE"]) { ?>
+			<? $GLOBALS["arLandingTizers"] = array("ID" => $arSeoItem["PROPERTY_TIZERS_VALUE"]); ?>
+			<? $APPLICATION->IncludeComponent(
+				"bitrix:news.list",
+				"next",
 				array(
 					"IBLOCK_TYPE" => "aspro_next_content",
 					"IBLOCK_ID" => CNextCache::$arIBlocks[SITE_ID]["aspro_next_content"]["aspro_next_tizers"][0],
@@ -61,7 +60,7 @@
 					"AJAX_OPTION_JUMP" => "N",
 					"AJAX_OPTION_STYLE" => "Y",
 					"AJAX_OPTION_HISTORY" => "N",
-					"CACHE_TYPE" =>$arParams["CACHE_TYPE"],
+					"CACHE_TYPE" => $arParams["CACHE_TYPE"],
 					"CACHE_TIME" => $arParams["CACHE_TIME"],
 					"CACHE_FILTER" => "Y",
 					"CACHE_GROUPS" => "N",
@@ -93,18 +92,19 @@
 					"SHOW_404" => "N",
 					"MESSAGE_404" => ""
 				),
-				false, array("HIDE_ICONS" => "Y")
-			);?>
-		<?endif;?>
+				false,
+				array("HIDE_ICONS" => "Y")
+			); ?>
+		<? } ?>
 	</div>
-<?endif;?>
+<? } ?>
 
-<?if($iSectionsCount):?>
+<? if ($iSectionsCount) { ?>
 	<div class="section_block">
-		<?$APPLICATION->IncludeComponent(
+		<? $APPLICATION->IncludeComponent(
 			"bitrix:catalog.section.list",
 			"front_sections_only",
-			Array(
+			array(
 				"SECTION_USER_FIELDS" => ['UF_*'],
 				"IBLOCK_TYPE" => $arParams["IBLOCK_TYPE"],
 				"IBLOCK_ID" => $arParams["IBLOCK_ID"],
@@ -114,48 +114,57 @@
 				"CACHE_TYPE" => $arParams["CACHE_TYPE"],
 				"CACHE_TIME" => $arParams["CACHE_TIME"],
 				"CACHE_GROUPS" => $arParams["CACHE_GROUPS"],
-				"SECTION_URL" => $arResult["FOLDER"].$arResult["URL_TEMPLATES"]["section"],
+				"SECTION_URL" => $arResult["FOLDER"] . $arResult["URL_TEMPLATES"]["section"],
 				"COUNT_ELEMENTS" => "N",
 				"ADD_SECTIONS_CHAIN" => ((!$iSectionsCount || $arParams['INCLUDE_SUBSECTIONS'] !== "N") ? 'N' : 'Y'),
 				"SHOW_SECTION_LIST_PICTURES" => $arParams["SHOW_SECTION_PICTURES"],
 				"TOP_DEPTH" => "1",
 			),
 			$component
-		);?>
+		); ?>
 	</div>
-<?endif;?>
-<?global $arTheme;?>
-<?$isAjax="N";?>
-<?if(isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == "xmlhttprequest"  && isset($_GET["ajax_get"]) && $_GET["ajax_get"] == "Y" || (isset($_GET["ajax_basket"]) && $_GET["ajax_basket"]=="Y")){
-	$isAjax="Y";
-}?>
-<?if(isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == "xmlhttprequest" && isset($_GET["ajax_get_filter"]) && $_GET["ajax_get_filter"] == "Y" ){
-	$isAjaxFilter="Y";
-}?>
-<?$section_pos_top = \Bitrix\Main\Config\Option::get("aspro.next", "TOP_SECTION_DESCRIPTION_POSITION", "UF_SECTION_DESCR", SITE_ID );?>
-<?$section_pos_bottom = \Bitrix\Main\Config\Option::get("aspro.next", "BOTTOM_SECTION_DESCRIPTION_POSITION", "DESCRIPTION", SITE_ID );?>
-<?if($itemsCnt):?>
-	<?if($arParams['AJAX_MODE'] == 'Y' && strpos($_SERVER['REQUEST_URI'], 'bxajaxid') !== false):?>
+<? } ?>
+<? global $arTheme; ?>
+<? $isAjax = "N"; ?>
+<? if (isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == "xmlhttprequest"  && isset($_GET["ajax_get"]) && $_GET["ajax_get"] == "Y" || (isset($_GET["ajax_basket"]) && $_GET["ajax_basket"] == "Y")) {
+	$isAjax = "Y";
+} ?>
+<? if (isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == "xmlhttprequest" && isset($_GET["ajax_get_filter"]) && $_GET["ajax_get_filter"] == "Y") {
+	$isAjaxFilter = "Y";
+} ?>
+<? $section_pos_top = \Bitrix\Main\Config\Option::get("aspro.next", "TOP_SECTION_DESCRIPTION_POSITION", "UF_SECTION_DESCR", SITE_ID); ?>
+<? $section_pos_bottom = \Bitrix\Main\Config\Option::get("aspro.next", "BOTTOM_SECTION_DESCRIPTION_POSITION", "DESCRIPTION", SITE_ID); ?>
+<? if ($itemsCnt) { ?>
+	<? if ($arParams['AJAX_MODE'] == 'Y' && strpos($_SERVER['REQUEST_URI'], 'bxajaxid') !== false) { ?>
 		<script type="text/javascript">
-			setTimeout(function(){
-				$('.ajax_load .catalog_block .catalog_item_wrapp .catalog_item .item-title').sliceHeight({resize: false});
-				$('.ajax_load .catalog_block .catalog_item_wrapp .catalog_item .cost').sliceHeight({resize: false});
-				$('.ajax_load .catalog_block .catalog_item_wrapp .item_info').sliceHeight({resize: false});
-				$('.ajax_load .catalog_block .catalog_item_wrapp').sliceHeight({classNull: '.footer_button', resize: false});
+			setTimeout(function() {
+				$('.ajax_load .catalog_block .catalog_item_wrapp .catalog_item .item-title').sliceHeight({
+					resize: false
+				});
+				$('.ajax_load .catalog_block .catalog_item_wrapp .catalog_item .cost').sliceHeight({
+					resize: false
+				});
+				$('.ajax_load .catalog_block .catalog_item_wrapp .item_info').sliceHeight({
+					resize: false
+				});
+				$('.ajax_load .catalog_block .catalog_item_wrapp').sliceHeight({
+					classNull: '.footer_button',
+					resize: false
+				});
 			}, 100);
 		</script>
-	<?endif;?>
-	<?if($arTheme["FILTER_VIEW"]["VALUE"]=="VERTICAL"){?>
-		<?//add filter with ajax?>
-		<?if($arParams['AJAX_MODE'] == 'Y' && strpos($_SERVER['REQUEST_URI'], 'bxajaxid') !== false):?>
+	<? } ?>
+	<? if ($arTheme["FILTER_VIEW"]["VALUE"] == "VERTICAL") { ?>
+		<? //add filter with ajax
+		?>
+		<? if ($arParams['AJAX_MODE'] == 'Y' && strpos($_SERVER['REQUEST_URI'], 'bxajaxid') !== false) { ?>
 			<div class="filter_tmp">
-				<?include_once(__DIR__."/../filter.php")?>
+				<? include_once(__DIR__ . "/../filter.php") ?>
 			</div>
 			<script type="text/javascript">
-
-				if(typeof window['trackBarOptions'] !== 'undefined'){
+				if (typeof window['trackBarOptions'] !== 'undefined') {
 					window['trackBarValues'] = {}
-					for(key in window['trackBarOptions']){
+					for (key in window['trackBarOptions']) {
 						window['trackBarValues'][key] = {
 							'leftPercent': window['trackBar' + key].leftPercent,
 							'leftValue': window['trackBar' + key].minInput.value,
@@ -165,25 +174,22 @@
 					}
 				}
 
-				if($('.filter_wrapper_ajax').length)
+				if ($('.filter_wrapper_ajax').length)
 					$('.filter_wrapper_ajax').remove();
 				var filter_node = $('.left_block .bx_filter.bx_filter_vertical'),
 					new_filter_node = $('<div class="filter_wrapper_ajax"></div>'),
 					left_block_node = $('#content .left_block');
-				if(!filter_node.length)
-				{
-					if(left_block_node.find('.menu_top_block').length)
+				if (!filter_node.length) {
+					if (left_block_node.find('.menu_top_block').length)
 						new_filter_node.insertAfter(left_block_node.find('.menu_top_block'));
-				}
-				else
-				{
+				} else {
 					new_filter_node.insertBefore(filter_node);
 					filter_node.remove();
 				}
 				$('.filter_tmp').appendTo($('.filter_wrapper_ajax'));
 
-				if(typeof window['trackBarOptions'] !== 'undefined'){
-					for(key in window['trackBarOptions']){
+				if (typeof window['trackBarOptions'] !== 'undefined') {
+					for (key in window['trackBarOptions']) {
 						window['trackBarOptions'][key].leftPercent = window['trackBarValues'][key].leftPercent;
 						window['trackBarOptions'][key].rightPercent = window['trackBarValues'][key].rightPercent;
 						window['trackBarOptions'][key].curMinPrice = window['trackBarValues'][key].leftValue;
@@ -193,86 +199,96 @@
 						window['trackBar' + key].maxInput.value = window['trackBarValues'][key].rightValue;
 					}
 				}
-
 			</script>
-		<?endif;?>
-		<?ob_start()?>
-			<?include_once(__DIR__."/../filter.php")?>
-		<?$html=ob_get_clean();?>
-		<?$APPLICATION->AddViewContent('left_menu', $html);?>
-	<?}?>
-	<div class="right_block1 clearfix catalog <?=strtolower($arTheme["FILTER_VIEW"]["VALUE"]);?>" id="right_block_ajax">
+		<? } ?>
+		<? ob_start() ?>
+		<? include_once(__DIR__ . "/../filter.php") ?>
+		<? $html = ob_get_clean(); ?>
+		<? $APPLICATION->AddViewContent('left_menu', $html); ?>
+	<? } ?>
+	<div class="right_block1 clearfix catalog <?= strtolower($arTheme["FILTER_VIEW"]["VALUE"]); ?>" id="right_block_ajax">
 
-		<?if($arTheme["FILTER_VIEW"]["VALUE"]=="HORIZONTAL"){?>
+		<? if ($arTheme["FILTER_VIEW"]["VALUE"] == "HORIZONTAL") { ?>
 			<div class="filter_horizontal">
-				<?include_once(__DIR__."/../filter.php")?>
+				<? include_once(__DIR__ . "/../filter.php") ?>
 			</div>
-		<?}else{?>
+		<? } else { ?>
 			<div class="js_filter filter_horizontal">
 				<div class="bx_filter bx_filter_vertical"></div>
 			</div>
-		<?}?>
-		<div class="inner_wrapper">
-<?endif;?>
-			<?if(!$arSeoItem):?>
-				<?if($arParams["SHOW_SECTION_DESC"] != 'N' && strpos($_SERVER['REQUEST_URI'], 'PAGEN') === false):?>
-					<?if($posSectionDescr=="BOTH"):?>
-						<?if ($arSection[$section_pos_top]):?>
-							<div class="group_description_block top">
-								<div><?=$arSection[$section_pos_top]?></div>
-							</div>
-						<?endif;?>
-					<?elseif($posSectionDescr=="TOP"):?>
-						<?if ($arSection[$arParams["SECTION_PREVIEW_PROPERTY"]]):?>
-							<div class="group_description_block top">
-								<div><?=$arSection[$arParams["SECTION_PREVIEW_PROPERTY"]]?></div>
-							</div>
-						<?elseif ($arSection["DESCRIPTION"]):?>
-							<div class="group_description_block top">
-								<div><?=$arSection["DESCRIPTION"]?></div>
-							</div>
-						<?elseif($arSection["UF_SECTION_DESCR"]):?>
-							<div class="group_description_block top">
-								<div><?=$arSection["UF_SECTION_DESCR"]?></div>
-							</div>
-						<?endif;?>
-					<?endif;?>
-				<?endif;?>
-			<?endif;?>
-<?if($itemsCnt):?>
-			<?if('Y' == $arParams['USE_FILTER']) {?>
+		<? } ?>
+		<div class="inner_wrapper section-<?= $arResult['VARIABLES']['SECTION_CODE'] ?>">
+		<? } ?>
+		<? if (!$arSeoItem) { ?>
+			<? if ($arParams["SHOW_SECTION_DESC"] != 'N' && strpos($_SERVER['REQUEST_URI'], 'PAGEN') === false) { ?>
+				<? if ($posSectionDescr == "BOTH") { ?>
+					<? if ($arSection[$section_pos_top]) { ?>
+						<div class="group_description_block top">
+							<div><?= $arSection[$section_pos_top] ?></div>
+						</div>
+					<? } ?>
+				<? } elseif ($posSectionDescr == "TOP") { ?>
+					<? if ($arSection[$arParams["SECTION_PREVIEW_PROPERTY"]]) { ?>
+						<div class="group_description_block top">
+							<div><?= $arSection[$arParams["SECTION_PREVIEW_PROPERTY"]] ?></div>
+						</div>
+					<? } elseif ($arSection["DESCRIPTION"]) { ?>
+						<div class="group_description_block top">
+							<div><?= $arSection["DESCRIPTION"] ?></div>
+						</div>
+					<? } elseif ($arSection["UF_SECTION_DESCR"]) { ?>
+						<div class="group_description_block top">
+							<div><?= $arSection["UF_SECTION_DESCR"] ?></div>
+						</div>
+					<? } ?>
+				<? } ?>
+			<? } ?>
+		<? } ?>
+		<? if ($itemsCnt) { ?>
+			<? if ('Y' == $arParams['USE_FILTER']) { ?>
+				<?
+				$isFilterSet = false;
+				$tmpFilter = ($GLOBALS[$arParams['FILTER_NAME']]);
+				unset($tmpFilter['FACET_OPTIONS']);
+				if($_REQUEST["set_filter"] == "y" || !empty($tmpFilter)) {
+					$isFilterSet = true;
+				}
+				?>
 				<div class="adaptive_filter">
-					<a class="filter_opener<?=(($_REQUEST["set_filter"] == "y" || !empty($GLOBALS[$arParams['FILTER_NAME']]))? " active" : "")?>"><i></i><span><?=GetMessage("CATALOG_SMART_FILTER_TITLE")?></span></a>
+					<a class="filter_opener <?= $isFilterSet ? "active" : "" ?>">
+						<i></i>
+						<span><?= GetMessage("CATALOG_SMART_FILTER_TITLE") ?></span>
+					</a>
 				</div>
 				<script type="text/javascript">
-				checkTopFilter();
-				$(".filter_opener").click(function(){
-					$(this).toggleClass("opened");
-					$(".bx_filter_vertical, .bx_filter").slideToggle(333);
-				});
+					checkTopFilter();
+					$(".filter_opener").click(function() {
+						$(this).toggleClass("opened");
+						$(".bx_filter_vertical, .bx_filter").slideToggle(333);
+					});
 				</script>
 			<? } ?>
 
-			<?if($isAjax=="N"){
+			<? if ($isAjax == "N") {
 				$frame = new \Bitrix\Main\Page\FrameHelper("viewtype-block");
-				$frame->begin();?>
-			<?}?>
-			<?include_once(__DIR__."/../sort.php");?>
+				$frame->begin(); ?>
+			<? } ?>
+			<? include_once(__DIR__ . "/../sort.php"); ?>
 
-			<?if($isAjax=="Y"){
+			<? if ($isAjax == "Y") {
 				$APPLICATION->RestartBuffer();
-			}?>
-			<?$show = $arParams["PAGE_ELEMENT_COUNT"];?>
-			<?if($isAjax=="N"){?>
-				<div class="ajax_load <?=$display;?>">
-			<?}?>
-				<?$APPLICATION->IncludeComponent(
+			} ?>
+			<? $show = $arParams["PAGE_ELEMENT_COUNT"]; ?>
+			<? if ($isAjax == "N") { ?>
+				<div class="ajax_load <?= $display; ?>">
+				<? } ?>
+				<? $APPLICATION->IncludeComponent(
 					"bitrix:catalog.section",
 					$template,
-					Array(
+					array(
 						"USE_REGION" => ($arRegion ? "Y" : "N"),
 						"STORES" => $arParams['STORES'],
-						"SHOW_UNABLE_SKU_PROPS"=>$arParams["SHOW_UNABLE_SKU_PROPS"],
+						"SHOW_UNABLE_SKU_PROPS" => $arParams["SHOW_UNABLE_SKU_PROPS"],
 						"SEF_URL_TEMPLATES" => $arParams["SEF_URL_TEMPLATES"],
 						"IBLOCK_TYPE" => $arParams["IBLOCK_TYPE"],
 						"IBLOCK_ID" => $arParams["IBLOCK_ID"],
@@ -305,8 +321,8 @@
 
 						"OFFERS_LIMIT" => $arParams["LIST_OFFERS_LIMIT"],
 
-						"SECTION_URL" => $arResult["FOLDER"].$arResult["URL_TEMPLATES"]["section"],
-						"DETAIL_URL" => $arResult["FOLDER"].$arResult["URL_TEMPLATES"]["element"],
+						"SECTION_URL" => $arResult["FOLDER"] . $arResult["URL_TEMPLATES"]["section"],
+						"DETAIL_URL" => $arResult["FOLDER"] . $arResult["URL_TEMPLATES"]["element"],
 						"BASKET_URL" => $arParams["BASKET_URL"],
 						"ACTION_VARIABLE" => $arParams["ACTION_VARIABLE"],
 						"PRODUCT_ID_VARIABLE" => $arParams["PRODUCT_ID_VARIABLE"],
@@ -318,7 +334,7 @@
 						"AJAX_OPTION_JUMP" => $arParams["AJAX_OPTION_JUMP"],
 						"AJAX_OPTION_STYLE" => $arParams["AJAX_OPTION_STYLE"],
 						"AJAX_OPTION_HISTORY" => $arParams["AJAX_OPTION_HISTORY"],
-						"CACHE_TYPE" =>$arParams["CACHE_TYPE"],
+						"CACHE_TYPE" => $arParams["CACHE_TYPE"],
 						"CACHE_TIME" => $arParams["CACHE_TIME"],
 						"CACHE_GROUPS" => $arParams["CACHE_GROUPS"],
 						"CACHE_FILTER" => "Y",
@@ -381,43 +397,45 @@
 						"STIKERS_PROP" => $arParams["STIKERS_PROP"],
 						"SHOW_RATING" => $arParams["SHOW_RATING"],
 						'COMPATIBLE_MODE' => $arParams['COMPATIBLE_MODE'],
-					), $component, array("HIDE_ICONS" => $isAjax)
-				);?>
-<?endif;?>
-			<?if($isAjax=="N"){?>
-				<?if(!$arSeoItem):?>
-					<?if($arParams["SHOW_SECTION_DESC"] != 'N' && strpos($_SERVER['REQUEST_URI'], 'PAGEN') === false):?>
-						<?if($posSectionDescr=="BOTH"):?>
-							<?if($arSection[$section_pos_bottom]):?>
+					),
+					$component,
+					array("HIDE_ICONS" => $isAjax)
+				); ?>
+			<? } ?>
+			<? if ($isAjax == "N") { ?>
+				<? if (!$arSeoItem) { ?>
+					<? if ($arParams["SHOW_SECTION_DESC"] != 'N' && strpos($_SERVER['REQUEST_URI'], 'PAGEN') === false) { ?>
+						<? if ($posSectionDescr == "BOTH") { ?>
+							<? if ($arSection[$section_pos_bottom]) { ?>
 								<div class="group_description_block bottom">
-									<div><?=$arSection[$section_pos_bottom]?></div>
+									<div><?= $arSection[$section_pos_bottom] ?></div>
 								</div>
-							<?endif;?>
-						<?elseif($posSectionDescr=="BOTTOM"):?>
-							<?if($arSection[$arParams["SECTION_PREVIEW_PROPERTY"]]):?>
+							<? } ?>
+						<? } elseif ($posSectionDescr == "BOTTOM") { ?>
+							<? if ($arSection[$arParams["SECTION_PREVIEW_PROPERTY"]]) { ?>
 								<div class="group_description_block bottom">
-									<div><?=$arSection[$arParams["SECTION_PREVIEW_PROPERTY"]]?></div>
+									<div><?= $arSection[$arParams["SECTION_PREVIEW_PROPERTY"]] ?></div>
 								</div>
-							<?elseif ($arSection["DESCRIPTION"]):?>
+							<? } elseif ($arSection["DESCRIPTION"]) { ?>
 								<div class="group_description_block bottom">
-									<div><?=$arSection["DESCRIPTION"]?></div>
+									<div><?= $arSection["DESCRIPTION"] ?></div>
 								</div>
-							<?elseif($arSection["UF_SECTION_DESCR"]):?>
+							<? } elseif ($arSection["UF_SECTION_DESCR"]) { ?>
 								<div class="group_description_block bottom">
-									<div><?=$arSection["UF_SECTION_DESCR"]?></div>
+									<div><?= $arSection["UF_SECTION_DESCR"] ?></div>
 								</div>
-							<?endif;?>
-						<?endif;?>
-					<?endif;?>
-				<?else:?>
-					<?if($arSeoItem["DETAIL_TEXT"]):?>
-						<?=$arSeoItem["DETAIL_TEXT"];?>
-					<?endif;?>
-					<?if($arSeoItem["PROPERTY_SECTION_VALUE"]):?>
-						<?$GLOBALS["arLandingSections"] = array("PROPERTY_SECTION" => $arSeoItem["PROPERTY_SECTION_VALUE"]);?>
-						<?$APPLICATION->IncludeComponent(
-							"bitrix:news.list", 
-							"landings_list", 
+							<? } ?>
+						<? } ?>
+					<? } ?>
+				<? } else { ?>
+					<? if ($arSeoItem["DETAIL_TEXT"]) { ?>
+						<?= $arSeoItem["DETAIL_TEXT"]; ?>
+					<? } ?>
+					<? if ($arSeoItem["PROPERTY_SECTION_VALUE"]) { ?>
+						<? $GLOBALS["arLandingSections"] = array("PROPERTY_SECTION" => $arSeoItem["PROPERTY_SECTION_VALUE"]); ?>
+						<? $APPLICATION->IncludeComponent(
+							"bitrix:news.list",
+							"landings_list",
 							array(
 								"IBLOCK_TYPE" => "aspro_next_catalog",
 								"IBLOCK_ID" => CNextCache::$arIBlocks[SITE_ID]["aspro_next_catalog"]["aspro_next_catalog_info"][0],
@@ -444,7 +462,7 @@
 								"AJAX_OPTION_JUMP" => "N",
 								"AJAX_OPTION_STYLE" => "Y",
 								"AJAX_OPTION_HISTORY" => "N",
-								"CACHE_TYPE" =>$arParams["CACHE_TYPE"],
+								"CACHE_TYPE" => $arParams["CACHE_TYPE"],
 								"CACHE_TIME" => $arParams["CACHE_TIME"],
 								"CACHE_FILTER" => "Y",
 								"CACHE_GROUPS" => "N",
@@ -477,85 +495,84 @@
 								"SHOW_404" => "N",
 								"MESSAGE_404" => ""
 							),
-							false, array("HIDE_ICONS" => "Y")
-						);?>
-					<?endif;?>
-				<?endif;?>
-<?if($itemsCnt):?>
-				<div class="clear"></div>
+							false,
+							array("HIDE_ICONS" => "Y")
+						); ?>
+					<? } ?>
+				<? } ?>
+				<? if ($itemsCnt) { ?>
+					<div class="clear"></div>
 				</div>
-<?endif;?>
-			<?}?>
-<?if($itemsCnt):?>
-			<?if($isAjax!="Y"){?>
-				<?$frame->end();?>
-			<?}?>
-			<?if($isAjax=="Y"){
+			<? } ?>
+		<? } ?>
+		<? if ($itemsCnt) { ?>
+			<? if ($isAjax != "Y") { ?>
+				<? $frame->end(); ?>
+			<? } ?>
+			<? if ($isAjax == "Y") {
 				die();
-			}?>
+			} ?>
 		</div>
 	</div>
-<?else:?>
-	<?if(!$section):?>
-		<?\Bitrix\Iblock\Component\Tools::process404(
-			trim($arParams["MESSAGE_404"]) ?: GetMessage("T_NEWS_NEWS_NA")
-			,true
-			,$arParams["SET_STATUS_404"] === "Y"
-			,$arParams["SHOW_404"] === "Y"
-			,$arParams["FILE_404"]
-		);?>
-	<?else:?>
-		<?if(!$iSectionsCount):?>
+<? } else { ?>
+	<? if (!$section) { ?>
+		<? \Bitrix\Iblock\Component\Tools::process404(
+					trim($arParams["MESSAGE_404"]) ?: GetMessage("T_NEWS_NEWS_NA"),
+					true,
+					$arParams["SET_STATUS_404"] === "Y",
+					$arParams["SHOW_404"] === "Y",
+					$arParams["FILE_404"]
+				); ?>
+	<? } else { ?>
+		<? if (!$iSectionsCount) { ?>
 			<div class="no_goods">
 				<div class="no_products">
 					<div class="wrap_text_empty">
-						<?if($_REQUEST["set_filter"]){?>
-							<?$APPLICATION->IncludeFile(SITE_DIR."include/section_no_products_filter.php", Array(), Array("MODE" => "html",  "NAME" => GetMessage('EMPTY_CATALOG_DESCR')));?>
-						<?}else{?>
-							<?$APPLICATION->IncludeFile(SITE_DIR."include/section_no_products.php", Array(), Array("MODE" => "html",  "NAME" => GetMessage('EMPTY_CATALOG_DESCR')));?>
-						<?}?>
+						<? if ($_REQUEST["set_filter"]) { ?>
+							<? $APPLICATION->IncludeFile(SITE_DIR . "include/section_no_products_filter.php", array(), array("MODE" => "html",  "NAME" => GetMessage('EMPTY_CATALOG_DESCR'))); ?>
+						<? } else { ?>
+							<? $APPLICATION->IncludeFile(SITE_DIR . "include/section_no_products.php", array(), array("MODE" => "html",  "NAME" => GetMessage('EMPTY_CATALOG_DESCR'))); ?>
+						<? } ?>
 					</div>
 				</div>
 			</div>
-		<?endif;?>
+		<? } ?>
 		<?
-		$ipropValues = new \Bitrix\Iblock\InheritedProperty\SectionValues($arParams["IBLOCK_ID"], IntVal($arSection["ID"]));
-		$arValues = $ipropValues->getValues();
-		if($arParams["SET_TITLE"] !== 'N'){
-			$page_h1 = $arValues['SECTION_PAGE_TITLE'] ? $arValues['SECTION_PAGE_TITLE'] : $arSection["NAME"];
-			if($page_h1){
-				$APPLICATION->SetTitle($page_h1);
-			}
-			else{
-				$APPLICATION->SetTitle($arSection["NAME"]);
-			}
-		}
-		$page_title = $arValues['SECTION_META_TITLE'] ? $arValues['SECTION_META_TITLE'] : $arSection["NAME"];
-		if($page_title){
-			$APPLICATION->SetPageProperty("title", $page_title);
-		}
-		if($arValues['SECTION_META_DESCRIPTION']){
-			$APPLICATION->SetPageProperty("description", $arValues['SECTION_META_DESCRIPTION']);
-		}
-		if($arValues['SECTION_META_KEYWORDS']){
-			$APPLICATION->SetPageProperty("keywords", $arValues['SECTION_META_KEYWORDS']);
-		}
+				$ipropValues = new \Bitrix\Iblock\InheritedProperty\SectionValues($arParams["IBLOCK_ID"], IntVal($arSection["ID"]));
+				$arValues = $ipropValues->getValues();
+				if ($arParams["SET_TITLE"] !== 'N') {
+					$page_h1 = $arValues['SECTION_PAGE_TITLE'] ? $arValues['SECTION_PAGE_TITLE'] : $arSection["NAME"];
+					if ($page_h1) {
+						$APPLICATION->SetTitle($page_h1);
+					} else {
+						$APPLICATION->SetTitle($arSection["NAME"]);
+					}
+				}
+				$page_title = $arValues['SECTION_META_TITLE'] ? $arValues['SECTION_META_TITLE'] : $arSection["NAME"];
+				if ($page_title) {
+					$APPLICATION->SetPageProperty("title", $page_title);
+				}
+				if ($arValues['SECTION_META_DESCRIPTION']) {
+					$APPLICATION->SetPageProperty("description", $arValues['SECTION_META_DESCRIPTION']);
+				}
+				if ($arValues['SECTION_META_KEYWORDS']) {
+					$APPLICATION->SetPageProperty("keywords", $arValues['SECTION_META_KEYWORDS']);
+				}
 		?>
-	<?endif;?>
-<?endif;?>
+	<? } ?>
+<? } ?>
 <?
-if($arSeoItem)
-{
+if ($arSeoItem) {
 	$langing_seo_h1 = ($arSeoItem["IPROPERTY_VALUES"]["ELEMENT_PAGE_TITLE"] != "" ? $arSeoItem["IPROPERTY_VALUES"]["ELEMENT_PAGE_TITLE"] : $arSeoItem["NAME"]);
 	$APPLICATION->SetTitle($langing_seo_h1);
 
-	if($arSeoItem["IPROPERTY_VALUES"]["ELEMENT_META_TITLE"])
+	if ($arSeoItem["IPROPERTY_VALUES"]["ELEMENT_META_TITLE"])
 		$APPLICATION->SetPageProperty("title", $arSeoItem["IPROPERTY_VALUES"]["ELEMENT_META_TITLE"]);
-	
-	if($arSeoItem["IPROPERTY_VALUES"]["ELEMENT_META_DESCRIPTION"])
+
+	if ($arSeoItem["IPROPERTY_VALUES"]["ELEMENT_META_DESCRIPTION"])
 		$APPLICATION->SetPageProperty("description", $arSeoItem["IPROPERTY_VALUES"]["ELEMENT_META_DESCRIPTION"]);
-	
-	if($arSeoItem["IPROPERTY_VALUES"]['ELEMENT_META_KEYWORDS'])
-		$APPLICATION->SetPageProperty("keywords", $arSeoItem["IPROPERTY_VALUES"]['ELEMENT_META_KEYWORDS']);	
+
+	if ($arSeoItem["IPROPERTY_VALUES"]['ELEMENT_META_KEYWORDS'])
+		$APPLICATION->SetPageProperty("keywords", $arSeoItem["IPROPERTY_VALUES"]['ELEMENT_META_KEYWORDS']);
 }
 ?>

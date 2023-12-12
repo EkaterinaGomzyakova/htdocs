@@ -274,14 +274,14 @@ if (empty($arResult['ERROR_MESSAGE']))
 		}
 		?>
 	</div>
-	<? /*
+
 	<div class="">
 		<div class="form-group">
-			<label for="santa-request">«А у Деда Мороза я попрошу…»</label>
+			<label for="santa-request">«А у &#127877;Деда Мороза я попрошу…»<br><small><a style="font-weight: 400; text-decoration: underline;" href="/promo/pismo_dedu_morozu/" target="_blank">Условия акции</a></small></label>
 			<textarea id="santa-request"></textarea>
 		</div>
 	</div>
-	*/ ?>
+
 	<?
 	if (!empty($arResult['CURRENCIES']) && Main\Loader::includeModule('currency'))
 	{
