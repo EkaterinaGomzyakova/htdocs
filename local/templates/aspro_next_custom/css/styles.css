@@ -1,0 +1,68 @@
+.basket-items-list-table .basket-item-block-properties {
+    display: flex;
+    flex-flow: column;
+    overflow: hidden;
+}
+
+.basket-items-list-table .slide .basket-item-scu-item-inner {
+    background-size: contain;
+    width: 100px;
+    height: 65px;
+}
+
+.basket-items-list-table .basket-item-property-name {
+    min-width: 250px;
+}
+
+.basket-item-block-info .basket-item-block-properties .basket-item-property-scu-image .basket-item-scu-list {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.basket-item-block-info .basket-item-block-properties .basket-item-property-scu-image {
+    margin-bottom: 15px;
+}
+
+.basket-item-block-info .basket-item-block-properties .basket-item-property-scu-image li {
+    min-width: 125px;
+    display: block;
+    width: 125px;
+}
+
+.basket-item-block-info .basket-item-block-properties .basket-item-property-scu-image li span {
+    background-size: cover;
+    background-position: top left;
+    width: 100%;
+    display: block;
+    height: 75px;
+}
+
+.basket-items-list-item-descriptions-inner .basket-item-block-image {
+    min-width: 150px;
+}
+
+.sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-imgcontainer {
+    background-position: 0px 15px;
+}
+
+.basket-items-list-item-descriptions-inner .basket-item-block-image .basket-item-image {
+    max-width: unset;
+    max-height: unset;
+}
+
+.basket-item-block-properties .basket-item-property-scu-text {
+    flex-flow: column;
+    align-items: flex-start;
+}
+
+.basket-items-list-table .basket-item-info-name {
+    margin-bottom: 15px
+}
+
+.basket-items-list-table .basket-item-info-name a {
+    font-weight: 600;
+}
+
+.basket-items-list-table .basket-item-property-name {
+    margin-bottom: 5px;
+}

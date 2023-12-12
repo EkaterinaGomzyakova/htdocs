@@ -114,3 +114,10 @@
     font-size: 12px;
     font-weight: bold;
 }
+
+.adm-list-table-cell img {
+    max-height: 200px;
+    max-width: 200px;
+    width: auto !important;
+    height: auto !important;
+}

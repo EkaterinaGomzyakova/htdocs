@@ -3564,10 +3564,6 @@ ul.tabs li.stretch {
 		float: none;
 	}
 
-	body .catalog_detail .item_main_info .right_info {
-		padding: 0;
-	}
-
 	body .catalog_detail .extended_info {
 		margin-bottom: 0;
 	}
@@ -5082,6 +5078,10 @@ ul.tabs li.stretch {
 }
 
 @media (max-width: 767px) {
+	body .catalog_detail .item_main_info .right_info {
+		padding: 0;
+		width: 100%;
+	}
 	.phones .order_wrap_btn {
 		display: none;
 	}

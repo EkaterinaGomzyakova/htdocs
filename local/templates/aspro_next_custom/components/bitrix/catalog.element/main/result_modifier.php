@@ -128,11 +128,11 @@ $strEmptyPreview = SITE_TEMPLATE_PATH . '/images/no_photo_medium.png';
 if (file_exists($_SERVER['DOCUMENT_ROOT'] . $strEmptyPreview)) {
 	$arSizes = getimagesize($_SERVER['DOCUMENT_ROOT'] . $strEmptyPreview);
 	if (!empty($arSizes)) {
-		$arEmptyPreview = array(
-			'SRC' => $strEmptyPreview,
-			'WIDTH' => (int)$arSizes[0],
-			'HEIGHT' => (int)$arSizes[1]
-		);
+		$arEmptyPreview = [
+			'BIG'=> $strEmptyPreview,
+			'SMALL' => $strEmptyPreview,
+			'THUMB' => $strEmptyPreview,
+		];
 	}
 	unset($arSizes);
 }
@@ -203,9 +203,7 @@ if ($arResult['PREVIEW_PICTURE'] && 'Y' == $arParams['ADD_DETAIL_TO_SLIDER'] && 
 		0 => $arOffer['PREVIEW_PICTURE']['SRC'],
 	);
 } else {
-	$productSlider = array(
-		0 => $arEmptyPreview
-	);
+	$productSlider = [$arEmptyPreview];
 }
 
 
@@ -226,9 +224,9 @@ if ($productSlider) {
 		} else {
 			$productSlider[$i] = array(
 				"TYPE" => "image",
-				"BIG" => ['src' => $arImage],
-				"SMALL" => ['src' => $arImage],
-				"THUMB" => ['src' => $arImage],
+				"BIG" => ['src' => $arImage['BIG']],
+				"SMALL" => ['src' => $arImage['SMALL']],
+				"THUMB" => ['src' => $arImage['THUMB']],
 			);
 		}
 	}
@@ -629,7 +627,7 @@ if ($arResult['CATALOG'] && isset($arResult['OFFERS']) && !empty($arResult['OFFE
 				'CATALOG_SUBSCRIBE' => $arOffer['CATALOG_SUBSCRIBE'],
 				'SLIDER' => $arOffer['MORE_PHOTO'],
 				'SLIDER_COUNT' => $arOffer['MORE_PHOTO_COUNT'],
-				'AVAILIABLE' => CNext::GetQuantityArray($totalCount, array(), "Y"),
+				'AVAILABLE' => CNext::GetQuantityArray($totalCount, array(), "Y"),
 				'URL' => $arOffer['DETAIL_PAGE_URL'],
 				'CONFIG' => $arAddToBasketData,
 				'HTML' => $arAddToBasketData["HTML"],
@@ -960,8 +958,11 @@ function array_orderby()
 	return array_pop($args);
 }
 
+
 foreach ($arSKUPropList as $key => $arProp) {
-	$arSKUPropList[$key]['VALUES'] = array_orderby($arSKUPropList[$key]['VALUES'], 'AVAILABLE', SORT_DESC, 'NAME', SORT_ASC);
+	if(is_array($arSKUPropList[$key]['VALUES'])) {
+		$arSKUPropList[$key]['VALUES'] = array_orderby($arSKUPropList[$key]['VALUES'], 'AVAILABLE', SORT_DESC, 'NAME', SORT_ASC);
+	}
 }
 
 
