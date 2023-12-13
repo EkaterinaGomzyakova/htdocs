@@ -206,7 +206,7 @@
 		<? $html = ob_get_clean(); ?>
 		<? $APPLICATION->AddViewContent('left_menu', $html); ?>
 	<? } ?>
-	<div class="right_block1 clearfix catalog <?= strtolower($arTheme["FILTER_VIEW"]["VALUE"]); ?>" id="right_block_ajax">
+	<div class="right_block1 clearfix catalog <?= strtolower($arTheme["FILTER_VIEW"]["VALUE"]); ?>" id="right_block_ajax" data-design="section-<?= $arResult['VARIABLES']['SECTION_CODE'] ?>">
 
 		<? if ($arTheme["FILTER_VIEW"]["VALUE"] == "HORIZONTAL") { ?>
 			<div class="filter_horizontal">
@@ -217,7 +217,7 @@
 				<div class="bx_filter bx_filter_vertical"></div>
 			</div>
 		<? } ?>
-		<div class="inner_wrapper section-<?= $arResult['VARIABLES']['SECTION_CODE'] ?>">
+		<div class="inner_wrapper">
 		<? } ?>
 		<? if (!$arSeoItem) { ?>
 			<? if ($arParams["SHOW_SECTION_DESC"] != 'N' && strpos($_SERVER['REQUEST_URI'], 'PAGEN') === false) { ?>

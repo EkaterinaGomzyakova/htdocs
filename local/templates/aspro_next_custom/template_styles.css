@@ -2743,14 +2743,6 @@ body .left_block .left_menu li.exit a:before {
     background-position: -1px -61px
 }
 
-.block .catalog_block .catalog_item_wrapp:hover, .block .catalog_block .catalog_item_wrapp.hover {
-    z-index: 60
-}
-
-.block .catalog_block .catalog_item.touch.hover {
-    z-index: 60
-}
-
 .block .catalog_block .catalog_item_wrapp .catalog_item {
     box-shadow: 0 0 0 1px #F2F2F2 inset;
 }
@@ -2776,11 +2768,6 @@ body .left_block .left_menu li.exit a:before {
     border-radius: 16px;
     background: #fff5e8;
     margin: 5px;
-}
-
-.catalog_block .catalog_item:hover {
-    z-index: 1;
-    box-shadow: 0 0 20px 0 rgba(0, 0, 0, .15);
 }
 
 .catalog_block .catalog_item img, .product_slider .catalog_item img {
@@ -6659,7 +6646,7 @@ b, strong, .popup .popup-intro .pop-up-title, .registraion-page .top p, .basket_
     color: #333
 }
 
-a:hover, .link:hover, .header_wrap .top-h-row .menu li>a:hover, .top-h-row .menu li.current>a, .phones .phone_wrap a, .phones .order_wrap_btn:hover, .avtorization-call.enter, .main-nav ul.menu>li>a, ul.mini-menu li a, body .main-nav .menu>li.current>a, .white #header .catalog_menu ul.menu>li a, ul.menu .child li.menu_title a, ul.menu .child li.menu_item a:hover, #header .catalog_menu ul.menu>li>a, #header .catalog_menu ul.menu>li.current>a, .wrapper.has_menu .white #header .catalog_menu ul.menu>li:hover>a, body .white #header ul.menu li .child.submenu .child_wrapp a:hover, body .wrapper.has_menu #header ul.menu li .child.submenu .child_wrapp a:not(.title):hover, ul.menu li .depth3 a.title:hover, #header .wrapper_middle_menu .menu>li .child.submenu .child_wrapp a.current:not(.title), #header .menu>li .child_wrapp a.current:not(.title), body #header ul.menu li .child.submenu.line .child_wrapp>a, .search_middle_block .middle_form .noborder, .basket_wrapp .wraps_icon_block .count a, .basket_wrapp .wraps_icon_block .count .text, .basket_wrapp .basket_block .title, .cost.prices .price, .sale_block .text, .sale_block .value, .news .item .info .date, .stores .stores_list .item a:hover span, .footer_top .sblock .wrap_more_text, .footer_top .sblock .wrap_more_text div, .footer_bottom .submenu_top .menu_item a, .img_block_capcha .reload:hover, .form-control .forgot:hover, .basket_fly .basket_title, .basket_sort ul.tabs li.cur span, .basket_sort ul.tabs li:hover .wrap_li>span, .basket_sort ul.tabs li:hover .wrap_li>span *, .module-cart .name-cell a:hover, .basket_sort ul.tabs li.cur .wrap_li>span, .basket_sort ul.tabs li.cur .wrap_li>span *, .basket_sort ul.tabs li .wrap_li>span *, .section_item_inner .section_info ul li a:hover, .bx_filter .bx_filter_popup_result a, .catalog_item:hover .item-title a, .item-title a:not(.dark-color):hover, li.item:hover a, .item_wrap:hover .item-title a, .view_sale_block .values, .more_text_ajax:hover, .bx_compare .compare_view .item_block:hover a, .item-stock .store_link:hover, .set_block .item:hover .item_info a, .item .date_small, .articles-list.news .item:hover .item-title a, .jobs_wrapp .item .name tr:hover .link, .basket_wrapp .empty_cart:not(.bcart) .wraps_icon_block .count span a, .basket_wrapp .basket_empty .wraps_icon_block.basket .count span, .basket_wrapp .basket_fly .basket_count.empty .wraps_icon_block.basket .count span {
+.header_wrap .top-h-row .menu li>a:hover, .top-h-row .menu li.current>a, .phones .phone_wrap a, .phones .order_wrap_btn:hover, .avtorization-call.enter, .main-nav ul.menu>li>a, ul.mini-menu li a, body .main-nav .menu>li.current>a, .white #header .catalog_menu ul.menu>li a, ul.menu .child li.menu_title a, ul.menu .child li.menu_item a:hover, #header .catalog_menu ul.menu>li>a, #header .catalog_menu ul.menu>li.current>a, .wrapper.has_menu .white #header .catalog_menu ul.menu>li:hover>a, body .white #header ul.menu li .child.submenu .child_wrapp a:hover, body .wrapper.has_menu #header ul.menu li .child.submenu .child_wrapp a:not(.title):hover, ul.menu li .depth3 a.title:hover, #header .wrapper_middle_menu .menu>li .child.submenu .child_wrapp a.current:not(.title), #header .menu>li .child_wrapp a.current:not(.title), body #header ul.menu li .child.submenu.line .child_wrapp>a, .search_middle_block .middle_form .noborder, .basket_wrapp .wraps_icon_block .count a, .basket_wrapp .wraps_icon_block .count .text, .basket_wrapp .basket_block .title, .cost.prices .price, .sale_block .text, .sale_block .value, .news .item .info .date, .stores .stores_list .item a:hover span, .footer_top .sblock .wrap_more_text, .footer_top .sblock .wrap_more_text div, .footer_bottom .submenu_top .menu_item a, .img_block_capcha .reload:hover, .form-control .forgot:hover, .basket_fly .basket_title, .basket_sort ul.tabs li.cur span, .basket_sort ul.tabs li:hover .wrap_li>span, .basket_sort ul.tabs li:hover .wrap_li>span *, .module-cart .name-cell a:hover, .basket_sort ul.tabs li.cur .wrap_li>span, .basket_sort ul.tabs li.cur .wrap_li>span *, .basket_sort ul.tabs li .wrap_li>span *, .section_item_inner .section_info ul li a:hover, .bx_filter .bx_filter_popup_result a, .catalog_item:hover .item-title a, .item-title a:not(.dark-color):hover, li.item:hover a, .item_wrap:hover .item-title a, .view_sale_block .values, .more_text_ajax:hover, .bx_compare .compare_view .item_block:hover a, .item-stock .store_link:hover, .set_block .item:hover .item_info a, .item .date_small, .articles-list.news .item:hover .item-title a, .jobs_wrapp .item .name tr:hover .link, .basket_wrapp .empty_cart:not(.bcart) .wraps_icon_block .count span a, .basket_wrapp .basket_empty .wraps_icon_block.basket .count span, .basket_wrapp .basket_fly .basket_count.empty .wraps_icon_block.basket .count span {
     color: #3a3a3a;
 }
 
@@ -14337,10 +14324,6 @@ body .catalog_item .footer_button, body .catalog_item.hover .footer_button {
     cursor: default
 }
 
-body .tabs_slider .catalog_item:hover {
-    z-index: 4
-}
-
 .bx-firefox body .tabs_slider .catalog_item:hover .inner_wrap {
     box-shadow: 0 0 15px 0 rgba(0, 0, 0, .15)
 }
@@ -20521,16 +20504,6 @@ div[id^="smartFilterDropDown"] .popup-window-top-row, div[id^="smartFilterDropDo
     padding-bottom: 0
 }
 
-.tabs_slider .catalog_item:not(.touch):hover, .tabs_slider .catalog_item.hover {
-    z-index: 58
-}
-
-.catalog_block .item_wrap:not(.touch):hover .hover_block, .catalog_block .item_wrap.hover .hover_block {
-    opacity: 1;
-    visibility: visible;
-    max-height: 500px
-}
-
 .catalog_block+.bottom_nav .ajax_load_btn {
     padding: 0;
     position: relative;
@@ -20549,10 +20522,6 @@ div[id^="smartFilterDropDown"] .popup-window-top-row, div[id^="smartFilterDropDo
 .catalog_block .view_sale_block {
     margin-left: auto;
     margin-right: auto
-}
-
-.catalog_block .catalog_item_wrapp.item {
-    margin-bottom: -1px
 }
 
 .module_products_list .foto-cell .image_wrapper_block, .module_products_list .foto-cell .image_wrapper_block a {

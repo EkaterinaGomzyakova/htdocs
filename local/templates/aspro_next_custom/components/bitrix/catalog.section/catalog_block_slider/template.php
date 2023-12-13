@@ -95,12 +95,7 @@
 											<?else:?>
 												<img loading="lazy"  src="<?=SITE_TEMPLATE_PATH?>/images/no_photo_medium.png" alt="<?=$a_alt;?>" title="<?=$a_title;?>" />
 											<?endif;?>
-											<?if($fast_view_text_tmp = CNext::GetFrontParametrValue('EXPRESSION_FOR_FAST_VIEW'))
-												$fast_view_text = $fast_view_text_tmp;
-											else
-												$fast_view_text = GetMessage('FAST_VIEW');?>
 										</a>
-										<div class="fast_view_block" data-event="jqm" data-param-form_id="fast_view" data-param-iblock_id="<?=$arItem["IBLOCK_ID"];?>" data-param-id="<?=$arItem["ID"];?>" data-param-item_href="<?=urlencode($arItem["DETAIL_PAGE_URL"]);?>" data-name="fast_view"><?=$fast_view_text;?></div>
 									</div>
 									<div class="item_info <?=$arParams["TYPE_SKU"]?>">
 										<div class="item-title">

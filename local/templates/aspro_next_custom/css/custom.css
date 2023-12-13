@@ -1028,11 +1028,12 @@
 }
 
 .section-new_year a.dark_link {
-    color: wheat !important;
+    color: white !important;
 }
 
 .section-new_year {
     color: white;
+    padding-top: 15px !important;
 }
 
 .section-new_year .catalog_item:hover .item-title a {
@@ -1049,7 +1050,7 @@
 }
 
 .section-new_year .cost.prices .price {
-    color: wheat;
+    color: white;
 }
 
 .section-new_year .btn.btn-default {
@@ -1063,10 +1064,24 @@
 }
 
 .section-new_year .block .catalog_block .catalog_item_wrapp  .catalog_item {
-    box-shadow: unset;
+    box-shadow: 0px 0px 0px 1px rgba(0,0,0,0.2);
 }
 
 .section-new_year .footer_button {
+    color: wheat;
+}
+
+.section-new_year {
+    background: url(../images/new-year-background.jpg);
+    background-size: 100%;
+    border-radius: 10px;
+}
+
+.section-new_year .sort_header .sort_filter a {
+    color: white;
+}
+
+.section-new_year .sort_header .sort_filter a.current {
     color: wheat;
 }
 

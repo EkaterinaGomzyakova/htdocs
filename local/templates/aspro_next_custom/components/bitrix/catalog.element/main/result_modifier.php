@@ -199,9 +199,11 @@ if ($arResult['PREVIEW_PICTURE'] && 'Y' == $arParams['ADD_DETAIL_TO_SLIDER'] && 
 	$productSlider = CNext::getSliderForItemExt($arResult, $arParams['ADD_PICT_PROP'], 'Y' == $arParams['ADD_DETAIL_TO_SLIDER']);
 } else if (count($arResult['OFFERS']) > 0 && strlen(current($arResult['OFFERS'])['PREVIEW_PICTURE']['SRC']) > 0) {
 	$arOffer = current($arResult['OFFERS']);
-	$productSlider = array(
-		0 => $arOffer['PREVIEW_PICTURE']['SRC'],
-	);
+	$productSlider[] = [
+		'BIG' => $arOffer['PREVIEW_PICTURE']['SRC'],
+		'SMALL' => $arOffer['PREVIEW_PICTURE']['SRC'],
+		'THUMB' => $arOffer['PREVIEW_PICTURE']['SRC'],
+	];
 } else {
 	$productSlider = [$arEmptyPreview];
 }
