@@ -1,6 +1,8 @@
-let sectionDesign = document.querySelector('#right_block_ajax').dataset.design;
-if (sectionDesign) {
-    document.querySelector('.wrapper_inner').classList.add(sectionDesign);
+if (document.querySelector('#right_block_ajax') && document.querySelector('#right_block_ajax').dataset.design) {
+    let sectionDesign = document.querySelector('#right_block_ajax').dataset.design;
+    if (sectionDesign) {
+        document.querySelector('.wrapper_inner').classList.add(sectionDesign);
+    }
 }
 
 $(function () {
