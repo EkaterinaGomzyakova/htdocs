@@ -234,6 +234,9 @@ switch ($GLOBALS['arrFilterProp']['PROPERTY_HIT_VALUE'][0]) {
     case 'Советуем':
         $arResult['DETAIL_SECTION_URL'] = '/offers/recommend/';
         break;
+    case 'Топ ' . date('Y'):
+        $arResult['DETAIL_SECTION_URL'] = '/offers/top/';
+        break;
         
 }
 

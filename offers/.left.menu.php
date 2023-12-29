@@ -28,5 +28,12 @@ $aMenuLinks = Array(
         Array(),
         ""
     ),
+	Array(
+        "Топ " . date('Y'),
+        "top/",
+        Array(),
+        Array(),
+        ""
+    ),
 );
 ?>

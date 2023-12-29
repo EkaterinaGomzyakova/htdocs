@@ -14425,6 +14425,10 @@ body .catalog_item .footer_button, body .catalog_item.hover .footer_button {
     background-color: #893ca9
 }
 
+.stickers .sticker_top, .stickers .sticker_top_2023 {
+    background-color: #ff7db8
+}
+
 .item .stickers {
     left: 0
 }
@@ -18279,10 +18283,6 @@ input::-ms-clear {
 .filter.licence_block .error {
     position: absolute;
     top: -3px
-}
-
-#bx-soa-order .bx-soa-cart-total .bx-soa-cart-total-line-total+.form {
-    padding-top: 20px
 }
 
 .filter.licence_block input[type="checkbox"] {
@@ -24872,7 +24872,6 @@ section.toggle {
 
 section.toggle input {
     cursor: pointer;
-    filter: alpha(opacity=0);
     height: 45px;
     margin: 0;
     opacity: 0;
@@ -28293,25 +28292,18 @@ div.bx_item_list_you_looked_horizontal:not(.subsribe-page) .bx_item_list_slide {
 
 #bx-soa-order .bx-soa-editstep {
     display: inline-block;
-    margin: 1px 0 0;
-    font-size: 14px;
     line-height: 20px;
-    border: none;
     background: #285b4d;
-    border-color: #285b4d;
-    border: 1px solid;
     font-size: 13px;
     line-height: 18px;
     font-weight: 400;
     text-transform: none;
     text-decoration: none;
     margin: 0;
-    border: 1px solid;
-    border-radius: 2px;
+    border: 1px solid #285b4d;
     padding: 5px 14px;
     overflow: hidden;
     color: #fff;
-    border-radius: 3px;
     border-radius: 50px;
 }
 
@@ -28863,7 +28855,7 @@ body .filter.label_block input+label {
     padding: 22px 24px 20px;
     border: 1px solid #f2f2f2;
     border-top: none;
-    background: #fbfbfb;
+    background: white;
     border-bottom-right-radius: 2px;
     border-bottom-left-radius: 2px
 }
@@ -28883,9 +28875,13 @@ body .filter.label_block input+label {
     clear: both
 }
 
+#bx-soa-order .bx-soa-pp-desc-container .bx-soa-pp-company .bx-soa-pp-company-graf-container {
+    background: transparent;
+}
+
 #bx-soa-order .bx-soa-pp-desc-container .bx-soa-pp-company .bx-soa-pp-company-image {
     margin: 5px 0 0;
-    background: #fff;
+    background: transparent;
     cursor: default;
     border-radius: 0
 }
@@ -29420,7 +29416,7 @@ body #bx-soa-order .bx-soa-cart-total-line.bx-soa-cart-total-line-highlighted {
 }
 
 #bx-soa-order #bx-soa-basket .bx-soa-item-table .bx-soa-item-tr:first-child .bx-soa-item-td {
-    padding: 7px 10px 8px !important
+    padding: 5px 0px;
 }
 
 #bx-soa-order #bx-soa-basket .bx-soa-item-table .bx-soa-item-tr .bx-soa-item-td:last-child {
@@ -29450,7 +29446,8 @@ body #bx-soa-order .bx-soa-cart-total-line.bx-soa-cart-total-line-highlighted {
 }
 
 #bx-soa-order #bx-soa-basket .bx-soa-item-table .bx-soa-item-content {
-    padding: 0 0 0 90px
+    padding: 0;
+    margin-left: 10px;
 }
 
 #bx-soa-order #bx-soa-basket .bx-soa-item-table .bx-soa-item-title {
@@ -29513,7 +29510,7 @@ body #bx-soa-order .bx-soa-cart-total-line.bx-soa-cart-total-line-highlighted {
 }
 
 #bx-soa-order #bx-soa-basket .bx-price {
-    font-size: 18px;
+    font-size: 14px;
     line-height: 16px;
     color: #333
 }
