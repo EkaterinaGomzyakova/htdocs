@@ -25,8 +25,10 @@ $bUseFeedback = CNext::GetFrontParametrValue('CONTACTS_USE_FEEDBACK', SITE_ID) !
 				<table cellpadding="0" cellspasing="0">
 					<tr>
 						<td align="left" valign="top"><i class="fa big-icon s45 fa-phone"></i></td><td align="left" valign="top"> <span class="dark_table">Телефон</span>
-							<br />
+							<br>
 							<span itemprop="telephone"><?$APPLICATION->IncludeFile(SITE_DIR."include/contacts-site-phone.php", Array(), Array("MODE" => "html", "NAME" => "Phone"));?></span>
+							<br>
+							<span itemprop="telephone">+7 920 248 88-98</span>
 						</td>
 					</tr>
 				</table>
