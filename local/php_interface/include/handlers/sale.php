@@ -105,7 +105,6 @@ class Sale
 
             if ($order->getField('STATUS_ID') == "N") {
                 $order->setField('RESPONSIBLE_ID', 1);
-                AddMessage2Log(1);
             }
         }
 
@@ -118,7 +117,6 @@ class Sale
         if (($order->getField('RESPONSIBLE_ID') == 1 || empty($order->getField('RESPONSIBLE_ID'))) && SnailShop::userIsStaff()) {
             if ($USER->getId() > 0) {
                 $order->setField('RESPONSIBLE_ID', $USER->getId());
-                AddMessage2Log($USER->getId());
             }
         }
 
