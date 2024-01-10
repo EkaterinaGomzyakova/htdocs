@@ -19,32 +19,37 @@ use Bitrix\Sale as BitrixSale;
 
 class Sale
 {
-    private static $isShipmentsDeducted = false;
+    protected static $handlerDisallow = false;
 
+    protected static $shipmentNeedToBeDeducted;
     /**
      * Происходит в самом начале процесса сохранения.
      * @param Event $event
      * @return void
      * @throws Exception
      */
-    public static function OnSaleOrderBeforeSaved(Event $event)
+    public static function OnSaleOrderSaved(Event $event)
     {
+        if (self::$handlerDisallow) {
+            return;
+        }
+        self::$handlerDisallow = true;
+
         global $USER;
         Loader::includeModule('wl.snailshop');
 
         $order = $event->getParameter("ENTITY");
         $paymentCollection = $order->getPaymentCollection();
         $propertyCollection = $order->getPropertyCollection();
-        $shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
+        $shipmentCollection = $order->getShipmentCollection();
 
-        $orderId = $order->getId();
+        $isNew = $event->getParameter("IS_NEW");
         $userId = $order->getField('USER_ID');
         $request = Context::getCurrent()->getRequest();
-
         $userStoreId = SnailShop::getUserStoreId();
         $defaultStore = SnailShop::getDefaultStore();
 
-        if ($orderId == 0) {
+        if ($isNew) {
             if (!$request->isAdminSection()) {
 
                 $obUser = new CUser();
@@ -63,28 +68,15 @@ class Sale
 
                 $order->setField('COMPANY_ID', $defaultStore['ID']);
 
-                foreach ($shipmentCollection as $shipment) {
-                    $shipmentItemCollection = $shipment->getShipmentItemCollection();
+                Order::setShipmentItemStore($shipmentCollection, $defaultStore['ID']);
+                $shipmentCollection->save();
+            } elseif ($request->isAdminSection() && $userStoreId > 0) {
 
-                    foreach ($shipmentItemCollection as $shipmentItem) {
-                        $storeItemCollection = $shipmentItem->getShipmentItemStoreCollection();
+                Order::setShipmentItemStore($shipmentCollection, $userStoreId);
+                $shipmentCollection->save();
 
-                        $storeItem = $storeItemCollection->createItem($shipmentItem->getBasketItem());
-                        $quantity = $shipmentItem->getBasketItem()->getField('QUANTITY');
-                        $storeItem->setFields(['STORE_ID' => $defaultStore['ID'], 'QUANTITY' => $quantity]);
-                    }
-                }
-            } elseif ($request->isAdminSection() && $order->getField('STATUS_ID') != "F" && $userStoreId > 0) {
-                foreach ($shipmentCollection as $shipment) {
-                    $shipmentItemCollection = $shipment->getShipmentItemCollection();
-
-                    foreach ($shipmentItemCollection as $shipmentItem) {
-                        $storeItemCollection = $shipmentItem->getShipmentItemStoreCollection();
-
-                        $storeItem = $storeItemCollection->createItem($shipmentItem->getBasketItem());
-                        $quantity = $shipmentItem->getBasketItem()->getField('QUANTITY');
-                        $storeItem->setFields(['STORE_ID' => $userStoreId, 'QUANTITY' => $quantity]);
-                    }
+                if ($order->getField('STATUS_ID') == "F" && !isset(self::$shipmentNeedToBeDeducted)) {
+                    self::$shipmentNeedToBeDeducted = true;
                 }
             }
 
@@ -113,6 +105,7 @@ class Sale
 
             if ($order->getField('STATUS_ID') == "N") {
                 $order->setField('RESPONSIBLE_ID', 1);
+                AddMessage2Log(1);
             }
         }
 
@@ -125,6 +118,7 @@ class Sale
         if (($order->getField('RESPONSIBLE_ID') == 1 || empty($order->getField('RESPONSIBLE_ID'))) && SnailShop::userIsStaff()) {
             if ($USER->getId() > 0) {
                 $order->setField('RESPONSIBLE_ID', $USER->getId());
+                AddMessage2Log($USER->getId());
             }
         }
 
@@ -137,7 +131,7 @@ class Sale
             }
         }
 
-        $event->addResult(new EventResult(EventResult::SUCCESS, $order));
+        $propertyCollection->save();
     }
 
     /**
@@ -155,29 +149,13 @@ class Sale
         Order::sendCoupon($order);
         Order::AddBonusesForOrderDelivery($order);
 
-        $order = \Bitrix\Sale\Order::load($order->getId());
-
-        if ($order->getField('STATUS_ID') == "F" && !self::$isShipmentsDeducted) {
-            Loader::includeModule('wl.snailshop');
-
-            $userStoreId = SnailShop::getUserStoreId();
-            $shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
-
-            foreach ($shipmentCollection as $shipment) {
-                $shipmentItemCollection = $shipment->getShipmentItemCollection();
-
-                foreach ($shipmentItemCollection as $shipmentItem) {
-                    $storeItemCollection = $shipmentItem->getShipmentItemStoreCollection();
-
-                    $storeItem = $storeItemCollection->createItem($shipmentItem->getBasketItem());
-                    $quantity = $shipmentItem->getBasketItem()->getField('QUANTITY');
-                    $storeItem->setFields(['STORE_ID' => $userStoreId, 'QUANTITY' => $quantity]);
-                }
-
+        if(self::$shipmentNeedToBeDeducted) {
+            $shipmentCollection = $order->getShipmentCollection();
+            foreach($shipmentCollection->getNotSystemItems() as $shipment) {
                 $shipment->setField('DEDUCTED', 'Y');
             }
-
-            self::$isShipmentsDeducted = true;
+            self::$handlerDisallow = true;
+            self::$shipmentNeedToBeDeducted = false;
             $order->save();
         }
     }

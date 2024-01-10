@@ -1,4 +1,5 @@
 <?php
+
 namespace WL;
 
 use Bitrix\Main\Application;
@@ -12,6 +13,39 @@ class Order
     private static $orderChanged = false;
 
     private static $orderDeliveryBonusesEnrolled = false;
+
+    /**
+     * Установить склад отгрузки для товаров.
+     * После выполнения метода следует вызывать $shipmentCollection->save();
+     */
+    public static function setShipmentItemStore(\Bitrix\Sale\ShipmentCollection $shipmentCollection, int $storeId)
+    {
+        if (empty($shipmentCollection) || !$storeId) {
+            return false;
+        }
+
+        Loader::includeModule('sale');
+
+        foreach ($shipmentCollection->getNotSystemItems() as $shipment) {
+            $shipment->setStoreId($storeId);
+
+            $shipmentItemCollection = $shipment->getShipmentItemCollection();
+
+            foreach ($shipmentItemCollection as $shipmentItem) {
+                $storeItemCollection = $shipmentItem->getShipmentItemStoreCollection();
+                if ($storeItemCollection->isEmpty()) {
+                    $basketItem = $shipmentItem->getBasketItem();
+
+                    $storeItem = $storeItemCollection->createItem($basketItem);
+                    $storeItem->setFields([
+                        'STORE_ID' => $storeId,
+                        'QUANTITY' => $shipmentItem->getField('QUANTITY'),
+                    ]);
+                }
+            }
+        }
+    }
+
     /**
      * Начисление бонусов за заказ
      * @param $orderID - ID заказа
@@ -42,8 +76,9 @@ class Order
         }
     }
 
-    public static function sendCoupon(\Bitrix\Sale\Order $order){
-        if($order->isPaid()){
+    public static function sendCoupon(\Bitrix\Sale\Order $order)
+    {
+        if ($order->isPaid()) {
             $basket = $order->getBasket();
             $basketItems = $basket->getBasketItems();
 
@@ -110,11 +145,11 @@ class Order
                                 "COUPON_IMG" => $product['PREVIEW_PICTURE'],
                             ],
                             'FILE' => [
-                                Application::getDocumentRoot().$couponFile['link']
+                                Application::getDocumentRoot() . $couponFile['link']
                             ]
                         ]);
-                        if  (!empty($user['PERSONAL_PHONE']) && file_exists($_SERVER['DOCUMENT_ROOT'].'/include/sms_templates/certificate.php')) {
-                            $template = file_get_contents($_SERVER['DOCUMENT_ROOT'].'/include/sms_templates/certificate.php');
+                        if (!empty($user['PERSONAL_PHONE']) && file_exists($_SERVER['DOCUMENT_ROOT'] . '/include/sms_templates/certificate.php')) {
+                            $template = file_get_contents($_SERVER['DOCUMENT_ROOT'] . '/include/sms_templates/certificate.php');
                             $template = str_replace('#COUPON#', $coupon, $template);
                             $template = str_replace('#COUPONSUM#', $couponSum, $template);
                             Loader::includeModule('rarus.sms4b');
@@ -125,7 +160,6 @@ class Order
                                 $sender = 'clanbeauty';
                                 $sms4b->sendSingleSms($message, $to, $sender);
                             } catch (\Rarus\Sms4b\Exceptions\Sms4bException $e) {
-                                //обработка ошибки
                                 AddMessage2Log($e->getMessage());
                             }
                         }
@@ -147,15 +181,15 @@ class Order
         $bonusPointsFromOrderDeliveryAmountDateEnd = strtotime(\Bitrix\Main\Config\Option::get('wl.snailshop', 'bonus_points_from_order_delivery_amount_date_end'));
 
         $today = strtotime(date("d.m.y"));
-    
+
         if ($bonusPointsFromOrderDeliveryAmount == "Y" && $today >= $bonusPointsFromOrderDeliveryAmountDateBeginning && $today <= $bonusPointsFromOrderDeliveryAmountDateEnd) {
 
-            
+
             $orderPrice = $order->getPrice();
             $orderDeliveryPrice = $order->getDeliveryPrice();
             $orderPriceWithoutDelivery = $orderPrice - $orderDeliveryPrice;
 
-            if($orderPriceWithoutDelivery >= $bonusPointsFromOrderDeliveryAmountMinOrderSum && $order->getSumPaid() == $order->getPrice() && $orderDeliveryPrice != 0) {
+            if ($orderPriceWithoutDelivery >= $bonusPointsFromOrderDeliveryAmountMinOrderSum && $order->getSumPaid() == $order->getPrice() && $orderDeliveryPrice != 0) {
                 $descriptionForUpdateAccount = "Начислять бонусные баллы равные сумме доставки заказа";
 
                 \CSaleUserAccount::UpdateAccount(
