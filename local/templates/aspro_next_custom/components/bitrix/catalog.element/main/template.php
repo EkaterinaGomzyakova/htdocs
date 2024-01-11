@@ -1102,28 +1102,33 @@ $without_tags = trim($without_tags);
                 <ul class="nav nav-tabs">
                     <? $iTab = 0; ?>
                     <? $instr_prop = ($arParams["DETAIL_DOCS_PROP"] ? $arParams["DETAIL_DOCS_PROP"] : "INSTRUCTIONS"); ?>
+
                     <? if ($arResult["OFFERS"] && $arParams["TYPE_SKU"] == "N"): ?>
                         <li class="prices_tab<?= (!($iTab++) ? ' active' : '') ?>">
                             <a href="#prices_offer"
                                data-toggle="tab"><span><?= ($arParams["TAB_OFFERS_NAME"] ? $arParams["TAB_OFFERS_NAME"] : GetMessage("OFFER_PRICES")); ?></span></a>
                         </li>
                     <? endif; ?>
+
                     <? if ($arResult["DETAIL_TEXT"] || ((is_array($arResult["PROPERTIES"][$instr_prop]["VALUE"]) && count($arResult["PROPERTIES"][$instr_prop]["VALUE"]))) || ($showProps && $arParams["PROPERTIES_DISPLAY_LOCATION"] != "TAB")): ?>
                         <li class="<?= (!($iTab++) ? ' active' : '') ?>">
                             <a href="#descr" data-toggle="tab"><span><?= ($arParams["TAB_DESCR_NAME"] ? $arParams["TAB_DESCR_NAME"] : GetMessage("DESCRIPTION_TAB")); ?></span></a>
                         </li>
                     <? endif; ?>
-                    <? if ($showProps && ($arResult['ORIGINAL_PARAMETERS']['ELEMENT_CODE'] != 'gift-certificate')): ?>
+
+                    <? if ($showProps && ($arResult['ORIGINAL_PARAMETERS']['ELEMENT_CODE'] != 'podarochnyy_sertifikat')): ?>
                         <li class="<?= (!($iTab++) ? ' active' : '') ?>">
                             <a href="#props" data-toggle="tab"><span><?= ($arParams["TAB_CHAR_NAME"] ? $arParams["TAB_CHAR_NAME"] : GetMessage("PROPERTIES_TAB")); ?></span></a>
                         </li>
                     <? endif; ?>
+
                     <? if ($arParams["USE_REVIEW"] == "Y"): ?>
                         <li class="product_reviews_tab<?= (!($iTab++) ? ' active' : '') ?>">
                             <a href="#review" data-toggle="tab"><span><?= ($arParams["TAB_REVIEW_NAME"] ? $arParams["TAB_REVIEW_NAME"] : GetMessage("REVIEW_TAB")) ?></span><span
                                         class="count"><?=$arResult['REVIEWS_COUNT']?></span></a>
                         </li>
                     <? endif; ?>
+
                     <? if ($arVideo): ?>
                         <li class="<?= (!($iTab++) ? ' active' : '') ?>">
                             <a href="#video" data-toggle="tab">
@@ -1134,16 +1139,19 @@ $without_tags = trim($without_tags);
                             </a>
                         </li>
                     <? endif; ?>
+
                     <? if ($useStores && ($showCustomOffer || !$arResult["OFFERS"])): ?>
                         <li class="stores_tab<?= (!($iTab++) ? ' active' : '') ?>">
                             <a href="#stores" data-toggle="tab"><span><?= ($arParams["TAB_STOCK_NAME"] ? $arParams["TAB_STOCK_NAME"] : GetMessage("STORES_TAB")); ?></span></a>
                         </li>
                     <? endif; ?>
+
                     <? if ($arParams["SHOW_ADDITIONAL_TAB"] == "Y"): ?>
                         <li class="<?= (!($iTab++) ? ' active' : '') ?>">
                             <a href="#dops" data-toggle="tab"><span><?= ($arParams["TAB_DOPS_NAME"] ? $arParams["TAB_DOPS_NAME"] : GetMessage("ADDITIONAL_TAB")); ?></span></a>
                         </li>
                     <? endif; ?>
+                    
                     <? if (($arParams["SHOW_ASK_BLOCK"] == "Y") && (intVal($arParams["ASK_FORM_ID"]))): ?>
                         <li class="product_ask_tab <?= (!($iTab++) ? ' active' : '') ?>">
                             <a href="#ask" data-toggle="tab"><span><?= ($arParams["TAB_FAQ_NAME"] ? $arParams["TAB_FAQ_NAME"] : GetMessage('ASK_TAB')) ?></span></a>
