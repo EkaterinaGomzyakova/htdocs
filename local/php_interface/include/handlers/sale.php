@@ -28,6 +28,55 @@ class Sale
      * @return void
      * @throws Exception
      */
+    public static function OnSaleOrderBeforeSaved(Event $event)
+    {
+        if (self::$handlerDisallow) {
+            return;
+        }
+
+        global $USER;
+        Loader::includeModule('wl.snailshop');
+
+        $order = $event->getParameter("ENTITY");
+        $request = Context::getCurrent()->getRequest();
+        $userStoreId = SnailShop::getUserStoreId();
+        $paymentCollection = $order->getPaymentCollection();
+
+        //Свойство $order IS_NEW недоступно в этом событии
+        if ($order->getId() == 0) {
+            if (!$request->isAdminSection()) {
+                $order->setField('RESPONSIBLE_ID', 1);
+            } elseif ($request->isAdminSection() && $userStoreId > 0) {
+                if (!$order->getField('RESPONSIBLE_ID')) {
+                    $order->setField('RESPONSIBLE_ID', $USER->getId());
+                }
+            }
+        }
+
+        if (($order->getField('RESPONSIBLE_ID') == 1 || empty($order->getField('RESPONSIBLE_ID'))) && SnailShop::userIsStaff()) {
+            if ($USER->getId() > 0) {
+                $order->setField('RESPONSIBLE_ID', $USER->getId());
+            }
+        }
+
+
+        $paidSum = $paymentCollection->getPaidSum();
+        if ($paidSum > 0) {
+            $order->setFieldNoDemand('SUM_PAID', $paidSum);
+
+            if ($paidSum == $paymentCollection->getSum()) {
+                $order->setFieldNoDemand('PAYED', 'Y');
+            }
+        }
+
+        $event->addResult(
+            new \Bitrix\Main\EventResult(
+                \Bitrix\Main\EventResult::SUCCESS, $order
+            )
+        );
+    }
+
+
     public static function OnSaleOrderSaved(Event $event)
     {
         if (self::$handlerDisallow) {
@@ -35,7 +84,6 @@ class Sale
         }
         self::$handlerDisallow = true;
 
-        global $USER;
         Loader::includeModule('wl.snailshop');
 
         $order = $event->getParameter("ENTITY");
@@ -102,30 +150,11 @@ class Sale
                     $payment->setPaid("Y");
                 }
             }
-
-            if ($order->getField('STATUS_ID') == "N") {
-                $order->setField('RESPONSIBLE_ID', 1);
-            }
         }
 
         if ($order->getField('CANCELED') == "Y") {
             if (!in_array($order->getField('STATUS_ID'), ["CE", "CA"])) { //If Status not Cancelled nor AutoCancelled
                 $order->setField('STATUS_ID', "CA"); //Set status Cancelled
-            }
-        }
-
-        if (($order->getField('RESPONSIBLE_ID') == 1 || empty($order->getField('RESPONSIBLE_ID'))) && SnailShop::userIsStaff()) {
-            if ($USER->getId() > 0) {
-                $order->setField('RESPONSIBLE_ID', $USER->getId());
-            }
-        }
-
-        $paidSum = $paymentCollection->getPaidSum();
-        if ($paidSum > 0) {
-            $order->setFieldNoDemand('SUM_PAID', $paidSum);
-
-            if ($paidSum == $paymentCollection->getSum()) {
-                $order->setFieldNoDemand('PAYED', 'Y');
             }
         }
 
@@ -147,9 +176,9 @@ class Sale
         Order::sendCoupon($order);
         Order::AddBonusesForOrderDelivery($order);
 
-        if(self::$shipmentNeedToBeDeducted) {
+        if (self::$shipmentNeedToBeDeducted) {
             $shipmentCollection = $order->getShipmentCollection();
-            foreach($shipmentCollection->getNotSystemItems() as $shipment) {
+            foreach ($shipmentCollection->getNotSystemItems() as $shipment) {
                 $shipment->setField('DEDUCTED', 'Y');
             }
             self::$handlerDisallow = true;

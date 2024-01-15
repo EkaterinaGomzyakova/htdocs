@@ -1072,6 +1072,10 @@
     color: wheat;
 }
 
+.bx-ui-sls-pane {
+    bottom: unset !important;
+}
+
 @media (max-width: 1370px) {
     .wraps>.wrapper_inner {
         padding: 0 15px
