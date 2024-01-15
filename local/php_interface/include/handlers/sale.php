@@ -69,6 +69,12 @@ class Sale
             }
         }
 
+        if ($order->getField('CANCELED') == "Y") {
+            if (!in_array($order->getField('STATUS_ID'), ["CE", "CA"])) { //If Status not Cancelled nor AutoCancelled
+                $order->setField('STATUS_ID', "CA"); //Set status Cancelled
+            }
+        }
+
         $event->addResult(
             new \Bitrix\Main\EventResult(
                 \Bitrix\Main\EventResult::SUCCESS, $order
@@ -149,12 +155,6 @@ class Sale
                 foreach ($paymentCollection as $payment) {
                     $payment->setPaid("Y");
                 }
-            }
-        }
-
-        if ($order->getField('CANCELED') == "Y") {
-            if (!in_array($order->getField('STATUS_ID'), ["CE", "CA"])) { //If Status not Cancelled nor AutoCancelled
-                $order->setField('STATUS_ID', "CA"); //Set status Cancelled
             }
         }
 
