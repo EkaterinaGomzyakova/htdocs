@@ -89,10 +89,19 @@ class Order
                 $productsIDs[] = $basketItem->getProductId();
             }
             $filter = ['ID' => $productsIDs];
-            $select = ['ID', 'IBLOCK_ID', 'PROPERTY_GIFT_CERTIFICATE', 'DETAIL_PICTURE'];
+            $select = ['ID', 'IBLOCK_ID', 'PROPERTY_GIFT_CERTIFICATE', 'PROPERTY_DESIGN', 'DETAIL_PICTURE'];
             $rows = \CIBlockElement::GetList([], $filter, false, false, $select);
             while ($row = $rows->fetch()) {
-                $img = \CFile::GetFileArray($row['DETAIL_PICTURE']);
+                if (!empty($row['PROPERTY_GIFT_CERTIFICATE_VALUE']) && !empty($row['PROPERTY_DESIGN_VALUE'])) {
+                    $xmlId = $row['PROPERTY_DESIGN_VALUE'];
+                    $items = HL::table('Certificatedesigns')->filter(['UF_XML_ID' => $xmlId])->sort(['ID' => 'DESC'])->all();
+                    foreach ($items as $item) {
+                        $img = \CFile::GetFileArray($item['UF_FILE']);
+                    }
+                } else {
+                    $img = \CFile::GetFileArray($row['DETAIL_PICTURE']);
+                }
+
                 $row['DETAIL_PICTURE_SRC'] = $img['SRC'];
                 $products[$row['ID']] = $row;
             }
