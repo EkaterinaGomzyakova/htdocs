@@ -54,7 +54,6 @@ class Goods extends Controller
                     'QUANTITY' => $quantity + $quantityReserved,
                     'QUANTITY_RESERVED' => 0
                 ]);
-                dump($arProduct);
             }
 
         } else {

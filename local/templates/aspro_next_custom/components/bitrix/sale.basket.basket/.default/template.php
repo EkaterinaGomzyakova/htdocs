@@ -275,12 +275,17 @@ if (empty($arResult['ERROR_MESSAGE']))
 		?>
 	</div>
 
-	<div class="">
-		<div class="form-group">
-			<label for="santa-request">«А у &#127877;Деда Мороза я попрошу…»<br><small><a style="font-weight: 400; text-decoration: underline;" href="/promo/pismo_dedu_morozu/" target="_blank">Условия акции</a></small></label>
-			<textarea id="santa-request"></textarea>
+	<?
+	$basketCommentFieldIsActive = \Bitrix\Main\Config\Option::get('wl.snailshop', 'basket_comment_is_active');
+	?>
+	<? if($basketCommentFieldIsActive == "Y") { ?>
+		<div>
+			<div class="form-group">
+				<label for="santa-request">«А у &#127877;Деда Мороза я попрошу…»<br><small><a style="font-weight: 400; text-decoration: underline;" href="/promo/pismo_dedu_morozu/" target="_blank">Условия акции</a></small></label>
+				<textarea id="santa-request"></textarea>
+			</div>
 		</div>
-	</div>
+	<? } ?>
 
 	<?
 	if (!empty($arResult['CURRENCIES']) && Main\Loader::includeModule('currency'))

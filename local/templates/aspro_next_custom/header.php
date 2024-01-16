@@ -1,4 +1,8 @@
-<? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
+<?
+
+use WL\SnailShop;
+
+ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
 
 <?
 IncludeTemplateLangFile(__FILE__);
@@ -60,6 +64,7 @@ $htmlClass = ($_REQUEST && isset($_REQUEST['print']) ? 'print' : false);
 	<? $arTheme = $APPLICATION->IncludeComponent("aspro:theme.next", ".default", array("COMPONENT_TEMPLATE" => ".default"), false, array("HIDE_ICONS" => "Y")); ?>
 	<? include_once('defines.php'); ?>
 	<? CNext::SetJSOptions(); ?>
+	<? SnailShop::getOptionsValuesJS(['basket_comment_is_active']); ?>
 
 	<? include($_SERVER['DOCUMENT_ROOT'] . "/include/menu/mobileappmenu.php"); ?>
 

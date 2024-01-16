@@ -57,4 +57,12 @@ class SnailShop
     {
         return \CCatalogStore::GetList([], ['IS_DEFAULT' => 'Y'])->Fetch();
     }
+
+    public static function getOptionsValuesJS(array $optionNames) {
+        $arOptions = [];
+        foreach($optionNames as $optionName) {
+            $arOptions[$optionName] = \Bitrix\Main\Config\Option::get('wl.snailshop', $optionName);
+        }
+        echo '<script>var ClanbeautyFrontOptions = ' . \Bitrix\Main\Web\Json::encode($arOptions) . '</script>';
+    }
 }
