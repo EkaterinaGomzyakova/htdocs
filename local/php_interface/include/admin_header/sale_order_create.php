@@ -37,7 +37,7 @@ use WL\SnailShop;
                 }
             });
         } else {
-            if(!confirm('Ваш пользователь - не консультант. Вы точно хотите продолжить?')) {
+            if (!confirm('Ваш пользователь - не консультант. Вы точно хотите продолжить?')) {
                 location.href = '/bitrix/admin/sale_order.php';
             }
         }
@@ -45,17 +45,28 @@ use WL\SnailShop;
 </script>
 
 <? if (!SnailShop::userIsShopAdmin()) { ?>
-    <style>
-        .edit_price_product {
-            display: none !important;
-        }
+    <script>
+        setTimeout(function() {
+            disablePriceEditing();
 
-        .pencil {
-            display: none !important;
-        }
+            const target = document.querySelector('[data-id="basket"] .adm-s-order-table-ddi');
+            const config = {
+                childList: true,
+                subtree: true,
+            };
 
-        .default_price_product {
-            display: block !important;
+            const callback = function(mutationsList, observer) {
+                disablePriceEditing();
+            };
+
+            const observer = new MutationObserver(callback);
+            observer.observe(target, config);
+        }, 500);
+
+        function disablePriceEditing() {
+            $("[id^=sale_order_basketsale-order-basket-product] a[href*='IBLOCK_ID=2']").parents('[id^=sale_order_basketsale-order-basket-product]').find('.formated_price').attr('style', 'pointer-events:none;');
+
+            $("[id^=sale_order_basketsale-order-basket-product] a[href*='IBLOCK_ID=2']").parents('[id^=sale_order_basketsale-order-basket-product]').find('.pencil').attr('style', 'display: none !important;');
         }
-    </style>
+    </script>
 <? } ?>
