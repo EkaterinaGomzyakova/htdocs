@@ -1,8 +1,9 @@
 <?
+
 use Bitrix\Main\Type\Collection;
 use Bitrix\Currency\CurrencyTable;
 
-if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED!==true) die();
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 /** @var CBitrixComponentTemplate $this */
 /** @var array $arParams */
 /** @var array $arResult */
@@ -15,74 +16,57 @@ $arDefaultParams = array(
 	'DEFAULT_COUNT' => '1',
 );
 $arParams = array_merge($arDefaultParams, $arParams);
-if ('TYPE_1' != $arParams['TYPE_SKU'] )
+if ('TYPE_1' != $arParams['TYPE_SKU'])
 	$arParams['TYPE_SKU'] = 'N';
 
-if ('TYPE_1' == $arParams['TYPE_SKU'] && $arParams['DISPLAY_TYPE'] !='table' ){
+if ('TYPE_1' == $arParams['TYPE_SKU'] && $arParams['DISPLAY_TYPE'] != 'table') {
 	if (!is_array($arParams['OFFER_TREE_PROPS']))
 		$arParams['OFFER_TREE_PROPS'] = array($arParams['OFFER_TREE_PROPS']);
-	foreach ($arParams['OFFER_TREE_PROPS'] as $key => $value)
-	{
+	foreach ($arParams['OFFER_TREE_PROPS'] as $key => $value) {
 		$value = (string)$value;
 		if ('' == $value || '-' == $value)
 			unset($arParams['OFFER_TREE_PROPS'][$key]);
 	}
-	if (empty($arParams['OFFER_TREE_PROPS']) && isset($arParams['OFFERS_CART_PROPERTIES']) && is_array($arParams['OFFERS_CART_PROPERTIES']))
-	{
+	if (empty($arParams['OFFER_TREE_PROPS']) && isset($arParams['OFFERS_CART_PROPERTIES']) && is_array($arParams['OFFERS_CART_PROPERTIES'])) {
 		$arParams['OFFER_TREE_PROPS'] = $arParams['OFFERS_CART_PROPERTIES'];
-		foreach ($arParams['OFFER_TREE_PROPS'] as $key => $value)
-		{
+		foreach ($arParams['OFFER_TREE_PROPS'] as $key => $value) {
 			$value = (string)$value;
 			if ('' == $value || '-' == $value)
 				unset($arParams['OFFER_TREE_PROPS'][$key]);
 		}
 	}
-}else{
+} else {
 	$arParams['OFFER_TREE_PROPS'] = array();
 }
 
-
-
-if (!empty($arResult['ITEMS'])){
+if (!empty($arResult['ITEMS'])) {
 	$arConvertParams = array();
-	if ('Y' == $arParams['CONVERT_CURRENCY'])
-	{
-		if (!CModule::IncludeModule('currency'))
-		{
+	if ('Y' == $arParams['CONVERT_CURRENCY']) {
+		if (!CModule::IncludeModule('currency')) {
 			$arParams['CONVERT_CURRENCY'] = 'N';
 			$arParams['CURRENCY_ID'] = '';
-		}
-		else
-		{
+		} else {
 			$arResultModules['currency'] = true;
-			if($arResult['CURRENCY_ID'])
-			{
+			if ($arResult['CURRENCY_ID']) {
 				$arConvertParams['CURRENCY_ID'] = $arResult['CURRENCY_ID'];
-			}
-			else
-			{
+			} else {
 				$arCurrencyInfo = CCurrency::GetByID($arParams['CURRENCY_ID']);
-				if (!(is_array($arCurrencyInfo) && !empty($arCurrencyInfo)))
-				{
+				if (!(is_array($arCurrencyInfo) && !empty($arCurrencyInfo))) {
 					$arParams['CONVERT_CURRENCY'] = 'N';
 					$arParams['CURRENCY_ID'] = '';
-				}
-				else
-				{
+				} else {
 					$arParams['CURRENCY_ID'] = $arCurrencyInfo['CURRENCY'];
 					$arConvertParams['CURRENCY_ID'] = $arCurrencyInfo['CURRENCY'];
 				}
 			}
 		}
 	}
-	
+
 	$arEmptyPreview = false;
-	$strEmptyPreview = SITE_TEMPLATE_PATH.'/images/no_photo_medium.png';
-	if (file_exists($_SERVER['DOCUMENT_ROOT'].$strEmptyPreview))
-	{
-		$arSizes = getimagesize($_SERVER['DOCUMENT_ROOT'].$strEmptyPreview);
-		if (!empty($arSizes))
-		{
+	$strEmptyPreview = SITE_TEMPLATE_PATH . '/images/no_photo_medium.png';
+	if (file_exists($_SERVER['DOCUMENT_ROOT'] . $strEmptyPreview)) {
+		$arSizes = getimagesize($_SERVER['DOCUMENT_ROOT'] . $strEmptyPreview);
+		if (!empty($arSizes)) {
 			$arEmptyPreview = array(
 				'SRC' => $strEmptyPreview,
 				'WIDTH' => intval($arSizes[0]),
@@ -100,28 +84,25 @@ if (!empty($arResult['ITEMS'])){
 	$strBaseCurrency = '';
 	$boolConvert = isset($arResult['CONVERT_CURRENCY']['CURRENCY_ID']);
 
-	if(is_array($arParams['OFFERS_CART_PROPERTIES'])) {
+	if (is_array($arParams['OFFERS_CART_PROPERTIES'])) {
 		$arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
 	}
 
-	if ($arResult['MODULES']['catalog'])
-	{
+	if ($arResult['MODULES']['catalog']) {
 		if (!$boolConvert)
 			$strBaseCurrency = CCurrency::GetBaseCurrency();
 
 		$arSKU = CCatalogSKU::GetInfoByProductIBlock($arParams['IBLOCK_ID']);
 		$boolSKU = !empty($arSKU) && is_array($arSKU);
-		if ($boolSKU && !empty($arParams['OFFER_TREE_PROPS']) && 'TYPE_1' == $arParams['TYPE_SKU'] && $arParams['DISPLAY_TYPE'] !='table')
-		{
+		if ($boolSKU && !empty($arParams['OFFER_TREE_PROPS']) && 'TYPE_1' == $arParams['TYPE_SKU'] && $arParams['DISPLAY_TYPE'] != 'table') {
 			$arSKUPropList = CIBlockPriceTools::getTreeProperties(
 				$arSKU,
 				$arParams['OFFER_TREE_PROPS'],
 				array(
-					//'PICT' => $arEmptyPreview,
 					'NAME' => '-'
 				)
 			);
-			$arResult["SKU_IBLOCK_ID"]=$arSKU["IBLOCK_ID"];
+			$arResult["SKU_IBLOCK_ID"] = $arSKU["IBLOCK_ID"];
 			$arNeedValues = array();
 			CIBlockPriceTools::getTreePropertyValues($arSKUPropList, $arNeedValues);
 			$arSKUPropIDs = array_keys($arSKUPropList);
@@ -135,8 +116,7 @@ if (!empty($arResult['ITEMS'])){
 	}
 
 	$arNewItemsList = array();
-	foreach ($arResult['ITEMS'] as $key => $arItem)
-	{
+	foreach ($arResult['ITEMS'] as $key => $arItem) {
 		$arItem['CHECK_QUANTITY'] = false;
 		if (!isset($arItem['CATALOG_MEASURE_RATIO']))
 			$arItem['CATALOG_MEASURE_RATIO'] = 1;
@@ -157,9 +137,9 @@ if (!empty($arResult['ITEMS'])){
 		if (empty($productPictures['SECOND_PICT']))
 			$productPictures['SECOND_PICT'] = $productPictures['PICT'];
 
-		$productPictures['PICT'] = CFile::ResizeImageGet(CFile::GetFileArray($productPictures['PICT']['ID']), array('width'=>340, 'height'=>340), BX_RESIZE_IMAGE_PROPORTIONAL_ALT);
-		
-		if(!empty($productPictures['PICT'])) {
+		$productPictures['PICT'] = CFile::ResizeImageGet(CFile::GetFileArray($productPictures['PICT']['ID']), array('width' => 340, 'height' => 340), BX_RESIZE_IMAGE_PROPORTIONAL_ALT);
+
+		if (!empty($productPictures['PICT'])) {
 			$productPictures['PICT'] = array_change_key_case($productPictures['PICT'], CASE_UPPER);
 		}
 
@@ -169,20 +149,17 @@ if (!empty($arResult['ITEMS'])){
 		$arItem['PRODUCT_PREVIEW'] = $productPictures['PICT'];
 		$arItem['PRODUCT_PREVIEW_SECOND'] = $productPictures['SECOND_PICT'];
 
-		if ($arResult['MODULES']['catalog'])
-		{
+		if ($arResult['MODULES']['catalog']) {
 			$arItem['CATALOG'] = true;
 			if (!isset($arItem['CATALOG_TYPE']))
 				$arItem['CATALOG_TYPE'] = CCatalogProduct::TYPE_PRODUCT;
 			if (
 				(CCatalogProduct::TYPE_PRODUCT == $arItem['CATALOG_TYPE'] || CCatalogProduct::TYPE_SKU == $arItem['CATALOG_TYPE'])
 				&& !empty($arItem['OFFERS'])
-			)
-			{
+			) {
 				$arItem['CATALOG_TYPE'] = CCatalogProduct::TYPE_SKU;
 			}
-			switch ($arItem['CATALOG_TYPE'])
-			{
+			switch ($arItem['CATALOG_TYPE']) {
 				case CCatalogProduct::TYPE_SET:
 					$arItem['OFFERS'] = array();
 					$arItem['CHECK_QUANTITY'] = ('Y' == $arItem['CATALOG_QUANTITY_TRACE'] && 'N' == $arItem['CATALOG_CAN_BUY_ZERO']);
@@ -194,17 +171,13 @@ if (!empty($arResult['ITEMS'])){
 					$arItem['CHECK_QUANTITY'] = ('Y' == $arItem['CATALOG_QUANTITY_TRACE'] && 'N' == $arItem['CATALOG_CAN_BUY_ZERO']);
 					break;
 			}
-		}
-		else
-		{
+		} else {
 			$arItem['CATALOG_TYPE'] = 0;
 			$arItem['OFFERS'] = array();
 		}
 
-		if ($arItem['CATALOG'] && isset($arItem['OFFERS']) && !empty($arItem['OFFERS']))
-		{
-			if ('TYPE_1' == $arParams['TYPE_SKU'] && $arParams['DISPLAY_TYPE'] !='table')
-			{
+		if ($arItem['CATALOG'] && isset($arItem['OFFERS']) && !empty($arItem['OFFERS'])) {
+			if ('TYPE_1' == $arParams['TYPE_SKU'] && $arParams['DISPLAY_TYPE'] != 'table') {
 				$arMatrixFields = $arSKUPropKeys;
 				$arMatrix = array();
 
@@ -213,34 +186,26 @@ if (!empty($arResult['ITEMS'])){
 				$arItem['OFFERS_PROP'] = false;
 
 				$arDouble = array();
-				foreach ($arItem['OFFERS'] as $keyOffer => $arOffer)
-				{
+				foreach ($arItem['OFFERS'] as $keyOffer => $arOffer) {
 					$arOffer['ID'] = intval($arOffer['ID']);
 					if (isset($arDouble[$arOffer['ID']]))
 						continue;
 					$arRow = array();
-					foreach ($arSKUPropIDs as $propkey => $strOneCode)
-					{
+					foreach ($arSKUPropIDs as $propkey => $strOneCode) {
 						$arCell = array(
 							'VALUE' => 0,
 							'SORT' => PHP_INT_MAX,
 							'NA' => true
 						);
-						if (isset($arOffer['DISPLAY_PROPERTIES'][$strOneCode]))
-						{
+						if (isset($arOffer['DISPLAY_PROPERTIES'][$strOneCode])) {
 							$arMatrixFields[$strOneCode] = true;
 							$arCell['NA'] = false;
-							if ('directory' == $arSKUPropList[$strOneCode]['USER_TYPE'])
-							{
+							if ('directory' == $arSKUPropList[$strOneCode]['USER_TYPE']) {
 								$intValue = $arSKUPropList[$strOneCode]['XML_MAP'][$arOffer['DISPLAY_PROPERTIES'][$strOneCode]['VALUE']];
 								$arCell['VALUE'] = $intValue;
-							}
-							elseif ('L' == $arSKUPropList[$strOneCode]['PROPERTY_TYPE'])
-							{
+							} elseif ('L' == $arSKUPropList[$strOneCode]['PROPERTY_TYPE']) {
 								$arCell['VALUE'] = intval($arOffer['DISPLAY_PROPERTIES'][$strOneCode]['VALUE_ENUM_ID']);
-							}
-							elseif ('E' == $arSKUPropList[$strOneCode]['PROPERTY_TYPE'])
-							{
+							} elseif ('E' == $arSKUPropList[$strOneCode]['PROPERTY_TYPE']) {
 								$arCell['VALUE'] = intval($arOffer['DISPLAY_PROPERTIES'][$strOneCode]['VALUE']);
 							}
 							$arCell['SORT'] = $arSKUPropList[$strOneCode]['VALUES'][$arCell['VALUE']]['SORT'];
@@ -258,8 +223,7 @@ if (!empty($arResult['ITEMS'])){
 					$arOffer['PREVIEW_PICTURE'] = false;
 					$arOffer['PREVIEW_PICTURE_SECOND'] = false;
 					$arOffer['SECOND_PICT'] = true;
-					if (!$arOffer['OWNER_PICT'])
-					{
+					if (!$arOffer['OWNER_PICT']) {
 						if (empty($offerPictures['SECOND_PICT']))
 							$offerPictures['SECOND_PICT'] = $offerPictures['PICT'];
 						$arOffer['PREVIEW_PICTURE'] = $offerPictures['PICT'];
@@ -271,7 +235,6 @@ if (!empty($arResult['ITEMS'])){
 
 					$arDouble[$arOffer['ID']] = true;
 					$arNewOffers[$keyOffer] = $arOffer;
-
 				}
 
 
@@ -282,29 +245,23 @@ if (!empty($arResult['ITEMS'])){
 
 				$arPropSKU = $arItem['OFFERS_PROPS_JS'] = array();
 
-				foreach ($arSKUPropIDs as $propkey => $strOneCode)
-				{
+				foreach ($arSKUPropIDs as $propkey => $strOneCode) {
 					$boolExist = $arMatrixFields[$strOneCode];
-					foreach ($arMatrix as $keyOffer => $arRow)
-					{
-						if ($boolExist)
-						{
+					foreach ($arMatrix as $keyOffer => $arRow) {
+						if ($boolExist) {
 							if (!isset($arItem['OFFERS'][$keyOffer]['TREE']))
 								$arItem['OFFERS'][$keyOffer]['TREE'] = array();
-							$arItem['OFFERS'][$keyOffer]['TREE']['PROP_'.$arSKUPropList[$strOneCode]['ID']] = $arMatrix[$keyOffer][$strOneCode]['VALUE'];
-							$arItem['OFFERS'][$keyOffer]['SKU_SORT_'.$strOneCode] = $arMatrix[$keyOffer][$strOneCode]['SORT'];
+							$arItem['OFFERS'][$keyOffer]['TREE']['PROP_' . $arSKUPropList[$strOneCode]['ID']] = $arMatrix[$keyOffer][$strOneCode]['VALUE'];
+							$arItem['OFFERS'][$keyOffer]['SKU_SORT_' . $strOneCode] = $arMatrix[$keyOffer][$strOneCode]['SORT'];
 							$arUsedFields[$strOneCode] = true;
-							$arSortFields['SKU_SORT_'.$strOneCode] = SORT_NUMERIC;
+							$arSortFields['SKU_SORT_' . $strOneCode] = SORT_NUMERIC;
 
 							$arPropSKU[$strOneCode][$arMatrix[$keyOffer][$strOneCode]["VALUE"]] = $arSKUPropList[$strOneCode]["VALUES"][$arMatrix[$keyOffer][$strOneCode]["VALUE"]];
-						}
-						else
-						{
+						} else {
 							unset($arMatrix[$keyOffer][$strOneCode]);
 						}
 					}
-					if($arPropSKU[$strOneCode])
-					{
+					if ($arPropSKU[$strOneCode]) {
 						Collection::sortByColumn($arPropSKU[$strOneCode], array("SORT" => array(SORT_NUMERIC, SORT_ASC), "NAME" => array(SORT_NUMERIC, SORT_ASC))); // sort sku prop values
 						$arItem['OFFERS_PROPS_JS'][$strOneCode] = array(
 							"ID" => $arSKUPropList[$strOneCode]["ID"],
@@ -320,7 +277,6 @@ if (!empty($arResult['ITEMS'])){
 					}
 				}
 				$arItem['OFFERS_PROP'] = $arUsedFields;
-				// $arItem['OFFERS_PROP_CODES'] = (!empty($arUsedFields) ? base64_encode(serialize(array_keys($arUsedFields))) : '');
 				$arItem['OFFERS_PROP_CODES'] = (!empty($arParams["OFFERS_CART_PROPERTIES"]) ? base64_encode(serialize(array_keys($arParams["OFFERS_CART_PROPERTIES"]))) : '');
 
 				Collection::sortByColumn($arItem['OFFERS'], $arSortFields);
@@ -329,29 +285,22 @@ if (!empty($arResult['ITEMS'])){
 				$intSelected = -1;
 				$arItem['MIN_PRICE'] = false;
 				$arItem['MIN_BASIS_PRICE'] = false;
-				foreach ($arItem['OFFERS'] as $keyOffer => $arOffer)
-				{
-					//if (empty($arItem['MIN_PRICE']))
-					//{
-						if ($arItem['OFFER_ID_SELECTED'] > 0)
-							$foundOffer = ($arItem['OFFER_ID_SELECTED'] == $arOffer['ID']);
-						/*else
-							$foundOffer = $arOffer['CAN_BUY'];*/
-						if ($foundOffer)
-						{
-							$intSelected = $keyOffer;
-							$arItem['MIN_PRICE'] = (isset($arOffer['RATIO_PRICE']) ? $arOffer['RATIO_PRICE'] : $arOffer['MIN_PRICE']);
-							$arItem['MIN_BASIS_PRICE'] = $arOffer['MIN_PRICE'];
-						}
-						unset($foundOffer);
-					//}
-					$arSKUProps =$arSKUArticle = false;
-					if (!empty($arOffer['DISPLAY_PROPERTIES']))
-					{
+				foreach ($arItem['OFFERS'] as $keyOffer => $arOffer) {
+					if ($arItem['OFFER_ID_SELECTED'] > 0)
+						$foundOffer = ($arItem['OFFER_ID_SELECTED'] == $arOffer['ID']);
+
+					if ($foundOffer) {
+						$intSelected = $keyOffer;
+						$arItem['MIN_PRICE'] = (isset($arOffer['RATIO_PRICE']) ? $arOffer['RATIO_PRICE'] : $arOffer['MIN_PRICE']);
+						$arItem['MIN_BASIS_PRICE'] = $arOffer['MIN_PRICE'];
+					}
+					unset($foundOffer);
+
+					$arSKUProps = $arSKUArticle = false;
+					if (!empty($arOffer['DISPLAY_PROPERTIES'])) {
 						$boolSKUDisplayProperties = true;
 						$arSKUProps = array();
-						foreach ($arOffer['DISPLAY_PROPERTIES'] as &$arOneProp)
-						{
+						foreach ($arOffer['DISPLAY_PROPERTIES'] as &$arOneProp) {
 							if ('F' == $arOneProp['PROPERTY_TYPE'])
 								continue;
 							$arSKUProps[] = array(
@@ -368,35 +317,30 @@ if (!empty($arResult['ITEMS'])){
 					$arOffer['IBLOCK_ID'] = $arResult['IBLOCK_ID'];
 
 					$arPriceTypeID = array();
-					if($arOffer['PRICES'])
-					{
-						foreach($arOffer['PRICES'] as $priceKey => $arOfferPrice)
-						{
-							if($arOfferPrice['CAN_BUY'] == 'Y')
+					if ($arOffer['PRICES']) {
+						foreach ($arOffer['PRICES'] as $priceKey => $arOfferPrice) {
+							if ($arOfferPrice['CAN_BUY'] == 'Y')
 								$arPriceTypeID[] = $arOfferPrice['PRICE_ID'];
-							if($arOffer['CATALOG_GROUP_NAME_'.$arOfferPrice['PRICE_ID']])
-								$arOffer['PRICES'][$priceKey]['GROUP_NAME'] = $arOffer['CATALOG_GROUP_NAME_'.$arOfferPrice['PRICE_ID']];
+							if ($arOffer['CATALOG_GROUP_NAME_' . $arOfferPrice['PRICE_ID']])
+								$arOffer['PRICES'][$priceKey]['GROUP_NAME'] = $arOffer['CATALOG_GROUP_NAME_' . $arOfferPrice['PRICE_ID']];
 						}
 					}
-					
+
 					//format offer prices when USE_PRICE_COUNT
 					$sPriceMatrix = '';
-					if($arParams['USE_PRICE_COUNT'] == 'Y')
-					{
-						if(function_exists('CatalogGetPriceTableEx') && (isset($arOffer['PRICE_MATRIX'])) && !$arOffer['PRICE_MATRIX'] && $arPriceTypeID)
-						{
+					if ($arParams['USE_PRICE_COUNT'] == 'Y') {
+						if (function_exists('CatalogGetPriceTableEx') && (isset($arOffer['PRICE_MATRIX'])) && !$arOffer['PRICE_MATRIX'] && $arPriceTypeID) {
 							$arOffer["PRICE_MATRIX"] = CatalogGetPriceTableEx($arOffer["ID"], 0, $arPriceTypeID, 'Y', $arConvertParams);
-							if(count($arOffer['PRICE_MATRIX']['ROWS']) <= 1)
-							{
+							if (count($arOffer['PRICE_MATRIX']['ROWS']) <= 1) {
 								$arOffer['PRICE_MATRIX'] = '';
 							}
 						}
 						$arOffer = array_merge($arOffer, CNext::formatPriceMatrix($arOffer));
 						$sPriceMatrix = CNext::showPriceMatrix($arOffer, $arParams, $arOffer['~CATALOG_MEASURE_NAME']);
 					}
-					
+
 					$arAddToBasketData = CNext::GetAddToBasketArray($arOffer, $totalCount, $arParams["DEFAULT_COUNT"], $arParams["BASKET_URL"], false, $arItemIDs["ALL_ITEM_IDS"], 'small read_more1', $arParams);
-					$arAddToBasketData["HTML"] = str_replace('data-item', 'data-props="'.$arOfferProps.'" data-item', $arAddToBasketData["HTML"]);
+					$arAddToBasketData["HTML"] = str_replace('data-item', 'data-props="' . $arOfferProps . '" data-item', $arAddToBasketData["HTML"]);
 
 					$arOneRow = array(
 						'ID' => $arOffer['ID'],
@@ -404,13 +348,12 @@ if (!empty($arResult['ITEMS'])){
 						'TREE' => $arOffer['TREE'],
 						'DISPLAY_PROPERTIES' => $arSKUProps,
 						'ARTICLE' => $arSKUArticle,
-						// 'PRICE' => (isset($arOffer['RATIO_PRICE']) ? $arOffer['RATIO_PRICE'] : $arOffer['MIN_PRICE']),
 						'PRICE' => $arOffer['MIN_PRICE'],
 						'SHOW_DISCOUNT_TIME_EACH_SKU' => $arParams['SHOW_DISCOUNT_TIME_EACH_SKU'],
 						'PRICES' => $arOffer['PRICES'],
 						'USE_PRICE_COUNT' => $arParams['USE_PRICE_COUNT'],
 						'SHOW_ARTICLE_SKU' => $arParams['SHOW_ARTICLE_SKU'],
-						'ARTICLE_SKU' => ($arParams['SHOW_ARTICLE_SKU'] == 'Y' ? (isset($arItem['PROPERTIES']['CML2_ARTICLE']['VALUE']) && $arItem['PROPERTIES']['CML2_ARTICLE']['VALUE'] ? GetMessage('ITEM_ARTICLE').$arItem['PROPERTIES']['CML2_ARTICLE']['VALUE'] : '') : ''),
+						'ARTICLE_SKU' => ($arParams['SHOW_ARTICLE_SKU'] == 'Y' ? (isset($arItem['PROPERTIES']['CML2_ARTICLE']['VALUE']) && $arItem['PROPERTIES']['CML2_ARTICLE']['VALUE'] ? GetMessage('ITEM_ARTICLE') . $arItem['PROPERTIES']['CML2_ARTICLE']['VALUE'] : '') : ''),
 						'PRICE_MATRIX' => $sPriceMatrix,
 						'BASIS_PRICE' => $arOffer['MIN_PRICE'],
 						'OWNER_PICT' => $arOffer['OWNER_PICT'],
@@ -425,7 +368,7 @@ if (!empty($arResult['ITEMS'])){
 						'CATALOG_SUBSCRIBE' => $arOffer['CATALOG_SUBSCRIBE'],
 						'AVAILIABLE' => CNext::GetQuantityArray($totalCount),
 						'URL' => $arOffer['DETAIL_PAGE_URL'],
-						'SHOW_MEASURE' => ($arParams["SHOW_MEASURE"]=="Y" ? "Y" : "N"),
+						'SHOW_MEASURE' => ($arParams["SHOW_MEASURE"] == "Y" ? "Y" : "N"),
 						'SHOW_ONE_CLICK_BUY' => "N",
 						'ONE_CLICK_BUY' => GetMessage("ONE_CLICK_BUY"),
 						'OFFER_PROPS' => $arOfferProps,
@@ -442,16 +385,15 @@ if (!empty($arResult['ITEMS'])){
 						'ITEM_MEASURE_RATIOS' => $arOffer['ITEM_MEASURE_RATIOS'],
 						'ITEM_MEASURE_RATIO_SELECTED' => $arOffer['ITEM_MEASURE_RATIO_SELECTED'],
 					);
-					if($arOneRow["PRICE"]["DISCOUNT_DIFF"]){
-						$percent=round(($arOneRow["PRICE"]["DISCOUNT_DIFF"]/$arOneRow["PRICE"]["VALUE"])*100, 2);
-						$arOneRow["PRICE"]["DISCOUNT_DIFF_PERCENT_RAW"]="-".$percent."%";
+					if ($arOneRow["PRICE"]["DISCOUNT_DIFF"]) {
+						$percent = round(($arOneRow["PRICE"]["DISCOUNT_DIFF"] / $arOneRow["PRICE"]["VALUE"]) * 100, 2);
+						$arOneRow["PRICE"]["DISCOUNT_DIFF_PERCENT_RAW"] = "-" . $percent . "%";
 					}
 					$arMatrix[$keyOffer] = $arOneRow;
 				}
 				if (-1 == $intSelected)
 					$intSelected = 0;
-				if (!$arMatrix[$intSelected]['OWNER_PICT'])
-				{
+				if (!$arMatrix[$intSelected]['OWNER_PICT']) {
 					$arItem['PREVIEW_PICTURE'] = $arMatrix[$intSelected]['PREVIEW_PICTURE'];
 					$arItem['PREVIEW_PICTURE_SECOND'] = $arMatrix[$intSelected]['PREVIEW_PICTURE_SECOND'];
 				}
@@ -459,38 +401,28 @@ if (!empty($arResult['ITEMS'])){
 				$arItem['OFFERS_SELECTED'] = $intSelected;
 				$arItem['OFFERS_PROPS_DISPLAY'] = $boolSKUDisplayProperties;
 
-				if(empty($arItem['OFFERS_PROP']))
-				{
+				if (empty($arItem['OFFERS_PROP'])) {
 					$arItem['MIN_PRICE'] = CNext::getMinPriceFromOffersExt(
 						$arItem['OFFERS'],
 						$boolConvert ? $arResult['CONVERT_CURRENCY']['CURRENCY_ID'] : $strBaseCurrency
 					);
 				}
-			}
-			else
-			{
+			} else {
 				//set min price when USE_PRICE_COUNT
-				if($arParams['USE_PRICE_COUNT'] == 'Y')
-				{
-					foreach ($arItem['OFFERS'] as $keyOffer => $arOffer)
-					{
-						if(function_exists('CatalogGetPriceTableEx') && (isset($arOffer['PRICE_MATRIX'])) && !$arOffer['PRICE_MATRIX'])
-						{
+				if ($arParams['USE_PRICE_COUNT'] == 'Y') {
+					foreach ($arItem['OFFERS'] as $keyOffer => $arOffer) {
+						if (function_exists('CatalogGetPriceTableEx') && (isset($arOffer['PRICE_MATRIX'])) && !$arOffer['PRICE_MATRIX']) {
 							$arPriceTypeID = array();
-							if($arOffer['PRICES'])
-							{
-								foreach($arOffer['PRICES'] as $priceKey => $arOfferPrice)
-								{
-									if($arOffer['CATALOG_GROUP_NAME_'.$arOfferPrice['PRICE_ID']])
-									{
+							if ($arOffer['PRICES']) {
+								foreach ($arOffer['PRICES'] as $priceKey => $arOfferPrice) {
+									if ($arOffer['CATALOG_GROUP_NAME_' . $arOfferPrice['PRICE_ID']]) {
 										$arPriceTypeID[] = $arOfferPrice['PRICE_ID'];
-										$arOffer['PRICES'][$priceKey]['GROUP_NAME'] = $arOffer['CATALOG_GROUP_NAME_'.$arOfferPrice['PRICE_ID']];
+										$arOffer['PRICES'][$priceKey]['GROUP_NAME'] = $arOffer['CATALOG_GROUP_NAME_' . $arOfferPrice['PRICE_ID']];
 									}
 								}
 							}
 							$arOffer["PRICE_MATRIX"] = CatalogGetPriceTableEx($arOffer["ID"], 0, $arPriceTypeID, 'Y', $arConvertParams);
-							if(count($arOffer['PRICE_MATRIX']['ROWS']) <= 1)
-							{
+							if (count($arOffer['PRICE_MATRIX']['ROWS']) <= 1) {
 								$arOffer['PRICE_MATRIX'] = '';
 							}
 						}
@@ -498,7 +430,7 @@ if (!empty($arResult['ITEMS'])){
 						$arItem['OFFERS'][$keyOffer] = $arOffer;
 					}
 				}
-				
+
 				$arItem['MIN_PRICE'] = CNext::getMinPriceFromOffersExt(
 					$arItem['OFFERS'],
 					$boolConvert ? $arResult['CONVERT_CURRENCY']['CURRENCY_ID'] : $strBaseCurrency
@@ -508,27 +440,25 @@ if (!empty($arResult['ITEMS'])){
 				$minItemPriceID = 0;
 				$minItemPrice = 0;
 				$minItemPriceFormat = "";
-				foreach ($arItem['OFFERS'] as $keyOffer => $arOffer){
+				foreach ($arItem['OFFERS'] as $keyOffer => $arOffer) {
 
-					if($arOffer["MIN_PRICE"]["CAN_ACCESS"]){
-						if($arOffer["MIN_PRICE"]["DISCOUNT_VALUE"] < $arOffer["MIN_PRICE"]["VALUE"]){
+					if ($arOffer["MIN_PRICE"]["CAN_ACCESS"]) {
+						if ($arOffer["MIN_PRICE"]["DISCOUNT_VALUE"] < $arOffer["MIN_PRICE"]["VALUE"]) {
 							$minOfferPrice = $arOffer["MIN_PRICE"]["DISCOUNT_VALUE"];
 							$minOfferPriceFormat = $arOffer["MIN_PRICE"]["PRINT_DISCOUNT_VALUE"];
 							$minOfferPriceID = $arOffer["MIN_PRICE"]["PRICE_ID"];
-						}
-						else{
+						} else {
 							$minOfferPrice = $arOffer["MIN_PRICE"]["VALUE"];
 							$minOfferPriceFormat = $arOffer["MIN_PRICE"]["PRINT_VALUE"];
 							$minOfferPriceID = $arOffer["MIN_PRICE"]["PRICE_ID"];
 						}
 
-						if($minItemPrice > 0 && $minOfferPrice < $minItemPrice){
+						if ($minItemPrice > 0 && $minOfferPrice < $minItemPrice) {
 							$minItemPrice = $minOfferPrice;
 							$minItemPriceFormat = $minOfferPriceFormat;
 							$minItemPriceID = $minOfferPriceID;
 							$minItemID = $arOffer["ID"];
-						}
-						elseif($minItemPrice == 0){
+						} elseif ($minItemPrice == 0) {
 							$minItemPrice = $minOfferPrice;
 							$minItemPriceFormat = $minOfferPriceFormat;
 							$minItemPriceID = $minOfferPriceID;
@@ -536,14 +466,11 @@ if (!empty($arResult['ITEMS'])){
 						}
 					}
 				}
-				$arItem['MIN_PRICE']["MIN_PRICE_ID"]=$minItemPriceID;
-				$arItem['MIN_PRICE']["MIN_ITEM_ID"]=$minItemID;
+				$arItem['MIN_PRICE']["MIN_PRICE_ID"] = $minItemPriceID;
+				$arItem['MIN_PRICE']["MIN_ITEM_ID"] = $minItemID;
 			}
-		}
-		else
-		{
-			if($arParams['USE_PRICE_COUNT'] == 'Y')
-			{
+		} else {
+			if ($arParams['USE_PRICE_COUNT'] == 'Y') {
 				$arItem["FIX_PRICE_MATRIX"] = CNext::checkPriceRangeExt($arItem);
 			}
 			//format prices when USE_PRICE_COUNT
@@ -554,20 +481,17 @@ if (!empty($arResult['ITEMS'])){
 			$arResult['MODULES']['catalog']
 			&& $arItem['CATALOG']
 			&&
-				($arItem['CATALOG_TYPE'] == CCatalogProduct::TYPE_PRODUCT
+			($arItem['CATALOG_TYPE'] == CCatalogProduct::TYPE_PRODUCT
 				|| $arItem['CATALOG_TYPE'] == CCatalogProduct::TYPE_SET)
-		)
-		{
+		) {
 			CIBlockPriceTools::setRatioMinPrice($arItem, false);
 			$arItem['MIN_BASIS_PRICE'] = $arItem['MIN_PRICE'];
 		}
-		$arItem['ARTICLE']=false;
-		if (!empty($arItem['DISPLAY_PROPERTIES']))
-		{
-			foreach ($arItem['DISPLAY_PROPERTIES'] as $propKey => $arDispProp)
-			{
-				if($propKey=="CML2_ARTICLE"){
-					$arItem['ARTICLE']=$arDispProp;
+		$arItem['ARTICLE'] = false;
+		if (!empty($arItem['DISPLAY_PROPERTIES'])) {
+			foreach ($arItem['DISPLAY_PROPERTIES'] as $propKey => $arDispProp) {
+				if ($propKey == "CML2_ARTICLE") {
+					$arItem['ARTICLE'] = $arDispProp;
 				}
 				if ('F' == $arDispProp['PROPERTY_TYPE'])
 					unset($arItem['DISPLAY_PROPERTIES'][$propKey]);
@@ -578,18 +502,37 @@ if (!empty($arResult['ITEMS'])){
 		$dbReviews = CIBlockElement::GetList([], ['IBLOCK_ID' => REVIEWS_IBLOCK_ID, 'PROPERTY_OBJECT' => $arItem['ID'], 'ACTIVE' => "Y"]);
 		$arItem['REVIEWS_COUNT'] = $dbReviews->result->num_rows;
 
-		$arNewItemsList[$key] = $arItem;
+		if($arItem['CODE'] == "podarochnyy_sertifikat") {
+			$arSkuIdToCode = 
+			array_column(
+				array_column(
+						array_column(
+							$arItem['OFFERS'],
+							'DISPLAY_PROPERTIES'
+						),
+						'NOMINAL'),
+						'VALUE', 'VALUE_ENUM_ID');
+			if (count($arSkuIdToCode)) {
+				sort($arSkuIdToCode);
+				$defaultPageUrl = $arItem['DETAIL_PAGE_URL'];
+				foreach($arSkuIdToCode as $nominal) {
+					$arItem['MIN_PRICE']['PRINT_DISCOUNT_VALUE'] = CurrencyFormat($nominal, 'RUB');
+					$arItem['DETAIL_PAGE_URL'] = $defaultPageUrl . '?variant=' . $nominal;
+					$arNewItemsList[$key . '-' . $nominal] = $arItem;
+				}
+			}
+			
+		} else {
+			$arNewItemsList[$key] = $arItem;
+		}
 	}
 	$arNewItemsList[$key]['LAST_ELEMENT'] = 'Y';
 	$arResult['ITEMS'] = $arNewItemsList;
-	if($arSKUPropList)
-	{
-		foreach($arSKUPropList as $prop => $arProps)
-		{
+	if ($arSKUPropList) {
+		foreach ($arSKUPropList as $prop => $arProps) {
 			unset($arSKUPropList[$prop]["USER_TYPE_SETTINGS"]);
 			unset($arSKUPropList[$prop]["VALUES"]);
 		}
-
 	}
 
 	$arResult['SKU_PROPS'] = $arSKUPropList;
@@ -599,10 +542,8 @@ if (!empty($arResult['ITEMS'])){
 	$arResult['DEFAULT_PICTURE'] = $arEmptyPreview;
 
 	$arResult['CURRENCIES'] = array();
-	if ($arResult['MODULES']['currency'])
-	{
-		if ($boolConvert)
-		{
+	if ($arResult['MODULES']['currency']) {
+		if ($boolConvert) {
 			$currencyFormat = CCurrencyLang::GetFormatDescription($arResult['CONVERT_CURRENCY']['CURRENCY_ID']);
 			$arResult['CURRENCIES'] = array(
 				array(
@@ -618,14 +559,11 @@ if (!empty($arResult['ITEMS'])){
 				)
 			);
 			unset($currencyFormat);
-		}
-		else
-		{
+		} else {
 			$currencyIterator = CurrencyTable::getList(array(
 				'select' => array('CURRENCY')
 			));
-			while ($currency = $currencyIterator->fetch())
-			{
+			while ($currency = $currencyIterator->fetch()) {
 				$currencyFormat = CCurrencyLang::GetFormatDescription($currency['CURRENCY']);
 				$arResult['CURRENCIES'][] = array(
 					'CURRENCY' => $currency['CURRENCY'],
@@ -644,9 +582,9 @@ if (!empty($arResult['ITEMS'])){
 	}
 
 	$idArray = [];
-	$arFilter = Array("IBLOCK_ID" => $arParams["IBLOCK_ID"], "SECTION_ID" => $arResult["ID"], "ACTIVE"=>"Y", "INCLUDE_SUBSECTIONS"=> "Y");
+	$arFilter = array("IBLOCK_ID" => $arParams["IBLOCK_ID"], "SECTION_ID" => $arResult["ID"], "ACTIVE" => "Y", "INCLUDE_SUBSECTIONS" => "Y");
 	$res = CIBlockElement::GetList([], $arFilter, false, false, ["ID"]);
-	while($arFields = $res->GetNext()){
+	while ($arFields = $res->GetNext()) {
 		$idArray[] = $arFields["ID"];
 	}
 
@@ -654,8 +592,7 @@ if (!empty($arResult['ITEMS'])){
 	$arResult["MAX_PRICE"] = PHP_FLOAT_MIN;
 
 	$res = CPrice::GetList([], ["PRODUCT_ID" => $idArray, "CATALOG_GROUP_ID" => 1, ">PRICE" => 0]);
-	while ($arFields = $res->GetNext())
-	{
+	while ($arFields = $res->GetNext()) {
 		if ($arFields["PRICE"] < $arResult["MIN_PRICE"]) {
 			$arResult["MIN_PRICE"] = $arFields["PRICE"];
 		}
@@ -664,15 +601,10 @@ if (!empty($arResult['ITEMS'])){
 			$arResult["MAX_PRICE"] = $arFields["PRICE"];
 		}
 	}
-
-
-
 }
 
 $cp = $this->__component;
-if (is_object($cp))
-{
+if (is_object($cp)) {
 	$cp->arResult['ITEMS_ID'] = array_column($arResult['ITEMS'], 'ID');
 	$cp->SetResultCacheKeys(array('ITEMS_ID'));
 }
-?>
