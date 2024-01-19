@@ -1022,7 +1022,19 @@ window.JCCatalogElement.prototype.Init = function()
 						}
 					}
 				}
-				this.SetCurrent();
+
+				//Не переключать SKU на первый если задан GET-параметр variant
+				let params = window.location.search.slice(1).split('&');
+				var skip = false;
+				params.forEach(d => {
+					let pair = d.split('=');
+					if (pair[0] == 'variant') {
+						skip = true;
+					}
+				});
+				if(!skip) {
+					this.SetCurrent();
+				}
 
 				break;
 		}
