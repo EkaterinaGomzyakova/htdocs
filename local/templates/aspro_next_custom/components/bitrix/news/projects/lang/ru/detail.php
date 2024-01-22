@@ -1,19 +1,19 @@
 <?
-$MESS['ELEMENT_NOTFOUND'] = 'Ýëåìåíò íå íàéäåí';
-$MESS['SHARE_TEXT'] = 'Ïîäåëèòüñÿ';
-$MESS['BACK_LINK'] = 'Íàçàä ê ñïèñêó';
-$MESS['NEXT_LINK'] = 'Ñëåäóþùèé';
-$MESS['T_DOCS'] = 'Äîêóìåíòû';
-$MESS['T_GALLERY'] = 'Ôîòîãàëåðåÿ';
-$MESS['T_PROJECTS'] = 'Ïðîåêòû';
-$MESS['T_REVIEWS'] = 'Îòçûâû';
-$MESS['T_STAFF1'] = 'Ñîòðóäíèê';
-$MESS['T_STAFF2'] = 'Ñîòðóäíèêè';
-$MESS['T_GOODS'] = 'Òîâàðû';
-$MESS['T_SERVICES'] = 'Óñëóãè';
-$MESS['T_CHARACTERISTICS'] = 'Õàðàêòåðèñòèêè ïðîåêòà';
-$MESS['T_CLIENTS'] = 'Êëèåíò';
-$MESS['S_ASK_QUESTION'] = 'Çàäàòü âîïðîñ';
-$MESS['S_ORDER_SERVISE'] = 'Çàêàçàòü óñëóãó';
-$MESS['S_ORDER_STUDY'] = 'Çàêàçàòü êóðñ';
+$MESS['ELEMENT_NOTFOUND'] = 'Ð­Ð»ÐµÐ¼ÐµÐ½Ñ‚ Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½';
+$MESS['SHARE_TEXT'] = 'ÐŸÐ¾Ð´ÐµÐ»Ð¸Ñ‚ÑŒÑÑ';
+$MESS['BACK_LINK'] = 'ÐÐ°Ð·Ð°Ð´ Ðº ÑÐ¿Ð¸ÑÐºÑƒ';
+$MESS['NEXT_LINK'] = 'Ð¡Ð»ÐµÐ´ÑƒÑŽÑ‰Ð¸Ð¹';
+$MESS['T_DOCS'] = 'Ð”Ð¾ÐºÑƒÐ¼ÐµÐ½Ñ‚Ñ‹';
+$MESS['T_GALLERY'] = 'Ð¤Ð¾Ñ‚Ð¾Ð³Ð°Ð»ÐµÑ€ÐµÑ';
+$MESS['T_PROJECTS'] = 'ÐŸÑ€Ð¾ÐµÐºÑ‚Ñ‹';
+$MESS['T_REVIEWS'] = 'ÐžÑ‚Ð·Ñ‹Ð²Ñ‹';
+$MESS['T_STAFF1'] = 'Ð¡Ð¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸Ðº';
+$MESS['T_STAFF2'] = 'Ð¡Ð¾Ñ‚Ñ€ÑƒÐ´Ð½Ð¸ÐºÐ¸';
+$MESS['T_GOODS'] = 'Ð¢Ð¾Ð²Ð°Ñ€Ñ‹';
+$MESS['T_SERVICES'] = 'Ð£ÑÐ»ÑƒÐ³Ð¸';
+$MESS['T_CHARACTERISTICS'] = 'Ð¥Ð°Ñ€Ð°ÐºÑ‚ÐµÑ€Ð¸ÑÑ‚Ð¸ÐºÐ¸ Ð¿Ñ€Ð¾ÐµÐºÑ‚Ð°';
+$MESS['T_CLIENTS'] = 'ÐšÐ»Ð¸ÐµÐ½Ñ‚';
+$MESS['S_ASK_QUESTION'] = 'Ð—Ð°Ð´Ð°Ñ‚ÑŒ Ð²Ð¾Ð¿Ñ€Ð¾Ñ';
+$MESS['S_ORDER_SERVISE'] = 'Ð—Ð°ÐºÐ°Ð·Ð°Ñ‚ÑŒ ÑƒÑÐ»ÑƒÐ³Ñƒ';
+$MESS['S_ORDER_STUDY'] = 'Ð—Ð°ÐºÐ°Ð·Ð°Ñ‚ÑŒ ÐºÑƒÑ€Ñ';
 ?>

@@ -15,6 +15,6 @@ $APPLICATION->SetAdditionalCSS('/local/gadgets/wl/generate_certificate/style.css
             <?= Loc::getMessage('G_WL_GENERATE_CERTIFIACTE_COUPON') ?>
             <input type="text" name="coupon" value="" data-field-coupon>
         </label>
-        <input type="submit" data-btn-generate class="adm-btn-save" disabled value="Ñãåíåðèðîâàòü"/>
+        <input type="submit" data-btn-generate class="adm-btn-save" disabled value="Ð¡Ð³ÐµÐ½ÐµÑ€Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ"/>
     </div>
 </form>

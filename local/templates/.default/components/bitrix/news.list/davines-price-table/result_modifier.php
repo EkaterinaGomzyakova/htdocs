@@ -21,7 +21,7 @@ foreach ($arResult['ITEMS'] as $item) {
 
     foreach ($item['PROPERTIES'] as $propId => $prop) {
         $props['ORIGINAL'][$propId] = (int)$prop['VALUE'];
-        $props['FORMAT'][$propId] = mySumFormat((int)$prop['VALUE'], 'руб.');
+        $props['FORMAT'][$propId] = mySumFormat((int)$prop['VALUE'], 'СЂСѓР±.');
     }
 
     $res['ITEMS'][] = [

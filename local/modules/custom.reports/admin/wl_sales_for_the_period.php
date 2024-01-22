@@ -123,15 +123,15 @@ if(isset($_REQUEST['by'])) {
 }
 
 $arHeaders = array(
-	array("id"=>"ORDER_ID", "content"=>"Номер заказа", "sort"=>"ORDER_ID", "default"=>true),
-	array("id"=>"PICTURE", "content"=>"Картинка",  "sort"=>"PICTURE", "default"=>true, "align" => "left"),
-	array("id"=>"NAME", "content"=>"Наименование",  "sort"=>"NAME", "default"=>true, "align" => "left"),
-	array("id"=>"PRICE", "content"=>"Цена за шт.",  "sort"=>"PRICE", "default"=>true, "align" => "left"),
-	array("id"=>"COUNT", "content"=>"Кол-во",  "sort"=>"COUNT", "default"=>true, "align" => "left"),
-	array("id"=>"FINAL_PRICE", "content"=>"Сумма",  "sort"=>"FINAL_PRICE", "default"=>true, "align" => "left"),
-	array("id"=>"QUANTITY", "content"=>"Остаток",  "sort"=>"QUANTITY", "default"=>true, "align" => "left"),
-	array("id"=>"QUANTITY_RESERVED", "content"=>"Резерв",  "sort"=>"QUANTITY_RESERVED", "default"=>true, "align" => "left"),
-	array("id"=>"RESPONSIBLE_ID", "content"=>"Ответственный",  "sort"=>"RESPONSIBLE_ID", "default"=>true, "align" => "left"),
+	array("id"=>"ORDER_ID", "content"=>"РќРѕРјРµСЂ Р·Р°РєР°Р·Р°", "sort"=>"ORDER_ID", "default"=>true),
+	array("id"=>"PICTURE", "content"=>"РљР°СЂС‚РёРЅРєР°",  "sort"=>"PICTURE", "default"=>true, "align" => "left"),
+	array("id"=>"NAME", "content"=>"РќР°РёРјРµРЅРѕРІР°РЅРёРµ",  "sort"=>"NAME", "default"=>true, "align" => "left"),
+	array("id"=>"PRICE", "content"=>"Р¦РµРЅР° Р·Р° С€С‚.",  "sort"=>"PRICE", "default"=>true, "align" => "left"),
+	array("id"=>"COUNT", "content"=>"РљРѕР»-РІРѕ",  "sort"=>"COUNT", "default"=>true, "align" => "left"),
+	array("id"=>"FINAL_PRICE", "content"=>"РЎСѓРјРјР°",  "sort"=>"FINAL_PRICE", "default"=>true, "align" => "left"),
+	array("id"=>"QUANTITY", "content"=>"РћСЃС‚Р°С‚РѕРє",  "sort"=>"QUANTITY", "default"=>true, "align" => "left"),
+	array("id"=>"QUANTITY_RESERVED", "content"=>"Р РµР·РµСЂРІ",  "sort"=>"QUANTITY_RESERVED", "default"=>true, "align" => "left"),
+	array("id"=>"RESPONSIBLE_ID", "content"=>"РћС‚РІРµС‚СЃС‚РІРµРЅРЅС‹Р№",  "sort"=>"RESPONSIBLE_ID", "default"=>true, "align" => "left"),
 );
 
 $lAdmin->AddHeaders($arHeaders);
@@ -184,7 +184,7 @@ $lAdmin->CheckListMode();
 /****************************************************************************/
 /***********  MAIN PAGE  ****************************************************/
 /****************************************************************************/
-$APPLICATION->SetTitle("Продажи за период");
+$APPLICATION->SetTitle("РџСЂРѕРґР°Р¶Рё Р·Р° РїРµСЂРёРѕРґ");
 
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_admin_after.php");
 ?>
@@ -194,28 +194,28 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_admin_aft
 $oFilter = new CAdminFilter(
 	$sTableID."_filter",
 	array(
-	"Дата создания заказа",
-	"Наименование товара",
-	"Ответственный",
+	"Р”Р°С‚Р° СЃРѕР·РґР°РЅРёСЏ Р·Р°РєР°Р·Р°",
+	"РќР°РёРјРµРЅРѕРІР°РЅРёРµ С‚РѕРІР°СЂР°",
+	"РћС‚РІРµС‚СЃС‚РІРµРЅРЅС‹Р№",
 	)
 );
 
 $oFilter->Begin();
 ?>
 	<tr>
-		<td>Дата создания заказа:</td>
+		<td>Р”Р°С‚Р° СЃРѕР·РґР°РЅРёСЏ Р·Р°РєР°Р·Р°:</td>
 		<td>
 			<?echo CalendarPeriod("filter_insert_date_from", $filter_insert_date_from, "filter_insert_date_to", $filter_insert_date_to, "find_form", "Y")?>
 		</td>
 	</tr>
 	<tr>
-		<td>Наименование товара:</td>
+		<td>РќР°РёРјРµРЅРѕРІР°РЅРёРµ С‚РѕРІР°СЂР°:</td>
 		<td>
 			<input type="text" name="filter_product_name" value="<?=$filter_product_name?>" size="40" class="adm-input">
 		</td>
 	</tr>
 	<tr>
-		<td>Ответственный</td>
+		<td>РћС‚РІРµС‚СЃС‚РІРµРЅРЅС‹Р№</td>
 		<td><?echo FindUserID("filter_responsible_id", $filter_responsible_id, "", "find_form");?></td>
 	</tr>
 	<?
@@ -233,7 +233,7 @@ $oFilter->End();
 <?
 
 $lAdmin->DisplayList();
-CAdminMessage::ShowNote("Сумма товаров в выборке: " . CurrencyFormat($priceOnPage, "RUB"));
+CAdminMessage::ShowNote("РЎСѓРјРјР° С‚РѕРІР°СЂРѕРІ РІ РІС‹Р±РѕСЂРєРµ: " . CurrencyFormat($priceOnPage, "RUB"));
 ?>
 <script>
 	document.body.addEventListener('DOMSubtreeModified', function(e) {
@@ -243,10 +243,10 @@ CAdminMessage::ShowNote("Сумма товаров в выборке: " . CurrencyFormat($priceOnPag
 			var sum = 0.0;
 			
 			for (var i = 0; i < items.length; i++) {
-				sum += parseFloat(items[i].innerHTML.replace(" руб.", "").replace(" ", ""));
+				sum += parseFloat(items[i].innerHTML.replace(" СЂСѓР±.", "").replace(" ", ""));
 				console.log(sum);
 			}
-			element[0].innerHTML = "Сумма товаров на странице: " + sum.toLocaleString('ru-RU', {
+			element[0].innerHTML = "РЎСѓРјРјР° С‚РѕРІР°СЂРѕРІ РЅР° СЃС‚СЂР°РЅРёС†Рµ: " + sum.toLocaleString('ru-RU', {
 				style: 'currency',
 				currency: 'RUB'
 			});

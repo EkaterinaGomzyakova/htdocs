@@ -1,4 +1,4 @@
-<h3>Советуем добавить миниатюры</h3>
+<h3>РЎРѕРІРµС‚СѓРµРј РґРѕР±Р°РІРёС‚СЊ РјРёРЅРёР°С‚СЋСЂС‹</h3>
 <? global $arFilter;
 $arFilter = [
 	'SECTION_CODE' => "miniatyury" // miniatures
@@ -36,9 +36,9 @@ $arFilter = [
 		"ID" => "",
 		"LABEL_PROP_20" => "-",
 		"LINE_ELEMENT_COUNT" => "4",
-		"MESS_BTN_BUY" => "Купить",
-		"MESS_BTN_DETAIL" => "Подробнее",
-		"MESS_BTN_SUBSCRIBE" => "Подписаться",
+		"MESS_BTN_BUY" => "РљСѓРїРёС‚СЊ",
+		"MESS_BTN_DETAIL" => "РџРѕРґСЂРѕР±РЅРµРµ",
+		"MESS_BTN_SUBSCRIBE" => "РџРѕРґРїРёСЃР°С‚СЊСЃСЏ",
 		"MESS_NOT_AVAILABLE" => $arParams["MESS_NOT_AVAILABLE"],
 		"OFFER_TREE_PROPS_23" => array(),
 		"PAGE_ELEMENT_COUNT" => "4",

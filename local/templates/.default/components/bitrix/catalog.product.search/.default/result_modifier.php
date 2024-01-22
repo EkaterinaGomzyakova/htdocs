@@ -15,7 +15,7 @@ if ($arResult['CALLER'] == 'order_edit') {
     ];
 
     /**
-     * Получаем склады
+     * РџРѕР»СѓС‡Р°РµРј СЃРєР»Р°РґС‹
      */
     $arStores = [];
 
@@ -64,7 +64,7 @@ if ($arResult['CALLER'] == 'order_edit') {
     }
 
     /**
-     * Получаем остатки по складам
+     * РџРѕР»СѓС‡Р°РµРј РѕСЃС‚Р°С‚РєРё РїРѕ СЃРєР»Р°РґР°Рј
      */
     $res = CCatalogStoreProduct::GetList(
         ["STORE_ID" => "ASC"],
@@ -91,7 +91,7 @@ if ($arResult['CALLER'] == 'order_edit') {
     }
 
     /**
-     * Получаем резервы по складам
+     * РџРѕР»СѓС‡Р°РµРј СЂРµР·РµСЂРІС‹ РїРѕ СЃРєР»Р°РґР°Рј
      */
     $res = CCatalogProduct::GetList([],
         [

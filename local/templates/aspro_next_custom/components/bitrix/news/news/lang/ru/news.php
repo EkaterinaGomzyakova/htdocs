@@ -1,6 +1,6 @@
 <?
-$MESS['SEARCH_LABEL'] = "Ïîèñê:";
-$MESS['SECTION_EMPTY'] = "Ñïèñîê ýëåìåíòîâ ïóñò";
-$MESS['ALL_TIME'] = "Çà âñå âðåìÿ";
-$MESS['S_ASK_QUESTION'] = "Çàäàòü âîïðîñ";
+$MESS['SEARCH_LABEL'] = "ÐŸÐ¾Ð¸ÑÐº:";
+$MESS['SECTION_EMPTY'] = "Ð¡Ð¿Ð¸ÑÐ¾Ðº ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð¾Ð² Ð¿ÑƒÑÑ‚";
+$MESS['ALL_TIME'] = "Ð—Ð° Ð²ÑÐµ Ð²Ñ€ÐµÐ¼Ñ";
+$MESS['S_ASK_QUESTION'] = "Ð—Ð°Ð´Ð°Ñ‚ÑŒ Ð²Ð¾Ð¿Ñ€Ð¾Ñ";
 ?>

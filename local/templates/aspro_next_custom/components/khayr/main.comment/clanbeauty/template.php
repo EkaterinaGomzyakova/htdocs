@@ -132,8 +132,8 @@ function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult, $isChild = f
 		<div class="comments">
 			<?if(count($arResult['ITEMS']) > 0) {?>
 				<div itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating" style="display: none;">
-					<span itemprop="ratingValue">5</span> звезд -
-					на основе <span itemprop="reviewCount"><?= count($arResult['ITEMS'])?></span> оценок
+					<span itemprop="ratingValue">5</span> Р·РІРµР·Рґ -
+					РЅР° РѕСЃРЅРѕРІРµ <span itemprop="reviewCount"><?= count($arResult['ITEMS'])?></span> РѕС†РµРЅРѕРє
 				</div>
 			<? } ?>
 			<?

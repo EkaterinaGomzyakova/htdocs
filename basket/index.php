@@ -1,12 +1,12 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Корзина");
+$APPLICATION->SetTitle("РљРѕСЂР·РёРЅР°");
 ?>
 <?if(!$USER->isAuthorized()) {?>
 	<div class="alert alert-warning">
-		Вы не вошли в свой профиль и не можете воспользоваться персональной скидкой и копить бонусы.
+		Р’С‹ РЅРµ РІРѕС€Р»Рё РІ СЃРІРѕР№ РїСЂРѕС„РёР»СЊ Рё РЅРµ РјРѕР¶РµС‚Рµ РІРѕСЃРїРѕР»СЊР·РѕРІР°С‚СЊСЃСЏ РїРµСЂСЃРѕРЅР°Р»СЊРЅРѕР№ СЃРєРёРґРєРѕР№ Рё РєРѕРїРёС‚СЊ Р±РѕРЅСѓСЃС‹.
 		<br>
-		<a href="/auth/?backurl=%2Fbasket%2F">Войдите</a>, если у вас уже есть учетная запись, или <a href="/auth/registration/?register=yes&backurl=%2Fbasket%2F">зарегистрируйтесь</a>.
+		<a href="/auth/?backurl=%2Fbasket%2F">Р’РѕР№РґРёС‚Рµ</a>, РµСЃР»Рё Сѓ РІР°СЃ СѓР¶Рµ РµСЃС‚СЊ СѓС‡РµС‚РЅР°СЏ Р·Р°РїРёСЃСЊ, РёР»Рё <a href="/auth/registration/?register=yes&backurl=%2Fbasket%2F">Р·Р°СЂРµРіРёСЃС‚СЂРёСЂСѓР№С‚РµСЃСЊ</a>.
 	</div>
 <? } ?>
 <?$APPLICATION->IncludeComponent(
@@ -49,17 +49,17 @@ $APPLICATION->SetTitle("Корзина");
 		"COMPOSITE_FRAME_TYPE" => "AUTO",
 		"USE_GIFTS" => "Y",
 		"GIFTS_PLACE" => "BOTTOM",
-		"GIFTS_BLOCK_TITLE" => "Вы получаете подарок",
+		"GIFTS_BLOCK_TITLE" => "Р’С‹ РїРѕР»СѓС‡Р°РµС‚Рµ РїРѕРґР°СЂРѕРє",
 		"GIFTS_HIDE_BLOCK_TITLE" => "N",
-		"GIFTS_TEXT_LABEL_GIFT" => "Подарок",
+		"GIFTS_TEXT_LABEL_GIFT" => "РџРѕРґР°СЂРѕРє",
 		"GIFTS_PRODUCT_QUANTITY_VARIABLE" => "quantity",
 		"GIFTS_PRODUCT_PROPS_VARIABLE" => "prop",
 		"GIFTS_SHOW_OLD_PRICE" => "Y",
 		"GIFTS_SHOW_DISCOUNT_PERCENT" => "Y",
 		"GIFTS_SHOW_NAME" => "Y",
 		"GIFTS_SHOW_IMAGE" => "Y",
-		"GIFTS_MESS_BTN_BUY" => "Получить",
-		"GIFTS_MESS_BTN_DETAIL" => "Подробнее",
+		"GIFTS_MESS_BTN_BUY" => "РџРѕР»СѓС‡РёС‚СЊ",
+		"GIFTS_MESS_BTN_DETAIL" => "РџРѕРґСЂРѕР±РЅРµРµ",
 		"GIFTS_PAGE_ELEMENT_COUNT" => "4",
 		"GIFTS_CONVERT_CURRENCY" => "N",
 		"GIFTS_HIDE_NOT_AVAILABLE" => "Y",

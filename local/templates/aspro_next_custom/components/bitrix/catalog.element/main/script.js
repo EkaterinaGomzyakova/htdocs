@@ -1023,7 +1023,7 @@ window.JCCatalogElement.prototype.Init = function()
 					}
 				}
 
-				//Íå ïåðåêëþ÷àòü SKU íà ïåðâûé åñëè çàäàí GET-ïàðàìåòð variant
+				//ÐÐµ Ð¿ÐµÑ€ÐµÐºÐ»ÑŽÑ‡Ð°Ñ‚ÑŒ SKU Ð½Ð° Ð¿ÐµÑ€Ð²Ñ‹Ð¹ ÐµÑÐ»Ð¸ Ð·Ð°Ð´Ð°Ð½ GET-Ð¿Ð°Ñ€Ð°Ð¼ÐµÑ‚Ñ€ variant
 				let params = window.location.search.slice(1).split('&');
 				var skip = false;
 				params.forEach(d => {

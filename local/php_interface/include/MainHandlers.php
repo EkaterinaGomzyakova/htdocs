@@ -34,7 +34,7 @@ class MainHandlers
         {
             Asset::getInstance()->addJs("/local/admin/js/goods_flush_reserve.js");
             $items[] = [
-                'TEXT' => 'Сбросить резерв',
+                'TEXT' => 'РЎР±СЂРѕСЃРёС‚СЊ СЂРµР·РµСЂРІ',
                 'LINK' => '#',
                 'LINK_PARAM' => 'onclick="goodsFlushReserve(' . $request->get('ID') . ')"',
             ];
@@ -45,9 +45,9 @@ class MainHandlers
     {
         $orderID = $_REQUEST['ID'];
         $items[] = array(
-            "TEXT" => "Сообщение курьеру",
+            "TEXT" => "РЎРѕРѕР±С‰РµРЅРёРµ РєСѓСЂСЊРµСЂСѓ",
             "LINK" => "javascript:showCourierMsgDialog($orderID)",
-            "TITLE" => "Сообщение курьеру",
+            "TITLE" => "РЎРѕРѕР±С‰РµРЅРёРµ РєСѓСЂСЊРµСЂСѓ",
         );
     }
 
@@ -65,9 +65,9 @@ class MainHandlers
             if(!empty($user) && empty($user['UF_CONSENT_PROCESSING'])){
                 $userID = $user["ID"];
                 $items[] = array(
-                    "TEXT" => "Согласие на обработку",
+                    "TEXT" => "РЎРѕРіР»Р°СЃРёРµ РЅР° РѕР±СЂР°Р±РѕС‚РєСѓ",
                     "LINK" => "javascript:showConsentProcesssingPersonalDataDialog($userID)",
-                    "TITLE" => "Согласие на персданные",
+                    "TITLE" => "РЎРѕРіР»Р°СЃРёРµ РЅР° РїРµСЂСЃРґР°РЅРЅС‹Рµ",
                     "LINK_PARAM" =>  'style="color: #bf4444;"'
                 );
             }
@@ -89,9 +89,9 @@ class MainHandlers
 
         if(($isRouleteActiveByOption || $USER->isAdmin()) && $isOrderPayed) {
             $items[] = array(
-                "TEXT" => "Рулетка",
+                "TEXT" => "Р СѓР»РµС‚РєР°",
                 "LINK" => "/roulete-retail/?USER_ID=" . $userId,
-                "TITLE" => "Рулетка",
+                "TITLE" => "Р СѓР»РµС‚РєР°",
             );
         }
     }

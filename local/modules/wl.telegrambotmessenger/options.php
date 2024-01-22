@@ -6,10 +6,10 @@ use Bitrix\Main\Config\Option;
 
 Loc::loadMessages(__FILE__);
 
-// получаем идентификатор модуля
+// РїРѕР»СѓС‡Р°РµРј РёРґРµРЅС‚РёС„РёРєР°С‚РѕСЂ РјРѕРґСѓР»СЏ
 $request = HttpApplication::getInstance()->getContext()->getRequest();
 $module_id = htmlspecialchars($request['mid'] != '' ? $request['mid'] : $request['id']);
-// подключаем наш модуль
+// РїРѕРґРєР»СЋС‡Р°РµРј РЅР°С€ РјРѕРґСѓР»СЊ
 Loader::includeModule($module_id);
 
 $aTabs = array(

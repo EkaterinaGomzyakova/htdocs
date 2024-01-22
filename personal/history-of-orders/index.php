@@ -1,6 +1,6 @@
 <?
 	require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-	$APPLICATION->SetTitle("Èñòîðèÿ çàêàçîâ");
+	$APPLICATION->SetTitle("Ð˜ÑÑ‚Ð¾Ñ€Ð¸Ñ Ð·Ð°ÐºÐ°Ð·Ð¾Ð²");
 	$_REQUEST["filter_history"] = "Y";
 	if(!$USER->isAuthorized()){LocalRedirect(SITE_DIR.'auth');} else {
 ?>

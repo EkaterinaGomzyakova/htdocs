@@ -18,7 +18,7 @@ if (!CBXFeatures::IsFeatureEnabled('SaleReports')) {
 IncludeModuleLangFile(__FILE__);
 require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/sale/prolog.php");
 require($DOCUMENT_ROOT . "/bitrix/modules/main/include/prolog_admin_after.php");
-$APPLICATION->SetTitle("Ñàìûå êîììåíòèğóåìûå òîâàğû");
+$APPLICATION->SetTitle("Ğ¡Ğ°Ğ¼Ñ‹Ğµ ĞºĞ¾Ğ¼Ğ¼ĞµĞ½Ñ‚Ğ¸Ñ€ÑƒĞµĞ¼Ñ‹Ğµ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ñ‹");
 
 $result = [];
 \Bitrix\Main\Loader::includeModule('iblock');
@@ -85,8 +85,8 @@ foreach ($result['items'] as $item) {
 $APPLICATION->IncludeComponent('bitrix:main.ui.grid', '', [
     'GRID_ID' => 'wl_most_commented_products_grid',
     'COLUMNS' => [
-        ['id' => 'name', 'name' => 'Íàçâàíèå', 'sort' => 'NAME', 'align' => 'left', 'default' => true],
-        ['id' => 'count', 'name' => 'Êîëè÷åñòâî êîììåíòàğèåâ', 'sort' => 'count', 'align' => 'left', 'default' => true],
+        ['id' => 'name', 'name' => 'ĞĞ°Ğ·Ğ²Ğ°Ğ½Ğ¸Ğµ', 'sort' => 'NAME', 'align' => 'left', 'default' => true],
+        ['id' => 'count', 'name' => 'ĞšĞ¾Ğ»Ğ¸Ñ‡ĞµÑÑ‚Ğ²Ğ¾ ĞºĞ¾Ğ¼Ğ¼ĞµĞ½Ñ‚Ğ°Ñ€Ğ¸ĞµĞ²', 'sort' => 'count', 'align' => 'left', 'default' => true],
     ],
     'ROWS' => $list,
     'SHOW_ROW_CHECKBOXES' => false,

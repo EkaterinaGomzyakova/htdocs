@@ -1,6 +1,6 @@
 <?
-$MESS['ELEMENT_NOTFOUND'] = 'Ýëåìåíò íå íàéäåí';
-$MESS["SHARE_TEXT"] = 'Ïîäåëèòüñÿ';
-$MESS['FORM_BUTTON_TITLE'] = "Îòïðàâèòü ðåçþìå";
-$MESS['BACK_LINK'] = "Ñïèñîê âàêàíñèé";
+$MESS['ELEMENT_NOTFOUND'] = 'Ð­Ð»ÐµÐ¼ÐµÐ½Ñ‚ Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½';
+$MESS["SHARE_TEXT"] = 'ÐŸÐ¾Ð´ÐµÐ»Ð¸Ñ‚ÑŒÑÑ';
+$MESS['FORM_BUTTON_TITLE'] = "ÐžÑ‚Ð¿Ñ€Ð°Ð²Ð¸Ñ‚ÑŒ Ñ€ÐµÐ·ÑŽÐ¼Ðµ";
+$MESS['BACK_LINK'] = "Ð¡Ð¿Ð¸ÑÐ¾Ðº Ð²Ð°ÐºÐ°Ð½ÑÐ¸Ð¹";
 ?>

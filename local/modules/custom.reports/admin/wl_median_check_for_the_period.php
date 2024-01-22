@@ -72,7 +72,7 @@ $arCompanies = \Bitrix\Sale\CompanyTable::getList([])->fetchAll();
 
 $arCompanies[] = [
 	'ID' => 'eshop',
-	'NAME' => 'Интернет-магазин',
+	'NAME' => 'РРЅС‚РµСЂРЅРµС‚-РјР°РіР°Р·РёРЅ',
 ];
 
 
@@ -153,7 +153,7 @@ foreach ($arCompanies as $company) {
 	if ($arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'] > 0) {
 		$arResult['ITEMS'][$company['ID']] = [
 			'MEDIAN_CHECK_SUM' => CurrencyFormat(round($arCompanyInfo[$company['ID']]['TOTAL_SUM'] / $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'], 2), "RUB"),
-			'MEDIAN_PRODUCT_COUNT' => round($arCompanyInfo[$company['ID']]['TOTAL_PRODUCT_COUNT'] / $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'], 2) . " шт",
+			'MEDIAN_PRODUCT_COUNT' => round($arCompanyInfo[$company['ID']]['TOTAL_PRODUCT_COUNT'] / $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'], 2) . " С€С‚",
 			'COMPANY' => $company['NAME'],
 			'ORDER_COUNT' => $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'],
 			'SUM' => CurrencyFormat($arCompanyInfo[$company['ID']]['TOTAL_SUM'], 'RUB'),
@@ -163,11 +163,11 @@ foreach ($arCompanies as $company) {
 
 
 $arHeaders = array(
-	array("id" => "COMPANY", "content" => "Магазин",  "sort" => "COMPANY", "default" => true, "align" => "left"),
-	array("id" => "MEDIAN_CHECK_SUM", "content" => "Средний чек", "sort" => "MEDIAN_CHECK_SUM", "default" => true),
-	array("id" => "MEDIAN_PRODUCT_COUNT", "content" => "Среднее кол-во товаров в чеке",  "sort" => "MEDIAN_PRODUCT_COUNT", "default" => true, "align" => "left"),
-	array("id" => "ORDER_COUNT", "content" => "Кол-во чеков",  "sort" => "ORDER_COUNT", "default" => true, "align" => "left"),
-	array("id" => "SUM", "content" => "Сумма",  "sort" => "SUM", "default" => true, "align" => "left"),
+	array("id" => "COMPANY", "content" => "РњР°РіР°Р·РёРЅ",  "sort" => "COMPANY", "default" => true, "align" => "left"),
+	array("id" => "MEDIAN_CHECK_SUM", "content" => "РЎСЂРµРґРЅРёР№ С‡РµРє", "sort" => "MEDIAN_CHECK_SUM", "default" => true),
+	array("id" => "MEDIAN_PRODUCT_COUNT", "content" => "РЎСЂРµРґРЅРµРµ РєРѕР»-РІРѕ С‚РѕРІР°СЂРѕРІ РІ С‡РµРєРµ",  "sort" => "MEDIAN_PRODUCT_COUNT", "default" => true, "align" => "left"),
+	array("id" => "ORDER_COUNT", "content" => "РљРѕР»-РІРѕ С‡РµРєРѕРІ",  "sort" => "ORDER_COUNT", "default" => true, "align" => "left"),
+	array("id" => "SUM", "content" => "РЎСѓРјРјР°",  "sort" => "SUM", "default" => true, "align" => "left"),
 
 );
 
@@ -191,7 +191,7 @@ $lAdmin->CheckListMode();
 /****************************************************************************/
 /***********  MAIN PAGE  ****************************************************/
 /****************************************************************************/
-$APPLICATION->SetTitle("Средний чек и кол-во товаров за период");
+$APPLICATION->SetTitle("РЎСЂРµРґРЅРёР№ С‡РµРє Рё РєРѕР»-РІРѕ С‚РѕРІР°СЂРѕРІ Р·Р° РїРµСЂРёРѕРґ");
 
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_after.php");
 ?>
@@ -201,21 +201,21 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 	$oFilter = new CAdminFilter(
 		$sTableID . "_filter",
 		[
-			"Дата выполнения заказа",
-			"Ответственный",
+			"Р”Р°С‚Р° РІС‹РїРѕР»РЅРµРЅРёСЏ Р·Р°РєР°Р·Р°",
+			"РћС‚РІРµС‚СЃС‚РІРµРЅРЅС‹Р№",
 		]
 	);
 
 	$oFilter->Begin();
 	?>
 	<tr>
-		<td>Дата выполнения заказа:</td>
+		<td>Р”Р°С‚Р° РІС‹РїРѕР»РЅРµРЅРёСЏ Р·Р°РєР°Р·Р°:</td>
 		<td>
 			<? echo CalendarPeriod("filter_insert_date_from", $filter_insert_date_from, "filter_insert_date_to", $filter_insert_date_to, "find_form", "Y") ?>
 		</td>
 	</tr>
 	<tr>
-		<td>Ответственный</td>
+		<td>РћС‚РІРµС‚СЃС‚РІРµРЅРЅС‹Р№</td>
 		<td><? echo FindUserID("filter_responsible_id", $filter_responsible_id, "", "find_form"); ?></td>
 	</tr>
 	<?

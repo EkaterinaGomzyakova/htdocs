@@ -1,3 +1,3 @@
 <?
-$MESS ['CATALOG_COMPARE_ELEMENTS'] = "Ñïèñîê ñðàâíèâàåìûõ òîâàðîâ";
+$MESS ['CATALOG_COMPARE_ELEMENTS'] = "Ð¡Ð¿Ð¸ÑÐ¾Ðº ÑÑ€Ð°Ð²Ð½Ð¸Ð²Ð°ÐµÐ¼Ñ‹Ñ… Ñ‚Ð¾Ð²Ð°Ñ€Ð¾Ð²";
 ?>

@@ -25,7 +25,7 @@ class CatalogCondCtrlOrderSum extends CGlobalCondCtrlComplex
         $arResult = array(
             'controlgroup' => true,
             'group' =>  false,
-            'label' => 'Óñëîâèå',
+            'label' => 'Ð£ÑÐ»Ð¾Ð²Ð¸Ðµ',
             'showIn' => static::GetShowIn($arParams['SHOW_IN_GROUPS']),
             'children' => array()
         );
@@ -62,8 +62,8 @@ class CatalogCondCtrlOrderSum extends CGlobalCondCtrlComplex
 				'ID' => 'CondOrderSum',
 				'FIELD' => 'TIME_ID',
 				'FIELD_TYPE' => 'int',
-				'LABEL' => 'Ñóììà îïëà÷åííûõ çàêàçîâ',
-				'PREFIX' => 'Ñóììà îïëà÷åííûõ çàêàçîâ',
+				'LABEL' => 'Ð¡ÑƒÐ¼Ð¼Ð° Ð¾Ð¿Ð»Ð°Ñ‡ÐµÐ½Ð½Ñ‹Ñ… Ð·Ð°ÐºÐ°Ð·Ð¾Ð²',
+				'PREFIX' => 'Ð¡ÑƒÐ¼Ð¼Ð° Ð¾Ð¿Ð»Ð°Ñ‡ÐµÐ½Ð½Ñ‹Ñ… Ð·Ð°ÐºÐ°Ð·Ð¾Ð²',
 				'LOGIC' => static::GetLogic(array(BT_COND_LOGIC_EQ)),
 				'JS_VALUE' => array(
 					'type' => 'input',
@@ -148,8 +148,8 @@ class CatalogCondCtrlOrderSum extends CGlobalCondCtrlComplex
 
 
 
-AddEventHandler("sale", "OnCondSaleControlBuildList", Array("CatalogCondCtrlTimeRange", "GetControlDescr"));//êîðçèíà
-AddEventHandler("catalog", "OnCondCatControlBuildList", Array("CatalogCondCtrlTimeRange", "GetControlDescr"));//êàòàëîã
+AddEventHandler("sale", "OnCondSaleControlBuildList", Array("CatalogCondCtrlTimeRange", "GetControlDescr"));//ÐºÐ¾Ñ€Ð·Ð¸Ð½Ð°
+AddEventHandler("catalog", "OnCondCatControlBuildList", Array("CatalogCondCtrlTimeRange", "GetControlDescr"));//ÐºÐ°Ñ‚Ð°Ð»Ð¾Ð³
 
 class CatalogCondCtrlTimeRange extends CGlobalCondCtrlComplex
 {
@@ -171,7 +171,7 @@ class CatalogCondCtrlTimeRange extends CGlobalCondCtrlComplex
         $arResult = array(
             'controlgroup' => true,
             'group' =>  false,
-            'label' => 'Äèàïàçîíû',
+            'label' => 'Ð”Ð¸Ð°Ð¿Ð°Ð·Ð¾Ð½Ñ‹',
             'showIn' => static::GetShowIn($arParams['SHOW_IN_GROUPS']),
             'children' => array()
         );
@@ -212,8 +212,8 @@ class CatalogCondCtrlTimeRange extends CGlobalCondCtrlComplex
 				'ID' => 'CondTime',
 				'FIELD' => 'TIME_ID',
 				'FIELD_TYPE' => 'int',
-				'LABEL' => 'Äèàïàçîí âðåìåíè àêòèâíîñòè',
-				'PREFIX' => 'Äèàïàçîí âðåìåíè àêòèâíîñòè',
+				'LABEL' => 'Ð”Ð¸Ð°Ð¿Ð°Ð·Ð¾Ð½ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ Ð°ÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚Ð¸',
+				'PREFIX' => 'Ð”Ð¸Ð°Ð¿Ð°Ð·Ð¾Ð½ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ Ð°ÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚Ð¸',
 				'LOGIC' => static::GetLogic(array(BT_COND_LOGIC_EQ, BT_COND_LOGIC_NOT_EQ)),
 				'JS_VALUE' => array(
 					'type' => 'select',

@@ -15,8 +15,8 @@ class Order
     private static $orderDeliveryBonusesEnrolled = false;
 
     /**
-     * Óñòàíîâèòü ñêëàä îòãðóçêè äëÿ òîâàðîâ.
-     * Ïîñëå âûïîëíåíèÿ ìåòîäà ñëåäóåò âûçûâàòü $shipmentCollection->save();
+     * Ð£ÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ ÑÐºÐ»Ð°Ð´ Ð¾Ñ‚Ð³Ñ€ÑƒÐ·ÐºÐ¸ Ð´Ð»Ñ Ñ‚Ð¾Ð²Ð°Ñ€Ð¾Ð².
+     * ÐŸÐ¾ÑÐ»Ðµ Ð²Ñ‹Ð¿Ð¾Ð»Ð½ÐµÐ½Ð¸Ñ Ð¼ÐµÑ‚Ð¾Ð´Ð° ÑÐ»ÐµÐ´ÑƒÐµÑ‚ Ð²Ñ‹Ð·Ñ‹Ð²Ð°Ñ‚ÑŒ $shipmentCollection->save();
      */
     public static function setShipmentItemStore(\Bitrix\Sale\ShipmentCollection $shipmentCollection, int $storeId)
     {
@@ -47,8 +47,8 @@ class Order
     }
 
     /**
-     * Íà÷èñëåíèå áîíóñîâ çà çàêàç
-     * @param $orderID - ID çàêàçà
+     * ÐÐ°Ñ‡Ð¸ÑÐ»ÐµÐ½Ð¸Ðµ Ð±Ð¾Ð½ÑƒÑÐ¾Ð² Ð·Ð° Ð·Ð°ÐºÐ°Ð·
+     * @param $orderID - ID Ð·Ð°ÐºÐ°Ð·Ð°
      */
     public static function earnPoints(\Bitrix\Sale\Order $order)
     {
@@ -67,7 +67,7 @@ class Order
                         $sum = $basket->getBasePrice();
                         $points = ceil($sum / 100 * COUNT_BONUS_POINTS);
                         $prop->setValue($points);
-                        \CSaleUserAccount::UpdateAccount($order->getField('USER_ID'), $points, 'RUB', 'Áîíóñû çà çàêàç ¹' . $order->getId(), $order->getId(), '');
+                        \CSaleUserAccount::UpdateAccount($order->getField('USER_ID'), $points, 'RUB', 'Ð‘Ð¾Ð½ÑƒÑÑ‹ Ð·Ð° Ð·Ð°ÐºÐ°Ð· â„–' . $order->getId(), $order->getId(), '');
                         self::$orderChanged = true;
                         $order->save();
                     }
@@ -82,7 +82,7 @@ class Order
             $basket = $order->getBasket();
             $basketItems = $basket->getBasketItems();
 
-            //Ñïèñîê ïðîäóêòîâ
+            //Ð¡Ð¿Ð¸ÑÐ¾Ðº Ð¿Ñ€Ð¾Ð´ÑƒÐºÑ‚Ð¾Ð²
             $products = [];
             $productsIDs = [];
             foreach ($basket as $basketItem) {
@@ -126,7 +126,7 @@ class Order
                         if ($addDb->isSuccess()) {
                             $basketPropertyCollection->setProperty(array(
                                 array(
-                                    'NAME' => 'Êóïîí',
+                                    'NAME' => 'ÐšÑƒÐ¿Ð¾Ð½',
                                     'CODE' => 'COUPON',
                                     'VALUE' => $coupon,
                                     'SORT' => 100,
@@ -199,7 +199,7 @@ class Order
             $orderPriceWithoutDelivery = $orderPrice - $orderDeliveryPrice;
 
             if ($orderPriceWithoutDelivery >= $bonusPointsFromOrderDeliveryAmountMinOrderSum && $order->getSumPaid() == $order->getPrice() && $orderDeliveryPrice != 0) {
-                $descriptionForUpdateAccount = "Íà÷èñëÿòü áîíóñíûå áàëëû ðàâíûå ñóììå äîñòàâêè çàêàçà";
+                $descriptionForUpdateAccount = "ÐÐ°Ñ‡Ð¸ÑÐ»ÑÑ‚ÑŒ Ð±Ð¾Ð½ÑƒÑÐ½Ñ‹Ðµ Ð±Ð°Ð»Ð»Ñ‹ Ñ€Ð°Ð²Ð½Ñ‹Ðµ ÑÑƒÐ¼Ð¼Ðµ Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ¸ Ð·Ð°ÐºÐ°Ð·Ð°";
 
                 \CSaleUserAccount::UpdateAccount(
                     $order->getUserId(),

@@ -62,7 +62,7 @@ class PopUpMessagesComponent extends CBitrixComponent implements Controllerable,
     }
 
     /**
-     * Получить список прочтенных сообщений
+     * РџРѕР»СѓС‡РёС‚СЊ СЃРїРёСЃРѕРє РїСЂРѕС‡С‚РµРЅРЅС‹С… СЃРѕРѕР±С‰РµРЅРёР№
      * @return array
      */
     function getViewedMsg(): array
@@ -75,7 +75,7 @@ class PopUpMessagesComponent extends CBitrixComponent implements Controllerable,
     }
 
     /**
-     * Пометить сообщение как прочтенное
+     * РџРѕРјРµС‚РёС‚СЊ СЃРѕРѕР±С‰РµРЅРёРµ РєР°Рє РїСЂРѕС‡С‚РµРЅРЅРѕРµ
      * @param $id
      */
     function markReadAction($id)

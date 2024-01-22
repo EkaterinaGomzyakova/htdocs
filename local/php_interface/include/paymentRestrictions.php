@@ -22,12 +22,12 @@ class DisplayOnlyInAdminPanel extends Base\Restriction
 {
     public static function getClassTitle()
     {
-        return 'ïîêàçûâàòü òîëüêî â àäìèíêå';
+        return 'Ð¿Ð¾ÐºÐ°Ð·Ñ‹Ð²Ð°Ñ‚ÑŒ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð² Ð°Ð´Ð¼Ð¸Ð½ÐºÐµ';
     }
 
     public static function getClassDescription()
     {
-        return 'Ïîêàçûâàòü òîëüêî â àäìèíêå';
+        return 'ÐŸÐ¾ÐºÐ°Ð·Ñ‹Ð²Ð°Ñ‚ÑŒ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð² Ð°Ð´Ð¼Ð¸Ð½ÐºÐµ';
     }
 
     /**
@@ -70,8 +70,8 @@ class DisplayOnlyInAdminPanel extends Base\Restriction
             "IS_ADMIN_PANEL" => array(
                 "TYPE"     => "ENUM",
                 'MULTIPLE' => 'N',
-                "LABEL"    => "Ïîêàçûâàòü òîëüêî â àäìèíêå",
-                "OPTIONS"  => ["Y" => "Äà"],
+                "LABEL"    => "ÐŸÐ¾ÐºÐ°Ð·Ñ‹Ð²Ð°Ñ‚ÑŒ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð² Ð°Ð´Ð¼Ð¸Ð½ÐºÐµ",
+                "OPTIONS"  => ["Y" => "Ð”Ð°"],
             ),
         );
     }
@@ -97,12 +97,12 @@ class DisplayOnlyForAdmin extends Base\Restriction
 {
     public static function getClassTitle()
     {
-        return 'ïîêàçûâàòü òîëüêî äëÿ àäìèíîâ';
+        return 'Ð¿Ð¾ÐºÐ°Ð·Ñ‹Ð²Ð°Ñ‚ÑŒ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð´Ð»Ñ Ð°Ð´Ð¼Ð¸Ð½Ð¾Ð²';
     }
 
     public static function getClassDescription()
     {
-        return 'Ïîêàçûâàòü òîëüêî äëÿ àäìèíîâ';
+        return 'ÐŸÐ¾ÐºÐ°Ð·Ñ‹Ð²Ð°Ñ‚ÑŒ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð´Ð»Ñ Ð°Ð´Ð¼Ð¸Ð½Ð¾Ð²';
     }
 
     /**
@@ -148,8 +148,8 @@ class DisplayOnlyForAdmin extends Base\Restriction
             "IS_FOR_ADMIN" => array(
                 "TYPE"     => "ENUM",
                 'MULTIPLE' => 'N',
-                "LABEL"    => "Ïîêàçûâàòü òîëüêî äëÿ àäìèíîâ",
-                "OPTIONS"  => ["Y" => "Äà"],
+                "LABEL"    => "ÐŸÐ¾ÐºÐ°Ð·Ñ‹Ð²Ð°Ñ‚ÑŒ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð´Ð»Ñ Ð°Ð´Ð¼Ð¸Ð½Ð¾Ð²",
+                "OPTIONS"  => ["Y" => "Ð”Ð°"],
             ),
         );
     }

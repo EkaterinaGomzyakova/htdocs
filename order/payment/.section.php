@@ -1,5 +1,5 @@
 <?
-$sSectionName = "Îïëàòà çàêàçà";
+$sSectionName = "ÐžÐ¿Ð»Ð°Ñ‚Ð° Ð·Ð°ÐºÐ°Ð·Ð°";
 $arDirProperties = Array(
 
 );

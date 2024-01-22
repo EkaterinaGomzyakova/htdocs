@@ -7,13 +7,13 @@ use CIBlockElement;
 use Exception;
 
 /**
- * Класс работы с избранным
+ * РљР»Р°СЃСЃ СЂР°Р±РѕС‚С‹ СЃ РёР·Р±СЂР°РЅРЅС‹Рј
  * Class WishList
  */
 class WishList extends CBitrixComponent
 {
     /**
-     * Роутер
+     * Р РѕСѓС‚РµСЂ
      */
     public function executeComponent()
     {
@@ -25,18 +25,18 @@ class WishList extends CBitrixComponent
             try {
                 Loader::includeModule('iblock');
                 if (!$USER->IsAuthorized()) {
-                    throw new Exception('Ошибка авторизации', 401);
+                    throw new Exception('РћС€РёР±РєР° Р°РІС‚РѕСЂРёР·Р°С†РёРё', 401);
                 }
                 switch ($request->get('action')) {
                     case 'add':
                         self::add($request->get('id'));
                         $result['count_items'] = $this->getCountItems();
-                        $result['text'] = 'Товар добавлен в <a href="/personal/wishlist/" target="blank">Избранное</a>';
+                        $result['text'] = 'РўРѕРІР°СЂ РґРѕР±Р°РІР»РµРЅ РІ <a href="/personal/wishlist/" target="blank">РР·Р±СЂР°РЅРЅРѕРµ</a>';
                         break;
                     case 'remove':
                         self::remove($request->get('id'));
                         $result['count_items'] = $this->getCountItems();
-                        $result['text'] = 'Товар удален из <a href="/personal/wishlist/" target="blank">Избранного</a>';
+                        $result['text'] = 'РўРѕРІР°СЂ СѓРґР°Р»РµРЅ РёР· <a href="/personal/wishlist/" target="blank">РР·Р±СЂР°РЅРЅРѕРіРѕ</a>';
                         break;
                 }
             } catch (Exception $exception) {
@@ -77,7 +77,7 @@ class WishList extends CBitrixComponent
     }
 
     /**
-     * Список ID избранных товаров для текущего пользователя
+     * РЎРїРёСЃРѕРє ID РёР·Р±СЂР°РЅРЅС‹С… С‚РѕРІР°СЂРѕРІ РґР»СЏ С‚РµРєСѓС‰РµРіРѕ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ
      */
     public static function getListID($itemsID){
         global $USER;
@@ -90,25 +90,25 @@ class WishList extends CBitrixComponent
     }
 
     /**
-     * Добавить в избранное
-     * @param $productID - ID продукта
+     * Р”РѕР±Р°РІРёС‚СЊ РІ РёР·Р±СЂР°РЅРЅРѕРµ
+     * @param $productID - ID РїСЂРѕРґСѓРєС‚Р°
      * @throws Exception
      */
     function add($productID)
     {
         global $USER;
         if (empty($productID)) {
-            throw new Exception('Не указан ID продукта');
+            throw new Exception('РќРµ СѓРєР°Р·Р°РЅ ID РїСЂРѕРґСѓРєС‚Р°');
         }
 
         $oldRow = $this->checkItem($productID);
         if (!empty($oldRow)) {
-            throw new Exception('Товар уже в избранном');
+            throw new Exception('РўРѕРІР°СЂ СѓР¶Рµ РІ РёР·Р±СЂР°РЅРЅРѕРј');
         }
         $el = new CIBlockElement();
         $r = $el->Add([
             'IBLOCK_ID' => FAVORITES_IBLOCK_ID,
-            'NAME' => 'Элемент',
+            'NAME' => 'Р­Р»РµРјРµРЅС‚',
             'PROPERTY_VALUES' => [
                 'PRODUCT_ID' => $productID,
                 'USER_ID' => $USER->GetId()
@@ -120,24 +120,24 @@ class WishList extends CBitrixComponent
     }
 
     /**
-     * Удалить из избранного
-     * @param $productID - ID продукта
+     * РЈРґР°Р»РёС‚СЊ РёР· РёР·Р±СЂР°РЅРЅРѕРіРѕ
+     * @param $productID - ID РїСЂРѕРґСѓРєС‚Р°
      * @throws Exception
      */
     function remove($productID)
     {
         if (empty($productID)) {
-            throw new Exception('Не указан ID продукта');
+            throw new Exception('РќРµ СѓРєР°Р·Р°РЅ ID РїСЂРѕРґСѓРєС‚Р°');
         }
         $row = $this->checkItem($productID);
         if (empty($row)) {
-            throw new Exception('Товара нет в избранном');
+            throw new Exception('РўРѕРІР°СЂР° РЅРµС‚ РІ РёР·Р±СЂР°РЅРЅРѕРј');
         }
         CIBlockElement::Delete($row['ID']);
     }
 
     /**
-     * Проверка на наличие продукта в избранном
+     * РџСЂРѕРІРµСЂРєР° РЅР° РЅР°Р»РёС‡РёРµ РїСЂРѕРґСѓРєС‚Р° РІ РёР·Р±СЂР°РЅРЅРѕРј
      * @param $productID
      * @return array
      */

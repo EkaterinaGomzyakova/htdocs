@@ -281,7 +281,7 @@ if (empty($arResult['ERROR_MESSAGE']))
 	<? if($basketCommentFieldIsActive == "Y") { ?>
 		<div>
 			<div class="form-group">
-				<label for="santa-request">«А у &#127877;Деда Мороза я попрошу…»<br><small><a style="font-weight: 400; text-decoration: underline;" href="/promo/pismo_dedu_morozu/" target="_blank">Условия акции</a></small></label>
+				<label for="santa-request">В«Рђ Сѓ &#127877;Р”РµРґР° РњРѕСЂРѕР·Р° СЏ РїРѕРїСЂРѕС€СѓвЂ¦В»<br><small><a style="font-weight: 400; text-decoration: underline;" href="/promo/pismo_dedu_morozu/" target="_blank">РЈСЃР»РѕРІРёСЏ Р°РєС†РёРё</a></small></label>
 				<textarea id="santa-request"></textarea>
 			</div>
 		</div>

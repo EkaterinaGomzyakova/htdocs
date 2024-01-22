@@ -1,3 +1,3 @@
 <?
-$MESS["URL_SUBSCRIBE_TITLE"]="Ñòðàíèöà ñ ïîäïèñêîé";
+$MESS["URL_SUBSCRIBE_TITLE"]="Ð¡Ñ‚Ñ€Ð°Ð½Ð¸Ñ†Ð° Ñ Ð¿Ð¾Ð´Ð¿Ð¸ÑÐºÐ¾Ð¹";
 ?>

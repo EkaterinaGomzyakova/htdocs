@@ -1,7 +1,7 @@
 <? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true) die(); ?>
 <?php
 $arComponentDescription = array(
-    "NAME" => GetMessage("Ïðîâåðêà èíòåðíåò-ìàãàçèíà"),
-    "DESCRIPTION" => GetMessage("Âûâîäèò ðåçóëüòàò ïðîâåðêè"),
+    "NAME" => GetMessage("ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð¸Ð½Ñ‚ÐµÑ€Ð½ÐµÑ‚-Ð¼Ð°Ð³Ð°Ð·Ð¸Ð½Ð°"),
+    "DESCRIPTION" => GetMessage("Ð’Ñ‹Ð²Ð¾Ð´Ð¸Ñ‚ Ñ€ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚ Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ¸"),
 );
 ?>

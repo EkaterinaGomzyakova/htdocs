@@ -17,7 +17,7 @@ class Iblock
     }
 
     /**
-     * Получить ID инфоблока по коду
+     * РџРѕР»СѓС‡РёС‚СЊ ID РёРЅС„РѕР±Р»РѕРєР° РїРѕ РєРѕРґСѓ
      * @param string $code
      * @return array
      */
@@ -28,7 +28,7 @@ class Iblock
     }
 
     /**
-     * Получить инфоблок по коду
+     * РџРѕР»СѓС‡РёС‚СЊ РёРЅС„РѕР±Р»РѕРє РїРѕ РєРѕРґСѓ
      * @param $code
      * @return mixed
      */
@@ -51,7 +51,7 @@ class Iblock
     }
 
     /**
-     * Список всех инфоблоков
+     * РЎРїРёСЃРѕРє РІСЃРµС… РёРЅС„РѕР±Р»РѕРєРѕРІ
      * @return array
      */
     public static function getIblocks(): array

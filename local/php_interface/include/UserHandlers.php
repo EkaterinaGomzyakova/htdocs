@@ -13,20 +13,20 @@ class UserHandlers
         global $APPLICATION;
         $phone = '+' . preg_replace("/[^0-9]/", '', $arFields['PERSONAL_PHONE']);
         $arFields['LOGIN'] = $phone;
-        //проверям корректность номера телефона
+        //РїСЂРѕРІРµСЂСЏРј РєРѕСЂСЂРµРєС‚РЅРѕСЃС‚СЊ РЅРѕРјРµСЂР° С‚РµР»РµС„РѕРЅР°
         $phoneNumber = \Bitrix\Main\PhoneNumber\Parser::getInstance()->parse($phone);
         if(!$phoneNumber->isValid())
         {
-            $APPLICATION->ThrowException('Указан некорректный номер телефона.');
+            $APPLICATION->ThrowException('РЈРєР°Р·Р°РЅ РЅРµРєРѕСЂСЂРµРєС‚РЅС‹Р№ РЅРѕРјРµСЂ С‚РµР»РµС„РѕРЅР°.');
             return false;
         }
 
-        //Проверяем есть ли запись в таблице авторизации по номеру телефона и если запись есть, то запрещаем регистрацию
+        //РџСЂРѕРІРµСЂСЏРµРј РµСЃС‚СЊ Р»Рё Р·Р°РїРёСЃСЊ РІ С‚Р°Р±Р»РёС†Рµ Р°РІС‚РѕСЂРёР·Р°С†РёРё РїРѕ РЅРѕРјРµСЂСѓ С‚РµР»РµС„РѕРЅР° Рё РµСЃР»Рё Р·Р°РїРёСЃСЊ РµСЃС‚СЊ, С‚Рѕ Р·Р°РїСЂРµС‰Р°РµРј СЂРµРіРёСЃС‚СЂР°С†РёСЋ
         $userPhoneAuth = \Bitrix\Main\UserPhoneAuthTable::getList([
             'filter' => ['PHONE_NUMBER' => '+' . preg_replace("/[^0-9]/", '', $arFields['PERSONAL_PHONE'])]
         ])->fetch();
         if (!empty($userPhoneAuth)) {
-            $APPLICATION->ThrowException('Вы уже зарегистрированы на сайте. Войдите в личный кабинет.');
+            $APPLICATION->ThrowException('Р’С‹ СѓР¶Рµ Р·Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅС‹ РЅР° СЃР°Р№С‚Рµ. Р’РѕР№РґРёС‚Рµ РІ Р»РёС‡РЅС‹Р№ РєР°Р±РёРЅРµС‚.');
             return false;
         }
     }
@@ -34,13 +34,13 @@ class UserHandlers
     public static function OnAfterUserRegister(&$arFields)
     {
         if(intval($arFields['USER_ID']) > 0) {
-            //Проверяем есть ли запись в таблице авторизации по номеру телефона и если записи нет, то добавляем ее
+            //РџСЂРѕРІРµСЂСЏРµРј РµСЃС‚СЊ Р»Рё Р·Р°РїРёСЃСЊ РІ С‚Р°Р±Р»РёС†Рµ Р°РІС‚РѕСЂРёР·Р°С†РёРё РїРѕ РЅРѕРјРµСЂСѓ С‚РµР»РµС„РѕРЅР° Рё РµСЃР»Рё Р·Р°РїРёСЃРё РЅРµС‚, С‚Рѕ РґРѕР±Р°РІР»СЏРµРј РµРµ
             $phone = '+' . preg_replace("/[^0-9]/", '', $arFields['PERSONAL_PHONE']);
             $userPhoneAuth = \Bitrix\Main\UserPhoneAuthTable::getList([
                 'filter' => ['PHONE_NUMBER' => $phone]
             ])->fetch();
             if (empty($userPhoneAuth)) {
-                //Проверяем создан ли пользователь из публичке, если да, то сразу подтверждаем телефон
+                //РџСЂРѕРІРµСЂСЏРµРј СЃРѕР·РґР°РЅ Р»Рё РїРѕР»СЊР·РѕРІР°С‚РµР»СЊ РёР· РїСѓР±Р»РёС‡РєРµ, РµСЃР»Рё РґР°, С‚Рѕ СЃСЂР°Р·Сѓ РїРѕРґС‚РІРµСЂР¶РґР°РµРј С‚РµР»РµС„РѕРЅ
                 $confirmed = 'N';
                 if($arFields['LOGIN'] == $phone){
                     $confirmed = 'Y';
@@ -61,7 +61,7 @@ class UserHandlers
         $referalXmlIDBasketRule = Option::get('wl.snailshop', 'referal_xml_id_basket_rule');
 
         if ($referalActive === "Y" && !empty($referalXmlIDBasketRule)) {
-            //получение id правила корзины по его xml_id
+            //РїРѕР»СѓС‡РµРЅРёРµ id РїСЂР°РІРёР»Р° РєРѕСЂР·РёРЅС‹ РїРѕ РµРіРѕ xml_id
 
             $dbResultBasketRules = CSaleDiscount::GetList(
                 ["SORT" => "ASC"],
@@ -78,7 +78,7 @@ class UserHandlers
                 $idReferalBasketRule = $arResultBasketRule["ID"];
             }
 
-            //создаем купон для нового зарегистрированного пользователя
+            //СЃРѕР·РґР°РµРј РєСѓРїРѕРЅ РґР»СЏ РЅРѕРІРѕРіРѕ Р·Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅРЅРѕРіРѕ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ
             if ($idReferalBasketRule) {
                 try {
                     $fields = [];

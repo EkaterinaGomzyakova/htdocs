@@ -29,7 +29,7 @@ class WLAreaDelivery {
             }
 
             if (addressInput != null && zoneInput != null && (addressInput.value.length === 0 || zoneInput.value.length === 0)) {
-                let error = 'Необходимо указать адрес доставки';
+                let error = 'РќРµРѕР±С…РѕРґРёРјРѕ СѓРєР°Р·Р°С‚СЊ Р°РґСЂРµСЃ РґРѕСЃС‚Р°РІРєРё';
                 if (typeof (BX.Sale.OrderAjaxComponent.showBlockErrors) === 'function') {
                     BX.Sale.OrderAjaxComponent.result.ERROR.DELIVERY = error;
                     BX.Sale.OrderAjaxComponent.showBlockErrors(BX.Sale.OrderAjaxComponent.deliveryBlockNode);
@@ -147,14 +147,14 @@ class WLAreaDelivery {
                         <button type="button" class="close" data-dismiss="modal"></button>
                         <div class="modal-body">
                             <div class="form-group">
-                                <label class="bx-soa-custom-label">Адрес доставки:</label>
+                                <label class="bx-soa-custom-label">РђРґСЂРµСЃ РґРѕСЃС‚Р°РІРєРё:</label>
                                 <input type="text" class="form-control bx-soa-customer-input bx-ios-fix" id="suggestAddress" autocomplete="off">
                             </div>
                             <div id="delivery_map" style="height: 400px"></div>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-default" id="wl_delivery_map_confirm">Выбрать</button>
-                            <button type="button" class="btn btn-default" data-dismiss="modal">Закрыть</button>
+                            <button type="button" class="btn btn-default" id="wl_delivery_map_confirm">Р’С‹Р±СЂР°С‚СЊ</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Р—Р°РєСЂС‹С‚СЊ</button>
                         </div>
                     </div>
                 </div>
@@ -166,7 +166,7 @@ class WLAreaDelivery {
                 document.getElementById('wl_delivery_area_address').value = suggestAddress.value;
                 document.getElementById('wl_delivery_area_address_display').innerText = suggestAddress.value;
                 if(this.zone == "other") {
-                    alert('Ваш адрес находится в зоне повышенных тарифов курьерских служб, поэтому к стоимости заказа добавлена стоимость доставки');
+                    alert('Р’Р°С€ Р°РґСЂРµСЃ РЅР°С…РѕРґРёС‚СЃСЏ РІ Р·РѕРЅРµ РїРѕРІС‹С€РµРЅРЅС‹С… С‚Р°СЂРёС„РѕРІ РєСѓСЂСЊРµСЂСЃРєРёС… СЃР»СѓР¶Р±, РїРѕСЌС‚РѕРјСѓ Рє СЃС‚РѕРёРјРѕСЃС‚Рё Р·Р°РєР°Р·Р° РґРѕР±Р°РІР»РµРЅР° СЃС‚РѕРёРјРѕСЃС‚СЊ РґРѕСЃС‚Р°РІРєРё');
                 }
                 BX.Sale.OrderAjaxComponent.sendRequest();
                 $(this.modal).modal('hide');

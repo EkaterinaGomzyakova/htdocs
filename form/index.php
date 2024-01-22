@@ -1,6 +1,6 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Заполнение формы");
+$APPLICATION->SetTitle("Р—Р°РїРѕР»РЅРµРЅРёРµ С„РѕСЂРјС‹");
 ?>
 <style type="text/css">
 section.page-top {display:none;}
@@ -13,7 +13,7 @@ CNext::GetFrontParametrValue('', SITE_ID);
 $form_id = isset($_REQUEST["form_id"]) ? $_REQUEST["form_id"] : 1;
 if(\Bitrix\Main\Loader::includeModule("aspro.next"))
 	CNext::GetValidFormIDForSite($form_id);
-$successMessage = ($isCallBack ? "<p>Наш менеджер перезвонит вам в ближайшее время.</p><p>Спасибо за ваше обращение!</p>" : "Спасибо! Ваше сообщение отправлено!");
+$successMessage = ($isCallBack ? "<p>РќР°С€ РјРµРЅРµРґР¶РµСЂ РїРµСЂРµР·РІРѕРЅРёС‚ РІР°Рј РІ Р±Р»РёР¶Р°Р№С€РµРµ РІСЂРµРјСЏ.</p><p>РЎРїР°СЃРёР±Рѕ Р·Р° РІР°С€Рµ РѕР±СЂР°С‰РµРЅРёРµ!</p>" : "РЎРїР°СЃРёР±Рѕ! Р’Р°С€Рµ СЃРѕРѕР±С‰РµРЅРёРµ РѕС‚РїСЂР°РІР»РµРЅРѕ!");
 $arDataTrigger = json_decode((isset($_REQUEST["data-trigger"]) ? $_REQUEST["data-trigger"] : '{}'), true); // allways UTF-8
 ?>
 <?if(isset($_REQUEST['type']) && $_REQUEST['type'] == 'auth'):?>
@@ -85,7 +85,7 @@ $arDataTrigger = json_decode((isset($_REQUEST["data-trigger"]) ? $_REQUEST["data
 		</script>
 	<?endif;?>
 <?else:?>
-	<div class="alert alert-warning">Не указан ID формы</div>
+	<div class="alert alert-warning">РќРµ СѓРєР°Р·Р°РЅ ID С„РѕСЂРјС‹</div>
 	<?CNext::goto404Page();?>
 <?endif;?>
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

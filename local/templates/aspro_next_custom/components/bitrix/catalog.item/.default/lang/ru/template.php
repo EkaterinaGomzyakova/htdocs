@@ -1,3 +1,3 @@
 <?
-$MESS["CT_BCI_TPL_MESS_PRICE_SIMPLE_MODE"] = "îò #PRICE# çà #VALUE# #UNIT#";
-$MESS['ALT_NAME_HEADING'] = "Îïèñàíèå";
+$MESS["CT_BCI_TPL_MESS_PRICE_SIMPLE_MODE"] = "Ð¾Ñ‚ #PRICE# Ð·Ð° #VALUE# #UNIT#";
+$MESS['ALT_NAME_HEADING'] = "ÐžÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ";

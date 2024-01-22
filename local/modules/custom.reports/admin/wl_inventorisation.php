@@ -18,7 +18,7 @@ if (!CBXFeatures::IsFeatureEnabled('SaleReports')) {
 IncludeModuleLangFile(__FILE__);
 require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/sale/prolog.php");
 require($DOCUMENT_ROOT . "/bitrix/modules/main/include/prolog_admin_after.php");
-$APPLICATION->SetTitle("Инвентаризация");
+$APPLICATION->SetTitle("РРЅРІРµРЅС‚Р°СЂРёР·Р°С†РёСЏ");
 $arReportData = [];
 
 define('REPORT_PRODUCT_TYPE_SIMPLE', 1);
@@ -69,17 +69,17 @@ if ($_GET['groupBy'] == 'section') {
 
 <form action="<?= $APPLICATION->GetCurPage() ?>" method="GET">
     <fieldset>
-        <legend>Группировать товары по:</legend>
+        <legend>Р“СЂСѓРїРїРёСЂРѕРІР°С‚СЊ С‚РѕРІР°СЂС‹ РїРѕ:</legend>
         <div>
             <input type="radio" id="section" name="groupBy" value="section" <?= $_GET['groupBy'] == 'section' ? 'checked' : '' ?>>
-            <label for="section">Разделу</label>
+            <label for="section">Р Р°Р·РґРµР»Сѓ</label>
         </div>
         <div>
             <input type="radio" id="brand" name="groupBy" value="brand" <?= $_GET['groupBy'] == 'brand' ? 'checked' : '' ?>>
-            <label for="brand">Бренду</label>
+            <label for="brand">Р‘СЂРµРЅРґСѓ</label>
         </div>
         <br>
-        <input type="submit" class="adm-btn adm-btn-save" value="Применить">
+        <input type="submit" class="adm-btn adm-btn-save" value="РџСЂРёРјРµРЅРёС‚СЊ">
     </fieldset>
 </form>
 
@@ -87,24 +87,24 @@ if ($_GET['groupBy'] == 'section') {
 <table class="main-table">
     <tr>
         <th>
-            Картинка
+            РљР°СЂС‚РёРЅРєР°
         </th>
         <th>
-            Раздел/Товар
+            Р Р°Р·РґРµР»/РўРѕРІР°СЂ
         </th>
         <? foreach ($storages as $store) { ?>
             <th style="width: 50px;">
-                Склад <?= $store["TITLE"] ?>
+                РЎРєР»Р°Рґ <?= $store["TITLE"] ?>
             </th>
         <? } ?>
         <th style="width: 50px;">
-            Резерв
+            Р РµР·РµСЂРІ
         </th>
         <th style="width: 50px;">
-            Доступный остаток
+            Р”РѕСЃС‚СѓРїРЅС‹Р№ РѕСЃС‚Р°С‚РѕРє
         </th>
         <th style="width: 50px;">
-            Остаток <small>по данным из документов</small>
+            РћСЃС‚Р°С‚РѕРє <small>РїРѕ РґР°РЅРЅС‹Рј РёР· РґРѕРєСѓРјРµРЅС‚РѕРІ</small>
         </th>
     </tr>
     <?php foreach ($arReportData as $section) { ?>
@@ -134,7 +134,7 @@ if ($_GET['groupBy'] == 'section') {
                         <td>
                             <? if (!empty($product["STORE_AMOUNT"][$store["ID"]])) {
                                 if($store['IS_DEFAULT'] == 'Y' && $product["QUANTITY_RESERVED"] > 0) {
-                                    echo $product["STORE_AMOUNT"][$store["ID"]] . ' <small><nobr>(С резервом: ' . ($product["STORE_AMOUNT"][$store["ID"]] - $product["QUANTITY_RESERVED"]) . ')</nobr></small>';
+                                    echo $product["STORE_AMOUNT"][$store["ID"]] . ' <small><nobr>(РЎ СЂРµР·РµСЂРІРѕРј: ' . ($product["STORE_AMOUNT"][$store["ID"]] - $product["QUANTITY_RESERVED"]) . ')</nobr></small>';
                                 } else {
                                     echo $product["STORE_AMOUNT"][$store["ID"]];
                                 }

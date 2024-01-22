@@ -3,7 +3,7 @@
 ?>
 <table>
     <tr>
-        <td>Услуги</td>
+        <td>РЈСЃР»СѓРіРё</td>
         <?php foreach ($arResult['REPORT']['COL_CAPTIONS'] as $caption) { ?>
             <td><?= $caption ?></td>
         <?php } ?>

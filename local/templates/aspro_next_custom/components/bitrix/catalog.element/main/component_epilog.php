@@ -18,7 +18,7 @@ use Bitrix\Main\ModuleManager;
                 "JQUERY" => "N",
                 "MODERATE" => "Y",
                 "LEGAL" => "N",
-                "LEGAL_TEXT" => "ß ñîãëàñåí ñ ïðàâèëàìè ðàçìåùåíèÿ ñîîáùåíèé íà ñàéòå.",
+                "LEGAL_TEXT" => "Ð¯ ÑÐ¾Ð³Ð»Ð°ÑÐµÐ½ Ñ Ð¿Ñ€Ð°Ð²Ð¸Ð»Ð°Ð¼Ð¸ Ñ€Ð°Ð·Ð¼ÐµÑ‰ÐµÐ½Ð¸Ñ ÑÐ¾Ð¾Ð±Ñ‰ÐµÐ½Ð¸Ð¹ Ð½Ð° ÑÐ°Ð¹Ñ‚Ðµ.",
                 "CAN_MODIFY" => "N",
                 "NON_AUTHORIZED_USER_CAN_COMMENT" => "N",
                 "REQUIRE_EMAIL" => "N",

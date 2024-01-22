@@ -1,9 +1,9 @@
 <?
-$MESS ['TITLE_BLOCK_NAME'] = "Заголовок блока";
-$MESS ['BLOCK_NAME'] = "Новости";
-$MESS ['ALL_URL_NAME'] = "Ссылка на все новости";
-$MESS ['TITLE_BLOCK_ALL_NAME'] = "Заголовок на все новости";
-$MESS ['BLOCK_ALL_NAME'] = "Все новости";
-$MESS ['SHOW_DATE_NAME'] = "Показывать дату";
-$MESS ['SHOW_IMAGE_NAME'] = "Показывать изображения";
+$MESS ['TITLE_BLOCK_NAME'] = "Р—Р°РіРѕР»РѕРІРѕРє Р±Р»РѕРєР°";
+$MESS ['BLOCK_NAME'] = "РќРѕРІРѕСЃС‚Рё";
+$MESS ['ALL_URL_NAME'] = "РЎСЃС‹Р»РєР° РЅР° РІСЃРµ РЅРѕРІРѕСЃС‚Рё";
+$MESS ['TITLE_BLOCK_ALL_NAME'] = "Р—Р°РіРѕР»РѕРІРѕРє РЅР° РІСЃРµ РЅРѕРІРѕСЃС‚Рё";
+$MESS ['BLOCK_ALL_NAME'] = "Р’СЃРµ РЅРѕРІРѕСЃС‚Рё";
+$MESS ['SHOW_DATE_NAME'] = "РџРѕРєР°Р·С‹РІР°С‚СЊ РґР°С‚Сѓ";
+$MESS ['SHOW_IMAGE_NAME'] = "РџРѕРєР°Р·С‹РІР°С‚СЊ РёР·РѕР±СЂР°Р¶РµРЅРёСЏ";
 ?>

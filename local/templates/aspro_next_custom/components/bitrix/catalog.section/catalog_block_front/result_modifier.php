@@ -222,19 +222,19 @@ if (!empty($arResult['ITEMS'])) {
 }
 
 switch ($GLOBALS['arrFilterProp']['PROPERTY_HIT_VALUE'][0]) {
-    case 'Хит':
+    case 'РҐРёС‚':
         $arResult['DETAIL_SECTION_URL'] = '/offers/hits/';
         break;
-    case 'Новинка':
+    case 'РќРѕРІРёРЅРєР°':
         $arResult['DETAIL_SECTION_URL'] = '/offers/novelty/';
         break;
-    case 'Скидка':
+    case 'РЎРєРёРґРєР°':
         $arResult['DETAIL_SECTION_URL'] = '/offers/discount/';
         break;
-    case 'Советуем':
+    case 'РЎРѕРІРµС‚СѓРµРј':
         $arResult['DETAIL_SECTION_URL'] = '/offers/recommend/';
         break;
-    case 'Топ ' . date('Y'):
+    case 'РўРѕРї ' . date('Y'):
         $arResult['DETAIL_SECTION_URL'] = '/offers/top/';
         break;
         

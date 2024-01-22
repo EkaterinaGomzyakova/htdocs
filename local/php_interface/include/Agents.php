@@ -7,7 +7,7 @@ use Bitrix\Main\Loader;
 class Agents
 {
     /**
-     * œÂÂÒ˜ÂÚ ÙÎ‡„‡ HIT - —ÍË‰Í‡ ‚ ÚÓ‚‡‡ı
+     * –ü–µ—Ä–µ—Å—á–µ—Ç —Ñ–ª–∞–≥–∞ HIT - –°–∫–∏–¥–∫–∞ –≤ —Ç–æ–≤–∞—Ä–∞—Ö
      * @return string
      */
     public static function RecalculateDiscounts()
@@ -31,7 +31,7 @@ class Agents
             $res = \CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
             if ($ob = $res->GetNextElement()) {
                 $arFields = $ob->GetFields();
-                $articleText = strip_tags("**" . $arFields['NAME'] . "**\n\n" . $arFields['PREVIEW_TEXT'] . "\n\n" . "œÓ‰Ó·ÌÂÂ ˜ËÚ‡ÈÚÂ ‚ Ì‡¯ÂÈ ÒÚ‡Ú¸Â: " . "https://clanbeauty.ru" . $arFields['DETAIL_PAGE_URL']);
+                $articleText = strip_tags("**" . $arFields['NAME'] . "**\n\n" . $arFields['PREVIEW_TEXT'] . "\n\n" . "–ü–æ–¥—Ä–æ–±–Ω–µ–µ —á–∏—Ç–∞–π—Ç–µ –≤ –Ω–∞—à–µ–π —Å—Ç–∞—Ç—å–µ: " . "https://clanbeauty.ru" . $arFields['DETAIL_PAGE_URL']);
                 \WL\Telegrambotmessenger\TelegramBot::articleForTelegramBot($articleText);
                 \CIBlockElement::SetPropertyValuesEx($arFields['ID'], ARTICLES_IBLOCK_ID, ["IS_PUBLISHED_IN_TELEGRAM" => 119]); //119 = "Y"
             }
@@ -46,7 +46,7 @@ class Agents
         $arFilter = [
             "IBLOCK_ID" => GOODS_IBLOCK_ID,
             "<DATE_CREATE" => date('d.m.Y H:i:s', strtotime('-3 weeks')),
-            "PROPERTY_HIT_VALUE" => "ÕÓ‚ËÌÍ‡",
+            "PROPERTY_HIT_VALUE" => "–ù–æ–≤–∏–Ω–∫–∞",
         ];
         $arSelect = ["ID", "IBLOCK_ID", "DATE_CREATE"];
         $dbElements = \CIBlockElement::GetList([], $arFilter, false, false, $arSelect);

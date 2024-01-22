@@ -4,7 +4,7 @@
 <? if (count($arResult["ITEMS"]) >= 1) { ?>
     <div class="top_wrapper items_wrapper">
         <? if(!empty($arResult['DETAIL_SECTION_URL'])) {?>
-            <a href="<?=$arResult['DETAIL_SECTION_URL']?>" class="offers-detail-link btn btn-default">Показать все</a>
+            <a href="<?=$arResult['DETAIL_SECTION_URL']?>" class="offers-detail-link btn btn-default">РџРѕРєР°Р·Р°С‚СЊ РІСЃРµ</a>
         <? } ?>
         <div class="fast_view_params" data-params="<?= urlencode(serialize($arTransferParams)); ?>"></div>
         <div class="catalog_block items row margin0">

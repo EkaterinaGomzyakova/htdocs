@@ -5,7 +5,7 @@ namespace Sprint\Migration;
 
 class PopupMessagesIblock20221212121256 extends Version
 {
-    protected $description = "Èíôîáëîê \"Âñïëûâàþùèå óâåäîìëåíèÿ\", Íîâîå ñâîéñòâî";
+    protected $description = "Ð˜Ð½Ñ„Ð¾Ð±Ð»Ð¾Ðº \"Ð’ÑÐ¿Ð»Ñ‹Ð²Ð°ÑŽÑ‰Ð¸Ðµ ÑƒÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ñ\", ÐÐ¾Ð²Ð¾Ðµ ÑÐ²Ð¾Ð¹ÑÑ‚Ð²Ð¾";
 
     protected $moduleVersion = "4.1.2";
 
@@ -22,7 +22,7 @@ class PopupMessagesIblock20221212121256 extends Version
   'everyone' => 'R',
 ));
         $helper->Iblock()->saveProperty($iblockId, array (
-  'NAME' => 'Êíîïêà',
+  'NAME' => 'ÐšÐ½Ð¾Ð¿ÐºÐ°',
   'ACTIVE' => 'Y',
   'SORT' => '500',
   'CODE' => 'BUTTON',
@@ -73,20 +73,20 @@ class PopupMessagesIblock20221212121256 extends Version
   ),
 ));
             $helper->UserOptions()->saveElementForm($iblockId, array (
-  'Ýëåìåíò|edit1' => 
+  'Ð­Ð»ÐµÐ¼ÐµÐ½Ñ‚|edit1' => 
   array (
     'ID' => 'ID',
-    'DATE_CREATE' => 'Ñîçäàí',
-    'TIMESTAMP_X' => 'Èçìåíåí',
-    'ACTIVE' => 'Àêòèâíîñòü',
-    'ACTIVE_FROM' => 'Íà÷àëî àêòèâíîñòè',
-    'ACTIVE_TO' => 'Îêîí÷àíèå àêòèâíîñòè',
-    'NAME' => 'Íàçâàíèå',
-    'CODE' => 'Ñèìâîëüíûé êîä',
-    'SORT' => 'Ñîðòèðîâêà',
-    'PREVIEW_PICTURE' => 'Êàðòèíêà äëÿ àíîíñà',
-    'PREVIEW_TEXT' => 'Îïèñàíèå äëÿ àíîíñà',
-    'PROPERTY_BUTTON' => 'Êíîïêà',
+    'DATE_CREATE' => 'Ð¡Ð¾Ð·Ð´Ð°Ð½',
+    'TIMESTAMP_X' => 'Ð˜Ð·Ð¼ÐµÐ½ÐµÐ½',
+    'ACTIVE' => 'ÐÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚ÑŒ',
+    'ACTIVE_FROM' => 'ÐÐ°Ñ‡Ð°Ð»Ð¾ Ð°ÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚Ð¸',
+    'ACTIVE_TO' => 'ÐžÐºÐ¾Ð½Ñ‡Ð°Ð½Ð¸Ðµ Ð°ÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚Ð¸',
+    'NAME' => 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ',
+    'CODE' => 'Ð¡Ð¸Ð¼Ð²Ð¾Ð»ÑŒÐ½Ñ‹Ð¹ ÐºÐ¾Ð´',
+    'SORT' => 'Ð¡Ð¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ°',
+    'PREVIEW_PICTURE' => 'ÐšÐ°Ñ€Ñ‚Ð¸Ð½ÐºÐ° Ð´Ð»Ñ Ð°Ð½Ð¾Ð½ÑÐ°',
+    'PREVIEW_TEXT' => 'ÐžÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ Ð´Ð»Ñ Ð°Ð½Ð¾Ð½ÑÐ°',
+    'PROPERTY_BUTTON' => 'ÐšÐ½Ð¾Ð¿ÐºÐ°',
   ),
 ));
     $helper->UserOptions()->saveElementGrid($iblockId, array (

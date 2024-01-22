@@ -1,5 +1,5 @@
-<div class="title">Ваша корзина пуста</div>
+<div class="title">Р’Р°С€Р° РєРѕСЂР·РёРЅР° РїСѓСЃС‚Р°</div>
  
-<p>Исправить это просто: выберите в каталоге интересующий товар и нажмите кнопку &laquo;В корзину&raquo;. </p><br />
+<p>РСЃРїСЂР°РІРёС‚СЊ СЌС‚Рѕ РїСЂРѕСЃС‚Рѕ: РІС‹Р±РµСЂРёС‚Рµ РІ РєР°С‚Р°Р»РѕРіРµ РёРЅС‚РµСЂРµСЃСѓСЋС‰РёР№ С‚РѕРІР°СЂ Рё РЅР°Р¶РјРёС‚Рµ РєРЅРѕРїРєСѓ &laquo;Р’ РєРѕСЂР·РёРЅСѓ&raquo;. </p><br />
 
-<a class="btn btn-default" href="<?=CNext::GetFrontParametrValue("CATALOG_PAGE_URL");?>"><span>В каталог</span></a>
+<a class="btn btn-default" href="<?=CNext::GetFrontParametrValue("CATALOG_PAGE_URL");?>"><span>Р’ РєР°С‚Р°Р»РѕРі</span></a>

@@ -1,63 +1,63 @@
 <?php
 $aMenuLinks = array(
 	array(
-		"Ìîé êàáèíåò",
+		"ÐœÐ¾Ð¹ ÐºÐ°Ð±Ð¸Ð½ÐµÑ‚",
 		"/personal/",
 		array(),
 		array(),
 		""
 	),
 	array(
-		"Èçáðàííîå",
+		"Ð˜Ð·Ð±Ñ€Ð°Ð½Ð½Ð¾Ðµ",
 		"/personal/wishlist/",
 		array(),
 		array(),
 		""
 	),
 	array(
-		"Òåêóùèå çàêàçû",
+		"Ð¢ÐµÐºÑƒÑ‰Ð¸Ðµ Ð·Ð°ÐºÐ°Ð·Ñ‹",
 		"/personal/orders/",
 		array(),
 		array(),
 		""
 	),
 	/*Array(
-		"Ëè÷íûé ñ÷åò",
+		"Ð›Ð¸Ñ‡Ð½Ñ‹Ð¹ ÑÑ‡ÐµÑ‚",
 		"/personal/account/",
 		Array(), 
 		Array(),
 		"CBXFeatures::IsFeatureEnabled('SaleAccounts')"
 	),*/
 	array(
-		"Ëè÷íûå äàííûå",
+		"Ð›Ð¸Ñ‡Ð½Ñ‹Ðµ Ð´Ð°Ð½Ð½Ñ‹Ðµ",
 		"/personal/private/",
 		array(),
 		array(),
 		""
 	),
 	array(
-		"Ïðîôèëè çàêàçîâ",
+		"ÐŸÑ€Ð¾Ñ„Ð¸Ð»Ð¸ Ð·Ð°ÐºÐ°Ð·Ð¾Ð²",
 		"/personal/profiles/",
 		array(),
 		array(),
 		""
 	),
 	/*Array(
-		"Êîðçèíà",
+		"ÐšÐ¾Ñ€Ð·Ð¸Ð½Ð°",
 		"/personal/cart/",
 		Array(),
 		Array(),
 		""
 	),
 	Array(
-		"Ïîäïèñêè",
+		"ÐŸÐ¾Ð´Ð¿Ð¸ÑÐºÐ¸",
 		"/personal/subscribe/",
 		Array(),
 		Array(),
 		""
 	),
 	Array(
-		"Êîíòàêòû",
+		"ÐšÐ¾Ð½Ñ‚Ð°ÐºÑ‚Ñ‹",
 		"/about/contacts/",
 		Array(),
 		Array(),

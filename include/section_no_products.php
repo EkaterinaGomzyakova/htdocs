@@ -1,2 +1,2 @@
-<span class="big_text">Ничего не найдено</span><br>
-<span class="middle_text">Пожалуйста воспользуйтесь <a href="/catalog/?q=">поиском</a>.</span>
+<span class="big_text">РќРёС‡РµРіРѕ РЅРµ РЅР°Р№РґРµРЅРѕ</span><br>
+<span class="middle_text">РџРѕР¶Р°Р»СѓР№СЃС‚Р° РІРѕСЃРїРѕР»СЊР·СѓР№С‚РµСЃСЊ <a href="/catalog/?q=">РїРѕРёСЃРєРѕРј</a>.</span>

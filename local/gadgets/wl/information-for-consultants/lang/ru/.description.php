@@ -1,4 +1,4 @@
 <?
-$MESS ['G_WL_INFORMATION_FOR_CONSULTANTS_NAME'] = "Èíôîðìàöèÿ î ìîèõ ïðîäàæàõ";
-$MESS ['G_WL_INFORMATION_FOR_CONSULTANTS_DESCRIPTION'] = "Èíôîðìàöèÿ î ìîèõ ïðîäàæàõ";
+$MESS ['G_WL_INFORMATION_FOR_CONSULTANTS_NAME'] = "Ð˜Ð½Ñ„Ð¾Ñ€Ð¼Ð°Ñ†Ð¸Ñ Ð¾ Ð¼Ð¾Ð¸Ñ… Ð¿Ñ€Ð¾Ð´Ð°Ð¶Ð°Ñ…";
+$MESS ['G_WL_INFORMATION_FOR_CONSULTANTS_DESCRIPTION'] = "Ð˜Ð½Ñ„Ð¾Ñ€Ð¼Ð°Ñ†Ð¸Ñ Ð¾ Ð¼Ð¾Ð¸Ñ… Ð¿Ñ€Ð¾Ð´Ð°Ð¶Ð°Ñ…";
 ?>

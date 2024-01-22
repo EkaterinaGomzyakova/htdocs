@@ -1,2 +1,2 @@
 <?php
-$MESS['PRODUCT_FIELD_RESERVE_WORD'] = 'Â ðåçåðâå';
+$MESS['PRODUCT_FIELD_RESERVE_WORD'] = 'Ð’ Ñ€ÐµÐ·ÐµÑ€Ð²Ðµ';

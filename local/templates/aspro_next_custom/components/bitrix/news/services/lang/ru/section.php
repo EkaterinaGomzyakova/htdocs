@@ -1,4 +1,4 @@
 <?
-$MESS["SECTION_EMPTY"] = "Íåò óñëóã";
-$MESS["SECTION_NOTFOUND"] = "Ðàçäåë íå íàéäåí";
+$MESS["SECTION_EMPTY"] = "ÐÐµÑ‚ ÑƒÑÐ»ÑƒÐ³";
+$MESS["SECTION_NOTFOUND"] = "Ð Ð°Ð·Ð´ÐµÐ» Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½";
 ?>

@@ -1,3 +1,3 @@
 <?$MESS['G_WL_GENERATE_CERTIFIACTE_COUPON'] = '
-        Êóïîí:
+        ÐšÑƒÐ¿Ð¾Ð½:
     ';

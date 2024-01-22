@@ -1,7 +1,7 @@
 <?
 require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_before.php");
 IncludeModuleLangFile(__FILE__);
-$APPLICATION->SetTitle("Ïîëüçîâàòåëè ñ áğîøåííûìè êîğçèíàìè Facebook");
+$APPLICATION->SetTitle("ĞŸĞ¾Ğ»ÑŒĞ·Ğ¾Ğ²Ğ°Ñ‚ĞµĞ»Ğ¸ Ñ Ğ±Ñ€Ğ¾ÑˆĞµĞ½Ğ½Ñ‹Ğ¼Ğ¸ ĞºĞ¾Ñ€Ğ·Ğ¸Ğ½Ğ°Ğ¼Ğ¸ Facebook");
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_after.php");
 \Bitrix\Main\Loader::includeModule('sale');
 $gridID = 'cb_facebook_audience';
@@ -31,7 +31,7 @@ $nav->setRecordCount($dbResultList->SelectedRowsCount());
 
 $usersID = array_column($arMergedBasketUsers, 'USER_ID');
 
-//Ñâîéñòâà çàêàçîâ
+//Ğ¡Ğ²Ğ¾Ğ¹ÑÑ‚Ğ²Ğ° Ğ·Ğ°ĞºĞ°Ğ·Ğ¾Ğ²
 $arSaleProps = [];
 $rows = \Bitrix\Sale\Internals\OrderPropsTable::getList([
     'filter' => ['CODE' => ['EMAIL', 'PHONE', 'ZIP', 'CITY', 'ADDRESS', 'LOCATION']],
@@ -43,21 +43,21 @@ while ($item = $rows->fetch()) {
 }
 
 
-//Ïğîôèëè ïîëüçîâàòåëåé
+//ĞŸÑ€Ğ¾Ñ„Ğ¸Ğ»Ğ¸ Ğ¿Ğ¾Ğ»ÑŒĞ·Ğ¾Ğ²Ğ°Ñ‚ĞµĞ»ĞµĞ¹
 $rows = \Bitrix\Sale\Internals\UserPropsTable::getList([
     'filter' => ['USER_ID' => $usersID],
     'select' => ['ID', 'USER_ID'],
     'order' => ['ID' => 'ASC']
 ]);
 
-//Áåğåì ïîñëåäíèé ïğîôèëü
+//Ğ‘ĞµÑ€ĞµĞ¼ Ğ¿Ğ¾ÑĞ»ĞµĞ´Ğ½Ğ¸Ğ¹ Ğ¿Ñ€Ğ¾Ñ„Ğ¸Ğ»ÑŒ
 $arUserProps = [];
 while ($item = $rows->fetch()) {
     $arUserProps[$item['USER_ID']] = $item;
 }
 
 
-//Ïîëüçîâàòåëè
+//ĞŸĞ¾Ğ»ÑŒĞ·Ğ¾Ğ²Ğ°Ñ‚ĞµĞ»Ğ¸
 $rows = \Bitrix\Main\UserTable::getList([
     'filter' => ["ID" => $usersID],
     'select' => ['ID', 'NAME', 'LAST_NAME', 'EMAIL', 'PERSONAL_PHONE']
@@ -68,7 +68,7 @@ while ($item = $rows->fetch()) {
 }
 
 
-//Ïğîôèëè ïîëüçîâàòåëåé. Çíà÷åíèå ñâîéñòâ
+//ĞŸÑ€Ğ¾Ñ„Ğ¸Ğ»Ğ¸ Ğ¿Ğ¾Ğ»ÑŒĞ·Ğ¾Ğ²Ğ°Ñ‚ĞµĞ»ĞµĞ¹. Ğ—Ğ½Ğ°Ñ‡ĞµĞ½Ğ¸Ğµ ÑĞ²Ğ¾Ğ¹ÑÑ‚Ğ²
 $arUserPropsValue = [];
 $locationsCode = [];
 $rows = \Bitrix\Sale\Internals\UserPropsValueTable::getList([
@@ -182,21 +182,21 @@ foreach ($arResult['ITEMS'] as $key => $item){
 
 $columns = [
     ['id' => 'email', 'name' => 'E-Mail', 'align' => 'left', 'default' => true],
-    ['id' => 'phone', 'name' => 'Òåëåôîí', 'align' => 'left', 'default' => true],
+    ['id' => 'phone', 'name' => 'Ğ¢ĞµĞ»ĞµÑ„Ğ¾Ğ½', 'align' => 'left', 'default' => true],
     ['id' => 'madid', 'name' => 'madid', 'align' => 'left', 'default' => true],
-    ['id' => 'fn', 'name' => 'Èìÿ', 'align' => 'left', 'default' => true],
-    ['id' => 'ln', 'name' => 'Ôàìèëèÿ', 'align' => 'left', 'default' => true],
-    ['id' => 'zip', 'name' => 'Ïî÷òîâûé èíäåêñ', 'align' => 'left', 'default' => true],
-    ['id' => 'ct', 'name' => 'Ãîğîä', 'align' => 'left', 'default' => true],
-    ['id' => 'st', 'name' => 'Ğåãèîí', 'align' => 'left', 'default' => true],
-    ['id' => 'country', 'name' => 'Ñòğàíà', 'align' => 'left', 'default' => true],
-    ['id' => 'dob', 'name' => 'Äàòà ğîæäåíèÿ', 'align' => 'left', 'default' => true],
-    ['id' => 'doby', 'name' => 'Ãîä ğîæäåíèÿ', 'align' => 'left', 'default' => true],
-    ['id' => 'gen', 'name' => 'Ïîë', 'align' => 'left', 'default' => true],
-    ['id' => 'age', 'name' => 'Âîçğàñò', 'align' => 'left', 'default' => true],
+    ['id' => 'fn', 'name' => 'Ğ˜Ğ¼Ñ', 'align' => 'left', 'default' => true],
+    ['id' => 'ln', 'name' => 'Ğ¤Ğ°Ğ¼Ğ¸Ğ»Ğ¸Ñ', 'align' => 'left', 'default' => true],
+    ['id' => 'zip', 'name' => 'ĞŸĞ¾Ñ‡Ñ‚Ğ¾Ğ²Ñ‹Ğ¹ Ğ¸Ğ½Ğ´ĞµĞºÑ', 'align' => 'left', 'default' => true],
+    ['id' => 'ct', 'name' => 'Ğ“Ğ¾Ñ€Ğ¾Ğ´', 'align' => 'left', 'default' => true],
+    ['id' => 'st', 'name' => 'Ğ ĞµĞ³Ğ¸Ğ¾Ğ½', 'align' => 'left', 'default' => true],
+    ['id' => 'country', 'name' => 'Ğ¡Ñ‚Ñ€Ğ°Ğ½Ğ°', 'align' => 'left', 'default' => true],
+    ['id' => 'dob', 'name' => 'Ğ”Ğ°Ñ‚Ğ° Ñ€Ğ¾Ğ¶Ğ´ĞµĞ½Ğ¸Ñ', 'align' => 'left', 'default' => true],
+    ['id' => 'doby', 'name' => 'Ğ“Ğ¾Ğ´ Ñ€Ğ¾Ğ¶Ğ´ĞµĞ½Ğ¸Ñ', 'align' => 'left', 'default' => true],
+    ['id' => 'gen', 'name' => 'ĞŸĞ¾Ğ»', 'align' => 'left', 'default' => true],
+    ['id' => 'age', 'name' => 'Ğ’Ğ¾Ğ·Ñ€Ğ°ÑÑ‚', 'align' => 'left', 'default' => true],
     ['id' => 'uid', 'name' => 'uid', 'align' => 'left', 'default' => true],
-    ['id' => 'value', 'name' => 'Ñóììà çàêàçîâ', 'align' => 'left', 'default' => true],
-    ['id' => 'date_order', 'name' => 'Äàòà ïîñëåäíåãî çàêàçà', 'align' => 'left', 'default' => true],
+    ['id' => 'value', 'name' => 'Ğ¡ÑƒĞ¼Ğ¼Ğ° Ğ·Ğ°ĞºĞ°Ğ·Ğ¾Ğ²', 'align' => 'left', 'default' => true],
+    ['id' => 'date_order', 'name' => 'Ğ”Ğ°Ñ‚Ğ° Ğ¿Ğ¾ÑĞ»ĞµĞ´Ğ½ĞµĞ³Ğ¾ Ğ·Ğ°ĞºĞ°Ğ·Ğ°', 'align' => 'left', 'default' => true],
 ];
 
 $list = [];

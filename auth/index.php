@@ -1,6 +1,6 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Âõîä íà ñàéò");
+$APPLICATION->SetTitle("Ð’Ñ…Ð¾Ð´ Ð½Ð° ÑÐ°Ð¹Ñ‚");
 ?>
 <?$APPLICATION->IncludeComponent("aspro:auth.next", "main", array(
 	"SEF_MODE" => "Y",

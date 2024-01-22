@@ -1,5 +1,5 @@
 <?
-$MESS['SECTION_EMPTY'] = "Ñïèñîê ýëåìåíòîâ ïóñò";
-$MESS['SECTION_NOTFOUND'] = "Ðàçäåë íå íàéäåí";
-$MESS['S_ASK_QUESTION'] = "Çàäàòü âîïðîñ";
+$MESS['SECTION_EMPTY'] = "Ð¡Ð¿Ð¸ÑÐ¾Ðº ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð¾Ð² Ð¿ÑƒÑÑ‚";
+$MESS['SECTION_NOTFOUND'] = "Ð Ð°Ð·Ð´ÐµÐ» Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½";
+$MESS['S_ASK_QUESTION'] = "Ð—Ð°Ð´Ð°Ñ‚ÑŒ Ð²Ð¾Ð¿Ñ€Ð¾Ñ";
 ?>

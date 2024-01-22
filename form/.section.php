@@ -1,5 +1,5 @@
 <?
-$sSectionName = "Заполнение формы";
+$sSectionName = "Р—Р°РїРѕР»РЅРµРЅРёРµ С„РѕСЂРјС‹";
 $arDirProperties = array(
    "MENU" => "N",
    "HIDE_LEFT_BLOCK" => "Y",

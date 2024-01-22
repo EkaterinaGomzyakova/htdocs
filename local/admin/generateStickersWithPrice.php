@@ -36,7 +36,7 @@ if (WL\SnailShop::userIsStaff()) {
                     <? if($arElement['PRICES']['DISCOUNT'] > 0) {?>
                         <s><?= CurrencyFormat($arElement['PRICES']['BASE_PRICE'], "RUB");?></s> <strong><?= CurrencyFormat($arElement['PRICES']['DISCOUNT_PRICE'], "RUB");?></strong>
                         <br>
-                        —ÍË‰Í‡: -<?= $arElement['PRICES']['PERCENT']?>% (<?= CurrencyFormat($arElement['PRICES']['DISCOUNT'], 'RUB');?>)
+                        –°–∫–∏–¥–∫–∞: -<?= $arElement['PRICES']['PERCENT']?>% (<?= CurrencyFormat($arElement['PRICES']['DISCOUNT'], 'RUB');?>)
                     <? } else {?>
                         <strong><?= CurrencyFormat($arElement['PRICES']['BASE_PRICE'], "RUB");?></strong>
                     <? }?>

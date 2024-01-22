@@ -1,6 +1,6 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Бренды производителей косметики");
+$APPLICATION->SetTitle("Р‘СЂРµРЅРґС‹ РїСЂРѕРёР·РІРѕРґРёС‚РµР»РµР№ РєРѕСЃРјРµС‚РёРєРё");
 ?><?$APPLICATION->IncludeComponent(
 	"bitrix:news", 
 	"brands", 
@@ -35,7 +35,7 @@ $APPLICATION->SetTitle("Бренды производителей косметики");
 		),
 		"DETAIL_PAGER_SHOW_ALL" => "N",
 		"DETAIL_PAGER_TEMPLATE" => "",
-		"DETAIL_PAGER_TITLE" => "Страница",
+		"DETAIL_PAGER_TITLE" => "РЎС‚СЂР°РЅРёС†Р°",
 		"DETAIL_PROPERTY_CODE" => array(
 			0 => "SITE",
 			1 => "PHONE",
@@ -72,7 +72,7 @@ $APPLICATION->SetTitle("Бренды производителей косметики");
 		"PAGER_SHOW_ALL" => "N",
 		"PAGER_SHOW_ALWAYS" => "N",
 		"PAGER_TEMPLATE" => ".default",
-		"PAGER_TITLE" => "Новости",
+		"PAGER_TITLE" => "РќРѕРІРѕСЃС‚Рё",
 		"PREVIEW_TRUNCATE_LEN" => "",
 		"SEF_FOLDER" => "/info/brands/",
 		"SEF_MODE" => "Y",
@@ -108,7 +108,7 @@ $APPLICATION->SetTitle("Бренды производителей косметики");
 			1 => "",
 		),
 		"T_GOODS" => "",
-		"T_GALLERY" => "Галерея",
+		"T_GALLERY" => "Р“Р°Р»РµСЂРµСЏ",
 		"SHOW_GALLERY" => "Y",
 		"GALLERY_PRODUCTS_PROPERTY" => "PHOTOS",
 		"SECTION_ELEMENTS_TYPE_VIEW" => "list_elements_2",

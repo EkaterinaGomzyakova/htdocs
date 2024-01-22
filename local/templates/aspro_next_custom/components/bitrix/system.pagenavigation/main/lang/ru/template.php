@@ -1,11 +1,11 @@
 <?
-$MESS ['nav_of'] = "èç";
-$MESS ['nav_begin'] = "Íà÷àëî";
-$MESS ['nav_prev'] = "Ïðåä.";
-$MESS ['nav_next'] = "Ñëåä.";
-$MESS ['nav_end'] = "Êîíåö";
-$MESS ['nav_paged'] = "Ïî ñòð.";
-$MESS ['nav_all'] = "Âñå";
+$MESS ['nav_of'] = "Ð¸Ð·";
+$MESS ['nav_begin'] = "ÐÐ°Ñ‡Ð°Ð»Ð¾";
+$MESS ['nav_prev'] = "ÐŸÑ€ÐµÐ´.";
+$MESS ['nav_next'] = "Ð¡Ð»ÐµÐ´.";
+$MESS ['nav_end'] = "ÐšÐ¾Ð½ÐµÑ†";
+$MESS ['nav_paged'] = "ÐŸÐ¾ ÑÑ‚Ñ€.";
+$MESS ['nav_all'] = "Ð’ÑÐµ";
 $MESS ['nav_to'] = "-";
-$MESS ['PAGER_SHOW_MORE'] = "Ïîêàçàòü åùå";
+$MESS ['PAGER_SHOW_MORE'] = "ÐŸÐ¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ ÐµÑ‰Ðµ";
 ?>

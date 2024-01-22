@@ -455,7 +455,7 @@ if ($this->hideCoupon !== 'Y' && !empty($result['COUPON_LIST']))
 $result['TOTAL_RENDER_DATA'] = $totalData;
 
 /*
-* WL: отображение рекомендаций по сумме заказа
+* WL: РѕС‚РѕР±СЂР°Р¶РµРЅРёРµ СЂРµРєРѕРјРµРЅРґР°С†РёР№ РїРѕ СЃСѓРјРјРµ Р·Р°РєР°Р·Р°
 */
 ob_start();
 global $APPLICATION;

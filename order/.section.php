@@ -1,5 +1,5 @@
 <?
-$sSectionName = "Îôîðìëåíèå çàêàçà";
+$sSectionName = "ÐžÑ„Ð¾Ñ€Ð¼Ð»ÐµÐ½Ð¸Ðµ Ð·Ð°ÐºÐ°Ð·Ð°";
 $arDirProperties = Array(
 	"HIDE_LEFT_BLOCK" => "Y"
 );

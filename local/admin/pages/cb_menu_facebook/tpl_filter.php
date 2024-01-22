@@ -12,7 +12,7 @@
                 'FILTER' => [
                     [
                         'id' => 'DATE',
-                        'name' => 'Äàòà ïîñëåäíåãî çàêàçà',
+                        'name' => 'Ð”Ð°Ñ‚Ð° Ð¿Ð¾ÑÐ»ÐµÐ´Ð½ÐµÐ³Ð¾ Ð·Ð°ÐºÐ°Ð·Ð°',
                         'type' => 'date',
                         "exclude" => [
                             \Bitrix\Main\UI\Filter\DateType::LAST_7_DAYS,
@@ -41,7 +41,7 @@
                 'ENABLE_LABEL' => false,
                 "FILTER_PRESETS" => [
                     "orders90_1" => [
-                        "name" => 'Çàêàçû ñòàðøå 90 äíåé',
+                        "name" => 'Ð—Ð°ÐºÐ°Ð·Ñ‹ ÑÑ‚Ð°Ñ€ÑˆÐµ 90 Ð´Ð½ÐµÐ¹',
                         "default" => true,
                         "fields" => [
                             "DATE_datesel" => 'RANGE',

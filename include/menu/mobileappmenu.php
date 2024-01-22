@@ -2,8 +2,8 @@
 <? global $arBasketPrices; ?>
 <div class="mobile-app-menu">
     <i class="icon icon-index"><a href="/offers/discount/"></a>Sale</i>
-    <i class="icon icon-catalog"><a href="/catalog/"></a>Каталог</i>
-    <i class="icon icon-basket"><a href="/basket/"></a><span class="count"><?= $arBasketPrices['BASKET_COUNT']?></span>Корзина</i>
+    <i class="icon icon-catalog"><a href="/catalog/"></a>РљР°С‚Р°Р»РѕРі</i>
+    <i class="icon icon-basket"><a href="/basket/"></a><span class="count"><?= $arBasketPrices['BASKET_COUNT']?></span>РљРѕСЂР·РёРЅР°</i>
     
     <? $APPLICATION->IncludeComponent(
         "wl:wishlist",
@@ -12,6 +12,6 @@
         false
     ); ?>
     
-    <i class="icon icon-orders"><a href="/personal/orders/"></a>Заказы</i>
-    <i class="icon icon-profile"><a href="/personal/"></a>Профиль</i>
+    <i class="icon icon-orders"><a href="/personal/orders/"></a>Р—Р°РєР°Р·С‹</i>
+    <i class="icon icon-profile"><a href="/personal/"></a>РџСЂРѕС„РёР»СЊ</i>
 </div>

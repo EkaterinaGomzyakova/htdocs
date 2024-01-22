@@ -111,8 +111,8 @@ foreach ($arProducts as $productId => $arProduct) {
 			'ID' => $productId,
 			'NAME' => $arProduct['NAME'],
 			'DATE_INSERT' => strtotime($arLastBuyBasket['DATE_INSERT']),
-			'DATE_INSERT_DISPLAY' => $arLastBuyBasket['DATE_INSERT'] ?: 'Никогда',
-			'AVAILABLE' => ($arProduct['AVAILABLE'] == "Y") ? 'В наличии' : 'Отсутствует',
+			'DATE_INSERT_DISPLAY' => $arLastBuyBasket['DATE_INSERT'] ?: 'РќРёРєРѕРіРґР°',
+			'AVAILABLE' => ($arProduct['AVAILABLE'] == "Y") ? 'Р’ РЅР°Р»РёС‡РёРё' : 'РћС‚СЃСѓС‚СЃС‚РІСѓРµС‚',
 			'DETAIL_PAGE_URL' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID']),
 			'TYPE' => $arProduct['TYPE']
 		];
@@ -132,10 +132,10 @@ if($_REQUEST['by'] == "DATE_INSERT") {
 
 $arHeaders = array(
 	array("id" => "ID", "content" => "ID", "sort" => "ID", "default" => true),
-	array("id" => "NAME", "content" => "Наименование",  "sort" => "NAME", "default" => true, "align" => "left"),
-	array("id" => "DATE_INSERT", "content" => "Дата последней продажи",  "sort" => "DATE_INSERT", "default" => true, "align" => "left"),
-	array("id" => "AVAILABLE", "content" => "Наличие",  "sort" => "AVAILABLE", "default" => true, "align" => "left"),
-	array("id" => "TYPE", "content" => "Тип товара",  "sort" => "TYPE", "default" => true, "align" => "left"),
+	array("id" => "NAME", "content" => "РќР°РёРјРµРЅРѕРІР°РЅРёРµ",  "sort" => "NAME", "default" => true, "align" => "left"),
+	array("id" => "DATE_INSERT", "content" => "Р”Р°С‚Р° РїРѕСЃР»РµРґРЅРµР№ РїСЂРѕРґР°Р¶Рё",  "sort" => "DATE_INSERT", "default" => true, "align" => "left"),
+	array("id" => "AVAILABLE", "content" => "РќР°Р»РёС‡РёРµ",  "sort" => "AVAILABLE", "default" => true, "align" => "left"),
+	array("id" => "TYPE", "content" => "РўРёРї С‚РѕРІР°СЂР°",  "sort" => "TYPE", "default" => true, "align" => "left"),
 );
 
 $lAdmin->AddHeaders($arHeaders);
@@ -156,7 +156,7 @@ while ($arResult = $dbResult->GetNext()) {
 		$row->AddViewField("NAME", '<a target="_blank" href="' . $arResult['DETAIL_PAGE_URL'] . '">' . $arResult['NAME'] . '</a>');
 		$row->AddViewField("DATE_INSERT", $arResult['DATE_INSERT_DISPLAY']);
 		$row->AddViewField("AVAILABLE", $arResult['AVAILABLE']);
-		$row->AddViewField("TYPE", ($arResult['TYPE'] == 1) ? 'Товар' : 'SKU');
+		$row->AddViewField("TYPE", ($arResult['TYPE'] == 1) ? 'РўРѕРІР°СЂ' : 'SKU');
 	}
 }
 
@@ -176,7 +176,7 @@ $lAdmin->CheckListMode();
 /****************************************************************************/
 /***********  MAIN PAGE  ****************************************************/
 /****************************************************************************/
-$APPLICATION->SetTitle("Товары, которые давно не продавались");
+$APPLICATION->SetTitle("РўРѕРІР°СЂС‹, РєРѕС‚РѕСЂС‹Рµ РґР°РІРЅРѕ РЅРµ РїСЂРѕРґР°РІР°Р»РёСЃСЊ");
 
 
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_after.php");
@@ -187,30 +187,30 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 	$oFilter = new CAdminFilter(
 		$sTableID . "_filter",
 		array(
-			"Даты отсутствия продаж",
-			"Наименование товара",
+			"Р”Р°С‚С‹ РѕС‚СЃСѓС‚СЃС‚РІРёСЏ РїСЂРѕРґР°Р¶",
+			"РќР°РёРјРµРЅРѕРІР°РЅРёРµ С‚РѕРІР°СЂР°",
 		)
 	);
 
 	$oFilter->Begin();
 	?>
 	<tr>
-		<td>Даты отсутствия продаж:</td>
+		<td>Р”Р°С‚С‹ РѕС‚СЃСѓС‚СЃС‚РІРёСЏ РїСЂРѕРґР°Р¶:</td>
 		<td>
 			<? echo CalendarPeriod("filter_date_insert_from", $filter_date_insert_from, "filter_date_insert_to", $filter_date_insert_to, "find_form", "Y") ?>
 		</td>
 	</tr>
 	<tr>
-		<td>Проверять наличие</td>
+		<td>РџСЂРѕРІРµСЂСЏС‚СЊ РЅР°Р»РёС‡РёРµ</td>
 		<td>
 			<select name="filter_only_available">
-				<option <? ($filter_only_available == "Y") ? 'checked' : ''?> value="Y">Да</option>
-				<option <? ($filter_only_available != "Y") ? 'checked' : ''?> value="N">Нет</option>
+				<option <? ($filter_only_available == "Y") ? 'checked' : ''?> value="Y">Р”Р°</option>
+				<option <? ($filter_only_available != "Y") ? 'checked' : ''?> value="N">РќРµС‚</option>
 			</select>
 		</td>
 	</tr>
 	<tr>
-		<td>Наименование товара:</td>
+		<td>РќР°РёРјРµРЅРѕРІР°РЅРёРµ С‚РѕРІР°СЂР°:</td>
 		<td>
 			<input type="text" name="filter_name" value="<? echo $filter_name ?>" size="10">
 		</td>

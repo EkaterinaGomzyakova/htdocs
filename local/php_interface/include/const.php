@@ -1,5 +1,5 @@
 <?
-//Инфоблоки
+//РРЅС„РѕР±Р»РѕРєРё
 define("GOODS_IBLOCK_ID", 2);
 define("SKU_IBLOCK_ID", 35);
 
@@ -9,9 +9,9 @@ define('BRANDS_IBLOCK_ID', 15);
 define('ARTICLES_IBLOCK_ID', 21);
 define('REVIEWS_IBLOCK_ID', 32);
 
-define("CATALOG_DISCOUNT_ACTION_VALUE_ID", 101);  //ID значения свойства Наши предложения->Скидка каталога
-define("CATALOG_NOVELTY_ACTION_VALUE_ID", 100);  //ID значения свойства Наши предложения->Новинка каталога
-define("CATALOG_HIT_VALUE_ID", 98);  //ID значения свойства Наши предложения->Хит
+define("CATALOG_DISCOUNT_ACTION_VALUE_ID", 101);  //ID Р·РЅР°С‡РµРЅРёСЏ СЃРІРѕР№СЃС‚РІР° РќР°С€Рё РїСЂРµРґР»РѕР¶РµРЅРёСЏ->РЎРєРёРґРєР° РєР°С‚Р°Р»РѕРіР°
+define("CATALOG_NOVELTY_ACTION_VALUE_ID", 100);  //ID Р·РЅР°С‡РµРЅРёСЏ СЃРІРѕР№СЃС‚РІР° РќР°С€Рё РїСЂРµРґР»РѕР¶РµРЅРёСЏ->РќРѕРІРёРЅРєР° РєР°С‚Р°Р»РѕРіР°
+define("CATALOG_HIT_VALUE_ID", 98);  //ID Р·РЅР°С‡РµРЅРёСЏ СЃРІРѕР№СЃС‚РІР° РќР°С€Рё РїСЂРµРґР»РѕР¶РµРЅРёСЏ->РҐРёС‚
 
 define("GIFT_CERTIFICATE_PRODUCT_ID", 1217);
 define("GIFT_PACKAGE_PRODUCT_ID", 1343);
@@ -19,14 +19,14 @@ define("GIFT_PACKAGE_PRODUCT_ID", 1343);
 define('DELIVERY_PICKUP_ID', 3);
 
 define('INNER_PAY_SYSTEM_ID', 10);
-define('PAY_SYSTEMS_ID_EXCLUDE_FROM_SALARY', [15, 20]); //[Уточняется, Реклама]
+define('PAY_SYSTEMS_ID_EXCLUDE_FROM_SALARY', [15, 20]); //[РЈС‚РѕС‡РЅСЏРµС‚СЃСЏ, Р РµРєР»Р°РјР°]
 
 
-define('COUNT_BONUS_POINTS', 0.5); //Какой процент бонусных баллов начисляется после выполнения заказа
+define('COUNT_BONUS_POINTS', 0.5); //РљР°РєРѕР№ РїСЂРѕС†РµРЅС‚ Р±РѕРЅСѓСЃРЅС‹С… Р±Р°Р»Р»РѕРІ РЅР°С‡РёСЃР»СЏРµС‚СЃСЏ РїРѕСЃР»Рµ РІС‹РїРѕР»РЅРµРЅРёСЏ Р·Р°РєР°Р·Р°
 
-define('MAX_PERCENT_POINTS_PAY', 5); //Какой процент от заказа можно оплатить баллами
+define('MAX_PERCENT_POINTS_PAY', 5); //РљР°РєРѕР№ РїСЂРѕС†РµРЅС‚ РѕС‚ Р·Р°РєР°Р·Р° РјРѕР¶РЅРѕ РѕРїР»Р°С‚РёС‚СЊ Р±Р°Р»Р»Р°РјРё
 
-define('COUNT_PROBLEMS', 20); // количество проблем в гаджете проверки
+define('COUNT_PROBLEMS', 20); // РєРѕР»РёС‡РµСЃС‚РІРѕ РїСЂРѕР±Р»РµРј РІ РіР°РґР¶РµС‚Рµ РїСЂРѕРІРµСЂРєРё
 
 define('CUMULATIVE_DISCOUNT_EXCLUDE_BRANDS_ID_ARRAY',
 [

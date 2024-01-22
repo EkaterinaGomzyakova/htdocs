@@ -18,7 +18,7 @@
 			"WIDTH" => "",
 			"COMPONENT_TEMPLATE" => ".default",
 			"BLOG_USE" => "Y",
-			"BLOG_TITLE" => "Êîììåíòàğèè",
+			"BLOG_TITLE" => "ĞšĞ¾Ğ¼Ğ¼ĞµĞ½Ñ‚Ğ°Ñ€Ğ¸Ğ¸",
 			"BLOG_URL" => "catalog_comments",
 			"PATH_TO_SMILE" => "/bitrix/images/blog/smile/",
 			"EMAIL_NOTIFY" => "Y",
@@ -30,7 +30,7 @@
 			"FB_APP_ID" => "",
 			"FB_COLORSCHEME" => "light",
 			"FB_ORDER_BY" => "social",
-			"VK_TITLE" => "Âêîíòàêòå",
+			"VK_TITLE" => "Ğ’ĞºĞ¾Ğ½Ñ‚Ğ°ĞºÑ‚Ğµ",
 			"VK_API_ID" => "5892969"
 		),
 		false

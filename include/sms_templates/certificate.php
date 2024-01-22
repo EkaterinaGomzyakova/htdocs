@@ -1,3 +1,3 @@
 Clanbeauty.ru
-Сертификат на #COUPONSUM# руб.
-Номер: #COUPON#
+РЎРµСЂС‚РёС„РёРєР°С‚ РЅР° #COUPONSUM# СЂСѓР±.
+РќРѕРјРµСЂ: #COUPON#

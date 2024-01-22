@@ -1,8 +1,8 @@
 <?
-$MESS ['TITLE_BLOCK_NAME'] = "Çàãîëîâîê áëîêà";
-$MESS ['TITLE_BLOCK_ALL_NAME'] = "Çàãîëîâîê íà âñå íîâîñòè";
-$MESS ['BLOCK_NAME'] = "Íîâîñòè";
-$MESS ['BLOCK_ALL_NAME'] = "Âñå íîâîñòè";
-$MESS ['ALL_URL_NAME'] = "Ññûëêà íà âñå íîâîñòè";
-$MESS ['DISPLAY_DATE'] = "Îòîáðàæàòü äàòó";
+$MESS ['TITLE_BLOCK_NAME'] = "Ð—Ð°Ð³Ð¾Ð»Ð¾Ð²Ð¾Ðº Ð±Ð»Ð¾ÐºÐ°";
+$MESS ['TITLE_BLOCK_ALL_NAME'] = "Ð—Ð°Ð³Ð¾Ð»Ð¾Ð²Ð¾Ðº Ð½Ð° Ð²ÑÐµ Ð½Ð¾Ð²Ð¾ÑÑ‚Ð¸";
+$MESS ['BLOCK_NAME'] = "ÐÐ¾Ð²Ð¾ÑÑ‚Ð¸";
+$MESS ['BLOCK_ALL_NAME'] = "Ð’ÑÐµ Ð½Ð¾Ð²Ð¾ÑÑ‚Ð¸";
+$MESS ['ALL_URL_NAME'] = "Ð¡ÑÑ‹Ð»ÐºÐ° Ð½Ð° Ð²ÑÐµ Ð½Ð¾Ð²Ð¾ÑÑ‚Ð¸";
+$MESS ['DISPLAY_DATE'] = "ÐžÑ‚Ð¾Ð±Ñ€Ð°Ð¶Ð°Ñ‚ÑŒ Ð´Ð°Ñ‚Ñƒ";
 ?>

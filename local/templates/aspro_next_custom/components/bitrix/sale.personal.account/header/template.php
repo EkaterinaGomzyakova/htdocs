@@ -1,7 +1,7 @@
 <?
 if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
 <? if (!empty($arResult['ACCOUNT_LIST'])): ?>
-    <div class="personal-account" data-toggle="tooltip" data-placement="bottom" title="Ïîëó÷àéòå áüþòè-áàëëû ñ êàæäîé ïîêóïêè. Èñïîëüçóéòå áàëëû ïðè îôîðìëåíèè çàêàçà.">
+    <div class="personal-account" data-toggle="tooltip" data-placement="bottom" title="ÐŸÐ¾Ð»ÑƒÑ‡Ð°Ð¹Ñ‚Ðµ Ð±ÑŒÑŽÑ‚Ð¸-Ð±Ð°Ð»Ð»Ñ‹ Ñ ÐºÐ°Ð¶Ð´Ð¾Ð¹ Ð¿Ð¾ÐºÑƒÐ¿ÐºÐ¸. Ð˜ÑÐ¿Ð¾Ð»ÑŒÐ·ÑƒÐ¹Ñ‚Ðµ Ð±Ð°Ð»Ð»Ñ‹ Ð¿Ñ€Ð¸ Ð¾Ñ„Ð¾Ñ€Ð¼Ð»ÐµÐ½Ð¸Ð¸ Ð·Ð°ÐºÐ°Ð·Ð°.">
         <div class="ico"></div>
         <div class="value"><?= $arResult['ACCOUNT_LIST'][0]['SUM'] ?></div>
     </div>

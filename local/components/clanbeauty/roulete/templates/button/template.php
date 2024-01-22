@@ -1,3 +1,3 @@
 <div class="sale-order-list-about-container">
-    <a href="/" class="sale-order-list-about-link">Крутить рулетку!</a>
+    <a href="/" class="sale-order-list-about-link">РљСЂСѓС‚РёС‚СЊ СЂСѓР»РµС‚РєСѓ!</a>
 </div>

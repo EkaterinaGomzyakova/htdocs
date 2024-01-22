@@ -1,5 +1,5 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Контакты");?>
+$APPLICATION->SetTitle("РљРѕРЅС‚Р°РєС‚С‹");?>
 
 <?CNext::ShowPageType('page_contacts');?>
 

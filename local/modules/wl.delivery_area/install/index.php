@@ -16,8 +16,8 @@ class wl_delivery_area extends CModule
     {
         $this->MODULE_VERSION = "1.0.2";
         $this->MODULE_VERSION_DATE = "2022-05-16";
-        $this->MODULE_NAME = "WL. Çîíû äîñòàâêè";
-        $this->MODULE_DESCRIPTION = "WL. Çîíû äîñòàâêè";
+        $this->MODULE_NAME = "WL. Ð—Ð¾Ð½Ñ‹ Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ¸";
+        $this->MODULE_DESCRIPTION = "WL. Ð—Ð¾Ð½Ñ‹ Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ¸";
     }
 
     function DoInstall(): bool
@@ -54,7 +54,7 @@ class wl_delivery_area extends CModule
         $row = CSaleOrderProps::GetList([], ['CODE' => 'WL_DELIVERY_ADDRESS'])->fetch();
         $arFields = [
             'PERSON_TYPE_ID' => 1,
-            'NAME' => 'Àäðåñ äîñòàâêè ïî Ëèïåöêó',
+            'NAME' => 'ÐÐ´Ñ€ÐµÑ Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ¸ Ð¿Ð¾ Ð›Ð¸Ð¿ÐµÑ†ÐºÑƒ',
             'TYPE' => 'TEXT',
             'REQUIED' => 'N',
             'USER_PROPS' => 'Y',
@@ -78,7 +78,7 @@ class wl_delivery_area extends CModule
         $deliveryArea = CSaleOrderProps::GetList([], ['CODE' => 'DELIVERY_AREA'])->fetch();
         $arFields = [
             'PERSON_TYPE_ID' => 1,
-            'NAME' => 'Çîíà äîñòàâêè',
+            'NAME' => 'Ð—Ð¾Ð½Ð° Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ¸',
             'TYPE' => 'SELECT',
             'REQUIED' => 'N',
             'USER_PROPS' => 'Y',
@@ -104,7 +104,7 @@ class wl_delivery_area extends CModule
             $arFieldsV = array(
                 "ORDER_PROPS_ID" => $deliveryArea['ID'],
                 "VALUE" => "other",
-                "NAME" => "Äðóãîå",
+                "NAME" => "Ð”Ñ€ÑƒÐ³Ð¾Ðµ",
                 "SORT" => 100,
             );
             CSaleOrderPropsVariant::Add($arFieldsV);
@@ -115,7 +115,7 @@ class wl_delivery_area extends CModule
             $arFieldsV = array(
                 "ORDER_PROPS_ID" => $deliveryArea['ID'],
                 "VALUE" => "lipetsk",
-                "NAME" => "Ëèïåöê",
+                "NAME" => "Ð›Ð¸Ð¿ÐµÑ†Ðº",
                 "SORT" => 100,
             );
             CSaleOrderPropsVariant::Add($arFieldsV);

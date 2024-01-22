@@ -7,7 +7,7 @@ use CIBlockElement;
 use Exception;
 
 /**
- * ����� ������ � ������� �����������
+ * пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
  * Class Flashsale
  */
 class Flashsale extends CBitrixComponent

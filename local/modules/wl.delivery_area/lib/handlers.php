@@ -33,7 +33,7 @@ class Handlers
                 $service = Manager::getById($deliveryId);
                 if ($service['CLASS_NAME'] == '\Sale\Handlers\Delivery\AreaDeliveryHandler') {
                     if (empty($properties['DELIVERY_AREA']['VALUE'][0]) || empty($properties[Option::get('wl.delivery_area', 'property_address_delivery', 'WL_DELIVERY_ADDRESS')]['VALUE'][0])) {
-                        return new EventResult(EventResult::ERROR, new ResultError('Необходимо указать адрес доставки'), 'sale');
+                        return new EventResult(EventResult::ERROR, new ResultError('РќРµРѕР±С…РѕРґРёРјРѕ СѓРєР°Р·Р°С‚СЊ Р°РґСЂРµСЃ РґРѕСЃС‚Р°РІРєРё'), 'sale');
                     }
                 }
             }

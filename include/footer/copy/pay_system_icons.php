@@ -1,4 +1,4 @@
-<i title="Íàëè÷íûå" class="cacsh"></i>
+<i title="ÐÐ°Ð»Ð¸Ñ‡Ð½Ñ‹Ðµ" class="cacsh"></i>
 <!--i title="MasterCard" class="mastercard"></i-->
 <!--i title="Visa" class="visa"></i-->
-<i title="Ñáåðáàíê.Îíëàéí" class="sbrf"></i>
+<i title="Ð¡Ð±ÐµÑ€Ð±Ð°Ð½Ðº.ÐžÐ½Ð»Ð°Ð¹Ð½" class="sbrf"></i>

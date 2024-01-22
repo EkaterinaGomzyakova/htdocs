@@ -1,18 +1,18 @@
 <?
-$MESS["PRICE_CODE_TITLE"] = 'Òèï öåíû';
-$MESS["STORES"] = "Ñêëàäû";
+$MESS["PRICE_CODE_TITLE"] = 'Ð¢Ð¸Ð¿ Ñ†ÐµÐ½Ñ‹';
+$MESS["STORES"] = "Ð¡ÐºÐ»Ð°Ð´Ñ‹";
 
-$MESS["CP_BC_TPL_USE_BIG_DATA"] = "Ïîêàçûâàòü ïåðñîíàëüíûå ðåêîìåíäàöèè";
-$MESS["CP_BC_TPL_BIG_DATA_RCM_TYPE"] = "Òèï ðåêîìåíäàöèè";
-$MESS["CP_BC_TPL_RCM_BESTSELLERS"] = "Ñàìûå ïðîäàâàåìûå";
-$MESS["CP_BC_TPL_RCM_PERSONAL"] = "Ïåðñîíàëüíûå ðåêîìåíäàöèè";
-$MESS["CP_BC_TPL_RCM_SOLD_WITH"] = "Ïðîäàâàåìûå ñ ýòèì òîâàðîì";
-$MESS["CP_BC_TPL_RCM_VIEWED_WITH"] = "Ïðîñìàòðèâàåìûå ñ ýòèì òîâàðîì";
-$MESS["CP_BC_TPL_RCM_SIMILAR"] = "Ïîõîæèå òîâàðû";
-$MESS["CP_BC_TPL_RCM_SIMILAR_ANY"] = "Ïðîäàâàåìûå/Ïðîñìàòðèâàåìûå/Ïîõîæèå òîâàðû";
-$MESS["CP_BC_TPL_RCM_PERSONAL_WBEST"] = "Ñàìûå ïðîäàâàåìûå/Ïåðñîíàëüíûå";
-$MESS["CP_BC_TPL_RCM_RAND"] = "Ëþáàÿ ðåêîìåíäàöèÿ";
+$MESS["CP_BC_TPL_USE_BIG_DATA"] = "ÐŸÐ¾ÐºÐ°Ð·Ñ‹Ð²Ð°Ñ‚ÑŒ Ð¿ÐµÑ€ÑÐ¾Ð½Ð°Ð»ÑŒÐ½Ñ‹Ðµ Ñ€ÐµÐºÐ¾Ð¼ÐµÐ½Ð´Ð°Ñ†Ð¸Ð¸";
+$MESS["CP_BC_TPL_BIG_DATA_RCM_TYPE"] = "Ð¢Ð¸Ð¿ Ñ€ÐµÐºÐ¾Ð¼ÐµÐ½Ð´Ð°Ñ†Ð¸Ð¸";
+$MESS["CP_BC_TPL_RCM_BESTSELLERS"] = "Ð¡Ð°Ð¼Ñ‹Ðµ Ð¿Ñ€Ð¾Ð´Ð°Ð²Ð°ÐµÐ¼Ñ‹Ðµ";
+$MESS["CP_BC_TPL_RCM_PERSONAL"] = "ÐŸÐµÑ€ÑÐ¾Ð½Ð°Ð»ÑŒÐ½Ñ‹Ðµ Ñ€ÐµÐºÐ¾Ð¼ÐµÐ½Ð´Ð°Ñ†Ð¸Ð¸";
+$MESS["CP_BC_TPL_RCM_SOLD_WITH"] = "ÐŸÑ€Ð¾Ð´Ð°Ð²Ð°ÐµÐ¼Ñ‹Ðµ Ñ ÑÑ‚Ð¸Ð¼ Ñ‚Ð¾Ð²Ð°Ñ€Ð¾Ð¼";
+$MESS["CP_BC_TPL_RCM_VIEWED_WITH"] = "ÐŸÑ€Ð¾ÑÐ¼Ð°Ñ‚Ñ€Ð¸Ð²Ð°ÐµÐ¼Ñ‹Ðµ Ñ ÑÑ‚Ð¸Ð¼ Ñ‚Ð¾Ð²Ð°Ñ€Ð¾Ð¼";
+$MESS["CP_BC_TPL_RCM_SIMILAR"] = "ÐŸÐ¾Ñ…Ð¾Ð¶Ð¸Ðµ Ñ‚Ð¾Ð²Ð°Ñ€Ñ‹";
+$MESS["CP_BC_TPL_RCM_SIMILAR_ANY"] = "ÐŸÑ€Ð¾Ð´Ð°Ð²Ð°ÐµÐ¼Ñ‹Ðµ/ÐŸÑ€Ð¾ÑÐ¼Ð°Ñ‚Ñ€Ð¸Ð²Ð°ÐµÐ¼Ñ‹Ðµ/ÐŸÐ¾Ñ…Ð¾Ð¶Ð¸Ðµ Ñ‚Ð¾Ð²Ð°Ñ€Ñ‹";
+$MESS["CP_BC_TPL_RCM_PERSONAL_WBEST"] = "Ð¡Ð°Ð¼Ñ‹Ðµ Ð¿Ñ€Ð¾Ð´Ð°Ð²Ð°ÐµÐ¼Ñ‹Ðµ/ÐŸÐµÑ€ÑÐ¾Ð½Ð°Ð»ÑŒÐ½Ñ‹Ðµ";
+$MESS["CP_BC_TPL_RCM_RAND"] = "Ð›ÑŽÐ±Ð°Ñ Ñ€ÐµÐºÐ¾Ð¼ÐµÐ½Ð´Ð°Ñ†Ð¸Ñ";
 
-$MESS["SALE_STIKER"] = "Ñâîéñòâî ñî ñòèêåðîì àêöèé";
-$MESS["STIKERS_PROP_TITLE"] = "Ñâîéñòâî ñî ñòèêåðàìè";
+$MESS["SALE_STIKER"] = "Ð¡Ð²Ð¾Ð¹ÑÑ‚Ð²Ð¾ ÑÐ¾ ÑÑ‚Ð¸ÐºÐµÑ€Ð¾Ð¼ Ð°ÐºÑ†Ð¸Ð¹";
+$MESS["STIKERS_PROP_TITLE"] = "Ð¡Ð²Ð¾Ð¹ÑÑ‚Ð²Ð¾ ÑÐ¾ ÑÑ‚Ð¸ÐºÐµÑ€Ð°Ð¼Ð¸";
 ?>

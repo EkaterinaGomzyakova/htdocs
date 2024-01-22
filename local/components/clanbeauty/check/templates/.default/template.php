@@ -26,7 +26,7 @@
                             ?>
                             <a href="<?= $error['url']?>" target="_blank"><?= $error['name']?></a><br>
                         <? } ?>
-                        <div class="show-items">показаны первые <?= (count($arCheck['VALUE']["items"]) < COUNT_PROBLEMS) ? count($arCheck['VALUE']["items"]) : COUNT_PROBLEMS ?> проблем. Всего <?= count($arCheck['VALUE']["items"]);?> шт.</div>
+                        <div class="show-items">РїРѕРєР°Р·Р°РЅС‹ РїРµСЂРІС‹Рµ <?= (count($arCheck['VALUE']["items"]) < COUNT_PROBLEMS) ? count($arCheck['VALUE']["items"]) : COUNT_PROBLEMS ?> РїСЂРѕР±Р»РµРј. Р’СЃРµРіРѕ <?= count($arCheck['VALUE']["items"]);?> С€С‚.</div>
                     </div>
                 <? } ?>
             </div>

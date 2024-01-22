@@ -1,9 +1,9 @@
 <?
-$MESS['SEARCH_LABEL'] = "Ïîèñê:";
-$MESS['SECTION_EMPTY'] = "Ñïèñîê ýëåìåíòîâ ïóñò";
-$MESS['S_ASK_QUESTION'] = "Çàäàòü âîïðîñ";
-$MESS['CHOISE_ITEM'] = "-Âûáðàòü #ITEM#-";
-$MESS['REGION'] = "ðåãèîí";
-$MESS['CITY'] = "ãîðîä";
-$MESS['SPRAVKA'] = "Ñïðàâî÷íàÿ ñëóæáà";
+$MESS['SEARCH_LABEL'] = "ÐŸÐ¾Ð¸ÑÐº:";
+$MESS['SECTION_EMPTY'] = "Ð¡Ð¿Ð¸ÑÐ¾Ðº ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð¾Ð² Ð¿ÑƒÑÑ‚";
+$MESS['S_ASK_QUESTION'] = "Ð—Ð°Ð´Ð°Ñ‚ÑŒ Ð²Ð¾Ð¿Ñ€Ð¾Ñ";
+$MESS['CHOISE_ITEM'] = "-Ð’Ñ‹Ð±Ñ€Ð°Ñ‚ÑŒ #ITEM#-";
+$MESS['REGION'] = "Ñ€ÐµÐ³Ð¸Ð¾Ð½";
+$MESS['CITY'] = "Ð³Ð¾Ñ€Ð¾Ð´";
+$MESS['SPRAVKA'] = "Ð¡Ð¿Ñ€Ð°Ð²Ð¾Ñ‡Ð½Ð°Ñ ÑÐ»ÑƒÐ¶Ð±Ð°";
 ?>

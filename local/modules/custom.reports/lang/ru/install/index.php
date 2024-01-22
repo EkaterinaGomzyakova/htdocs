@@ -1,8 +1,8 @@
 <?
-$MESS["ADEV_REPORTS_MODULE_NAME"] = "Îò÷¸òû";
-$MESS["ADEV_REPORTS_MODULE_DESCRIPTION"] = "Îò÷¸òû";
+$MESS["ADEV_REPORTS_MODULE_NAME"] = "ÐžÑ‚Ñ‡Ñ‘Ñ‚Ñ‹";
+$MESS["ADEV_REPORTS_MODULE_DESCRIPTION"] = "ÐžÑ‚Ñ‡Ñ‘Ñ‚Ñ‹";
 $MESS["ADEV_REPORTS_MODULE_PARTNER_NAME"] = "";
 $MESS["ADEV_REPORTS_MODULE_PARTNER_URI"] = "";
-$MESS["ADEV_REPORTS_DO_INSTALL"] = "Óñòàíîâêà ìîäóëÿ custom.reports";
-$MESS["ADEV_REPORTS_DO_UNINSTALL"] = "Äåèíñòàëëÿöèÿ ìîäóëÿ custom.reports";
+$MESS["ADEV_REPORTS_DO_INSTALL"] = "Ð£ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° Ð¼Ð¾Ð´ÑƒÐ»Ñ custom.reports";
+$MESS["ADEV_REPORTS_DO_UNINSTALL"] = "Ð”ÐµÐ¸Ð½ÑÑ‚Ð°Ð»Ð»ÑÑ†Ð¸Ñ Ð¼Ð¾Ð´ÑƒÐ»Ñ custom.reports";
 ?>

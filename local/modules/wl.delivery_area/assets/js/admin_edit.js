@@ -56,9 +56,9 @@ class AdminDelivery {
                         deliveryInfo.classList.add('delivery-info');
                         //language=HTML
                         deliveryInfo.innerHTML = `
-                            <input type="button" class="adm-btn-save delivery-info__btn" id="select_delivery_address" value="Указать адрес доставки">
+                            <input type="button" class="adm-btn-save delivery-info__btn" id="select_delivery_address" value="РЈРєР°Р·Р°С‚СЊ Р°РґСЂРµСЃ РґРѕСЃС‚Р°РІРєРё">
                             <div class="delivery-info__address" id="delivery_info_wrap" style="display: none">
-                                <span class="delivery-info__label">Адрес: </span>
+                                <span class="delivery-info__label">РђРґСЂРµСЃ: </span>
                                 <span class="delivery-info__value" id="delivery_address"></span>
                             </div>
                         `
@@ -91,7 +91,7 @@ class AdminDelivery {
         let content = `
             <div class="adm-workarea">
                 <div class="adm-detail-content-cell-r tal">
-                    <label class="bx-soa-custom-label">Адрес доставки:</label>
+                    <label class="bx-soa-custom-label">РђРґСЂРµСЃ РґРѕСЃС‚Р°РІРєРё:</label>
                     <input type="text" class="adm-bus-input" id="suggestAddress" autocomplete="off">
                 </div>
                 <div class="adm-detail-content-cell-r tal">
@@ -101,30 +101,30 @@ class AdminDelivery {
         `
         this.popup = BX.PopupWindowManager.create("wl-delivery-popup", null, {
             content: content,
-            width: 700, // ширина окна
-            // height: 700, // высота окна
+            width: 700, // С€РёСЂРёРЅР° РѕРєРЅР°
+            // height: 700, // РІС‹СЃРѕС‚Р° РѕРєРЅР°
             zIndex: 1300, // z-index
             closeIcon: {
                 opacity: 1
             },
-            titleBar: 'Выбор адреса доставки',
-            closeByEsc: true, // закрытие окна по esc
-            darkMode: false, // окно будет светлым или темным
-            autoHide: false, // закрытие при клике вне окна
-            draggable: true, // можно двигать или нет
-            resizable: true, // можно ресайзить
-            min_height: 300, // минимальная высота окна
-            min_width: 300, // минимальная ширина окна
-            lightShadow: true, // использовать светлую тень у окна
-            angle: true, // появится уголок
+            titleBar: 'Р’С‹Р±РѕСЂ Р°РґСЂРµСЃР° РґРѕСЃС‚Р°РІРєРё',
+            closeByEsc: true, // Р·Р°РєСЂС‹С‚РёРµ РѕРєРЅР° РїРѕ esc
+            darkMode: false, // РѕРєРЅРѕ Р±СѓРґРµС‚ СЃРІРµС‚Р»С‹Рј РёР»Рё С‚РµРјРЅС‹Рј
+            autoHide: false, // Р·Р°РєСЂС‹С‚РёРµ РїСЂРё РєР»РёРєРµ РІРЅРµ РѕРєРЅР°
+            draggable: true, // РјРѕР¶РЅРѕ РґРІРёРіР°С‚СЊ РёР»Рё РЅРµС‚
+            resizable: true, // РјРѕР¶РЅРѕ СЂРµСЃР°Р№Р·РёС‚СЊ
+            min_height: 300, // РјРёРЅРёРјР°Р»СЊРЅР°СЏ РІС‹СЃРѕС‚Р° РѕРєРЅР°
+            min_width: 300, // РјРёРЅРёРјР°Р»СЊРЅР°СЏ С€РёСЂРёРЅР° РѕРєРЅР°
+            lightShadow: true, // РёСЃРїРѕР»СЊР·РѕРІР°С‚СЊ СЃРІРµС‚Р»СѓСЋ С‚РµРЅСЊ Сѓ РѕРєРЅР°
+            angle: true, // РїРѕСЏРІРёС‚СЃСЏ СѓРіРѕР»РѕРє
             overlay: {
-                // объект со стилями фона
+                // РѕР±СЉРµРєС‚ СЃРѕ СЃС‚РёР»СЏРјРё С„РѕРЅР°
                 // backgroundColor: 'black',
                 // opacity: 500
             },
             buttons: [
                 new BX.PopupWindowButton({
-                    text: "Выбрать",
+                    text: "Р’С‹Р±СЂР°С‚СЊ",
                     className: "popup-window-button-accept",
                     events: {
                         click: () => {

@@ -1,5 +1,5 @@
 <?
-$MESS['T_TITLE_BLOCK'] = 'Çàãîëîâîê';
-$MESS['T_TITLE_BLOCK_DEFAULT'] = 'Ðàíåå âû ñìîòðåëè';
-$MESS['T_SHOW_MEASURE'] = 'Îòîáðàæàòü åäèíèöû èçìåðåíèÿ';
+$MESS['T_TITLE_BLOCK'] = 'Ð—Ð°Ð³Ð¾Ð»Ð¾Ð²Ð¾Ðº';
+$MESS['T_TITLE_BLOCK_DEFAULT'] = 'Ð Ð°Ð½ÐµÐµ Ð²Ñ‹ ÑÐ¼Ð¾Ñ‚Ñ€ÐµÐ»Ð¸';
+$MESS['T_SHOW_MEASURE'] = 'ÐžÑ‚Ð¾Ð±Ñ€Ð°Ð¶Ð°Ñ‚ÑŒ ÐµÐ´Ð¸Ð½Ð¸Ñ†Ñ‹ Ð¸Ð·Ð¼ÐµÑ€ÐµÐ½Ð¸Ñ';
 ?>

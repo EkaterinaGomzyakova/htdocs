@@ -1,18 +1,18 @@
 <?
 
-$MESS['average_check'] = 'Ñðåäíèé ÷åê';
-$MESS['check_count'] = 'Êîë-âî ÷åêîâ';
-$MESS['average_quantity_products'] = 'Ñðåäíåå êîëè÷åñòâî òîâàðîâ â ÷åêå';
-$MESS['sum_paid_without_certificate'] = 'Ñóììà ïðîäàæ çà ìèíóñîì ñåðòèôèêàòîâ';
-$MESS['January'] = 'ßíâàðü';
-$MESS['February'] = 'Ôåâðàëü';
-$MESS['March'] = 'Ìàðò';
-$MESS['April'] = 'Àïðåëü';
-$MESS['May'] = 'Ìàé';
-$MESS['June'] = 'Èþíü';
-$MESS['July'] = 'Èþëü';
-$MESS['August'] = 'Àâãóñò';
-$MESS['September'] = 'Ñåíòÿáðü';
-$MESS['October'] = 'Îêòÿáðü';
-$MESS['November'] = 'Íîÿáðü';
-$MESS['December'] = 'Äåêàáðü';
+$MESS['average_check'] = 'Ð¡Ñ€ÐµÐ´Ð½Ð¸Ð¹ Ñ‡ÐµÐº';
+$MESS['check_count'] = 'ÐšÐ¾Ð»-Ð²Ð¾ Ñ‡ÐµÐºÐ¾Ð²';
+$MESS['average_quantity_products'] = 'Ð¡Ñ€ÐµÐ´Ð½ÐµÐµ ÐºÐ¾Ð»Ð¸Ñ‡ÐµÑÑ‚Ð²Ð¾ Ñ‚Ð¾Ð²Ð°Ñ€Ð¾Ð² Ð² Ñ‡ÐµÐºÐµ';
+$MESS['sum_paid_without_certificate'] = 'Ð¡ÑƒÐ¼Ð¼Ð° Ð¿Ñ€Ð¾Ð´Ð°Ð¶ Ð·Ð° Ð¼Ð¸Ð½ÑƒÑÐ¾Ð¼ ÑÐµÑ€Ñ‚Ð¸Ñ„Ð¸ÐºÐ°Ñ‚Ð¾Ð²';
+$MESS['January'] = 'Ð¯Ð½Ð²Ð°Ñ€ÑŒ';
+$MESS['February'] = 'Ð¤ÐµÐ²Ñ€Ð°Ð»ÑŒ';
+$MESS['March'] = 'ÐœÐ°Ñ€Ñ‚';
+$MESS['April'] = 'ÐÐ¿Ñ€ÐµÐ»ÑŒ';
+$MESS['May'] = 'ÐœÐ°Ð¹';
+$MESS['June'] = 'Ð˜ÑŽÐ½ÑŒ';
+$MESS['July'] = 'Ð˜ÑŽÐ»ÑŒ';
+$MESS['August'] = 'ÐÐ²Ð³ÑƒÑÑ‚';
+$MESS['September'] = 'Ð¡ÐµÐ½Ñ‚ÑÐ±Ñ€ÑŒ';
+$MESS['October'] = 'ÐžÐºÑ‚ÑÐ±Ñ€ÑŒ';
+$MESS['November'] = 'ÐÐ¾ÑÐ±Ñ€ÑŒ';
+$MESS['December'] = 'Ð”ÐµÐºÐ°Ð±Ñ€ÑŒ';

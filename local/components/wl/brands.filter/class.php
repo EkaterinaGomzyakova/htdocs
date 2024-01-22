@@ -21,7 +21,7 @@ class BrandsFilterComponent extends CBitrixComponent
         $request = Application::getInstance()->getContext()->getRequest();
 
         if (empty($this->arParams['BRAND_CODE'])) {
-            ShowError('Элемент не найден');
+            ShowError('Р­Р»РµРјРµРЅС‚ РЅРµ РЅР°Р№РґРµРЅ');
             return false;
         }
 
@@ -39,7 +39,7 @@ class BrandsFilterComponent extends CBitrixComponent
                 ['ID', 'IBLOCK_ID']
             )->fetch();
             if (empty($brand)) {
-                ShowError('Элемент не найден');
+                ShowError('Р­Р»РµРјРµРЅС‚ РЅРµ РЅР°Р№РґРµРЅ');
                 return false;
             }
 

@@ -1,28 +1,28 @@
 <?
 $aMenuLinks = Array(
 	Array(
-		"Âîïðîñû è îòâåòû", 
+		"Ð’Ð¾Ð¿Ñ€Ð¾ÑÑ‹ Ð¸ Ð¾Ñ‚Ð²ÐµÑ‚Ñ‹", 
 		"/info/faq/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Ñòàòüè", 
+		"Ð¡Ñ‚Ð°Ñ‚ÑŒÐ¸", 
 		"/articles/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Äîñòàâêà è îïëàòà", 
+		"Ð”Ð¾ÑÑ‚Ð°Ð²ÐºÐ° Ð¸ Ð¾Ð¿Ð»Ð°Ñ‚Ð°", 
 		"/delivery-and-payment/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Êîíòàêòû", 
+		"ÐšÐ¾Ð½Ñ‚Ð°ÐºÑ‚Ñ‹", 
 		"/contacts/", 
 		Array(), 
 		Array(), 

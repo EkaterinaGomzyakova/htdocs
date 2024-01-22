@@ -1,6 +1,6 @@
 <?
-$MESS ['subscr_form_email_title'] = "Îñòàâüòå ñâîé e-mail";
-$MESS ['subscr_form_button'] = "Ïîäïèñàòüñÿ";
-$MESS ['subscr_form_button_change'] = "Èçìåíèòü";
-$MESS ['TEXT_BLOCK_FOOTER'] = "Òåêñò ïîäïèñêè";
+$MESS ['subscr_form_email_title'] = "ÐžÑÑ‚Ð°Ð²ÑŒÑ‚Ðµ ÑÐ²Ð¾Ð¹ e-mail";
+$MESS ['subscr_form_button'] = "ÐŸÐ¾Ð´Ð¿Ð¸ÑÐ°Ñ‚ÑŒÑÑ";
+$MESS ['subscr_form_button_change'] = "Ð˜Ð·Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ";
+$MESS ['TEXT_BLOCK_FOOTER'] = "Ð¢ÐµÐºÑÑ‚ Ð¿Ð¾Ð´Ð¿Ð¸ÑÐºÐ¸";
 ?>

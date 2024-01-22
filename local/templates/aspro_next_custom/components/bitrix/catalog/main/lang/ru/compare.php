@@ -1,4 +1,4 @@
 <?
-	$MESS ['CATALOG_COMPARE_TITLE'] = "Ñðàâíåíèå òîâàðîâ";
-	$MESS["CATALOG_IN_CART"] = "Â êîðçèíå";
+	$MESS ['CATALOG_COMPARE_TITLE'] = "Ð¡Ñ€Ð°Ð²Ð½ÐµÐ½Ð¸Ðµ Ñ‚Ð¾Ð²Ð°Ñ€Ð¾Ð²";
+	$MESS["CATALOG_IN_CART"] = "Ð’ ÐºÐ¾Ñ€Ð·Ð¸Ð½Ðµ";
 ?>

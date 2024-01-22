@@ -1,5 +1,5 @@
 <?
-$MESS['FLASHSALE_DAYS'] = 'дней';
-$MESS['FLASHSALE_HOURS'] = 'часов';
-$MESS['FLASHSALE_MINUTES'] = 'минут';
-$MESS['FLASHSALE_SECONDS'] = 'секунд';
+$MESS['FLASHSALE_DAYS'] = 'РґРЅРµР№';
+$MESS['FLASHSALE_HOURS'] = 'С‡Р°СЃРѕРІ';
+$MESS['FLASHSALE_MINUTES'] = 'РјРёРЅСѓС‚';
+$MESS['FLASHSALE_SECONDS'] = 'СЃРµРєСѓРЅРґ';

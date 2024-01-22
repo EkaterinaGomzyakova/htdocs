@@ -1,7 +1,7 @@
 <?
 $aMenuLinks = Array(
 	Array(
-		"Àêöèè", 
+		"ÐÐºÑ†Ð¸Ð¸", 
 		"/sale/", 
 		Array(), 
 		Array("CLASS" => "icon sale_icon"), 

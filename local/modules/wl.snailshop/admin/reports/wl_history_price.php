@@ -61,7 +61,7 @@ $items = HL::table('HistoryPrice')->filter(['UF_PRODUCT_ID' => array_keys($arRes
 $arResult['PRICE_TYPE'] = [];
 $arResult['PRICE_TYPE'][0] = [
     'CATALOG_GROUP_ID' => 0,
-    'NAME' => 'Закупочная цена',
+    'NAME' => 'Р—Р°РєСѓРїРѕС‡РЅР°СЏ С†РµРЅР°',
 ];
 
 $rows = GroupLangTable::getList(['filter' => ['LANG' => 'ru']])->fetchAll();
@@ -156,11 +156,11 @@ foreach ($report as $reportItem) {
 }
 
 $arHeaders = array(
-    array("id" => "NAME", "content" => "Товар", "sort" => false, "default" => true, "align" => "left"),
-    array("id" => "PRICE_TYPE", "content" => "Тип цены", "sort" => false, "default" => true, "align" => "left"),
-    array("id" => "PRICE", "content" => "Цены", "sort" => false, "default" => true, "align" => "left"),
-    array("id" => "DIFF", "content" => "Изменение цены", "sort" => false, "default" => true, "align" => "left"),
-    array("id" => "DATE", "content" => "Дата", "sort" => false, "default" => true, "align" => "left"),
+    array("id" => "NAME", "content" => "РўРѕРІР°СЂ", "sort" => false, "default" => true, "align" => "left"),
+    array("id" => "PRICE_TYPE", "content" => "РўРёРї С†РµРЅС‹", "sort" => false, "default" => true, "align" => "left"),
+    array("id" => "PRICE", "content" => "Р¦РµРЅС‹", "sort" => false, "default" => true, "align" => "left"),
+    array("id" => "DIFF", "content" => "РР·РјРµРЅРµРЅРёРµ С†РµРЅС‹", "sort" => false, "default" => true, "align" => "left"),
+    array("id" => "DATE", "content" => "Р”Р°С‚Р°", "sort" => false, "default" => true, "align" => "left"),
 );
 
 
@@ -194,7 +194,7 @@ $lAdmin->CheckListMode();
 /****************************************************************************/
 /***********  MAIN PAGE  ****************************************************/
 /****************************************************************************/
-$APPLICATION->SetTitle("История цен");
+$APPLICATION->SetTitle("РСЃС‚РѕСЂРёСЏ С†РµРЅ");
 
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_after.php");
 ?>
@@ -204,21 +204,21 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
     $oFilter = new CAdminFilter(
         $sTableID . "_filter",
         array(
-            "Наименование товара",
-            "ID товара",
+            "РќР°РёРјРµРЅРѕРІР°РЅРёРµ С‚РѕРІР°СЂР°",
+            "ID С‚РѕРІР°СЂР°",
         )
     );
 
     $oFilter->Begin();
     ?>
     <tr>
-        <td>Наименование товара:</td>
+        <td>РќР°РёРјРµРЅРѕРІР°РЅРёРµ С‚РѕРІР°СЂР°:</td>
         <td>
             <input type="text" name="filter_product_name" value="<?= $filter_product_name ?>" size="40" class="adm-input">
         </td>
     </tr>
     <tr>
-        <td>ID товара:</td>
+        <td>ID С‚РѕРІР°СЂР°:</td>
         <td>
             <input type="text" name="filter_product_id" value="<?= $filter_product_id ?>" size="5" class="adm-input">
         </td>

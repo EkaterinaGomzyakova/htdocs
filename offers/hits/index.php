@@ -1,6 +1,6 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
-$APPLICATION->SetTitle("Õèòû êîñìåòèêè");
+$APPLICATION->SetTitle("Ð¥Ð¸Ñ‚Ñ‹ ÐºÐ¾ÑÐ¼ÐµÑ‚Ð¸ÐºÐ¸");
 $GLOBALS['arFilter'] = ['PROPERTY_HIT' => CATALOG_HIT_VALUE_ID];
 $isAjax = "N";
 if (isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == "xmlhttprequest" && isset($_GET["ajax_get"]) && $_GET["ajax_get"] == "Y" || (isset($_GET["ajax_basket"]) && $_GET["ajax_basket"] == "Y")) {
@@ -68,7 +68,7 @@ if (isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQU
         "PAGER_TEMPLATE" => "main",
         "DISPLAY_TOP_PAGER" => "N",
         "DISPLAY_BOTTOM_PAGER" => "Y",
-        "PAGER_TITLE" => "Òîâàðû",
+        "PAGER_TITLE" => "Ð¢Ð¾Ð²Ð°Ñ€Ñ‹",
         "PAGER_SHOW_ALWAYS" => "N",
         "PAGER_DESC_NUMBERING" => "N",
         "PAGER_DESC_NUMBERING_CACHE_TIME" => "36000",

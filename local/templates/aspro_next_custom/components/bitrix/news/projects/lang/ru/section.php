@@ -1,7 +1,7 @@
 <?
-$MESS['SECTION_EMPTY'] = "Ñïèñîê ýëåìåíòîâ ïóñò";
-$MESS['SECTION_NOTFOUND'] = "Ðàçäåë íå íàéäåí";
-$MESS['ALL_PROJECTS'] = "Âñå ïðîåêòû";
-$MESS['CURRENT_PROJECTS'] = "Âñå ïðîåêòû çà #YEAR# ãîä";
-$MESS['ALL_TIME'] = "Çà âñå âðåìÿ";
+$MESS['SECTION_EMPTY'] = "Ð¡Ð¿Ð¸ÑÐ¾Ðº ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð¾Ð² Ð¿ÑƒÑÑ‚";
+$MESS['SECTION_NOTFOUND'] = "Ð Ð°Ð·Ð´ÐµÐ» Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½";
+$MESS['ALL_PROJECTS'] = "Ð’ÑÐµ Ð¿Ñ€Ð¾ÐµÐºÑ‚Ñ‹";
+$MESS['CURRENT_PROJECTS'] = "Ð’ÑÐµ Ð¿Ñ€Ð¾ÐµÐºÑ‚Ñ‹ Ð·Ð° #YEAR# Ð³Ð¾Ð´";
+$MESS['ALL_TIME'] = "Ð—Ð° Ð²ÑÐµ Ð²Ñ€ÐµÐ¼Ñ";
 ?>

@@ -19,79 +19,79 @@ class Check extends CBitrixComponent
 		CModule::IncludeModule("iblock");
 		CModule::IncludeModule("catalog");
 
-		$this->arResult["ORDERS_WITHOUT_RECEIPTS"]["NAME"] = "Заказы без чеков";
+		$this->arResult["ORDERS_WITHOUT_RECEIPTS"]["NAME"] = "Р—Р°РєР°Р·С‹ Р±РµР· С‡РµРєРѕРІ";
 		$this->arResult["ORDERS_WITHOUT_RECEIPTS"]["VALUE"] = $this->checkOrdersWithoutReceipts();
 
-		$this->arResult["CHECKS_WITH_ERRORS"]["NAME"] = "Чеки с ошибками";
+		$this->arResult["CHECKS_WITH_ERRORS"]["NAME"] = "Р§РµРєРё СЃ РѕС€РёР±РєР°РјРё";
 		$this->arResult["CHECKS_WITH_ERRORS"]["VALUE"] = $this->checkReceiptsWithErrors();
 
-		$this->arResult["ORDERS_UNSHIPPED_IN_TWO_DAYS"]["NAME"] = "Заказы не отгружены в течение двух дней после оплаты";
+		$this->arResult["ORDERS_UNSHIPPED_IN_TWO_DAYS"]["NAME"] = "Р—Р°РєР°Р·С‹ РЅРµ РѕС‚РіСЂСѓР¶РµРЅС‹ РІ С‚РµС‡РµРЅРёРµ РґРІСѓС… РґРЅРµР№ РїРѕСЃР»Рµ РѕРїР»Р°С‚С‹";
 		$this->arResult["ORDERS_UNSHIPPED_IN_TWO_DAYS"]["VALUE"] = $this->checkOrdersUnshippedInTwoDays();
 
-		$this->arResult["UNPUBLISHED_COMMENTS"]["NAME"] = "Неопубликованные комментарии";
+		$this->arResult["UNPUBLISHED_COMMENTS"]["NAME"] = "РќРµРѕРїСѓР±Р»РёРєРѕРІР°РЅРЅС‹Рµ РєРѕРјРјРµРЅС‚Р°СЂРёРё";
 		$this->arResult["UNPUBLISHED_COMMENTS"]["VALUE"] = $this->checkUnpublishedComments();
 		
-		$this->arResult["UNPUBLISHED_COMMENTS"]["NAME"] = "Товары без закупочной цены";
+		$this->arResult["UNPUBLISHED_COMMENTS"]["NAME"] = "РўРѕРІР°СЂС‹ Р±РµР· Р·Р°РєСѓРїРѕС‡РЅРѕР№ С†РµРЅС‹";
 		$this->arResult["UNPUBLISHED_COMMENTS"]["VALUE"] = $this->checkProductsWithoutPurchasingPrice();
 
-		$this->arResult["ARTICLES_LATE_PUBLISHING"]["NAME"] = "Статьи не публиковались больше недели";
+		$this->arResult["ARTICLES_LATE_PUBLISHING"]["NAME"] = "РЎС‚Р°С‚СЊРё РЅРµ РїСѓР±Р»РёРєРѕРІР°Р»РёСЃСЊ Р±РѕР»СЊС€Рµ РЅРµРґРµР»Рё";
 		$this->arResult["ARTICLES_LATE_PUBLISHING"]["VALUE"] = $this->checkArticlesLong();
 
-		$this->arResult["ORDERS_COMPLETED_UNPAID"]["NAME"] = "Не оплаченные выполненные заказы";
+		$this->arResult["ORDERS_COMPLETED_UNPAID"]["NAME"] = "РќРµ РѕРїР»Р°С‡РµРЅРЅС‹Рµ РІС‹РїРѕР»РЅРµРЅРЅС‹Рµ Р·Р°РєР°Р·С‹";
 		$this->arResult["ORDERS_COMPLETED_UNPAID"]["VALUE"] = $this->checkOrdersCompletedUnpaid();
 
-		$this->arResult["ORDERS_COMPLETED_UNSHIPPED"]["NAME"] = "Не отгруженные выполненные заказы";
+		$this->arResult["ORDERS_COMPLETED_UNSHIPPED"]["NAME"] = "РќРµ РѕС‚РіСЂСѓР¶РµРЅРЅС‹Рµ РІС‹РїРѕР»РЅРµРЅРЅС‹Рµ Р·Р°РєР°Р·С‹";
 		$this->arResult["ORDERS_COMPLETED_UNSHIPPED"]["VALUE"] = $this->checkOrdersCompletedUnloaded();
 
-		$this->arResult["ORDERS_INCORRECT_SUM"]["NAME"] = "Заказы с неверными суммами оплат и отсутствующим флагом оплачено";
+		$this->arResult["ORDERS_INCORRECT_SUM"]["NAME"] = "Р—Р°РєР°Р·С‹ СЃ РЅРµРІРµСЂРЅС‹РјРё СЃСѓРјРјР°РјРё РѕРїР»Р°С‚ Рё РѕС‚СЃСѓС‚СЃС‚РІСѓСЋС‰РёРј С„Р»Р°РіРѕРј РѕРїР»Р°С‡РµРЅРѕ";
 		$this->arResult["ORDERS_INCORRECT_SUM"]["VALUE"] = $this->checkOrdersIncorrectSum();
 
-		$this->arResult["GOODS_WITHOUT_PRICE"]["NAME"] = "Активные товары без розничных цен";
+		$this->arResult["GOODS_WITHOUT_PRICE"]["NAME"] = "РђРєС‚РёРІРЅС‹Рµ С‚РѕРІР°СЂС‹ Р±РµР· СЂРѕР·РЅРёС‡РЅС‹С… С†РµРЅ";
 		$this->arResult["GOODS_WITHOUT_PRICE"]["VALUE"] = $this->checkGoodsWithoutPrice();
 
-		$this->arResult["GOODS_WITH_DUPLICATED_VOLUME"]["NAME"] = "Товары с дублирующимся объемом в наименовании";
+		$this->arResult["GOODS_WITH_DUPLICATED_VOLUME"]["NAME"] = "РўРѕРІР°СЂС‹ СЃ РґСѓР±Р»РёСЂСѓСЋС‰РёРјСЃСЏ РѕР±СЉРµРјРѕРј РІ РЅР°РёРјРµРЅРѕРІР°РЅРёРё";
 		$this->arResult["GOODS_WITH_DUPLICATED_VOLUME"]["VALUE"] = $this->checkGoodsWithRepeatingVolumeInName();
 
-		$this->arResult["GOODS_WITHOUT_DESCRIPTION"]["NAME"] = "Активные товары без детального описания";
+		$this->arResult["GOODS_WITHOUT_DESCRIPTION"]["NAME"] = "РђРєС‚РёРІРЅС‹Рµ С‚РѕРІР°СЂС‹ Р±РµР· РґРµС‚Р°Р»СЊРЅРѕРіРѕ РѕРїРёСЃР°РЅРёСЏ";
 		$this->arResult["GOODS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkGoodsWithoutDescription();
 
-		$this->arResult["GOODS_WITHOUT_PICTURE"]["NAME"] = "Активные товары без картинок";
+		$this->arResult["GOODS_WITHOUT_PICTURE"]["NAME"] = "РђРєС‚РёРІРЅС‹Рµ С‚РѕРІР°СЂС‹ Р±РµР· РєР°СЂС‚РёРЅРѕРє";
 		$this->arResult["GOODS_WITHOUT_PICTURE"]["VALUE"] = $this->checkGoodsWithoutPicture();
 
-		// $this->arResult["GOODSWITHOUTBARCODE"]["NAME"] = "Активные товары без штрихкода";
+		// $this->arResult["GOODSWITHOUTBARCODE"]["NAME"] = "РђРєС‚РёРІРЅС‹Рµ С‚РѕРІР°СЂС‹ Р±РµР· С€С‚СЂРёС…РєРѕРґР°";
 		// $this->arResult["GOODSWITHOUTBARCODE"]["VALUE"] = $this->checkGoodsWithoutBarcode();
 
-		$this->arResult["GOODS_WITHOUT_VOLUME"]["NAME"] = "Активные товары без объема";
+		$this->arResult["GOODS_WITHOUT_VOLUME"]["NAME"] = "РђРєС‚РёРІРЅС‹Рµ С‚РѕРІР°СЂС‹ Р±РµР· РѕР±СЉРµРјР°";
 		$this->arResult["GOODS_WITHOUT_VOLUME"]["VALUE"] = $this->checkGoodsWithoutVolume();
 
-		$this->arResult["BRANDS_WITHOUT_DESCRIPTION"]["NAME"] = "Бренды с пустым описанием";
+		$this->arResult["BRANDS_WITHOUT_DESCRIPTION"]["NAME"] = "Р‘СЂРµРЅРґС‹ СЃ РїСѓСЃС‚С‹Рј РѕРїРёСЃР°РЅРёРµРј";
 		$this->arResult["BRANDS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkBrandsWithEmptyDescription();
 
-		/*$this->arResult["GOODS_WITHOUT_MIN_REMAINS"]["NAME"] = "Активные товары без минимального остатка";
+		/*$this->arResult["GOODS_WITHOUT_MIN_REMAINS"]["NAME"] = "РђРєС‚РёРІРЅС‹Рµ С‚РѕРІР°СЂС‹ Р±РµР· РјРёРЅРёРјР°Р»СЊРЅРѕРіРѕ РѕСЃС‚Р°С‚РєР°";
 		$this->arResult["GOODS_WITHOUT_MIN_REMAINS"]["VALUE"] = $this->checkGoodsWithoutMinRemains();*/
 
-		$this->arResult["GOODS_WITHOUT_SIMILAR"]["NAME"] = "Активные товары без списка (с этим товаров рекомендуют) и (похожие товары)";
+		$this->arResult["GOODS_WITHOUT_SIMILAR"]["NAME"] = "РђРєС‚РёРІРЅС‹Рµ С‚РѕРІР°СЂС‹ Р±РµР· СЃРїРёСЃРєР° (СЃ СЌС‚РёРј С‚РѕРІР°СЂРѕРІ СЂРµРєРѕРјРµРЅРґСѓСЋС‚) Рё (РїРѕС…РѕР¶РёРµ С‚РѕРІР°СЂС‹)";
 		$this->arResult["GOODS_WITHOUT_SIMILAR"]["VALUE"] = $this->checkGoodsWithoutSimilar();
 
-		$this->arResult["GOODS_IN_STOCK_IN_ARCHIVE_SECTION"]["NAME"] = "Товары в архиве с положительным остатком";
+		$this->arResult["GOODS_IN_STOCK_IN_ARCHIVE_SECTION"]["NAME"] = "РўРѕРІР°СЂС‹ РІ Р°СЂС…РёРІРµ СЃ РїРѕР»РѕР¶РёС‚РµР»СЊРЅС‹Рј РѕСЃС‚Р°С‚РєРѕРј";
 		$this->arResult["GOODS_IN_STOCK_IN_ARCHIVE_SECTION"]["VALUE"] = $this->checkGoodsInStockInArchiveSection();
 
-		$this->arResult["GOODS_WITHOUT_SCOPE_OF_APPLICATION"]["NAME"] = "Активные товары, где не заполнена область применения";
+		$this->arResult["GOODS_WITHOUT_SCOPE_OF_APPLICATION"]["NAME"] = "РђРєС‚РёРІРЅС‹Рµ С‚РѕРІР°СЂС‹, РіРґРµ РЅРµ Р·Р°РїРѕР»РЅРµРЅР° РѕР±Р»Р°СЃС‚СЊ РїСЂРёРјРµРЅРµРЅРёСЏ";
 		$this->arResult["GOODS_WITHOUT_SCOPE_OF_APPLICATION"]["VALUE"] = $this->checkGoodsWithoutScopeOffApplication();
 
-		$this->arResult["GOODS_WITHOUT_COMPONENTS"]["NAME"] = "Активные товары, где не заполнен компонент";
+		$this->arResult["GOODS_WITHOUT_COMPONENTS"]["NAME"] = "РђРєС‚РёРІРЅС‹Рµ С‚РѕРІР°СЂС‹, РіРґРµ РЅРµ Р·Р°РїРѕР»РЅРµРЅ РєРѕРјРїРѕРЅРµРЅС‚";
 		$this->arResult["GOODS_WITHOUT_COMPONENTS"]["VALUE"] = $this->checkGoodsWithoutComponent();
 
-		$this->arResult["GOODS_WITHOUT_CONTENTS"]["NAME"] = "Активные товары, где не заполнен состав";
+		$this->arResult["GOODS_WITHOUT_CONTENTS"]["NAME"] = "РђРєС‚РёРІРЅС‹Рµ С‚РѕРІР°СЂС‹, РіРґРµ РЅРµ Р·Р°РїРѕР»РЅРµРЅ СЃРѕСЃС‚Р°РІ";
 		$this->arResult["GOODS_WITHOUT_CONTENTS"]["VALUE"] = $this->checkGoodsWithoutContents();
 
-		$this->arResult["GOODS_WITHOUT_SKIN_TYPES"]["NAME"] = "Активные товары, где не заполнен тип кожи";
+		$this->arResult["GOODS_WITHOUT_SKIN_TYPES"]["NAME"] = "РђРєС‚РёРІРЅС‹Рµ С‚РѕРІР°СЂС‹, РіРґРµ РЅРµ Р·Р°РїРѕР»РЅРµРЅ С‚РёРї РєРѕР¶Рё";
 		$this->arResult["GOODS_WITHOUT_SKIN_TYPES"]["VALUE"] = $this->checkGoodsWithoutSkinTypes();
 
-		$this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["NAME"] = "У всех активных разделов первого и второго уровня есть описания";
+		$this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["NAME"] = "РЈ РІСЃРµС… Р°РєС‚РёРІРЅС‹С… СЂР°Р·РґРµР»РѕРІ РїРµСЂРІРѕРіРѕ Рё РІС‚РѕСЂРѕРіРѕ СѓСЂРѕРІРЅСЏ РµСЃС‚СЊ РѕРїРёСЃР°РЅРёСЏ";
 		$this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkSectionsWithoutDescription();
 
-		$this->arResult["GOODS_WITH_WRONG_SYMBOLS_IN_NAME"]["NAME"] = "В названии товаров нет запрещенных символов";
+		$this->arResult["GOODS_WITH_WRONG_SYMBOLS_IN_NAME"]["NAME"] = "Р’ РЅР°Р·РІР°РЅРёРё С‚РѕРІР°СЂРѕРІ РЅРµС‚ Р·Р°РїСЂРµС‰РµРЅРЅС‹С… СЃРёРјРІРѕР»РѕРІ";
 		$this->arResult["GOODS_WITH_WRONG_SYMBOLS_IN_NAME"]["VALUE"] = $this->checkGoodsWithWrongSymbolsInName();
 
 
@@ -107,7 +107,7 @@ class Check extends CBitrixComponent
 	}
 
 	/**
-	 * Активные Товары без розничных цен
+	 * РђРєС‚РёРІРЅС‹Рµ РўРѕРІР°СЂС‹ Р±РµР· СЂРѕР·РЅРёС‡РЅС‹С… С†РµРЅ
 	 * @return array
 	 */
 	public static function checkReceiptsWithErrors()
@@ -120,7 +120,7 @@ class Check extends CBitrixComponent
 		]);
 
 		while ($arReceipt = $dbReceipts->fetch()) {
-			$arItems[] = ['name' => "Чек по заказу " . $arReceipt['ORDER_ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $arReceipt['ORDER_ID']];
+			$arItems[] = ['name' => "Р§РµРє РїРѕ Р·Р°РєР°Р·Сѓ " . $arReceipt['ORDER_ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $arReceipt['ORDER_ID']];
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
@@ -132,7 +132,7 @@ class Check extends CBitrixComponent
 
 
 	/**
-	 * Не отгруженные выполненные заказы
+	 * РќРµ РѕС‚РіСЂСѓР¶РµРЅРЅС‹Рµ РІС‹РїРѕР»РЅРµРЅРЅС‹Рµ Р·Р°РєР°Р·С‹
 	 * @return array
 	 */
 	public static function checkOrdersUnshippedInTwoDays()
@@ -175,7 +175,7 @@ class Check extends CBitrixComponent
 
 
 	/**
-	 * Активные Товары без розничных цен
+	 * РђРєС‚РёРІРЅС‹Рµ РўРѕРІР°СЂС‹ Р±РµР· СЂРѕР·РЅРёС‡РЅС‹С… С†РµРЅ
 	 * @return array
 	 */
 	public static function checkGoodsWithWrongSymbolsInName()
@@ -185,7 +185,7 @@ class Check extends CBitrixComponent
 		$dbProducts = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID], false, false, ['ID', 'IBLOCK_ID', 'NAME']);
 		while ($arProduct = $dbProducts->Fetch()) {
 
-			if (!preg_match("/^[\w\p{N}&\'\’\-\,:\.\+\№\(\)\%\*\/\[\]\"\#\! ]+$/", $arProduct['NAME'])) {
+			if (!preg_match("/^[\w\p{N}&\'\вЂ™\-\,:\.\+\в„–\(\)\%\*\/\[\]\"\#\! ]+$/", $arProduct['NAME'])) {
 				$arItems[] = ['name' => $arProduct['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
 			}
 		}
@@ -198,7 +198,7 @@ class Check extends CBitrixComponent
 	}
 
 	/**
-	 * Получить неопублкиованные комментарии
+	 * РџРѕР»СѓС‡РёС‚СЊ РЅРµРѕРїСѓР±Р»РєРёРѕРІР°РЅРЅС‹Рµ РєРѕРјРјРµРЅС‚Р°СЂРёРё
 	 * @return array
 	 */
 	public static function checkUnpublishedComments()
@@ -245,7 +245,7 @@ class Check extends CBitrixComponent
 
 
 	/**
-	 * Активные Товары без розничных цен
+	 * РђРєС‚РёРІРЅС‹Рµ РўРѕРІР°СЂС‹ Р±РµР· СЂРѕР·РЅРёС‡РЅС‹С… С†РµРЅ
 	 * @return array
 	 */
 	public static function checkGoodsWithoutPrice()
@@ -269,7 +269,7 @@ class Check extends CBitrixComponent
 	}
 
 	/**
-	 * Бренды с пустым описанием
+	 * Р‘СЂРµРЅРґС‹ СЃ РїСѓСЃС‚С‹Рј РѕРїРёСЃР°РЅРёРµРј
 	 * @return array
 	 */
 	public static function checkBrandsWithEmptyDescription()
@@ -289,7 +289,7 @@ class Check extends CBitrixComponent
 	}
 
 	/**
-	 * Товары с положительным остатком в разделе Архив
+	 * РўРѕРІР°СЂС‹ СЃ РїРѕР»РѕР¶РёС‚РµР»СЊРЅС‹Рј РѕСЃС‚Р°С‚РєРѕРј РІ СЂР°Р·РґРµР»Рµ РђСЂС…РёРІ
 	 * @return array
 	 */
 	public static function checkGoodsInStockInArchiveSection()
@@ -309,7 +309,7 @@ class Check extends CBitrixComponent
 	}
 
 	/**
-	 * Товары с дублирующимся свойством Объем в Наименовании
+	 * РўРѕРІР°СЂС‹ СЃ РґСѓР±Р»РёСЂСѓСЋС‰РёРјСЃСЏ СЃРІРѕР№СЃС‚РІРѕРј РћР±СЉРµРј РІ РќР°РёРјРµРЅРѕРІР°РЅРёРё
 	 * @return array
 	 */
 	public static function checkGoodsWithRepeatingVolumeInName()
@@ -336,7 +336,7 @@ class Check extends CBitrixComponent
 	}
 
 	/**
-	 * Имя товара без детального описания
+	 * РРјСЏ С‚РѕРІР°СЂР° Р±РµР· РґРµС‚Р°Р»СЊРЅРѕРіРѕ РѕРїРёСЃР°РЅРёСЏ
 	 * @return array
 	 */
 	public static function checkGoodsWithoutDescription()
@@ -359,7 +359,7 @@ class Check extends CBitrixComponent
 	}
 
 	/**
-	 * Имя товара без картинок
+	 * РРјСЏ С‚РѕРІР°СЂР° Р±РµР· РєР°СЂС‚РёРЅРѕРє
 	 * @return array
 	 */
 	public static function checkGoodsWithoutPicture()
@@ -388,7 +388,7 @@ class Check extends CBitrixComponent
 	}
 
 	/**
-	 * Имя товара без штрихкода, кроме раздела Миниатюры
+	 * РРјСЏ С‚РѕРІР°СЂР° Р±РµР· С€С‚СЂРёС…РєРѕРґР°, РєСЂРѕРјРµ СЂР°Р·РґРµР»Р° РњРёРЅРёР°С‚СЋСЂС‹
 	 * @return array
 	 */
 	public static function checkGoodsWithoutBarcode()
@@ -417,7 +417,7 @@ class Check extends CBitrixComponent
 	}
 
 	/**
-	 * Имя товара без объема
+	 * РРјСЏ С‚РѕРІР°СЂР° Р±РµР· РѕР±СЉРµРјР°
 	 * @return array
 	 */
 	public static function checkGoodsWithoutVolume()
@@ -448,7 +448,7 @@ class Check extends CBitrixComponent
 	}
 
 	/**
-	 * Имя товара без минимального остатка
+	 * РРјСЏ С‚РѕРІР°СЂР° Р±РµР· РјРёРЅРёРјР°Р»СЊРЅРѕРіРѕ РѕСЃС‚Р°С‚РєР°
 	 * @return array
 	 */
 	public static function checkGoodsWithoutMinRemains()
@@ -471,7 +471,7 @@ class Check extends CBitrixComponent
 	}
 
 	/**
-	 *  Имя товара без списка "с этим товаров рекомендуют" и "похожие товары"
+	 *  РРјСЏ С‚РѕРІР°СЂР° Р±РµР· СЃРїРёСЃРєР° "СЃ СЌС‚РёРј С‚РѕРІР°СЂРѕРІ СЂРµРєРѕРјРµРЅРґСѓСЋС‚" Рё "РїРѕС…РѕР¶РёРµ С‚РѕРІР°СЂС‹"
 	 * @return array
 	 */
 	public static function checkGoodsWithoutSimilar()
@@ -497,7 +497,7 @@ class Check extends CBitrixComponent
 	}
 
 	/**
-	 * Имя товара, где не заполнен тип кожи для всех разделов кроме: Патчи, Архив, Подарочные сертификаты, Аксессуары, Для волос, Для тела
+	 * РРјСЏ С‚РѕРІР°СЂР°, РіРґРµ РЅРµ Р·Р°РїРѕР»РЅРµРЅ С‚РёРї РєРѕР¶Рё РґР»СЏ РІСЃРµС… СЂР°Р·РґРµР»РѕРІ РєСЂРѕРјРµ: РџР°С‚С‡Рё, РђСЂС…РёРІ, РџРѕРґР°СЂРѕС‡РЅС‹Рµ СЃРµСЂС‚РёС„РёРєР°С‚С‹, РђРєСЃРµСЃСЃСѓР°СЂС‹, Р”Р»СЏ РІРѕР»РѕСЃ, Р”Р»СЏ С‚РµР»Р°
 	 * @return array
 	 */
 	public static function checkGoodsWithoutSkinTypes()
@@ -526,7 +526,7 @@ class Check extends CBitrixComponent
 	}
 
 	/**
-	 * Имя товара, где не заполнена область применения для всех разделов кроме: Патчи, Архив, Подарочные сертификаты, Аксессуары, Для волос, Для тела
+	 * РРјСЏ С‚РѕРІР°СЂР°, РіРґРµ РЅРµ Р·Р°РїРѕР»РЅРµРЅР° РѕР±Р»Р°СЃС‚СЊ РїСЂРёРјРµРЅРµРЅРёСЏ РґР»СЏ РІСЃРµС… СЂР°Р·РґРµР»РѕРІ РєСЂРѕРјРµ: РџР°С‚С‡Рё, РђСЂС…РёРІ, РџРѕРґР°СЂРѕС‡РЅС‹Рµ СЃРµСЂС‚РёС„РёРєР°С‚С‹, РђРєСЃРµСЃСЃСѓР°СЂС‹, Р”Р»СЏ РІРѕР»РѕСЃ, Р”Р»СЏ С‚РµР»Р°
 	 * @return array
 	 */
 	public static function checkGoodsWithoutScopeOffApplication()
@@ -555,7 +555,7 @@ class Check extends CBitrixComponent
 
 
 	/**
-	 * Имя товара, где не заполнены компоненты
+	 * РРјСЏ С‚РѕРІР°СЂР°, РіРґРµ РЅРµ Р·Р°РїРѕР»РЅРµРЅС‹ РєРѕРјРїРѕРЅРµРЅС‚С‹
 	 * @return array
 	 */
 	public static function checkGoodsWithoutComponent()
@@ -584,7 +584,7 @@ class Check extends CBitrixComponent
 	}
 
 	/**
-	 * Имя товара, где не заполнен состав
+	 * РРјСЏ С‚РѕРІР°СЂР°, РіРґРµ РЅРµ Р·Р°РїРѕР»РЅРµРЅ СЃРѕСЃС‚Р°РІ
 	 * @return array
 	 */
 	public static function checkGoodsWithoutContents()
@@ -613,7 +613,7 @@ class Check extends CBitrixComponent
 	}
 
 	/**
-	 * Статьи, где дата последней публикации старше недели
+	 * РЎС‚Р°С‚СЊРё, РіРґРµ РґР°С‚Р° РїРѕСЃР»РµРґРЅРµР№ РїСѓР±Р»РёРєР°С†РёРё СЃС‚Р°СЂС€Рµ РЅРµРґРµР»Рё
 	 * @return array
 	 */
 	public static function checkArticlesLong()
@@ -635,7 +635,7 @@ class Check extends CBitrixComponent
 
 
 	/**
-	 * Не оплаченные выполненные заказы
+	 * РќРµ РѕРїР»Р°С‡РµРЅРЅС‹Рµ РІС‹РїРѕР»РЅРµРЅРЅС‹Рµ Р·Р°РєР°Р·С‹
 	 * @return array
 	 */
 	public static function checkOrdersCompletedUnpaid()
@@ -658,7 +658,7 @@ class Check extends CBitrixComponent
 
 
 	/**
-	 * Не отгруженные выполненные заказы
+	 * РќРµ РѕС‚РіСЂСѓР¶РµРЅРЅС‹Рµ РІС‹РїРѕР»РЅРµРЅРЅС‹Рµ Р·Р°РєР°Р·С‹
 	 * @return array
 	 */
 	public static function checkOrdersCompletedUnloaded()
@@ -680,7 +680,7 @@ class Check extends CBitrixComponent
 	}
 
 	/**
-	 * Заказы с неверными суммами оплат и отсутствующим флагом оплачено
+	 * Р—Р°РєР°Р·С‹ СЃ РЅРµРІРµСЂРЅС‹РјРё СЃСѓРјРјР°РјРё РѕРїР»Р°С‚ Рё РѕС‚СЃСѓС‚СЃС‚РІСѓСЋС‰РёРј С„Р»Р°РіРѕРј РѕРїР»Р°С‡РµРЅРѕ
 	 * @return array
 	 */
 	public static function checkOrdersIncorrectSum()
@@ -702,7 +702,7 @@ class Check extends CBitrixComponent
 	}
 
 	/**
-	 * У всех активных разделов первого и второго уровня есть описания
+	 * РЈ РІСЃРµС… Р°РєС‚РёРІРЅС‹С… СЂР°Р·РґРµР»РѕРІ РїРµСЂРІРѕРіРѕ Рё РІС‚РѕСЂРѕРіРѕ СѓСЂРѕРІРЅСЏ РµСЃС‚СЊ РѕРїРёСЃР°РЅРёСЏ
 	 * @return array
 	 */
 	public static function checkSectionsWithoutDescription()
@@ -728,7 +728,7 @@ class Check extends CBitrixComponent
 
 
 	/**
-	 * Заказы без чеков
+	 * Р—Р°РєР°Р·С‹ Р±РµР· С‡РµРєРѕРІ
 	 * @return array
 	 */
 	public static function checkOrdersWithoutReceipts()

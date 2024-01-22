@@ -3,7 +3,7 @@ include_once($_SERVER['DOCUMENT_ROOT'].'/bitrix/modules/main/include/urlrewrite.
 CHTTP::SetStatus("404 Not Found");
 @define("ERROR_404","Y");
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Страница не найдена");
+$APPLICATION->SetTitle("РЎС‚СЂР°РЅРёС†Р° РЅРµ РЅР°Р№РґРµРЅР°");
 ?>
 <style>.right_block.wide_, .right_block.wide_N{float:none !important;width:100% !important;}</style>
 <div class="maxwidth-theme">
@@ -24,11 +24,11 @@ $APPLICATION->SetTitle("Страница не найдена");
 					</svg>
 				</td>
 				<td class="description">
-					<div class="title404">Ошибка 404</div>
-					<div class="subtitle404">Страница не найдена</div>
-					<div class="descr_text404">Неправильно набран адрес или такой<br />страницы не существует</div><br/>
-					<a class="btn btn-default btn-lg" href="<?=SITE_DIR?>"><span>Перейти на главную</span></a>
-					<div class="back404">или <a onclick="history.back()">вернуться назад</a></div>
+					<div class="title404">РћС€РёР±РєР° 404</div>
+					<div class="subtitle404">РЎС‚СЂР°РЅРёС†Р° РЅРµ РЅР°Р№РґРµРЅР°</div>
+					<div class="descr_text404">РќРµРїСЂР°РІРёР»СЊРЅРѕ РЅР°Р±СЂР°РЅ Р°РґСЂРµСЃ РёР»Рё С‚Р°РєРѕР№<br />СЃС‚СЂР°РЅРёС†С‹ РЅРµ СЃСѓС‰РµСЃС‚РІСѓРµС‚</div><br/>
+					<a class="btn btn-default btn-lg" href="<?=SITE_DIR?>"><span>РџРµСЂРµР№С‚Рё РЅР° РіР»Р°РІРЅСѓСЋ</span></a>
+					<div class="back404">РёР»Рё <a onclick="history.back()">РІРµСЂРЅСѓС‚СЊСЃСЏ РЅР°Р·Р°Рґ</a></div>
 				</td>
 			</tr>
 		</table>

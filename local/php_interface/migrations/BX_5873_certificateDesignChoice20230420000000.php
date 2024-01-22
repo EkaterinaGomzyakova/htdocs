@@ -4,7 +4,7 @@ namespace Sprint\Migration;
 
 class BX_5873_certificateDesignChoice20230420000000 extends Version
 {
-    protected $description = "Ìèãðàöèÿ ñîçäàíèÿ ñâîéñòâ 'Äèçàéí ñåðòèôèêàòà', 'Íîìèíàë ñåðòèôèêàòà' è ñâÿçàííîãî Õàéëîàäáëîêà äèçàéíîâ";
+    protected $description = "ÐœÐ¸Ð³Ñ€Ð°Ñ†Ð¸Ñ ÑÐ¾Ð·Ð´Ð°Ð½Ð¸Ñ ÑÐ²Ð¾Ð¹ÑÑ‚Ð² 'Ð”Ð¸Ð·Ð°Ð¹Ð½ ÑÐµÑ€Ñ‚Ð¸Ñ„Ð¸ÐºÐ°Ñ‚Ð°', 'ÐÐ¾Ð¼Ð¸Ð½Ð°Ð» ÑÐµÑ€Ñ‚Ð¸Ñ„Ð¸ÐºÐ°Ñ‚Ð°' Ð¸ ÑÐ²ÑÐ·Ð°Ð½Ð½Ð¾Ð³Ð¾ Ð¥Ð°Ð¹Ð»Ð¾Ð°Ð´Ð±Ð»Ð¾ÐºÐ° Ð´Ð¸Ð·Ð°Ð¹Ð½Ð¾Ð²";
 
     protected $moduleVersion = "4.1.2";
 
@@ -47,15 +47,15 @@ class BX_5873_certificateDesignChoice20230420000000 extends Version
                         ],
                     'EDIT_FORM_LABEL' =>
                         [
-                            'ru' => 'Íàçâàíèå',
+                            'ru' => 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ',
                         ],
                     'LIST_COLUMN_LABEL' =>
                         [
-                            'ru' => 'Íàçâàíèå',
+                            'ru' => 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ',
                         ],
                     'LIST_FILTER_LABEL' =>
                         [
-                            'ru' => 'Íàçâàíèå',
+                            'ru' => 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ',
                         ],
                     'ERROR_MESSAGE' =>
                         [
@@ -86,15 +86,15 @@ class BX_5873_certificateDesignChoice20230420000000 extends Version
                         ],
                     'EDIT_FORM_LABEL' =>
                         [
-                            'ru' => 'Ñîðòèðîâêà',
+                            'ru' => 'Ð¡Ð¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ°',
                         ],
                     'LIST_COLUMN_LABEL' =>
                         [
-                            'ru' => 'Ñîðòèðîâêà',
+                            'ru' => 'Ð¡Ð¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ°',
                         ],
                     'LIST_FILTER_LABEL' =>
                         [
-                            'ru' => 'Ñîðòèðîâêà',
+                            'ru' => 'Ð¡Ð¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ°',
                         ],
                     'ERROR_MESSAGE' =>
                         [
@@ -127,15 +127,15 @@ class BX_5873_certificateDesignChoice20230420000000 extends Version
                         ],
                     'EDIT_FORM_LABEL' =>
                         [
-                            'ru' => 'Âíåøíèé êîä',
+                            'ru' => 'Ð’Ð½ÐµÑˆÐ½Ð¸Ð¹ ÐºÐ¾Ð´',
                         ],
                     'LIST_COLUMN_LABEL' =>
                         [
-                            'ru' => 'Âíåøíèé êîä',
+                            'ru' => 'Ð’Ð½ÐµÑˆÐ½Ð¸Ð¹ ÐºÐ¾Ð´',
                         ],
                     'LIST_FILTER_LABEL' =>
                         [
-                            'ru' => 'Âíåøíèé êîä',
+                            'ru' => 'Ð’Ð½ÐµÑˆÐ½Ð¸Ð¹ ÐºÐ¾Ð´',
                         ],
                     'ERROR_MESSAGE' =>
                         [
@@ -168,15 +168,15 @@ class BX_5873_certificateDesignChoice20230420000000 extends Version
                         ],
                     'EDIT_FORM_LABEL' =>
                         [
-                            'ru' => 'Ññûëêà',
+                            'ru' => 'Ð¡ÑÑ‹Ð»ÐºÐ°',
                         ],
                     'LIST_COLUMN_LABEL' =>
                         [
-                            'ru' => 'Ññûëêà',
+                            'ru' => 'Ð¡ÑÑ‹Ð»ÐºÐ°',
                         ],
                     'LIST_FILTER_LABEL' =>
                         [
-                            'ru' => 'Ññûëêà',
+                            'ru' => 'Ð¡ÑÑ‹Ð»ÐºÐ°',
                         ],
                     'ERROR_MESSAGE' =>
                         [
@@ -209,15 +209,15 @@ class BX_5873_certificateDesignChoice20230420000000 extends Version
                         ],
                     'EDIT_FORM_LABEL' =>
                         [
-                            'ru' => 'Îïèñàíèå',
+                            'ru' => 'ÐžÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ',
                         ],
                     'LIST_COLUMN_LABEL' =>
                         [
-                            'ru' => 'Îïèñàíèå',
+                            'ru' => 'ÐžÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ',
                         ],
                     'LIST_FILTER_LABEL' =>
                         [
-                            'ru' => 'Îïèñàíèå',
+                            'ru' => 'ÐžÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ',
                         ],
                     'ERROR_MESSAGE' =>
                         [
@@ -250,15 +250,15 @@ class BX_5873_certificateDesignChoice20230420000000 extends Version
                         ],
                     'EDIT_FORM_LABEL' =>
                         [
-                            'ru' => 'Ïîëíîå îïèñàíèå',
+                            'ru' => 'ÐŸÐ¾Ð»Ð½Ð¾Ðµ Ð¾Ð¿Ð¸ÑÐ°Ð½Ð¸Ðµ',
                         ],
                     'LIST_COLUMN_LABEL' =>
                         [
-                            'ru' => 'Ïîëíîå îïèñàíèå',
+                            'ru' => 'ÐŸÐ¾Ð»Ð½Ð¾Ðµ Ð¾Ð¿Ð¸ÑÐ°Ð½Ð¸Ðµ',
                         ],
                     'LIST_FILTER_LABEL' =>
                         [
-                            'ru' => 'Ïîëíîå îïèñàíèå',
+                            'ru' => 'ÐŸÐ¾Ð»Ð½Ð¾Ðµ Ð¾Ð¿Ð¸ÑÐ°Ð½Ð¸Ðµ',
                         ],
                     'ERROR_MESSAGE' =>
                         [
@@ -293,15 +293,15 @@ class BX_5873_certificateDesignChoice20230420000000 extends Version
                         ],
                     'EDIT_FORM_LABEL' =>
                         [
-                            'ru' => 'Ïî óìîë÷àíèþ',
+                            'ru' => 'ÐŸÐ¾ ÑƒÐ¼Ð¾Ð»Ñ‡Ð°Ð½Ð¸ÑŽ',
                         ],
                     'LIST_COLUMN_LABEL' =>
                         [
-                            'ru' => 'Ïî óìîë÷àíèþ',
+                            'ru' => 'ÐŸÐ¾ ÑƒÐ¼Ð¾Ð»Ñ‡Ð°Ð½Ð¸ÑŽ',
                         ],
                     'LIST_FILTER_LABEL' =>
                         [
-                            'ru' => 'Ïî óìîë÷àíèþ',
+                            'ru' => 'ÐŸÐ¾ ÑƒÐ¼Ð¾Ð»Ñ‡Ð°Ð½Ð¸ÑŽ',
                         ],
                     'ERROR_MESSAGE' =>
                         [
@@ -337,15 +337,15 @@ class BX_5873_certificateDesignChoice20230420000000 extends Version
                         ],
                     'EDIT_FORM_LABEL' =>
                         [
-                            'ru' => 'Èçîáðàæåíèå',
+                            'ru' => 'Ð˜Ð·Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ',
                         ],
                     'LIST_COLUMN_LABEL' =>
                         [
-                            'ru' => 'Èçîáðàæåíèå',
+                            'ru' => 'Ð˜Ð·Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ',
                         ],
                     'LIST_FILTER_LABEL' =>
                         [
-                            'ru' => 'Èçîáðàæåíèå',
+                            'ru' => 'Ð˜Ð·Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ',
                         ],
                     'ERROR_MESSAGE' =>
                         [
@@ -358,7 +358,7 @@ class BX_5873_certificateDesignChoice20230420000000 extends Version
                 ]);
 
                 $helper->Iblock()->saveProperty($iblockId, [
-                    'NAME' => 'Äèçàéí ñåðòèôèêàòà',
+                    'NAME' => 'Ð”Ð¸Ð·Ð°Ð¹Ð½ ÑÐµÑ€Ñ‚Ð¸Ñ„Ð¸ÐºÐ°Ñ‚Ð°',
                     'ACTIVE' => 'Y',
                     'SORT' => '500',
                     'CODE' => 'DESIGN',
@@ -428,7 +428,7 @@ class BX_5873_certificateDesignChoice20230420000000 extends Version
                         ],
                 ]);
                 $helper->Iblock()->saveProperty($iblockId, [
-                    'NAME' => 'Ïîäàðî÷íûé ñåðòèôèêàò',
+                    'NAME' => 'ÐŸÐ¾Ð´Ð°Ñ€Ð¾Ñ‡Ð½Ñ‹Ð¹ ÑÐµÑ€Ñ‚Ð¸Ñ„Ð¸ÐºÐ°Ñ‚',
                     'ACTIVE' => 'Y',
                     'SORT' => '500',
                     'CODE' => 'GIFT_CERTIFICATE',
@@ -452,7 +452,7 @@ class BX_5873_certificateDesignChoice20230420000000 extends Version
                     'HINT' => '',
                 ]);
                 $helper->Iblock()->saveProperty($iblockId, [
-                    'NAME' => 'Íîìèíàë ñåðòèôèêàòà',
+                    'NAME' => 'ÐÐ¾Ð¼Ð¸Ð½Ð°Ð» ÑÐµÑ€Ñ‚Ð¸Ñ„Ð¸ÐºÐ°Ñ‚Ð°',
                     'ACTIVE' => 'Y',
                     'SORT' => '500',
                     'CODE' => 'NOMINAL',

@@ -1,7 +1,7 @@
 <? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true) die(); ?>
 <?php
 $arComponentDescription = array(
-    "NAME" => "Ðóëåòêà",
-    "DESCRIPTION" => "Ðóëåòêà",
+    "NAME" => "Ð ÑƒÐ»ÐµÑ‚ÐºÐ°",
+    "DESCRIPTION" => "Ð ÑƒÐ»ÐµÑ‚ÐºÐ°",
 );
 ?>

@@ -8,77 +8,77 @@ $aMenuLinks = Array(
 		"" 
 	),
 	Array(
-		"Новинки", 
+		"РќРѕРІРёРЅРєРё", 
 		"/offers/novelty/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Бренды", 
+		"Р‘СЂРµРЅРґС‹", 
 		"/info/brands/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Акции", 
+		"РђРєС†РёРё", 
 		"/promo/", 
 		Array(), 
 		Array("CLASS"=>"fa fa-star"), 
 		"" 
 	),
 	// Array(
-	// 	"Новый год", 
+	// 	"РќРѕРІС‹Р№ РіРѕРґ", 
 	// 	"/catalog/new_year/", 
 	// 	Array(), 
 	// 	Array("CLASS"=>"fa fa-tree has_color_fill"), 
 	// 	"" 
 	// ),
 	// Array(
-	// 	"8 марта", 
+	// 	"8 РјР°СЂС‚Р°", 
 	// 	"/catalog/8_marta/", 
 	// 	Array(), 
 	// 	Array("CLASS"=>"fa fa-heart has_color_fill"), 
 	// 	"" 
 	// ),
 	Array(
-		"Подарочные сертификаты", 
+		"РџРѕРґР°СЂРѕС‡РЅС‹Рµ СЃРµСЂС‚РёС„РёРєР°С‚С‹", 
 		"/catalog/gift-certificates/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Каталог товаров", 
+		"РљР°С‚Р°Р»РѕРі С‚РѕРІР°СЂРѕРІ", 
 		"/catalog/", 
 		Array(), 
 		Array("NOT_VISIBLE"=>"Y", "CLASS"=>"catalog wide_menu"), 
 		"" 
 	),
 	Array(
-		"Поиск", 
+		"РџРѕРёСЃРє", 
 		"/catalog/?q=", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Статьи", 
+		"РЎС‚Р°С‚СЊРё", 
 		"/articles/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Вопросы и ответы", 
+		"Р’РѕРїСЂРѕСЃС‹ Рё РѕС‚РІРµС‚С‹", 
 		"/info/faq/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Отследить заказ", 
+		"РћС‚СЃР»РµРґРёС‚СЊ Р·Р°РєР°Р·", 
 		"/tracking/", 
 		Array(), 
 		Array(), 

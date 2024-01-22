@@ -1,14 +1,14 @@
 <?php
-$MESS['CONTENT_LOAD'] = 'ïåðåçàãðóçèòü';
-$MESS['CONTENT_SAVE'] = 'ñîõðàíèòü';
-$MESS['FILE_NAME'] = 'èìÿ';
-$MESS['FILE_DESCRIPTION'] = 'îïèñàíèå';
-$MESS['FILE_DELETE'] = 'óäàëèòü';
-$MESS['SET_NAME_PROMPT'] = 'Çàäàéòå èìÿ';
-$MESS['SAVE_FILE_ERROR_NO_FILE_NAME'] = 'Èìÿ ôàéëà íå çàäàíî, íåâîçìîæíî ñîõðàíèòü ôàéë';
-$MESS['CONNECTION_ERROR'] = 'Íåò ñîåäèíåíèÿ ñ ñåðâåðîì';
-$MESS['SELECT_FILE_HEADER'] = 'Âûáåðèòå ôàéë äëÿ ðåäàêòèðîâàíèÿ:';
-$MESS['SAVE_AS_NEW_FILE_PROMPT'] = 'Ñîõðàíèòü ôàéë êàê íîâûé?';
-$MESS['DESCRIPTION_SAVE'] = 'ñîõðàíèòü';
-$MESS['DESCRIPTION_CANCEL'] = 'îòìåíà';
-$MESS['AUTH_FAIL'] = 'Ó âàñ íåò äîñòóïà ê ôóíêöèÿì êîíñîëè';
+$MESS['CONTENT_LOAD'] = 'Ð¿ÐµÑ€ÐµÐ·Ð°Ð³Ñ€ÑƒÐ·Ð¸Ñ‚ÑŒ';
+$MESS['CONTENT_SAVE'] = 'ÑÐ¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ';
+$MESS['FILE_NAME'] = 'Ð¸Ð¼Ñ';
+$MESS['FILE_DESCRIPTION'] = 'Ð¾Ð¿Ð¸ÑÐ°Ð½Ð¸Ðµ';
+$MESS['FILE_DELETE'] = 'ÑƒÐ´Ð°Ð»Ð¸Ñ‚ÑŒ';
+$MESS['SET_NAME_PROMPT'] = 'Ð—Ð°Ð´Ð°Ð¹Ñ‚Ðµ Ð¸Ð¼Ñ';
+$MESS['SAVE_FILE_ERROR_NO_FILE_NAME'] = 'Ð˜Ð¼Ñ Ñ„Ð°Ð¹Ð»Ð° Ð½Ðµ Ð·Ð°Ð´Ð°Ð½Ð¾, Ð½ÐµÐ²Ð¾Ð·Ð¼Ð¾Ð¶Ð½Ð¾ ÑÐ¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ Ñ„Ð°Ð¹Ð»';
+$MESS['CONNECTION_ERROR'] = 'ÐÐµÑ‚ ÑÐ¾ÐµÐ´Ð¸Ð½ÐµÐ½Ð¸Ñ Ñ ÑÐµÑ€Ð²ÐµÑ€Ð¾Ð¼';
+$MESS['SELECT_FILE_HEADER'] = 'Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ñ„Ð°Ð¹Ð» Ð´Ð»Ñ Ñ€ÐµÐ´Ð°ÐºÑ‚Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ñ:';
+$MESS['SAVE_AS_NEW_FILE_PROMPT'] = 'Ð¡Ð¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ Ñ„Ð°Ð¹Ð» ÐºÐ°Ðº Ð½Ð¾Ð²Ñ‹Ð¹?';
+$MESS['DESCRIPTION_SAVE'] = 'ÑÐ¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ';
+$MESS['DESCRIPTION_CANCEL'] = 'Ð¾Ñ‚Ð¼ÐµÐ½Ð°';
+$MESS['AUTH_FAIL'] = 'Ð£ Ð²Ð°Ñ Ð½ÐµÑ‚ Ð´Ð¾ÑÑ‚ÑƒÐ¿Ð° Ðº Ñ„ÑƒÐ½ÐºÑ†Ð¸ÑÐ¼ ÐºÐ¾Ð½ÑÐ¾Ð»Ð¸';

@@ -1,6 +1,6 @@
 <?
 	require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-	$APPLICATION->SetTitle("Ïåðñîíàëüíûå äàííûå");
+	$APPLICATION->SetTitle("ÐŸÐµÑ€ÑÐ¾Ð½Ð°Ð»ÑŒÐ½Ñ‹Ðµ Ð´Ð°Ð½Ð½Ñ‹Ðµ");
 	if(!$USER->isAuthorized()){LocalRedirect(SITE_DIR.'auth');} else {
 ?>
 <?$APPLICATION->IncludeComponent("bitrix:main.profile", "profile", array(

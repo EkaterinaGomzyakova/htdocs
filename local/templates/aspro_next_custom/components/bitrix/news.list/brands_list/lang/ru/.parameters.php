@@ -1,13 +1,13 @@
 <?
-$MESS ['T_IBLOCK_DESC_NEWS_DATE'] = "Âûâîäèòü äàòó ýëåìåíòà";
-$MESS ['T_IBLOCK_DESC_NEWS_NAME'] = "Âûâîäèòü íàçâàíèå ýëåìåíòà";
-$MESS ['T_IBLOCK_DESC_NEWS_PICTURE'] = "Âûâîäèòü èçîáðàæåíèå äëÿ àíîíñà";
-$MESS ['T_IBLOCK_DESC_NEWS_TEXT'] = "Âûâîäèòü òåêñò àíîíñà";
+$MESS ['T_IBLOCK_DESC_NEWS_DATE'] = "Ð’Ñ‹Ð²Ð¾Ð´Ð¸Ñ‚ÑŒ Ð´Ð°Ñ‚Ñƒ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð°";
+$MESS ['T_IBLOCK_DESC_NEWS_NAME'] = "Ð’Ñ‹Ð²Ð¾Ð´Ð¸Ñ‚ÑŒ Ð½Ð°Ð·Ð²Ð°Ð½Ð¸Ðµ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð°";
+$MESS ['T_IBLOCK_DESC_NEWS_PICTURE'] = "Ð’Ñ‹Ð²Ð¾Ð´Ð¸Ñ‚ÑŒ Ð¸Ð·Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ Ð´Ð»Ñ Ð°Ð½Ð¾Ð½ÑÐ°";
+$MESS ['T_IBLOCK_DESC_NEWS_TEXT'] = "Ð’Ñ‹Ð²Ð¾Ð´Ð¸Ñ‚ÑŒ Ñ‚ÐµÐºÑÑ‚ Ð°Ð½Ð¾Ð½ÑÐ°";
 
-$MESS ['TITLE_BLOCK_NAME'] = "Çàãîëîâîê áëîêà";
-$MESS ['TITLE_BLOCK_ALL_NAME'] = "Çàãîëîâîê íà âñå íîâîñòè";
-$MESS ['BLOCK_NAME'] = "Íîâîñòè";
-$MESS ['BLOCK_ALL_NAME'] = "Âñå íîâîñòè";
-$MESS ['ALL_URL_NAME'] = "Ññûëêà íà âñå íîâîñòè";
-$MESS ['DISPLAY_DATE'] = "Îòîáðàæàòü äàòó";
+$MESS ['TITLE_BLOCK_NAME'] = "Ð—Ð°Ð³Ð¾Ð»Ð¾Ð²Ð¾Ðº Ð±Ð»Ð¾ÐºÐ°";
+$MESS ['TITLE_BLOCK_ALL_NAME'] = "Ð—Ð°Ð³Ð¾Ð»Ð¾Ð²Ð¾Ðº Ð½Ð° Ð²ÑÐµ Ð½Ð¾Ð²Ð¾ÑÑ‚Ð¸";
+$MESS ['BLOCK_NAME'] = "ÐÐ¾Ð²Ð¾ÑÑ‚Ð¸";
+$MESS ['BLOCK_ALL_NAME'] = "Ð’ÑÐµ Ð½Ð¾Ð²Ð¾ÑÑ‚Ð¸";
+$MESS ['ALL_URL_NAME'] = "Ð¡ÑÑ‹Ð»ÐºÐ° Ð½Ð° Ð²ÑÐµ Ð½Ð¾Ð²Ð¾ÑÑ‚Ð¸";
+$MESS ['DISPLAY_DATE'] = "ÐžÑ‚Ð¾Ð±Ñ€Ð°Ð¶Ð°Ñ‚ÑŒ Ð´Ð°Ñ‚Ñƒ";
 ?>

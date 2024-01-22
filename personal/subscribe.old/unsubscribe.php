@@ -1,6 +1,6 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Îòïèñêà îò ðàññûëêè");
+$APPLICATION->SetTitle("ÐžÑ‚Ð¿Ð¸ÑÐºÐ° Ð¾Ñ‚ Ñ€Ð°ÑÑÑ‹Ð»ÐºÐ¸");
 ?>
 <?$APPLICATION->IncludeComponent(
 	"bitrix:main.mail.unsubscribe",

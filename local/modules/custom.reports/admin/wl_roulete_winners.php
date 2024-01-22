@@ -76,7 +76,7 @@ while ($obPrize = $dbPrizes->GetNextElement()) {
 
 			$arWinners[] = $arWinner;
 		} else {
-			die('Çàêàç ñ íîìåðîì ' . $value . ' íå íàéäåí. Íóæíî ðàçîáðàòüñÿ êóäà îí äåëñÿ.');
+			die('Ð—Ð°ÐºÐ°Ð· Ñ Ð½Ð¾Ð¼ÐµÑ€Ð¾Ð¼ ' . $value . ' Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½. ÐÑƒÐ¶Ð½Ð¾ Ñ€Ð°Ð·Ð¾Ð±Ñ€Ð°Ñ‚ÑŒÑÑ ÐºÑƒÐ´Ð° Ð¾Ð½ Ð´ÐµÐ»ÑÑ.');
 		}
 	}
 }
@@ -115,11 +115,11 @@ $arResult['ITEMS'] = $arWinners;
 
 
 $lAdmin->AddHeaders(array(
-	array("id" => "NUMBER", "content" => "¹", "sort" => "NUMBER", "default" => true),
-	array("id" => "DATE", "content" => "Äàòà âûèãðûøà", "sort" => "DATE", "default" => true),
-	array("id" => "ORDER_ID", "content" => "ID çàêàçà",  "sort" => "ORDER_ID", "default" => true, "align" => "left"),
-	array("id" => "USER_NAME", "content" => "Ïîëüçîâàòåëü",  "sort" => "USER_NAME", "default" => true, "align" => "left"),
-	array("id" => "PRIZE", "content" => "Ïðèç",  "sort" => "PRIZE", "default" => true, "align" => "left"),
+	array("id" => "NUMBER", "content" => "â„–", "sort" => "NUMBER", "default" => true),
+	array("id" => "DATE", "content" => "Ð”Ð°Ñ‚Ð° Ð²Ñ‹Ð¸Ð³Ñ€Ñ‹ÑˆÐ°", "sort" => "DATE", "default" => true),
+	array("id" => "ORDER_ID", "content" => "ID Ð·Ð°ÐºÐ°Ð·Ð°",  "sort" => "ORDER_ID", "default" => true, "align" => "left"),
+	array("id" => "USER_NAME", "content" => "ÐŸÐ¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»ÑŒ",  "sort" => "USER_NAME", "default" => true, "align" => "left"),
+	array("id" => "PRIZE", "content" => "ÐŸÑ€Ð¸Ð·",  "sort" => "PRIZE", "default" => true, "align" => "left"),
 ));
 $arVisibleColumns = $lAdmin->GetVisibleHeaderColumns();
 
@@ -163,7 +163,7 @@ $lAdmin->CheckListMode();
 /****************************************************************************/
 /***********  MAIN PAGE  ****************************************************/
 /****************************************************************************/
-$APPLICATION->SetTitle("[Ðóëåòêà] Ñïèñîê ïîáåäèòåëåé");
+$APPLICATION->SetTitle("[Ð ÑƒÐ»ÐµÑ‚ÐºÐ°] Ð¡Ð¿Ð¸ÑÐ¾Ðº Ð¿Ð¾Ð±ÐµÐ´Ð¸Ñ‚ÐµÐ»ÐµÐ¹");
 
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_after.php");
 ?>

@@ -1,6 +1,6 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Áëîã");
+$APPLICATION->SetTitle("Ð‘Ð»Ð¾Ð³");
 global $isMenu;
 $isMenu = true;
 ?>
@@ -75,13 +75,13 @@ $isMenu = true;
 		),
 		"DETAIL_DISPLAY_TOP_PAGER" => "N",
 		"DETAIL_DISPLAY_BOTTOM_PAGER" => "Y",
-		"DETAIL_PAGER_TITLE" => "Ñòðàíèöà",
+		"DETAIL_PAGER_TITLE" => "Ð¡Ñ‚Ñ€Ð°Ð½Ð¸Ñ†Ð°",
 		"DETAIL_PAGER_TEMPLATE" => "",
 		"DETAIL_PAGER_SHOW_ALL" => "Y",
 		"PAGER_TEMPLATE" => "main",
 		"DISPLAY_TOP_PAGER" => "N",
 		"DISPLAY_BOTTOM_PAGER" => "Y",
-		"PAGER_TITLE" => "Íîâîñòè",
+		"PAGER_TITLE" => "ÐÐ¾Ð²Ð¾ÑÑ‚Ð¸",
 		"PAGER_SHOW_ALWAYS" => "N",
 		"PAGER_DESC_NUMBERING" => "N",
 		"PAGER_DESC_NUMBERING_CACHE_TIME" => "36000",
@@ -131,8 +131,8 @@ $isMenu = true;
 		"DETAIL_FB_USE" => "Y",
 		"DETAIL_FB_APP_ID" => "",
 		"COMMENTS_COUNT" => "10",
-		"BLOG_TITLE" => "Êîììåíòàðèè",
-		"VK_TITLE" => "Âêîíòàêòå",
+		"BLOG_TITLE" => "ÐšÐ¾Ð¼Ð¼ÐµÐ½Ñ‚Ð°Ñ€Ð¸Ð¸",
+		"VK_TITLE" => "Ð’ÐºÐ¾Ð½Ñ‚Ð°ÐºÑ‚Ðµ",
 		"FB_TITLE" => "Facebook",
 		"DETAIL_STRICT_SECTION_CHECK" => "Y",
 		"STRICT_SECTION_CHECK" => "Y",

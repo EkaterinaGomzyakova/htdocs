@@ -42,7 +42,7 @@
 									<div class="text">
 										<div class="cont">
 											<div class="titles">
-												<div class="text_more"><div class="mores">Смотреть проект</div></div>
+												<div class="text_more"><div class="mores">РЎРјРѕС‚СЂРµС‚СЊ РїСЂРѕРµРєС‚</div></div>
 											</div>			
 										</div>
 									</div>

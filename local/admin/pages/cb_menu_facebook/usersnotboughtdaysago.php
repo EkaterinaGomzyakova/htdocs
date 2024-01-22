@@ -1,7 +1,7 @@
 <?
 require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_before.php");
 IncludeModuleLangFile(__FILE__);
-$APPLICATION->SetTitle("œÓÎ¸ÁÓ‚‡ÚÂÎË ÌÂ ÒÓ‚Â¯‡‚¯ËÂ Á‡Í‡Á˚ N ‰ÌÂÈ Facebook");
+$APPLICATION->SetTitle("–ü–æ–ª—å–∑–æ–≤–∞—Ç–µ–ª–∏ –Ω–µ —Å–æ–≤–µ—Ä—à–∞–≤—à–∏–µ –∑–∞–∫–∞–∑—ã N –¥–Ω–µ–π Facebook");
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_after.php");
 \Bitrix\Main\Loader::includeModule('sale');
 $gridID = 'cb_facebook_audience';
@@ -30,7 +30,7 @@ if (!empty($filterData['DATE_to'])) {
     $filter['<=LAST_ORDER_DATE'] = $filterData['DATE_to'];
 }
 
-//—Ú‡ÚËÒÚËÍ‡ ÔÓ‰‡Ê
+//–°—Ç–∞—Ç–∏—Å—Ç–∏–∫–∞ –ø—Ä–æ–¥–∞–∂
 $rsBuyerStatistic = \Bitrix\Sale\Internals\BuyerStatisticTable::getList([
     'select' => ['USER_ID', 'LAST_ORDER_DATE', 'SUM_PAID'],
     'count_total' => true,
@@ -42,7 +42,7 @@ $nav->setRecordCount($rsBuyerStatistic->getCount());
 $arBuyerStatistic = $rsBuyerStatistic->fetchAll();
 $usersID = array_column($arBuyerStatistic, 'USER_ID');
 
-//—‚ÓÈÒÚ‚‡ Á‡Í‡ÁÓ‚
+//–°–≤–æ–π—Å—Ç–≤–∞ –∑–∞–∫–∞–∑–æ–≤
 $arSaleProps = [];
 $rows = \Bitrix\Sale\Internals\OrderPropsTable::getList([
     'filter' => ['CODE' => ['EMAIL', 'PHONE', 'ZIP', 'CITY', 'ADDRESS', 'LOCATION']],
@@ -53,14 +53,14 @@ while ($item = $rows->fetch()) {
     $arSaleProps[$item['ID']] = $item;
 }
 
-//œÓÙËÎË ÔÓÎ¸ÁÓ‚‡ÚÂÎÂÈ
+//–ü—Ä–æ—Ñ–∏–ª–∏ –ø–æ–ª—å–∑–æ–≤–∞—Ç–µ–ª–µ–π
 $rows = \Bitrix\Sale\Internals\UserPropsTable::getList([
     'filter' => ['USER_ID' => $usersID],
     'select' => ['ID', 'USER_ID'],
     'order' => ['ID' => 'ASC']
 ]);
 
-//¡ÂÂÏ ÔÓÒÎÂ‰ÌËÈ ÔÓÙËÎ¸
+//–ë–µ—Ä–µ–º –ø–æ—Å–ª–µ–¥–Ω–∏–π –ø—Ä–æ—Ñ–∏–ª—å
 $arUserProps = [];
 
 while ($item = $rows->fetch()) {
@@ -68,7 +68,7 @@ while ($item = $rows->fetch()) {
 }
 
 
-//œÓÎ¸ÁÓ‚‡ÚÂÎË
+//–ü–æ–ª—å–∑–æ–≤–∞—Ç–µ–ª–∏
 $rows = \Bitrix\Main\UserTable::getList([
     'filter' => ["ID" => $usersID],
     'select' => ['ID', 'NAME', 'LAST_NAME', 'EMAIL', 'PERSONAL_PHONE']
@@ -79,7 +79,7 @@ while ($item = $rows->fetch()) {
 }
 
 
-//œÓÙËÎË ÔÓÎ¸ÁÓ‚‡ÚÂÎÂÈ. «Ì‡˜ÂÌËÂ Ò‚ÓÈÒÚ‚
+//–ü—Ä–æ—Ñ–∏–ª–∏ –ø–æ–ª—å–∑–æ–≤–∞—Ç–µ–ª–µ–π. –ó–Ω–∞—á–µ–Ω–∏–µ —Å–≤–æ–π—Å—Ç–≤
 $arUserPropsValue = [];
 $locationsCode = [];
 $rows = \Bitrix\Sale\Internals\UserPropsValueTable::getList([
@@ -193,21 +193,21 @@ foreach ($arResult['ITEMS'] as $key => $item){
 
 $columns = [
     ['id' => 'email', 'name' => 'E-Mail', 'align' => 'left', 'default' => true],
-    ['id' => 'phone', 'name' => '“ÂÎÂÙÓÌ', 'align' => 'left', 'default' => true],
+    ['id' => 'phone', 'name' => '–¢–µ–ª–µ—Ñ–æ–Ω', 'align' => 'left', 'default' => true],
     ['id' => 'madid', 'name' => 'madid', 'align' => 'left', 'default' => true],
-    ['id' => 'fn', 'name' => '»Ïˇ', 'align' => 'left', 'default' => true],
-    ['id' => 'ln', 'name' => '‘‡ÏËÎËˇ', 'align' => 'left', 'default' => true],
-    ['id' => 'zip', 'name' => 'œÓ˜ÚÓ‚˚È ËÌ‰ÂÍÒ', 'align' => 'left', 'default' => true],
-    ['id' => 'ct', 'name' => '√ÓÓ‰', 'align' => 'left', 'default' => true],
-    ['id' => 'st', 'name' => '–Â„ËÓÌ', 'align' => 'left', 'default' => true],
-    ['id' => 'country', 'name' => '—Ú‡Ì‡', 'align' => 'left', 'default' => true],
-    ['id' => 'dob', 'name' => 'ƒ‡Ú‡ ÓÊ‰ÂÌËˇ', 'align' => 'left', 'default' => true],
-    ['id' => 'doby', 'name' => '√Ó‰ ÓÊ‰ÂÌËˇ', 'align' => 'left', 'default' => true],
-    ['id' => 'gen', 'name' => 'œÓÎ', 'align' => 'left', 'default' => true],
-    ['id' => 'age', 'name' => '¬ÓÁ‡ÒÚ', 'align' => 'left', 'default' => true],
+    ['id' => 'fn', 'name' => '–ò–º—è', 'align' => 'left', 'default' => true],
+    ['id' => 'ln', 'name' => '–§–∞–º–∏–ª–∏—è', 'align' => 'left', 'default' => true],
+    ['id' => 'zip', 'name' => '–ü–æ—á—Ç–æ–≤—ã–π –∏–Ω–¥–µ–∫—Å', 'align' => 'left', 'default' => true],
+    ['id' => 'ct', 'name' => '–ì–æ—Ä–æ–¥', 'align' => 'left', 'default' => true],
+    ['id' => 'st', 'name' => '–†–µ–≥–∏–æ–Ω', 'align' => 'left', 'default' => true],
+    ['id' => 'country', 'name' => '–°—Ç—Ä–∞–Ω–∞', 'align' => 'left', 'default' => true],
+    ['id' => 'dob', 'name' => '–î–∞—Ç–∞ —Ä–æ–∂–¥–µ–Ω–∏—è', 'align' => 'left', 'default' => true],
+    ['id' => 'doby', 'name' => '–ì–æ–¥ —Ä–æ–∂–¥–µ–Ω–∏—è', 'align' => 'left', 'default' => true],
+    ['id' => 'gen', 'name' => '–ü–æ–ª', 'align' => 'left', 'default' => true],
+    ['id' => 'age', 'name' => '–í–æ–∑—Ä–∞—Å—Ç', 'align' => 'left', 'default' => true],
     ['id' => 'uid', 'name' => 'uid', 'align' => 'left', 'default' => true],
-    ['id' => 'value', 'name' => '—ÛÏÏ‡ Á‡Í‡ÁÓ‚', 'align' => 'left', 'default' => true],
-    ['id' => 'date_order', 'name' => 'ƒ‡Ú‡ ÔÓÒÎÂ‰ÌÂ„Ó Á‡Í‡Á‡', 'align' => 'left', 'default' => true],
+    ['id' => 'value', 'name' => '–°—É–º–º–∞ –∑–∞–∫–∞–∑–æ–≤', 'align' => 'left', 'default' => true],
+    ['id' => 'date_order', 'name' => '–î–∞—Ç–∞ –ø–æ—Å–ª–µ–¥–Ω–µ–≥–æ –∑–∞–∫–∞–∑–∞', 'align' => 'left', 'default' => true],
 ];
 
 $list = [];

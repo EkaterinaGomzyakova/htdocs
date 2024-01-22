@@ -1,6 +1,6 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Наши предложения");
+$APPLICATION->SetTitle("РќР°С€Рё РїСЂРµРґР»РѕР¶РµРЅРёСЏ");
 LocalRedirect('hits');
 ?>
 

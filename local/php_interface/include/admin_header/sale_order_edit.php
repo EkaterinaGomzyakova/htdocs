@@ -12,7 +12,7 @@ use WL\SnailShop;
 
         let params = JSON.parse($('body').attr('data-props'));
         if (!params.userShopId) {
-            if (!confirm('Ваш пользователь - не консультант. Вы точно хотите продолжить?')) {
+            if (!confirm('Р’Р°С€ РїРѕР»СЊР·РѕРІР°С‚РµР»СЊ - РЅРµ РєРѕРЅСЃСѓР»СЊС‚Р°РЅС‚. Р’С‹ С‚РѕС‡РЅРѕ С…РѕС‚РёС‚Рµ РїСЂРѕРґРѕР»Р¶РёС‚СЊ?')) {
                 location.href = '/bitrix/admin/sale_order.php';
             }
         }

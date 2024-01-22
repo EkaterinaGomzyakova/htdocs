@@ -15,12 +15,12 @@ class AreaDeliveryHandler extends Base
 {
     public static function getClassTitle()
     {
-        return 'WL. Доставка курьером';
+        return 'WL. Р”РѕСЃС‚Р°РІРєР° РєСѓСЂСЊРµСЂРѕРј';
     }
 
     public static function getClassDescription()
     {
-        return 'WL. Доставка курьером';
+        return 'WL. Р”РѕСЃС‚Р°РІРєР° РєСѓСЂСЊРµСЂРѕРј';
     }
 
     public static function whetherAdminExtraServicesShow()

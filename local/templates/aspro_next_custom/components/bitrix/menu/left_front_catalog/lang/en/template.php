@@ -1,5 +1,5 @@
 <?
-$MESS["MENU_NAME"] = "Ìåíþ";
-$MESS["CATALOG_VIEW_MORE"] = "... Ïîêàçàòü âñå";
-$MESS["CATALOG_VIEW_LESS"] = "... Ñâåðíóòü";
+$MESS["MENU_NAME"] = "ÐœÐµÐ½ÑŽ";
+$MESS["CATALOG_VIEW_MORE"] = "... ÐŸÐ¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ Ð²ÑÐµ";
+$MESS["CATALOG_VIEW_LESS"] = "... Ð¡Ð²ÐµÑ€Ð½ÑƒÑ‚ÑŒ";
 ?>

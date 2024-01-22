@@ -54,7 +54,7 @@ if(!$linkNamePOSTAMAT) $linkNamePOSTAMAT = GetMessage("IPOLSDEK_FRNT_CHOOSEPOSTA
         // html of choosePvz-button
         buttonPVZ : '<a href="javascript:void(0);" class="SDEK_selectPVZ" onclick="IPOLSDEK_pvz.selectPVZ(\'#id#\',\'PVZ\'); return false;"><?=$linkNamePVZ?></a>', // Profiler
 
-        buttonPOSTAMAT: '<a href="javascript:void(0);" class="SDEK_selectPVZ" onclick="IPOLSDEK_pvz.selectPVZ(\'#id#\',\'POSTAMAT\'); return false;"><?=$linkNamePOSTAMAT?></a>',// html кнопки "выбрать ПВЗ".
+        buttonPOSTAMAT: '<a href="javascript:void(0);" class="SDEK_selectPVZ" onclick="IPOLSDEK_pvz.selectPVZ(\'#id#\',\'POSTAMAT\'); return false;"><?=$linkNamePOSTAMAT?></a>',// html РєРЅРѕРїРєРё "РІС‹Р±СЂР°С‚СЊ РџР’Р—".
 
         // if opened
         isActive: false,
@@ -215,7 +215,7 @@ if(!$linkNamePOSTAMAT) $linkNamePOSTAMAT = GetMessage("IPOLSDEK_FRNT_CHOOSEPOSTA
             var newTemplateAjax = (typeof(ajaxAns) !== 'undefined' && ajaxAns !== null && typeof(ajaxAns.sdek) === 'object');
 
             var cityUpdated = true;
-            if($('#sdek_city').length>0){//обновляем город
+            if($('#sdek_city').length>0){//РѕР±РЅРѕРІР»СЏРµРј РіРѕСЂРѕРґ
                 IPOLSDEK_pvz.city       = $('#sdek_city').val();
                 IPOLSDEK_pvz.cityID     = $('#sdek_cityID').val();
                 IPOLSDEK_pvz.payer      = $('#sdek_payer').val();
@@ -829,22 +829,22 @@ if(!$linkNamePOSTAMAT) $linkNamePOSTAMAT = GetMessage("IPOLSDEK_FRNT_CHOOSEPOSTA
     <div class="custom-template">
         <div id='SDEK_head'>
             <div class="custom-logo-sdek"></div>
-                <div class="custom-logo-name-sdek">пункты самовывоза</div>
+                <div class="custom-logo-name-sdek">РїСѓРЅРєС‚С‹ СЃР°РјРѕРІС‹РІРѕР·Р°</div>
             <div id='SDEK_closer' onclick='IPOLSDEK_pvz.close()'></div>
         </div>
             <ul class="nav nav-tabs">
                 <li class="nav-item active">
-                    <a class="nav-link" data-toggle="tab" href="#wrap-SDEK_info">Списком</a>
+                    <a class="nav-link" data-toggle="tab" href="#wrap-SDEK_info">РЎРїРёСЃРєРѕРј</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" id="SdekMap" data-toggle="tab" href="#SDEK_map">На карте</a>
+                    <a class="nav-link" id="SdekMap" data-toggle="tab" href="#SDEK_map">РќР° РєР°СЂС‚Рµ</a>
                 </li>
             </ul>
             <div class="tab-content">
                 <div class="tab-pane fade active in" id="wrap-SDEK_info">
                         <form id="SDEK_search-wrapper" action="" method="get">
                             <div id="custom-form-control" class="form-control">
-                                <input id="SDEK_search_input" type="text" placeholder="ведите адрес пункта самовывоза">
+                                <input id="SDEK_search_input" type="text" placeholder="РІРµРґРёС‚Рµ Р°РґСЂРµСЃ РїСѓРЅРєС‚Р° СЃР°РјРѕРІС‹РІРѕР·Р°">
                             </div>
                             <div class="custom-SDEK_looper"></div>
                         </form>

@@ -1,6 +1,6 @@
 <?
-$MESS ['TITLE_BLOCK_NAME'] = "Çàãîëîâîê áëîêà";
-$MESS ['ALL_URL_NAME'] = "Ññûëêà íà âñå ìàãàçèíû";
-$MESS ['TYPE_NAME'] = "Òèï òåìû";
-$MESS ['TITLE_OUR_SHOPS'] = "Íàøè ìàãàçèíû;"
+$MESS ['TITLE_BLOCK_NAME'] = "Ð—Ð°Ð³Ð¾Ð»Ð¾Ð²Ð¾Ðº Ð±Ð»Ð¾ÐºÐ°";
+$MESS ['ALL_URL_NAME'] = "Ð¡ÑÑ‹Ð»ÐºÐ° Ð½Ð° Ð²ÑÐµ Ð¼Ð°Ð³Ð°Ð·Ð¸Ð½Ñ‹";
+$MESS ['TYPE_NAME'] = "Ð¢Ð¸Ð¿ Ñ‚ÐµÐ¼Ñ‹";
+$MESS ['TITLE_OUR_SHOPS'] = "ÐÐ°ÑˆÐ¸ Ð¼Ð°Ð³Ð°Ð·Ð¸Ð½Ñ‹;"
 ?>

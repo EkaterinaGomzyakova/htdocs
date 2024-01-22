@@ -1,4 +1,4 @@
 <?
-$MESS["GOOGLE_API_KEY"] = "API êëþ÷ google êàðò";
-$MESS["MAP_TYPE_TITLE"] = "Òèï ïîäêëþ÷àåìûõ êàðò";
+$MESS["GOOGLE_API_KEY"] = "API ÐºÐ»ÑŽÑ‡ google ÐºÐ°Ñ€Ñ‚";
+$MESS["MAP_TYPE_TITLE"] = "Ð¢Ð¸Ð¿ Ð¿Ð¾Ð´ÐºÐ»ÑŽÑ‡Ð°ÐµÐ¼Ñ‹Ñ… ÐºÐ°Ñ€Ñ‚";
 ?>

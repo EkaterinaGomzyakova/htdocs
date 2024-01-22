@@ -1,4 +1,4 @@
 <?
-$MESS['SECTION_EMPTY'] = "Нет сотрудников";
-$MESS['SECTION_NOTFOUND'] = "Раздел не найден";
+$MESS['SECTION_EMPTY'] = "РќРµС‚ СЃРѕС‚СЂСѓРґРЅРёРєРѕРІ";
+$MESS['SECTION_NOTFOUND'] = "Р Р°Р·РґРµР» РЅРµ РЅР°Р№РґРµРЅ";
 ?>

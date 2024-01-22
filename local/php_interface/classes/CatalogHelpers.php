@@ -17,7 +17,7 @@ class CatalogHelpers
                 ['ID', 'IBLOCK_ID', 'ACTIVE', 'PROPERTY_BRAND']
             )->fetch();
 
-            //Àêòèâàöèÿ/äåàêòèâàöèÿ áðåíäîâ
+            //ÐÐºÑ‚Ð¸Ð²Ð°Ñ†Ð¸Ñ/Ð´ÐµÐ°ÐºÑ‚Ð¸Ð²Ð°Ñ†Ð¸Ñ Ð±Ñ€ÐµÐ½Ð´Ð¾Ð²
             if ($item['ACTIVE'] == 'Y') {
                 $el = new \CIBlockElement();
                 $el->Update($item['PROPERTY_BRAND_VALUE'], ['ACTIVE' => 'Y']);

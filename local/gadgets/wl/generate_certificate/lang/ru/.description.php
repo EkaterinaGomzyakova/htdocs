@@ -1,4 +1,4 @@
 <?
-$MESS ['G_WL_GENERATE_CERTIFICATE_NAME'] = "Ãåíåðàöèÿ êóïîíà â PDF";
-$MESS ['G_WL_GENERATE_CERTIFICATE_DESCRIPTION'] = "Ãåíåðàöèÿ êóïîíà â PDF";
+$MESS ['G_WL_GENERATE_CERTIFICATE_NAME'] = "Ð“ÐµÐ½ÐµÑ€Ð°Ñ†Ð¸Ñ ÐºÑƒÐ¿Ð¾Ð½Ð° Ð² PDF";
+$MESS ['G_WL_GENERATE_CERTIFICATE_DESCRIPTION'] = "Ð“ÐµÐ½ÐµÑ€Ð°Ñ†Ð¸Ñ ÐºÑƒÐ¿Ð¾Ð½Ð° Ð² PDF";
 ?>

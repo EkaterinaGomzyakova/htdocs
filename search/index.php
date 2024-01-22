@@ -1,6 +1,6 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Ïîèñê");
+$APPLICATION->SetTitle("ÐŸÐ¾Ð¸ÑÐº");
 ?>
 <?$APPLICATION->IncludeComponent("bitrix:search.page", "search", array(
 	"RESTART" => "Y",
@@ -30,7 +30,7 @@ $APPLICATION->SetTitle("Ïîèñê");
 	"CACHE_TIME" => "3600",
 	"DISPLAY_TOP_PAGER" => "N",
 	"DISPLAY_BOTTOM_PAGER" => "Y",
-	"PAGER_TITLE" => "Ðåçóëüòàòû ïîèñêà",
+	"PAGER_TITLE" => "Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚Ñ‹ Ð¿Ð¾Ð¸ÑÐºÐ°",
 	"PAGER_SHOW_ALWAYS" => "N",
 	"PAGER_TEMPLATE" => "",
 	"USE_LANGUAGE_GUESS" => "Y",

@@ -4,7 +4,7 @@ require_once($_SERVER['DOCUMENT_ROOT'].'/bitrix/modules/iblock/lib/template/func
 use Bitrix\Main;
 
 /**
- * Вывести свойство если заполнено
+ * Р’С‹РІРµСЃС‚Рё СЃРІРѕР№СЃС‚РІРѕ РµСЃР»Рё Р·Р°РїРѕР»РЅРµРЅРѕ
  */
 $eventManager = Main\EventManager::getInstance();
 $eventManager->addEventHandler("iblock", "OnTemplateGetFunctionClass", "ifFilledSeoClass");
@@ -41,7 +41,7 @@ class iffilled extends Bitrix\Iblock\Template\Functions\FunctionBase
 }
 
 /**
- * Обрезать теги и переносы строк
+ * РћР±СЂРµР·Р°С‚СЊ С‚РµРіРё Рё РїРµСЂРµРЅРѕСЃС‹ СЃС‚СЂРѕРє
  */
 
 $eventManager = Main\EventManager::getInstance();

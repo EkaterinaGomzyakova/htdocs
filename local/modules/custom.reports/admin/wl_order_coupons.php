@@ -200,12 +200,12 @@ uasort($arResult, "bxOrdersSort");
 
 $arHeaders = array(
 	array("id" => "ID", "content" => "ID", "sort" => "ID", "default" => true),
-	array("id" => "DATE_INSERT", "content" => "Дата создания заказа", "sort" => "DATE_INSERT", "default" => true, "align" => "left"),
-	array("id" => "STATUS", "content" => "Статус заказа", "sort" => "STATUS", "default" => true, "align" => "left"),
-	array("id" => "PRICE", "content" => "Сумма заказа",  "sort" => "PRICE", "default" => true, "align" => "left"),
-	array("id" => "COUPONS", "content" => "Купоны",  "sort" => "COUPONS", "default" => true, "align" => "left"),
-	array("id" => "PAY_SYSTEM", "content" => "Способ оплаты", "default" => true, "align" => "left"),
-	array("id" => "RESPONSIBLE", "content" => "Ответственный", "default" => true, "align" => "left"),
+	array("id" => "DATE_INSERT", "content" => "Р”Р°С‚Р° СЃРѕР·РґР°РЅРёСЏ Р·Р°РєР°Р·Р°", "sort" => "DATE_INSERT", "default" => true, "align" => "left"),
+	array("id" => "STATUS", "content" => "РЎС‚Р°С‚СѓСЃ Р·Р°РєР°Р·Р°", "sort" => "STATUS", "default" => true, "align" => "left"),
+	array("id" => "PRICE", "content" => "РЎСѓРјРјР° Р·Р°РєР°Р·Р°",  "sort" => "PRICE", "default" => true, "align" => "left"),
+	array("id" => "COUPONS", "content" => "РљСѓРїРѕРЅС‹",  "sort" => "COUPONS", "default" => true, "align" => "left"),
+	array("id" => "PAY_SYSTEM", "content" => "РЎРїРѕСЃРѕР± РѕРїР»Р°С‚С‹", "default" => true, "align" => "left"),
+	array("id" => "RESPONSIBLE", "content" => "РћС‚РІРµС‚СЃС‚РІРµРЅРЅС‹Р№", "default" => true, "align" => "left"),
 );
 
 
@@ -253,7 +253,7 @@ $lAdmin->CheckListMode();
 /****************************************************************************/
 /***********  MAIN PAGE  ****************************************************/
 /****************************************************************************/
-$APPLICATION->SetTitle("Купоны, примененные в заказах");
+$APPLICATION->SetTitle("РљСѓРїРѕРЅС‹, РїСЂРёРјРµРЅРµРЅРЅС‹Рµ РІ Р·Р°РєР°Р·Р°С…");
 
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_after.php");
 ?>
@@ -263,7 +263,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 	$oFilter = new CAdminFilter(
 		$sTableID . "_filter",
 		array(
-			"Дата выполнения",
+			"Р”Р°С‚Р° РІС‹РїРѕР»РЅРµРЅРёСЏ",
 			"ID",
 		)
 	);
@@ -271,25 +271,25 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 	$oFilter->Begin();
 	?>
 	<tr>
-		<td>Код купона (поиск подстроки)</td>
+		<td>РљРѕРґ РєСѓРїРѕРЅР° (РїРѕРёСЃРє РїРѕРґСЃС‚СЂРѕРєРё)</td>
 		<td>
 			<input type="text" name="filter_coupon" value="<? echo $filter_coupon ?>" size="10">
 		</td>
 	</tr>
 	<tr>
-		<td>Дата создания заказа:</td>
+		<td>Р”Р°С‚Р° СЃРѕР·РґР°РЅРёСЏ Р·Р°РєР°Р·Р°:</td>
 		<td>
 			<? echo CalendarPeriod("filter_insert_date_from", $filter_insert_date_from, "filter_insert_date_to", $filter_insert_date_to, "find_form", "Y") ?>
 		</td>
 	</tr>
 	<tr>
-		<td>Дата присвоения заказу статуса «Получен»:</td>
+		<td>Р”Р°С‚Р° РїСЂРёСЃРІРѕРµРЅРёСЏ Р·Р°РєР°Р·Сѓ СЃС‚Р°С‚СѓСЃР° В«РџРѕР»СѓС‡РµРЅВ»:</td>
 		<td>
 			<? echo CalendarPeriod("filter_status_date_from", $filter_status_date_from, "filter_status_date_to", $filter_status_date_to, "find_form", "Y") ?>
 		</td>
 	</tr>
 	<tr>
-		<td>ID заказа:</td>
+		<td>ID Р·Р°РєР°Р·Р°:</td>
 		<td>
 			<script language="JavaScript">
 				function filter_id_from_Change() {
@@ -298,9 +298,9 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 					}
 				}
 			</script>
-			с
+			СЃ
 			<input type="text" name="filter_id_from" OnChange="filter_id_from_Change()" value="<? echo (IntVal($filter_id_from) > 0) ? IntVal($filter_id_from) : "" ?>" size="10">
-			по
+			РїРѕ
 			<input type="text" name="filter_id_to" value="<? echo (IntVal($filter_id_to) > 0) ? IntVal($filter_id_to) : "" ?>" size="10">
 		</td>
 	</tr>
@@ -319,7 +319,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 <?
 
 $lAdmin->DisplayList();
-CAdminMessage::ShowNote("Сумма заказов в выборке: " . CurrencyFormat($priceOnPage, "RUB"));
+CAdminMessage::ShowNote("РЎСѓРјРјР° Р·Р°РєР°Р·РѕРІ РІ РІС‹Р±РѕСЂРєРµ: " . CurrencyFormat($priceOnPage, "RUB"));
 ?>
 <script>
 	document.body.addEventListener('DOMSubtreeModified', function(e) {
@@ -329,9 +329,9 @@ CAdminMessage::ShowNote("Сумма заказов в выборке: " . CurrencyFormat($priceOnPag
 			var items = document.querySelectorAll('.adm-list-table-row > td:nth-child(4)');
 			var sum = 0.0;
 			for (var i = 0; i < items.length; i++) {
-				sum += parseFloat(items[i].innerHTML.replace(" руб.", "").replace(" ", ""));
+				sum += parseFloat(items[i].innerHTML.replace(" СЂСѓР±.", "").replace(" ", ""));
 			}
-			element[0].innerHTML = "Сумма заказов в выборке: " + sum.toLocaleString('ru-RU', {
+			element[0].innerHTML = "РЎСѓРјРјР° Р·Р°РєР°Р·РѕРІ РІ РІС‹Р±РѕСЂРєРµ: " + sum.toLocaleString('ru-RU', {
 				style: 'currency',
 				currency: 'RUB'
 			});

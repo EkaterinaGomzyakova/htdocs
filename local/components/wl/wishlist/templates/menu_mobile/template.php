@@ -18,7 +18,7 @@
                               transform="translate(-0.031)"></path>
                     </svg>
                 </i>
-                <span>Избранное<span class="count empted"><?=$arResult['COUNT_ITEMS']?></span></span>
+                <span>РР·Р±СЂР°РЅРЅРѕРµ<span class="count empted"><?=$arResult['COUNT_ITEMS']?></span></span>
             </a>
         </li>
     </ul>

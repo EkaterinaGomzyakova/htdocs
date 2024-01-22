@@ -86,7 +86,7 @@ class SendtoallCommand extends AdminCommand
             $name = '';
             $type = '';
             if ($result->isOk()) {
-                $status = '✔️';
+                $status = 'вњ”пёЏ';
 
                 /** @var Message $message */
                 $message = $result->getResult();
@@ -99,7 +99,7 @@ class SendtoallCommand extends AdminCommand
                     $type = 'chat';
                 }
             } else {
-                $status = '✖️';
+                $status = 'вњ–пёЏ';
                 ++$failed;
             }
             ++$total;

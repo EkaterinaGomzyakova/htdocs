@@ -4,7 +4,7 @@ $bUseFeedback = CNext::GetFrontParametrValue('CONTACTS_USE_FEEDBACK', SITE_ID) !
 ?>
 <?if($bUseMap):?>
 	<div class="maxwidth-theme" style="padding: 0;">
-		<?$APPLICATION->IncludeFile(SITE_DIR."include/contacts-site-map.php", Array(), Array("MODE" => "html", "TEMPLATE" => "include_area.php", "NAME" => "Карта"));?>
+		<?$APPLICATION->IncludeFile(SITE_DIR."include/contacts-site-map.php", Array(), Array("MODE" => "html", "TEMPLATE" => "include_area.php", "NAME" => "РљР°СЂС‚Р°"));?>
 	</div>
 <?endif;?>
 
@@ -14,7 +14,7 @@ $bUseFeedback = CNext::GetFrontParametrValue('CONTACTS_USE_FEEDBACK', SITE_ID) !
 			<div class="col-md-3 col-sm-3 print-6">
 				<table cellpadding="0" cellspasing="0">
 					<tr>
-						<td align="left" valign="top"><i class="fa big-icon s45 fa-map-marker"></i></td><td align="left" valign="top"><span class="dark_table">Адрес</span>
+						<td align="left" valign="top"><i class="fa big-icon s45 fa-map-marker"></i></td><td align="left" valign="top"><span class="dark_table">РђРґСЂРµСЃ</span>
 							<br />
 							<span itemprop="address"><?$APPLICATION->IncludeFile(SITE_DIR."include/contacts-site-address.php", Array(), Array("MODE" => "html", "NAME" => "Address"));?></span>
 						</td>
@@ -24,7 +24,7 @@ $bUseFeedback = CNext::GetFrontParametrValue('CONTACTS_USE_FEEDBACK', SITE_ID) !
 			<div class="col-md-3 col-sm-3 print-6">
 				<table cellpadding="0" cellspasing="0">
 					<tr>
-						<td align="left" valign="top"><i class="fa big-icon s45 fa-phone"></i></td><td align="left" valign="top"> <span class="dark_table">Телефон</span>
+						<td align="left" valign="top"><i class="fa big-icon s45 fa-phone"></i></td><td align="left" valign="top"> <span class="dark_table">РўРµР»РµС„РѕРЅ</span>
 							<br>
 							<span itemprop="telephone"><?$APPLICATION->IncludeFile(SITE_DIR."include/contacts-site-phone.php", Array(), Array("MODE" => "html", "NAME" => "Phone"));?></span>
 							<br>
@@ -46,7 +46,7 @@ $bUseFeedback = CNext::GetFrontParametrValue('CONTACTS_USE_FEEDBACK', SITE_ID) !
 			<div class="col-md-3 col-sm-3 print-6">
 				<table cellpadding="0" cellspasing="0">
 					<tr>
-						<td align="left" valign="top"><i class="fa big-icon s45 fa-clock-o"></i></td><td align="left" valign="top"> <span class="dark_table">Режим работы</span>
+						<td align="left" valign="top"><i class="fa big-icon s45 fa-clock-o"></i></td><td align="left" valign="top"> <span class="dark_table">Р РµР¶РёРј СЂР°Р±РѕС‚С‹</span>
 							<br />
 							<?$APPLICATION->IncludeFile(SITE_DIR."include/contacts-site-schedule.php", Array(), Array("MODE" => "html", "NAME" => "Schedule"));?>
 						</td>
@@ -66,16 +66,16 @@ $bUseFeedback = CNext::GetFrontParametrValue('CONTACTS_USE_FEEDBACK', SITE_ID) !
 
 <div class="maxwidth-theme <?=($bUseMap ? 'top-cart' : '');?>">
 	<div class="col-xs-12" itemprop="description">
-		<h1 class="h4 mb-0 pb-0">Магазин косметики ClanBeauty</h1>
+		<h1 class="h4 mb-0 pb-0">РњР°РіР°Р·РёРЅ РєРѕСЃРјРµС‚РёРєРё ClanBeauty</h1>
 		<p><?$APPLICATION->IncludeFile(SITE_DIR."include/contacts-about.php", Array(), Array("MODE" => "html", "NAME" => "Contacts about"));?></p>
 	</div>
 
 	<div class="col-xs-12 mt-5">
-		<h3>ИП Ануфриева Ирина Сергеевна</h3>
+		<h3>РРџ РђРЅСѓС„СЂРёРµРІР° РСЂРёРЅР° РЎРµСЂРіРµРµРІРЅР°</h3>
 		<div>
-			ИНН: 482614116612<br>
-			ОГРНИП: 320482700034770 от 09.09.2020<br>
-			Адрес осуществления деятельности: г. Липецк, пр. Победы, 61Б
+			РРќРќ: 482614116612<br>
+			РћР“Р РќРРџ: 320482700034770 РѕС‚ 09.09.2020<br>
+			РђРґСЂРµСЃ РѕСЃСѓС‰РµСЃС‚РІР»РµРЅРёСЏ РґРµСЏС‚РµР»СЊРЅРѕСЃС‚Рё: Рі. Р›РёРїРµС†Рє, РїСЂ. РџРѕР±РµРґС‹, 61Р‘
 		</div>
 	</div>
 </div>

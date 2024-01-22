@@ -18,17 +18,17 @@ define('REPORT_PRODUCT_TYPE_WITH_SKU', 3);
 define('REPORT_PRODUCT_TYPE_SKU', 4);
 
 
-$APPLICATION->SetTitle("Подписки покупателей");
+$APPLICATION->SetTitle("РџРѕРґРїРёСЃРєРё РїРѕРєСѓРїР°С‚РµР»РµР№");
 
 
-// параметры
+// РїР°СЂР°РјРµС‚СЂС‹
 $daysFrom = (int)($_GET['daysFrom'] ?: 0);
 $daysTo = (int)($_GET['daysTo'] ?: 0);
 $daysTo = $daysTo > $daysFrom ? $daysTo : 0;
 $groupBy = $_GET['groupBy'] ?: 'section';
 
 
-// список складов
+// СЃРїРёСЃРѕРє СЃРєР»Р°РґРѕРІ
 $stores = [];
 $defaultStoreId = 0;
 $defaultStoreTitle = '';
@@ -50,7 +50,7 @@ while ($arStore = $dbResultStore->Fetch()) {
 }
 
 
-// подписки покупателей
+// РїРѕРґРїРёСЃРєРё РїРѕРєСѓРїР°С‚РµР»РµР№
 $itemsSubscribed = [];
 $dateFilter = [];
 if ($daysTo) {
@@ -77,10 +77,10 @@ while ($arItem = $dbList->Fetch()) {
 
 $arReportData = [];
 
-// группировка по разделам
+// РіСЂСѓРїРїРёСЂРѕРІРєР° РїРѕ СЂР°Р·РґРµР»Р°Рј
 if ($groupBy == 'section') {
 
-    // Разделы
+    // Р Р°Р·РґРµР»С‹
     $dbSections = CIBlockSection::GetList(
         ["NAME" => "ASC"],
         ["IBLOCK_ID" => GOODS_IBLOCK_ID],
@@ -89,7 +89,7 @@ if ($groupBy == 'section') {
     );
     while ($section = $dbSections->Fetch()) {
 
-        // товары из раздела
+        // С‚РѕРІР°СЂС‹ РёР· СЂР°Р·РґРµР»Р°
         $dbSectionElements = CIBlockElement::GetList(
             ["name" => "ASC"],
             [
@@ -112,10 +112,10 @@ if ($groupBy == 'section') {
     }
 }
 
-// группировка по брендам
+// РіСЂСѓРїРїРёСЂРѕРІРєР° РїРѕ Р±СЂРµРЅРґР°Рј
 if ($groupBy == 'brand') {
 
-    // бренды
+    // Р±СЂРµРЅРґС‹
     $dbBrands = CIBlockElement::GetList(
         ['NAME' => 'ASC'],
         ['IBLOCK_ID' => BRANDS_IBLOCK_ID],
@@ -125,7 +125,7 @@ if ($groupBy == 'brand') {
     );
     while ($arBrand = $dbBrands->Fetch()) {
 
-        // товары брендов
+        // С‚РѕРІР°СЂС‹ Р±СЂРµРЅРґРѕРІ
         $dbBrandElements = CIBlockElement::GetList(
             ["NAME" => "ASC"],
             [
@@ -149,11 +149,11 @@ if ($groupBy == 'brand') {
 }
 
 /**
- * Получение отчета по группе с коллекцией товаров
- * @param CIBlockResult $dbGroupElements - колекция товаров
- * @param array $itemsSubscribed - массив ключ-значение по ID число подписок на товары
- * @param array $stores - массив ключ-значение по ID название склада
- * @param int $defaultStoreId - ID склада по умолчанию
+ * РџРѕР»СѓС‡РµРЅРёРµ РѕС‚С‡РµС‚Р° РїРѕ РіСЂСѓРїРїРµ СЃ РєРѕР»Р»РµРєС†РёРµР№ С‚РѕРІР°СЂРѕРІ
+ * @param CIBlockResult $dbGroupElements - РєРѕР»РµРєС†РёСЏ С‚РѕРІР°СЂРѕРІ
+ * @param array $itemsSubscribed - РјР°СЃСЃРёРІ РєР»СЋС‡-Р·РЅР°С‡РµРЅРёРµ РїРѕ ID С‡РёСЃР»Рѕ РїРѕРґРїРёСЃРѕРє РЅР° С‚РѕРІР°СЂС‹
+ * @param array $stores - РјР°СЃСЃРёРІ РєР»СЋС‡-Р·РЅР°С‡РµРЅРёРµ РїРѕ ID РЅР°Р·РІР°РЅРёРµ СЃРєР»Р°РґР°
+ * @param int $defaultStoreId - ID СЃРєР»Р°РґР° РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
  * @return array
  */
 function makeReportByGroup (CIBlockResult $dbGroupElements, array $itemsSubscribed, array $stores, int $defaultStoreId) : array{
@@ -164,12 +164,12 @@ function makeReportByGroup (CIBlockResult $dbGroupElements, array $itemsSubscrib
 
     while ($arGroupElement = $dbGroupElements->Fetch()) {
 
-        // ID товара
+        // ID С‚РѕРІР°СЂР°
         $productId = (int)$arGroupElement["ID"];
-        // тип товара
+        // С‚РёРї С‚РѕРІР°СЂР°
         $productType = CCatalogProduct::GetByID($productId)['TYPE'];
 
-        // обычный товар, без SKU
+        // РѕР±С‹С‡РЅС‹Р№ С‚РѕРІР°СЂ, Р±РµР· SKU
         if ($productType != REPORT_PRODUCT_TYPE_WITH_SKU && in_array($productId, $itemsSubscribedKeys)) {
             $dbStoreProduct = CCatalogStoreProduct::GetList(
                 [],
@@ -198,7 +198,7 @@ function makeReportByGroup (CIBlockResult $dbGroupElements, array $itemsSubscrib
             }
         }
 
-        // товар со SKU
+        // С‚РѕРІР°СЂ СЃРѕ SKU
         if ($productType == REPORT_PRODUCT_TYPE_WITH_SKU) {
             $SkuProduct = [];
             $dbSKU = CIBlockElement::GetList(
@@ -292,46 +292,46 @@ function makeReportByGroup (CIBlockResult $dbGroupElements, array $itemsSubscrib
 
     <form action="<?= $APPLICATION->GetCurPage() ?>" method="GET">
         <fieldset>
-            <legend>Группировать товары по:</legend>
+            <legend>Р“СЂСѓРїРїРёСЂРѕРІР°С‚СЊ С‚РѕРІР°СЂС‹ РїРѕ:</legend>
             <div>
                 <input type="radio" id="section" name="groupBy"
                        value="section" <?= $groupBy == 'section' ? 'checked' : '' ?>>
-                <label for="section">Разделу</label>
+                <label for="section">Р Р°Р·РґРµР»Сѓ</label>
             </div>
             <div>
                 <input type="radio" id="brand" name="groupBy"
                        value="brand" <?= $groupBy == 'brand' ? 'checked' : '' ?>>
-                <label for="brand">Бренду</label>
+                <label for="brand">Р‘СЂРµРЅРґСѓ</label>
             </div>
         </fieldset>
         <fieldset>
-            <legend>Кол-во дней ожидания:</legend>
+            <legend>РљРѕР»-РІРѕ РґРЅРµР№ РѕР¶РёРґР°РЅРёСЏ:</legend>
             <div>
-                <label for="daysFrom">От</label>
+                <label for="daysFrom">РћС‚</label>
                 <input type="number" id="daysFrom" name="daysFrom"
                        value="<?= $daysFrom ?>">
-                <label for="daysTo">До</label>
+                <label for="daysTo">Р”Рѕ</label>
                 <input type="number" id="daysTo" name="daysTo"
                        value="<?= $daysTo ?>">
             </div>
         </fieldset>
         <br><br>
-        <input type="submit" class="adm-btn adm-btn-save" value="Применить">
+        <input type="submit" class="adm-btn adm-btn-save" value="РџСЂРёРјРµРЅРёС‚СЊ">
     </form>
 
-    <h4>Отчет предоставляет сводку подписок покупателей на товары, если товара нет на складе по умолчанию
-        (<?= $defaultStoreTitle ?>), но есть на других складах</h4>
+    <h4>РћС‚С‡РµС‚ РїСЂРµРґРѕСЃС‚Р°РІР»СЏРµС‚ СЃРІРѕРґРєСѓ РїРѕРґРїРёСЃРѕРє РїРѕРєСѓРїР°С‚РµР»РµР№ РЅР° С‚РѕРІР°СЂС‹, РµСЃР»Рё С‚РѕРІР°СЂР° РЅРµС‚ РЅР° СЃРєР»Р°РґРµ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
+        (<?= $defaultStoreTitle ?>), РЅРѕ РµСЃС‚СЊ РЅР° РґСЂСѓРіРёС… СЃРєР»Р°РґР°С…</h4>
     <table class="main-table">
         <tr>
             <th>
-                Раздел/Товар
+                Р Р°Р·РґРµР»/РўРѕРІР°СЂ
             </th>
             <th style="width:70px">
-                Число<br>подписок
+                Р§РёСЃР»Рѕ<br>РїРѕРґРїРёСЃРѕРє
             </th>
             <? foreach ($stores as $store) { ?>
                 <th style="width: 50px;">
-                    Склад<br>
+                    РЎРєР»Р°Рґ<br>
                     <nobr><?= $store ?></nobr>
                 </th>
             <? } ?>

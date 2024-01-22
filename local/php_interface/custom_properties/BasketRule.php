@@ -11,7 +11,7 @@ class BasketRule
         return array(
             "PROPERTY_TYPE" => "S",
             "USER_TYPE" => "basket_rule",
-            "DESCRIPTION" => 'Привязка к правилам работы с корзиной',
+            "DESCRIPTION" => 'РџСЂРёРІСЏР·РєР° Рє РїСЂР°РІРёР»Р°Рј СЂР°Р±РѕС‚С‹ СЃ РєРѕСЂР·РёРЅРѕР№',
             "GetPublicViewHTML" => array("Clanbeauty\Properties\BasketRule", "GetPublicViewHTML"),
             "GetAdminListViewHTML" => array("Clanbeauty\Properties\BasketRule", "GetAdminListViewHTML"),
             "GetPropertyFieldHtml" => array("Clanbeauty\Properties\BasketRule", "GetPropertyFieldHtml"),
@@ -31,7 +31,7 @@ class BasketRule
         return;
     }
 
-    //отображение формы редактирования в админке и в режиме правки
+    //РѕС‚РѕР±СЂР°Р¶РµРЅРёРµ С„РѕСЂРјС‹ СЂРµРґР°РєС‚РёСЂРѕРІР°РЅРёСЏ РІ Р°РґРјРёРЅРєРµ Рё РІ СЂРµР¶РёРјРµ РїСЂР°РІРєРё
     public static function GetPropertyFieldHtml($arProperty, $value, $strHTMLControlName)
     {
         \Bitrix\Main\Loader::includeModule('sale');
@@ -44,10 +44,10 @@ class BasketRule
                    id="basketRuleCheckbox"
                     <?if($value['VALUE'] > 0):?>checked<?endif;?>
             >
-            <label for="basketRuleCheckbox">Подарочный сертификат</label>
+            <label for="basketRuleCheckbox">РџРѕРґР°СЂРѕС‡РЅС‹Р№ СЃРµСЂС‚РёС„РёРєР°С‚</label>
         </div>
         <select <?if(empty($value['VALUE'])):?>style="display: none"<?endif;?> id="js-field-basket-rule" name="PROP[<?= $arProperty['ID'] ?>][VALUE]">
-            <option value="">Выберите значение</option>
+            <option value="">Р’С‹Р±РµСЂРёС‚Рµ Р·РЅР°С‡РµРЅРёРµ</option>
             <? foreach ($discounts as $key => $item): ?>
                 <?
                 $selected = '';
@@ -74,7 +74,7 @@ class BasketRule
         return $result;
     }
 
-    //Сохранение в БД
+    //РЎРѕС…СЂР°РЅРµРЅРёРµ РІ Р‘Р”
     public static function ConvertToDB($arProperty, $value)
     {
         $return = array("VALUE" => $value["VALUE"]);
@@ -84,7 +84,7 @@ class BasketRule
         return $value;
     }
 
-    //Извлечение из БД
+    //РР·РІР»РµС‡РµРЅРёРµ РёР· Р‘Р”
     public static function ConvertFromDB($arProperty, $value)
     {
         $return = false;

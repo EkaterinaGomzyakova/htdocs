@@ -23,7 +23,7 @@ class GenerateCertificate extends Controller
     }
 
     /**
-     * Ïîëó÷èòü ñåðòèôèêàò
+     * ÐŸÐ¾Ð»ÑƒÑ‡Ð¸Ñ‚ÑŒ ÑÐµÑ€Ñ‚Ð¸Ñ„Ð¸ÐºÐ°Ñ‚
      * @param string $text
      * @return array
      * @throws Exception
@@ -52,7 +52,7 @@ class GenerateCertificate extends Controller
             }
 
             if (empty($arResult['COUPON'])) {
-                throw new Exception('Êóïîí íå íàéäåí');
+                throw new Exception('ÐšÑƒÐ¿Ð¾Ð½ Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½');
             }
         }
         return [
@@ -60,7 +60,7 @@ class GenerateCertificate extends Controller
             'DISCOUNT_NAME' => $arResult['COUPON']['DISCOUNT_NAME'],
             'DATE_CREATE' => $arResult['COUPON']['DATE_CREATE'],
             'ACTIVE' => $arResult['COUPON']['ACTIVE'],
-            'ACTIVE_DISPLAY' => ($arResult['COUPON']['ACTIVE'] == 'Y') ? 'Äà' : 'Íåò',
+            'ACTIVE_DISPLAY' => ($arResult['COUPON']['ACTIVE'] == 'Y') ? 'Ð”Ð°' : 'ÐÐµÑ‚',
             'DESCRIPTION' => $arResult['COUPON']['DESCRIPTION'],
             'SUM' => $arResult['COUPON']['SUM'],
             'SUM_DISPLAY' => CurrencyFormat($arResult['COUPON']['SUM'], "RUB")

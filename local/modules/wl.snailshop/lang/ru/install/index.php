@@ -1,8 +1,8 @@
 <?
-$MESS["WL_SNAIL_SHOP_MODULE_NAME"] = "Ñëóæåáíûé ìîäóëü SnailShop";
-$MESS["WL_SNAIL_SHOP_MODULE_DESCRIPTION"] = "Ñëóæåáíûé ìîäóëü SnailShop";
+$MESS["WL_SNAIL_SHOP_MODULE_NAME"] = "Ð¡Ð»ÑƒÐ¶ÐµÐ±Ð½Ñ‹Ð¹ Ð¼Ð¾Ð´ÑƒÐ»ÑŒ SnailShop";
+$MESS["WL_SNAIL_SHOP_MODULE_DESCRIPTION"] = "Ð¡Ð»ÑƒÐ¶ÐµÐ±Ð½Ñ‹Ð¹ Ð¼Ð¾Ð´ÑƒÐ»ÑŒ SnailShop";
 $MESS["WL_SNAIL_SHOP_MODULE_PARTNER_NAME"] = "";
 $MESS["WL_SNAIL_SHOP_MODULE_PARTNER_URI"] = "";
-$MESS["WL_SNAIL_SHOP_DO_INSTALL"] = "Óñòàíîâêà ìîäóëÿ wl.snailshop";
-$MESS["WL_SNAIL_SHOP_DO_UNINSTALL"] = "Äåèíñòàëëÿöèÿ ìîäóëÿ wl.snailshop";
+$MESS["WL_SNAIL_SHOP_DO_INSTALL"] = "Ð£ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° Ð¼Ð¾Ð´ÑƒÐ»Ñ wl.snailshop";
+$MESS["WL_SNAIL_SHOP_DO_UNINSTALL"] = "Ð”ÐµÐ¸Ð½ÑÑ‚Ð°Ð»Ð»ÑÑ†Ð¸Ñ Ð¼Ð¾Ð´ÑƒÐ»Ñ wl.snailshop";
 ?>

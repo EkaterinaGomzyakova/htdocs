@@ -4625,7 +4625,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
             );
             paySystemNode.appendChild(paySystemInfoContainer);
             if (this.result.PAY_FROM_ACCOUNT == 'Y') {
-                $('.bx-soa-pp-inner-ps .bx-soa-pp-company-desc').after('<div class="bx-soa-pp-company-desc ">Вы можете оплатить до <strong>' + this.result.MAX_PERCENT_POINTS_PAY + '% (' + this.result.MAX_PAY_POINTS + ' руб.)</strong> суммы заказа бьюти-баллами.<br></div>');
+                $('.bx-soa-pp-inner-ps .bx-soa-pp-company-desc').after('<div class="bx-soa-pp-company-desc ">Р’С‹ РјРѕР¶РµС‚Рµ РѕРїР»Р°С‚РёС‚СЊ РґРѕ <strong>' + this.result.MAX_PERCENT_POINTS_PAY + '% (' + this.result.MAX_PAY_POINTS + ' СЂСѓР±.)</strong> СЃСѓРјРјС‹ Р·Р°РєР°Р·Р° Р±СЊСЋС‚Рё-Р±Р°Р»Р»Р°РјРё.<br></div>');
             }
             if (this.result.PAY_FROM_ACCOUNT == 'Y' && this.result.PAY_CURRENT_ACCOUNT == 'Y') {
                 $('.bx-soa-pp-inner-ps').append(`
@@ -4643,7 +4643,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 								step="1"
 								class="form-control bx-soa-customer-input bx-ios-fix"
 							>
-							<a href="#" onclick="return false;" class="btn btn-default btn-md">Применить</a>
+							<a href="#" onclick="return false;" class="btn btn-default btn-md">РџСЂРёРјРµРЅРёС‚СЊ</a>
 						</div>
 					</div>
 				`)
@@ -4686,10 +4686,10 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
                             },
                             props: { className: 'bx-soa-pp-company-subTitle', },
                             // text: paySystem.NAME
-                            text: 'Оплатить часть заказа бьюти-баллами',
+                            text: 'РћРїР»Р°С‚РёС‚СЊ С‡Р°СЃС‚СЊ Р·Р°РєР°Р·Р° Р±СЊСЋС‚Рё-Р±Р°Р»Р»Р°РјРё',
                             children: [
                                 BX.create('span', {
-                                    text: 'Оплатить часть заказа бьюти-баллами',
+                                    text: 'РћРїР»Р°С‚РёС‚СЊ С‡Р°СЃС‚СЊ Р·Р°РєР°Р·Р° Р±СЊСЋС‚Рё-Р±Р°Р»Р»Р°РјРё',
                                 }),
                                 BX.create('span', {
                                     props: {
@@ -7152,7 +7152,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 
             if (ClanbeautyFrontOptions.basket_comment_is_active == 'Y') {
                 if (!this.result.ORDER_DESCRIPTION && BX.getCookie('santa-request')) {
-                    this.result.ORDER_DESCRIPTION = "А у Деда Мороза я попрошу: " + BX.getCookie('santa-request');
+                    this.result.ORDER_DESCRIPTION = "Рђ Сѓ Р”РµРґР° РњРѕСЂРѕР·Р° СЏ РїРѕРїСЂРѕС€Сѓ: " + BX.getCookie('santa-request');
                 }
             }
 

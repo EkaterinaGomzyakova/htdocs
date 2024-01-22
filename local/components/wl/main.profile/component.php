@@ -147,7 +147,7 @@ if($_SERVER["REQUEST_METHOD"]=="POST" && ($_REQUEST["save"] <> '' || $_REQUEST["
 		$arFields["WORK_LOGO"] = $arWORK_LOGO;
 
         /**
-         * День рождения можно изменить только один раз
+         * Р”РµРЅСЊ СЂРѕР¶РґРµРЅРёСЏ РјРѕР¶РЅРѕ РёР·РјРµРЅРёС‚СЊ С‚РѕР»СЊРєРѕ РѕРґРёРЅ СЂР°Р·
          */
         if (!empty($arFields["PERSONAL_BIRTHDAY"])) {
             if ($arUser && empty($arUser["PERSONAL_BIRTHDAY"])) {
