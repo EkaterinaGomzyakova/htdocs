@@ -143,7 +143,7 @@ foreach ($arLocations as &$location) {
     $location['ZIP'] = $zipLocations[$location['CITY_ID']];
     if (empty($location['ZIP']) && !empty($location['CITY'])) {
         $dadata = new \Dadata\DadataClient(DADATA_API_KEY, DADATA_SECRET_KEY);
-        $result = $dadata->clean("address", mb_convert_encoding($location['CITY']['NAME'], "utf-8", "windows-1251"));
+        $result = $dadata->clean("address", $location['CITY']['NAME']);
         if (!empty($result['postal_code'])) {
             $location['ZIP']['XML_ID'] = $result['postal_code'];
             $zipID = \Bitrix\Sale\Location\ExternalTable::add([
@@ -265,10 +265,6 @@ if (isset($_REQUEST['export_csv'])) {
         unset($item['data']['date_order']);
 
         $data = $item['data'];
-        foreach ($data as &$dt){
-            $dt = mb_convert_encoding($dt, "utf-8", "windows-1251");
-        }
-        unset($dt);
         fputcsv($df, $data, ';');
     }
     fclose($df);

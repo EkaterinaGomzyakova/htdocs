@@ -50,7 +50,7 @@ class TelegramBot
             \Longman\TelegramBot\Request::sendMessage([
                 'chat_id' => $chat_id,
                 'parse_mode' => 'markdown',
-                'text' => html_entity_decode(iconv("WINDOWS-1251", "UTF-8", $articleText), ENT_COMPAT, "UTF-8"),
+                'text' => html_entity_decode($articleText, ENT_COMPAT),
             ]);
             // Set webhook
             //$result = $telegramObj->setWebhook($hook_url);

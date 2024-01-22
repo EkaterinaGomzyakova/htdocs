@@ -3,7 +3,7 @@
 <html>
 
 <head>
-    <meta charset="windows-1251">
+    <meta charset="<?= SITE_CHARSET ?>">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <title>Добро пожаловать в Бьюти-семью! Clanbeauty.ru</title>
     <meta name="description" content="Интернет-магазин косметики из Кореи, США и Европы. Корейская косметика.">

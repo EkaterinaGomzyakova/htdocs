@@ -6,7 +6,7 @@ $productId = 22050;
 <html>
 
 <head>
-    <meta charset="windows-1251">
+    <meta charset="<?= SITE_CHARSET ?>">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <title>BEAUTY-ДЕВИЧНИК “Красота снаружи и внутри”</title>
     <meta name="description" content="Интернет-магазин косметики из Кореи, США и Европы. Корейская косметика.">

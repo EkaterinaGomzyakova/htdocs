@@ -21,7 +21,7 @@ $siteId = Context::getCurrent()->getSite();
 $currencyCode = CurrencyManager::getBaseCurrency();
 
 
-$name = iconv('UTF-8', 'WINDOWS-1251', $request["NAME"]);
+$name = $request["NAME"];
 $phone = str_replace(['(', ')', '-'], '', $request["PHONE"]);
 $email = $request["EMAIL"];
 $userId = false;
