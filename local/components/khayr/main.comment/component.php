@@ -60,7 +60,7 @@ $arParams["PAGER_DESC_NUMBERING_CACHE_TIME"] = intval($arParams["PAGER_DESC_NUMB
 $arParams["PAGER_SHOW_ALL"] = $arParams["PAGER_SHOW_ALL"] == "Y";
 
 foreach ($_POST as $key => $val) {
-    $arResult["POST"][$key] = KhayRComment::CheckEncode(htmlspecialcharsbx(trim($val)));
+    $arResult["POST"][$key] = htmlspecialcharsbx(trim($val));
 }
 
 if (!$arResult["POST"]["EMAIL"] && isset($_COOKIE["KHAYR_COMMENT_EMAIL"]))
