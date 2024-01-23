@@ -60,7 +60,6 @@ $arParams["PAGER_DESC_NUMBERING_CACHE_TIME"] = intval($arParams["PAGER_DESC_NUMB
 $arParams["PAGER_SHOW_ALL"] = $arParams["PAGER_SHOW_ALL"] == "Y";
 
 foreach ($_POST as $key => $val) {
-//    TODO: зачем делать запрос к БД на каждый элемент формы?
     $arResult["POST"][$key] = KhayRComment::CheckEncode(htmlspecialcharsbx(trim($val)));
 }
 

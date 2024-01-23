@@ -856,8 +856,7 @@ if (!class_exists("KhayRComment"))
         // WL метод CheckEncode переписан
         public static function CheckEncode($str)
         {
-            $a = CSite::GetByID(SITE_ID)->GetNext();
-            if (strtolower($a["CHARSET"]) !== "utf-8") {
+            if (strtolower(SITE_CHARSET) !== "utf-8") {
                 $str = mb_convert_encoding($str, "WINDOWS-1251", "UTF-8");
             }
 
