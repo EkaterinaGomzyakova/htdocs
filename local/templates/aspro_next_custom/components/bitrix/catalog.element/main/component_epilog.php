@@ -13,7 +13,7 @@ use Bitrix\Main\ModuleManager;
             "clanbeauty",
             Array(
                 "OBJECT_ID" => $arResult["ID"],
-                "COUNT" => "5",
+                "COUNT" => "50",
                 "MAX_DEPTH" => "2",
                 "JQUERY" => "N",
                 "MODERATE" => "Y",
