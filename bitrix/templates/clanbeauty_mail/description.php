@@ -1,7 +1,7 @@
 <?
 $arTemplate = array (
-  'NAME' => "Ïî÷òîâûé øàáëîí ClanBeauty",
-  'DESCRIPTION' => "Ïî÷òîâûé øàáëîí ClanBeauty",
+  'NAME' => "ĞŸĞ¾Ñ‡Ñ‚Ğ¾Ğ²Ñ‹Ğ¹ ÑˆĞ°Ğ±Ğ»Ğ¾Ğ½ ClanBeauty",
+  'DESCRIPTION' => "ĞŸĞ¾Ñ‡Ñ‚Ğ¾Ğ²Ñ‹Ğ¹ ÑˆĞ°Ğ±Ğ»Ğ¾Ğ½ ClanBeauty",
   'SORT' => '',
   'TYPE' => 'mail',
 );

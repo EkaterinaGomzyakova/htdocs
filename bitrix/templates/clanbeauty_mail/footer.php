@@ -45,7 +45,7 @@
                                                         <tbody>
                                                             <tr>
                                                                 <td align="center" valign="top">
-                                                                    Будем рады вашему мнению:&nbsp;<a href="https://yandex.ru/maps/9/lipetsk/search/Clanbeauty/?ll=39.581446%2C52.602157&sll=39.593449%2C52.609340&sspn=0.123253%2C0.041748&z=14">Отзыв на Яндекс.Картах</a>&nbsp;&nbsp;<a href="https://2gis.ru/lipetsk/search/Clanbeauty/">Отзыв на 2GIS</a>
+                                                                    Р‘СѓРґРµРј СЂР°РґС‹ РІР°С€РµРјСѓ РјРЅРµРЅРёСЋ:&nbsp;<a href="https://yandex.ru/maps/9/lipetsk/search/Clanbeauty/?ll=39.581446%2C52.602157&sll=39.593449%2C52.609340&sspn=0.123253%2C0.041748&z=14">РћС‚Р·С‹РІ РЅР° РЇРЅРґРµРєСЃ.РљР°СЂС‚Р°С…</a>&nbsp;&nbsp;<a href="https://2gis.ru/lipetsk/search/Clanbeauty/">РћС‚Р·С‹РІ РЅР° 2GIS</a>
                                                                 </td>
                                                             </tr>
                                                             <tr>

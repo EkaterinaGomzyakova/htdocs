@@ -1198,7 +1198,7 @@ BX.Sale.Admin.OrderBasket.prototype.createTextField = function(basketCode, produ
 					children: [
 						BX.create({
 							tag: 'span',
-							text: 'Βρεγξ: '
+							text: 'Π’ΡΠµΠ³ΠΎ: '
 						}),
 						BX.create({
 							tag: 'strong',

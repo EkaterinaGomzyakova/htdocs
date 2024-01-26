@@ -3060,9 +3060,9 @@ class CNext{
 	}
 
     /**
-     * Проверяет товары, которых нет на складе, но по которым есть непроведенные документы прихода
+     * РџСЂРѕРІРµСЂСЏРµС‚ С‚РѕРІР°СЂС‹, РєРѕС‚РѕСЂС‹С… РЅРµС‚ РЅР° СЃРєР»Р°РґРµ, РЅРѕ РїРѕ РєРѕС‚РѕСЂС‹Рј РµСЃС‚СЊ РЅРµРїСЂРѕРІРµРґРµРЅРЅС‹Рµ РґРѕРєСѓРјРµРЅС‚С‹ РїСЂРёС…РѕРґР°
      *
-     * @param ?int $productId - ID элемента каталога
+     * @param ?int $productId - ID СЌР»РµРјРµРЅС‚Р° РєР°С‚Р°Р»РѕРіР°
      * @return array
      */
     private static function checkCommigSoonArrivals(?int $productId)
@@ -3094,7 +3094,7 @@ class CNext{
             foreach ($arElements[$arFields['ID']] as $arItem) {
                 if ($arItem['DOC_ID'] == $arFields['ID']) {
                     $arResult[$arItem['ELEMENT_ID']] = [
-                        'MESSAGE' => 'Скоро в наличии'
+                        'MESSAGE' => 'РЎРєРѕСЂРѕ РІ РЅР°Р»РёС‡РёРё'
                     ];
                 }
             }

@@ -113,7 +113,7 @@ class CAllSalePaySystemAction
 			return false;
 
 		/* WL Custom */
-		/* Убрать оповещение в админке, что есть проблема с оплатами
+		/* РЈР±СЂР°С‚СЊ РѕРїРѕРІРµС‰РµРЅРёРµ РІ Р°РґРјРёРЅРєРµ, С‡С‚Рѕ РµСЃС‚СЊ РїСЂРѕР±Р»РµРјР° СЃ РѕРїР»Р°С‚Р°РјРё
 		if(!array_key_exists($key, $GLOBALS["SALE_CORRESPONDENCE"]))
 		{
 			if($defaultValue !== null)

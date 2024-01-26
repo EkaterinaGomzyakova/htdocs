@@ -59,7 +59,7 @@ abstract class Encoding
      */
     private static function isMessageSuitableForGsm(string $message): bool
     {
-        //Регулярка найдёт любой символ, кроме разрешённых для отправки в GSM-кодировке.
+        //Р РµРіСѓР»СЏСЂРєР° РЅР°Р№РґС‘С‚ Р»СЋР±РѕР№ СЃРёРјРІРѕР», РєСЂРѕРјРµ СЂР°Р·СЂРµС€С‘РЅРЅС‹С… РґР»СЏ РѕС‚РїСЂР°РІРєРё РІ GSM-РєРѕРґРёСЂРѕРІРєРµ.
         $regExp = '/[^\n\r !"#$%&\'()*+,\\-.\\/0-9:;<=>?@A-Za-z]/';
         return preg_match($regExp, $message) === 0;
     }

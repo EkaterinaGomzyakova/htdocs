@@ -17,7 +17,7 @@ $prefix = ($subWindow ? 'COUPON_' : '');
 
 $saleModulePermissions = $APPLICATION->GetGroupRight('sale');
 /* WL Custom */
-$readOnly = ($saleModulePermissions < 'U'); // Áûëî - W
+$readOnly = ($saleModulePermissions < 'U'); // Ð‘Ñ‹Ð»Ð¾ - W
 /* WL Custom end */
 if ($saleModulePermissions < 'R')
 	$APPLICATION->AuthForm(GetMessage("ACCESS_DENIED"));

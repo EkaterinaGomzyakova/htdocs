@@ -35,7 +35,7 @@ foreach ($paymentCollection as $payment) {
 
 <head>
 	<meta http-equiv=Content-Type content="text/html; charset=<?= LANG_CHARSET ?>">
-	<title langs="ru">Покупателю</title>
+	<title langs="ru">РџРѕРєСѓРїР°С‚РµР»СЋ</title>
 	<style>
 		body {
 			margin: 0 auto;
@@ -179,10 +179,10 @@ foreach ($paymentCollection as $payment) {
 			<img src="/upload/square-light-logo.svg">
 		</div>
 		<div class="right-block">
-			<h1>Заказ №<?= $_GET['ORDER_ID'] ?> от <?= explode(' ', $arOrder['DATE_INSERT'])[0] ?></h1>
+			<h1>Р—Р°РєР°Р· в„–<?= $_GET['ORDER_ID'] ?> РѕС‚ <?= explode(' ', $arOrder['DATE_INSERT'])[0] ?></h1>
 			<ul class="header-contacts">
 				<li>Instagram: @<?= \COption::GetOptionString("askaron.settings", "UF_INSTAGRAM_NAME"); ?></li>
-				<li>г. Липецк, пр. Победы, 61Б</li>
+				<li>Рі. Р›РёРїРµС†Рє, РїСЂ. РџРѕР±РµРґС‹, 61Р‘</li>
 				<li><?= $_SERVER['HTTP_HOST'] ?></li>
 			</ul>
 		</div>
@@ -190,7 +190,7 @@ foreach ($paymentCollection as $payment) {
 	<hr class="bold">
 	<table class="heading-table">
 		<tr>
-			<td>Покупатель:</td>
+			<td>РџРѕРєСѓРїР°С‚РµР»СЊ:</td>
 			<?
 			$parsedPhoneObject = Bitrix\Main\PhoneNumber\Parser::getInstance()->parse($arOrderProps['PHONE']);
 			$parsedPhone = $parsedPhoneObject->format(Bitrix\Main\PhoneNumber\Format::INTERNATIONAL);
@@ -200,7 +200,7 @@ foreach ($paymentCollection as $payment) {
 
 		<? if (!in_array($arOrder['DELIVERY_ID'], [false, DELIVERY_PICKUP_ID])) { ?>
 			<tr>
-				<td>Адрес доставки:</td>
+				<td>РђРґСЂРµСЃ РґРѕСЃС‚Р°РІРєРё:</td>
 				<?
 				$address = "";
 				if(!empty($arOrderProps['WL_DELIVERY_ADDRESS'])) {
@@ -218,46 +218,46 @@ foreach ($paymentCollection as $payment) {
 		<? } ?>
 		<? if (!empty($arOrderProps['DATE_DELIVERY'])) { ?>
 			<tr>
-				<td>Планируемая дата доставки:</td>
+				<td>РџР»Р°РЅРёСЂСѓРµРјР°СЏ РґР°С‚Р° РґРѕСЃС‚Р°РІРєРё:</td>
 				<td><?= $arOrderProps['DATE_DELIVERY'] ?></td>
 			</tr>
 		<? } ?>
 		<tr>
-			<td>Способ доставки:</td>
+			<td>РЎРїРѕСЃРѕР± РґРѕСЃС‚Р°РІРєРё:</td>
 			<td><?= $objShipment->getDeliveryName() ?></td>
 		</tr>
 		<? if ($objShipment->getPrice() > 0) { ?>
 			<tr>
-				<td>Стоимость доставки:</td>
+				<td>РЎС‚РѕРёРјРѕСЃС‚СЊ РґРѕСЃС‚Р°РІРєРё:</td>
 				<td><?= CurrencyFormat($objShipment->getPrice(), "RUB") ?></td>
 			</tr>
 		<? } ?>
 		<tr>
-			<td>Статус оплаты:</td>
-			<td><?= $d7order->isPaid() ? "Оплачено" : "Не оплачено" ?></td>
+			<td>РЎС‚Р°С‚СѓСЃ РѕРїР»Р°С‚С‹:</td>
+			<td><?= $d7order->isPaid() ? "РћРїР»Р°С‡РµРЅРѕ" : "РќРµ РѕРїР»Р°С‡РµРЅРѕ" ?></td>
 		</tr>
 		<? if (!$d7order->isPaid()) { ?>
 			<tr>
-				<td>К оплате:</td>
+				<td>Рљ РѕРїР»Р°С‚Рµ:</td>
 				<td><?= CurrencyFormat($sumLeftToPayMoney, "RUB"); ?></td>
 			</tr>
 		<? } ?>
 		<? if ($sumLeftToPayBonuses > 0) { ?>
 			<tr>
-				<td>Спишется в счет заказа:</td>
-				<td><?= number_format($sumLeftToPayBonuses); ?> бьюти-балла (-ов)</td>
+				<td>РЎРїРёС€РµС‚СЃСЏ РІ СЃС‡РµС‚ Р·Р°РєР°Р·Р°:</td>
+				<td><?= number_format($sumLeftToPayBonuses); ?> Р±СЊСЋС‚Рё-Р±Р°Р»Р»Р° (-РѕРІ)</td>
 			</tr>
 		<? } ?>
 	</table>
 	<table class="goods-table">
 		<tr>
-			<th>№</th>
-			<th>Картинка</th>
-			<th style="width: 600px">Товар</th>
-			<th style="width: 60px">Кол-во</th>
-			<th>Цена</th>
-			<th>Скидка</th>
-			<th>Сумма</th>
+			<th>в„–</th>
+			<th>РљР°СЂС‚РёРЅРєР°</th>
+			<th style="width: 600px">РўРѕРІР°СЂ</th>
+			<th style="width: 60px">РљРѕР»-РІРѕ</th>
+			<th>Р¦РµРЅР°</th>
+			<th>РЎРєРёРґРєР°</th>
+			<th>РЎСѓРјРјР°</th>
 		</tr>
 		<?
 		$index = 0;
@@ -293,17 +293,17 @@ foreach ($paymentCollection as $payment) {
 	</table>
 	<table class="goods-table-bottom">
 		<tr>
-			<td colspan="6"><strong>Стоимость товаров: <?= CurrencyFormat($objBasket->getPrice(), "RUB"); ?></strong></td>
+			<td colspan="6"><strong>РЎС‚РѕРёРјРѕСЃС‚СЊ С‚РѕРІР°СЂРѕРІ: <?= CurrencyFormat($objBasket->getPrice(), "RUB"); ?></strong></td>
 		</tr>
 		<? if ($objShipment->getPrice() > 0) { ?>
 			<tr>
-				<td colspan="6"><strong>Итого с доставкой: <?= CurrencyFormat($objBasket->getPrice() + $objShipment->getPrice(), "RUB"); ?></strong></td>
+				<td colspan="6"><strong>РС‚РѕРіРѕ СЃ РґРѕСЃС‚Р°РІРєРѕР№: <?= CurrencyFormat($objBasket->getPrice() + $objShipment->getPrice(), "RUB"); ?></strong></td>
 			</tr>
 		<? } ?>
 	</table>
 	<table class="info-table">
 		<tr>
-			<td><strong>Благодарим за заказ!</strong> С уважением, коллектив магазина <strong><?= $_SERVER['HTTP_HOST'] ?></strong>.</td>
+			<td><strong>Р‘Р»Р°РіРѕРґР°СЂРёРј Р·Р° Р·Р°РєР°Р·!</strong> РЎ СѓРІР°Р¶РµРЅРёРµРј, РєРѕР»Р»РµРєС‚РёРІ РјР°РіР°Р·РёРЅР° <strong><?= $_SERVER['HTTP_HOST'] ?></strong>.</td>
 		</tr>
 	</table>
 	<script>

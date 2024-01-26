@@ -1009,7 +1009,7 @@ $arHeaders = array(
 	/* WL Custom */
 	array(
 		"id" => "NUMBER",
-		"content" => "№",
+		"content" => "в„–",
 		"default" => true
 	),
 	/* end WL Custom */
@@ -1121,7 +1121,7 @@ if (isset($elementFields["BAR_CODE"]))
 if($docType == 'A'){
     $arHeaders[] = array(
         "id" => "RETAIL_PRICE",
-        "content" => 'Розничная цена',
+        "content" => 'Р РѕР·РЅРёС‡РЅР°СЏ С†РµРЅР°',
     );
     $visibleHeaderIds[] = "RETAIL_PRICE";
 }
@@ -1300,7 +1300,7 @@ if(is_array($arResult["ELEMENT"]))
             $id = 'CAT_DOC_RETAIL_PRICE_' . $arRes['ID'];
             $html.='<div class="change-retail-price">';
             $html .= '<input name="' . $name . '" id="' . $id . '" value="' . $value['RETAIL_PRICE'] . '" type="text" size="10"' . $isDisable . '>';
-            $html .= '<button ' . $isDisable . 'data-product-id="'.$value['ELEMENT_ID'].'" data-price="'.$arResult['PRICES'][$value['ELEMENT_ID']]['ID'].'" class="adm-btn adm-btn-save js-recalc-price">Записать цену</button> <a target="_blank" class="adm-btn adm-btn-copy" href="/local/admin/generateStickers.php?ID%5B%5D=' . $value['ELEMENT_ID'] .'">Этикетки</a>';
+            $html .= '<button ' . $isDisable . 'data-product-id="'.$value['ELEMENT_ID'].'" data-price="'.$arResult['PRICES'][$value['ELEMENT_ID']]['ID'].'" class="adm-btn adm-btn-save js-recalc-price">Р—Р°РїРёСЃР°С‚СЊ С†РµРЅСѓ</button> <a target="_blank" class="adm-btn adm-btn-copy" href="/local/admin/generateStickers.php?ID%5B%5D=' . $value['ELEMENT_ID'] .'">Р­С‚РёРєРµС‚РєРё</a>';
             $html .= '</div>';
             $html .= '</div>';
             $row->AddViewField(
@@ -2529,7 +2529,7 @@ unset($readyFunc);
     <script>
         $(document).on('click', '.js-recalc-price', function () {
 
-            if(confirm('Обновить цены?')){
+            if(confirm('РћР±РЅРѕРІРёС‚СЊ С†РµРЅС‹?')){
                 let val = $(this).parent().find('input').first().val();
                 let priceID = $(this).data('price');
 				let productID = $(this).data('product-id');
