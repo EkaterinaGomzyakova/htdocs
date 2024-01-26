@@ -1,11 +1,11 @@
 <?
-	$MESS["SECT_SORT_POPULARITY"] = "Ïî ïîïóëÿðíîñòè";
-	$MESS["SECT_SORT_NAME"] = "Ïî àëôàâèòó";
-	$MESS["SECT_SORT_PRICE"] = "Ïî öåíå";
-	$MESS["SECT_DISPLAY_LIST"] = "Ñïèñêîì";
-	$MESS["SECT_DISPLAY_TABLE"] = "Òàáëèöåé";
-	$MESS["CATALOG_DROP_TO"] = "âûâîäèòü ïî";
-	$MESS["CATALOG_IN_CART"] = "Â êîðçèíå";
-	$MESS["VIEWED_TITLE"] = "Ðàíåå âû ñìîòðåëè";
-	$MESS["BEST_TITLE"] = "Ëó÷øèå ïðåäëîæåíèÿ";
+	$MESS["SECT_SORT_POPULARITY"] = "ÐŸÐ¾ Ð¿Ð¾Ð¿ÑƒÐ»ÑÑ€Ð½Ð¾ÑÑ‚Ð¸";
+	$MESS["SECT_SORT_NAME"] = "ÐŸÐ¾ Ð°Ð»Ñ„Ð°Ð²Ð¸Ñ‚Ñƒ";
+	$MESS["SECT_SORT_PRICE"] = "ÐŸÐ¾ Ñ†ÐµÐ½Ðµ";
+	$MESS["SECT_DISPLAY_LIST"] = "Ð¡Ð¿Ð¸ÑÐºÐ¾Ð¼";
+	$MESS["SECT_DISPLAY_TABLE"] = "Ð¢Ð°Ð±Ð»Ð¸Ñ†ÐµÐ¹";
+	$MESS["CATALOG_DROP_TO"] = "Ð²Ñ‹Ð²Ð¾Ð´Ð¸Ñ‚ÑŒ Ð¿Ð¾";
+	$MESS["CATALOG_IN_CART"] = "Ð’ ÐºÐ¾Ñ€Ð·Ð¸Ð½Ðµ";
+	$MESS["VIEWED_TITLE"] = "Ð Ð°Ð½ÐµÐµ Ð²Ñ‹ ÑÐ¼Ð¾Ñ‚Ñ€ÐµÐ»Ð¸";
+	$MESS["BEST_TITLE"] = "Ð›ÑƒÑ‡ÑˆÐ¸Ðµ Ð¿Ñ€ÐµÐ´Ð»Ð¾Ð¶ÐµÐ½Ð¸Ñ";
 ?>

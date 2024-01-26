@@ -1,8 +1,8 @@
 <?
-$MESS["WL_TELEGRAM_BOT_MESSENGER_MODULE_NAME"] = "Ñëóæåáíûé ìîäóëü TelegramBotMessager";
-$MESS["WL_TELEGRAM_BOT_MESSENGER_MODULE_DESCRIPTION"] = "Ñëóæåáíûé ìîäóëü TelegramBotMessager";
+$MESS["WL_TELEGRAM_BOT_MESSENGER_MODULE_NAME"] = "Ð¡Ð»ÑƒÐ¶ÐµÐ±Ð½Ñ‹Ð¹ Ð¼Ð¾Ð´ÑƒÐ»ÑŒ TelegramBotMessager";
+$MESS["WL_TELEGRAM_BOT_MESSENGER_MODULE_DESCRIPTION"] = "Ð¡Ð»ÑƒÐ¶ÐµÐ±Ð½Ñ‹Ð¹ Ð¼Ð¾Ð´ÑƒÐ»ÑŒ TelegramBotMessager";
 $MESS["WL_TELEGRAM_BOT_MESSENGER_MODULE_PARTNER_NAME"] = "WL";
 $MESS["WL_TELEGRAM_BOT_MESSENGER_MODULE_PARTNER_URI"] = "";
-$MESS["WL_TELEGRAM_BOT_MESSENGER_DO_INSTALL"] = "Óñòàíîâêà ìîäóëÿ wl.telegrambotmessager";
-$MESS["WL_TELEGRAM_BOT_MESSENGER_DO_UNINSTALL"] = "Äåèíñòàëëÿöèÿ ìîäóëÿ wl.telegrambotmessager";
+$MESS["WL_TELEGRAM_BOT_MESSENGER_DO_INSTALL"] = "Ð£ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° Ð¼Ð¾Ð´ÑƒÐ»Ñ wl.telegrambotmessager";
+$MESS["WL_TELEGRAM_BOT_MESSENGER_DO_UNINSTALL"] = "Ð”ÐµÐ¸Ð½ÑÑ‚Ð°Ð»Ð»ÑÑ†Ð¸Ñ Ð¼Ð¾Ð´ÑƒÐ»Ñ wl.telegrambotmessager";
 ?>

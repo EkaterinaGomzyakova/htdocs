@@ -2,7 +2,7 @@
 require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php');
 CModule::IncludeModule("wl.snailshop");
 if (!\WL\SnailShop::userIsStaff()) {
-    throw new Exception('Доступ запрещен');
+    throw new Exception('Р”РѕСЃС‚СѓРї Р·Р°РїСЂРµС‰РµРЅ');
 }
 
 $price = \Bitrix\Catalog\PriceTable::getList([

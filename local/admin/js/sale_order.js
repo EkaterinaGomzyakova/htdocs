@@ -1,7 +1,7 @@
 function showCourierMsgDialog(id) {
     $.get('/local/ajax/get-order-info.php', {order_id: id}, function (response) {
         var Dialog = new BX.CDialog({
-            title: "Сообщение курьеру",
+            title: "РЎРѕРѕР±С‰РµРЅРёРµ РєСѓСЂСЊРµСЂСѓ",
             content: response,
             icon: 'head-block',
             resizable: false,
@@ -17,13 +17,13 @@ function showCourierMsgDialog(id) {
 function showConsentProcesssingPersonalDataDialog(userID) {
     let content = `
             <div class="confirm-personal-data adm-workarea">
-                <a href="/include/license_print.php?user=` + userID + `" target="_blank" class="adm-btn">Распечатать</a>
-                <button class="adm-btn adm-btn-save" onclick="confirmUserConsentProcesssing(` + userID + `)">Подтвердить согласие</button>              
+                <a href="/include/license_print.php?user=` + userID + `" target="_blank" class="adm-btn">Р Р°СЃРїРµС‡Р°С‚Р°С‚СЊ</a>
+                <button class="adm-btn adm-btn-save" onclick="confirmUserConsentProcesssing(` + userID + `)">РџРѕРґС‚РІРµСЂРґРёС‚СЊ СЃРѕРіР»Р°СЃРёРµ</button>              
                
             </div>
         `;
     let Dialog = new BX.CDialog({
-        title: "Согласие на обработку персональных данных",
+        title: "РЎРѕРіР»Р°СЃРёРµ РЅР° РѕР±СЂР°Р±РѕС‚РєСѓ РїРµСЂСЃРѕРЅР°Р»СЊРЅС‹С… РґР°РЅРЅС‹С…",
         content: content,
         icon: 'head-block',
         resizable: false,

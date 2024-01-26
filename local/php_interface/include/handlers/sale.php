@@ -23,7 +23,7 @@ class Sale
 
     protected static $shipmentNeedToBeDeducted;
     /**
-     * Происходит в самом начале процесса сохранения.
+     * РџСЂРѕРёСЃС…РѕРґРёС‚ РІ СЃР°РјРѕРј РЅР°С‡Р°Р»Рµ РїСЂРѕС†РµСЃСЃР° СЃРѕС…СЂР°РЅРµРЅРёСЏ.
      * @param Event $event
      * @return void
      * @throws Exception
@@ -42,7 +42,7 @@ class Sale
         $userStoreId = SnailShop::getUserStoreId();
         $paymentCollection = $order->getPaymentCollection();
 
-        //Свойство $order IS_NEW недоступно в этом событии
+        //РЎРІРѕР№СЃС‚РІРѕ $order IS_NEW РЅРµРґРѕСЃС‚СѓРїРЅРѕ РІ СЌС‚РѕРј СЃРѕР±С‹С‚РёРё
         if ($order->getId() == 0) {
             if (!$request->isAdminSection()) {
                 $order->setField('RESPONSIBLE_ID', 1);
@@ -162,7 +162,7 @@ class Sale
     }
 
     /**
-     * Происходит в конце сохранения, когда заказ и все связанные сущности уже сохранены.
+     * РџСЂРѕРёСЃС…РѕРґРёС‚ РІ РєРѕРЅС†Рµ СЃРѕС…СЂР°РЅРµРЅРёСЏ, РєРѕРіРґР° Р·Р°РєР°Р· Рё РІСЃРµ СЃРІСЏР·Р°РЅРЅС‹Рµ СЃСѓС‰РЅРѕСЃС‚Рё СѓР¶Рµ СЃРѕС…СЂР°РЅРµРЅС‹.
      * @param Event $event
      * @return void
      * @throws Exception
@@ -219,7 +219,7 @@ class Sale
                     if ($orderPaidSum >= $referalMinimumOrderAmount) {
                         foreach ($discountData['COUPON_LIST'] as $coupon) {
                             if ($coupon['DATA']['DISCOUNT_ID'] == $idReferalBasketRule) {
-                                $descriptionForUpdateAccount = 'Начисление бонусных по купону ' . $coupon['DATA']['COUPON'];
+                                $descriptionForUpdateAccount = 'РќР°С‡РёСЃР»РµРЅРёРµ Р±РѕРЅСѓСЃРЅС‹С… РїРѕ РєСѓРїРѕРЅСѓ ' . $coupon['DATA']['COUPON'];
                                 $couponPrefix = '';
                                 $userId = 0;
                                 list($couponPrefix, $userId) = explode("-", $coupon['DATA']['COUPON']);

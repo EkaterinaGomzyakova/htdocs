@@ -356,7 +356,7 @@ $without_tags = trim($without_tags);
                                                     controls
                                                     playsinline>
                                                 <source src="<?=$arImage["URL"]?>" type="video/mp4">
-                                                Не удалось воспроизвести видео
+                                                РќРµ СѓРґР°Р»РѕСЃСЊ РІРѕСЃРїСЂРѕРёР·РІРµСЃС‚Рё РІРёРґРµРѕ
                                             </video>
                                         </li>
 	                                <?
@@ -389,14 +389,14 @@ $without_tags = trim($without_tags);
                                         ?>
                                         <li <?= (!$i ? 'class="current"' : '') ?>>
                                             <span><img class="xzoom-gallery" width="50" xpreview="<?= $arImage["SRC_THUMBNAIL"]; ?>" src="<?= $arImage["SRC_THUMBNAIL"] ?>"
-                                               alt="Видео Youtube" title="Видео Youtube"/></span>
+                                               alt="Р’РёРґРµРѕ Youtube" title="Р’РёРґРµРѕ Youtube"/></span>
                                         </li>
                                     <? break;
                                     case "video":
                                         ?>
                                         <li <?= (!$i ? 'class="current"' : '') ?>>
                                             <span><img class="xzoom-gallery" width="50" xpreview="" src="<?=$templateFolder?>/images/icon_video.svg"
-                                                       alt="Просмотр видео" title="Просмотр видео"/></span>
+                                                       alt="РџСЂРѕСЃРјРѕС‚СЂ РІРёРґРµРѕ" title="РџСЂРѕСЃРјРѕС‚СЂ РІРёРґРµРѕ"/></span>
                                         </li>
                                 <?  break;
                                 } ?>
@@ -708,7 +708,7 @@ $without_tags = trim($without_tags);
                     <div class="count-product-baskets-wrapper">
                         <?= Loc::getMessage('COUNT_PRODUCT_IN_BASKET') ?>
                         <?
-                        $countDeclension = new Declension('человека', 'человек', 'человек');
+                        $countDeclension = new Declension('С‡РµР»РѕРІРµРєР°', 'С‡РµР»РѕРІРµРє', 'С‡РµР»РѕРІРµРє');
                         $declension = $countDeclension->get($arResult["COUNT_PRODUCT_IN_BASKET"]);
                         ?>
                         <?= $arResult["COUNT_PRODUCT_IN_BASKET"] . " " . $declension?>
@@ -768,7 +768,7 @@ $without_tags = trim($without_tags);
                             <?= $arAddToBasketData["HTML"] ?>
                             <!--/noindex-->
                             <?if(!$arAddToBasketData["CAN_BUY"]):?>
-                                <div class="email-subscribe-description">Уведомление придет на ваш E-Mail</div>
+                                <div class="email-subscribe-description">РЈРІРµРґРѕРјР»РµРЅРёРµ РїСЂРёРґРµС‚ РЅР° РІР°С€ E-Mail</div>
                             <?endif;?>
                         </div>
                     </div>
@@ -832,18 +832,18 @@ $without_tags = trim($without_tags);
                 </div>
                 <div class="right">
                     <?if(!empty($arResult['OFFERS'])) {?>
-                        <p class="heading">4 платежа по <?= CurrencyFormat(ceil($arResult['OFFERS'][0]['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
+                        <p class="heading">4 РїР»Р°С‚РµР¶Р° РїРѕ <?= CurrencyFormat(ceil($arResult['OFFERS'][0]['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
                     <? } else { ?>
-                        <p class="heading">4 платежа по <?= CurrencyFormat(ceil($arResult['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
+                        <p class="heading">4 РїР»Р°С‚РµР¶Р° РїРѕ <?= CurrencyFormat(ceil($arResult['PRICES']['BASE']['DISCOUNT_VALUE'] / 4), "RUB");?></p>
                     <? } ?>
-                    <p class="small">При заказе от 5 000 руб.</p>
+                    <p class="small">РџСЂРё Р·Р°РєР°Р·Рµ РѕС‚ 5 000 СЂСѓР±.</p>
                 </div>
             </div>
         <? } ?>
 
         <div class="element_detail_text wrap_md">
-            <?if(!$USER->IsAuthorized()):?><div class="price_txt">Войдите в свой профиль, чтобы получать бьюти-баллы.</div><?endif;?>
-            <div class="price_txt">При покупке товара вы получите: <span
+            <?if(!$USER->IsAuthorized()):?><div class="price_txt">Р’РѕР№РґРёС‚Рµ РІ СЃРІРѕР№ РїСЂРѕС„РёР»СЊ, С‡С‚РѕР±С‹ РїРѕР»СѓС‡Р°С‚СЊ Р±СЊСЋС‚Рё-Р±Р°Р»Р»С‹.</div><?endif;?>
+            <div class="price_txt">РџСЂРё РїРѕРєСѓРїРєРµ С‚РѕРІР°СЂР° РІС‹ РїРѕР»СѓС‡РёС‚Рµ: <span
                         class="beauity-ico"></span> <?= number_format($arResult['COUNT_EARN_POINTS'], 0, '.', ' ') ?> <?= $arResult['EARN_POINT_TEXT'] ?>.</div>
             <div class="price_txt">
                 <? $APPLICATION->IncludeFile(SITE_DIR . "include/element_detail_text.php", array(), array("MODE" => "html", "NAME" => GetMessage('CT_BCE_CATALOG_DOP_DESCR'))); ?>
@@ -1517,7 +1517,7 @@ $without_tags = trim($without_tags);
                                             "PAGER_TEMPLATE" => ".default",
                                             "DISPLAY_TOP_PAGER" => "N",
                                             "DISPLAY_BOTTOM_PAGER" => "Y",
-                                            "PAGER_TITLE" => "Новости",
+                                            "PAGER_TITLE" => "РќРѕРІРѕСЃС‚Рё",
                                             "PAGER_SHOW_ALWAYS" => "N",
                                             "PAGER_DESC_NUMBERING" => "N",
                                             "PAGER_DESC_NUMBERING_CACHE_TIME" => "36000",
@@ -1802,8 +1802,8 @@ $without_tags = trim($without_tags);
 
         <div class="product-detail-feedback">
             <img src="<?= SITE_TEMPLATE_PATH?>/images/detail-feedback.svg" alt="feedback" />
-            <p class="heading1">Нужна консультация?</p>
-            <p class="heading2">Наши специалисты ответят на любой вопрос</p>
+            <p class="heading1">РќСѓР¶РЅР° РєРѕРЅСЃСѓР»СЊС‚Р°С†РёСЏ?</p>
+            <p class="heading2">РќР°С€Рё СЃРїРµС†РёР°Р»РёСЃС‚С‹ РѕС‚РІРµС‚СЏС‚ РЅР° Р»СЋР±РѕР№ РІРѕРїСЂРѕСЃ</p>
             <div class="messengers">
                 <a target="_blank" href="https://t.me/clanbeauty" class="messenger-icon messenger-ico-tg"></a>
                 <a target="_blank" href="https://api.whatsapp.com/send?phone=79202488898" class="messenger-icon messenger-ico-wa"></a>

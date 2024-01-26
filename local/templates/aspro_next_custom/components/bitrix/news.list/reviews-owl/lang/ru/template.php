@@ -1,3 +1,3 @@
 <?
-$MESS['LEAVE_REVIEW'] = "Îñòàâèòü îòçûâ";
-$MESS['YOUR_PRODUCTS'] = "Âàø ïîêóïêè";
+$MESS['LEAVE_REVIEW'] = "ÐžÑÑ‚Ð°Ð²Ð¸Ñ‚ÑŒ Ð¾Ñ‚Ð·Ñ‹Ð²";
+$MESS['YOUR_PRODUCTS'] = "Ð’Ð°Ñˆ Ð¿Ð¾ÐºÑƒÐ¿ÐºÐ¸";

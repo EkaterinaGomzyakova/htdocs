@@ -31,14 +31,14 @@ if (WL\SnailShop::userIsStaff()) {
                     <?= $arElement['PROPERTIES']['STICKER_DETAIL']['DISPLAY_VALUE'] ?>
                 </div>
                 <div class="row manufacturer">
-                    Производство: <?= $arElement['PROPERTIES']['STICKER_MANUFACTURER']['DISPLAY_VALUE'] ?>
+                    РџСЂРѕРёР·РІРѕРґСЃС‚РІРѕ: <?= $arElement['PROPERTIES']['STICKER_MANUFACTURER']['DISPLAY_VALUE'] ?>
                 </div>
                 <div class="row importer-row">
-                    <div class="importer">Импортер: <?= $arElement['PROPERTIES']['STICKER_IMPORTER']['DISPLAY_VALUE'] ?></div>
+                    <div class="importer">РРјРїРѕСЂС‚РµСЂ: <?= $arElement['PROPERTIES']['STICKER_IMPORTER']['DISPLAY_VALUE'] ?></div>
                     <div class="eac"><img src="/local/templates/aspro_next_custom/images/eac-icon.svg" /></div>
                 </div>
                 <div class="row seller">
-                    Продавец: <?=$_SERVER['HTTP_HOST']?>
+                    РџСЂРѕРґР°РІРµС†: <?=$_SERVER['HTTP_HOST']?>
                 </div>
             </div>
             <?

@@ -1,6 +1,6 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
-$APPLICATION->SetTitle("Список покупок");
+$APPLICATION->SetTitle("РЎРїРёСЃРѕРє РїРѕРєСѓРїРѕРє");
 if (!$USER->isAuthorized()) {
     LocalRedirect(SITE_DIR . 'auth');
 } else { ?>

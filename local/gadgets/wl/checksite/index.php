@@ -3,7 +3,7 @@
 <form id="checkForm" action="/local/ajax/check.php">
     <input type="hidden" name="method" value="ajax">
     <input type="hidden" name="action" value="check">
-    <input type="submit" class="adm-btn-save" value="Ïðîâåðêà" style="margin-bottom: 15px;">
+    <input type="submit" class="adm-btn-save" value="ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ°" style="margin-bottom: 15px;">
 </form>
 
 <div id="checkFormResult"></div>

@@ -1,4 +1,4 @@
 <?
-$MESS ['SEARCH_LABEL'] = "Ïîèñê:";
-$MESS ['T_SHOPS_DETAIL'] = "ÏÎÄÐÎÁÍÎÑÒÈ";
+$MESS ['SEARCH_LABEL'] = "ÐŸÐ¾Ð¸ÑÐº:";
+$MESS ['T_SHOPS_DETAIL'] = "ÐŸÐžÐ”Ð ÐžÐ‘ÐÐžÐ¡Ð¢Ð˜";
 ?>

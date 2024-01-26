@@ -1,19 +1,19 @@
 <?
-$MESS['SHOW_DETAIL_LINK'] = 'Îòîáðàæàòü ññûëêó íà äåòàëüíóþ ñòðàíèöó';
-$MESS['COUNT_IN_LINE'] = 'Êîëè÷åñòâî ýëåìåíòîâ â ñòðîêå';
-$MESS['VIEW_TYPE'] = 'Âèä îòîáðàæåíèÿ';
-$MESS['VIEW_TYPE_LIST'] = 'Ñïèñîê';
-$MESS['VIEW_TYPE_TABLE'] = 'Ïëèòêà';
-$MESS['VIEW_TYPE_ACCORDION'] = 'Àêêîðäèîí';
-$MESS['SHOW_TABS'] = 'Ïîêàçûâàòü òàáû';
-$MESS['SHOW_SECTION_PREVIEW_DESCRIPTION'] = 'Âûâîäèòü êðàòêîå îïèñàíèå ðàçäåëà';
-$MESS['IMAGE_POSITION'] = 'Ïîëîæåíèå êàðòèíêè àíîíñà';
-$MESS['IMAGE_POSITION_LEFT'] = 'Ñëåâà';
-$MESS['IMAGE_POSITION_RIGHT'] = 'Ñïðàâà';
-$MESS['IMAGE_POSITION_TOP'] = 'Ñâåðõó';
-$MESS['IMAGE_POSITION_BOTTOM'] = 'Ñíèçó';
-$MESS['USE_SHARE'] = 'Ïîêàçûâàòü ññûëêè íà ñîöñåòè';
+$MESS['SHOW_DETAIL_LINK'] = 'ÐžÑ‚Ð¾Ð±Ñ€Ð°Ð¶Ð°Ñ‚ÑŒ ÑÑÑ‹Ð»ÐºÑƒ Ð½Ð° Ð´ÐµÑ‚Ð°Ð»ÑŒÐ½ÑƒÑŽ ÑÑ‚Ñ€Ð°Ð½Ð¸Ñ†Ñƒ';
+$MESS['COUNT_IN_LINE'] = 'ÐšÐ¾Ð»Ð¸Ñ‡ÐµÑÑ‚Ð²Ð¾ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð¾Ð² Ð² ÑÑ‚Ñ€Ð¾ÐºÐµ';
+$MESS['VIEW_TYPE'] = 'Ð’Ð¸Ð´ Ð¾Ñ‚Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ñ';
+$MESS['VIEW_TYPE_LIST'] = 'Ð¡Ð¿Ð¸ÑÐ¾Ðº';
+$MESS['VIEW_TYPE_TABLE'] = 'ÐŸÐ»Ð¸Ñ‚ÐºÐ°';
+$MESS['VIEW_TYPE_ACCORDION'] = 'ÐÐºÐºÐ¾Ñ€Ð´Ð¸Ð¾Ð½';
+$MESS['SHOW_TABS'] = 'ÐŸÐ¾ÐºÐ°Ð·Ñ‹Ð²Ð°Ñ‚ÑŒ Ñ‚Ð°Ð±Ñ‹';
+$MESS['SHOW_SECTION_PREVIEW_DESCRIPTION'] = 'Ð’Ñ‹Ð²Ð¾Ð´Ð¸Ñ‚ÑŒ ÐºÑ€Ð°Ñ‚ÐºÐ¾Ðµ Ð¾Ð¿Ð¸ÑÐ°Ð½Ð¸Ðµ Ñ€Ð°Ð·Ð´ÐµÐ»Ð°';
+$MESS['IMAGE_POSITION'] = 'ÐŸÐ¾Ð»Ð¾Ð¶ÐµÐ½Ð¸Ðµ ÐºÐ°Ñ€Ñ‚Ð¸Ð½ÐºÐ¸ Ð°Ð½Ð¾Ð½ÑÐ°';
+$MESS['IMAGE_POSITION_LEFT'] = 'Ð¡Ð»ÐµÐ²Ð°';
+$MESS['IMAGE_POSITION_RIGHT'] = 'Ð¡Ð¿Ñ€Ð°Ð²Ð°';
+$MESS['IMAGE_POSITION_TOP'] = 'Ð¡Ð²ÐµÑ€Ñ…Ñƒ';
+$MESS['IMAGE_POSITION_BOTTOM'] = 'Ð¡Ð½Ð¸Ð·Ñƒ';
+$MESS['USE_SHARE'] = 'ÐŸÐ¾ÐºÐ°Ð·Ñ‹Ð²Ð°Ñ‚ÑŒ ÑÑÑ‹Ð»ÐºÐ¸ Ð½Ð° ÑÐ¾Ñ†ÑÐµÑ‚Ð¸';
 
-$MESS['TITLE'] = 'Çàãîëîâîê áëîêà';
-$MESS['TITLE_DEFAULT'] = 'Íàøè òåõíîëîãèè';
+$MESS['TITLE'] = 'Ð—Ð°Ð³Ð¾Ð»Ð¾Ð²Ð¾Ðº Ð±Ð»Ð¾ÐºÐ°';
+$MESS['TITLE_DEFAULT'] = 'ÐÐ°ÑˆÐ¸ Ñ‚ÐµÑ…Ð½Ð¾Ð»Ð¾Ð³Ð¸Ð¸';
 ?>

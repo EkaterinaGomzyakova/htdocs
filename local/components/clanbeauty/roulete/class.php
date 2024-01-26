@@ -166,7 +166,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
             $order = \Bitrix\Sale\Order::load($userOrderId);
             $orderSum = $order->getSumPaid();
 
-            // = (Количество возможных игр по конкретному заказу) - (количество сыгранных игр по конкретному заказу)
+            // = (РљРѕР»РёС‡РµСЃС‚РІРѕ РІРѕР·РјРѕР¶РЅС‹С… РёРіСЂ РїРѕ РєРѕРЅРєСЂРµС‚РЅРѕРјСѓ Р·Р°РєР°Р·Сѓ) - (РєРѕР»РёС‡РµСЃС‚РІРѕ СЃС‹РіСЂР°РЅРЅС‹С… РёРіСЂ РїРѕ РєРѕРЅРєСЂРµС‚РЅРѕРјСѓ Р·Р°РєР°Р·Сѓ)
             $gamesCountAvailable = floor($orderSum / $this->sumFrom) - count(array_keys($arTotalWinnersOrdersList, $userOrderId));
 
             if ($gamesCountAvailable > 0) {
@@ -252,21 +252,21 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
                     $arMessage['orderId'] = $this->arResult['ORDER_ID'];
                     $arMessage['status'] = "win";
                     $arMessage['ordersLeft'] = $ordersLeft;
-                    $arMessage['message'] = "Поздравляем!<br>Вы выиграли \"" . $arPrize['NAME'] . "\"";
+                    $arMessage['message'] = "РџРѕР·РґСЂР°РІР»СЏРµРј!<br>Р’С‹ РІС‹РёРіСЂР°Р»Рё \"" . $arPrize['NAME'] . "\"";
 
                     if ($arMessage['ordersLeft'] > 0) {
-                        $countDeclension = new Declension('раз', 'раза', 'раз');
-                        $arMessage['ordersLeftText'] = "<small>Вы можете крутить еще " . $ordersLeft . " " . $countDeclension->get($ordersLeft) . ". Приз добавится к вашим выигранным призам!</small>";
+                        $countDeclension = new Declension('СЂР°Р·', 'СЂР°Р·Р°', 'СЂР°Р·');
+                        $arMessage['ordersLeftText'] = "<small>Р’С‹ РјРѕР¶РµС‚Рµ РєСЂСѓС‚РёС‚СЊ РµС‰Рµ " . $ordersLeft . " " . $countDeclension->get($ordersLeft) . ". РџСЂРёР· РґРѕР±Р°РІРёС‚СЃСЏ Рє РІР°С€РёРј РІС‹РёРіСЂР°РЅРЅС‹Рј РїСЂРёР·Р°Рј!</small>";
                     }
                 }
             } else {
                 $arMessage['status'] = "no-orders";
                 $arMessage['ordersLeft'] = $ordersLeft;
-                $arMessage['message'] = "У вас не осталось заказов для игры";
+                $arMessage['message'] = "РЈ РІР°СЃ РЅРµ РѕСЃС‚Р°Р»РѕСЃСЊ Р·Р°РєР°Р·РѕРІ РґР»СЏ РёРіСЂС‹";
             }
         } else {
             $arMessage['status'] = "roulete-is-over";
-            $arMessage['message'] = "К сожалению, розыгрыш закончился";
+            $arMessage['message'] = "Рљ СЃРѕР¶Р°Р»РµРЅРёСЋ, СЂРѕР·С‹РіСЂС‹С€ Р·Р°РєРѕРЅС‡РёР»СЃСЏ";
         }
 
         \Bitrix\Main\Diag\Debug::dumpToFile($arMessage, '', 'roulete_log.txt');

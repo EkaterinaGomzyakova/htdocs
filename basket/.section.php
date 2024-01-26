@@ -1,8 +1,8 @@
 <?
-$sSectionName = "Êîðçèíà";
+$sSectionName = "ÐšÐ¾Ñ€Ð·Ð¸Ð½Ð°";
 $arDirProperties = Array(
 	"HIDE_LEFT_BLOCK" => "Y",
-	"description" => "Ìîÿ êîðçèíà",
+	"description" => "ÐœÐ¾Ñ ÐºÐ¾Ñ€Ð·Ð¸Ð½Ð°",
     "keywords" => ""
 );
 ?>

@@ -1,6 +1,6 @@
 <?
-$MESS["IPOLSDEK_PICKUP"] = "Ñàìîâûâîç:";
-$MESS["IPOLSDEK_NO_DELIV"] = "Íåò äîñòàâêè.";
-$MESS["IPOLSDEK_DELTERM"] = "Ñðîê: ";
-$MESS["IPOLSDEK_DAY"] = " äí.";
+$MESS["IPOLSDEK_PICKUP"] = "Ð¡Ð°Ð¼Ð¾Ð²Ñ‹Ð²Ð¾Ð·:";
+$MESS["IPOLSDEK_NO_DELIV"] = "ÐÐµÑ‚ Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ¸.";
+$MESS["IPOLSDEK_DELTERM"] = "Ð¡Ñ€Ð¾Ðº: ";
+$MESS["IPOLSDEK_DAY"] = " Ð´Ð½.";
 ?>

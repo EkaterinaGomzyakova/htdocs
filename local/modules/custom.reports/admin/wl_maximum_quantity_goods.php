@@ -18,7 +18,7 @@ if (!CBXFeatures::IsFeatureEnabled('SaleReports')) {
 IncludeModuleLangFile(__FILE__);
 require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/sale/prolog.php");
 require($DOCUMENT_ROOT . "/bitrix/modules/main/include/prolog_admin_after.php");
-$APPLICATION->SetTitle("Отчет по предельному количеству товаров");
+$APPLICATION->SetTitle("РћС‚С‡РµС‚ РїРѕ РїСЂРµРґРµР»СЊРЅРѕРјСѓ РєРѕР»РёС‡РµСЃС‚РІСѓ С‚РѕРІР°СЂРѕРІ");
 
 $result = [];
 \Bitrix\Main\Loader::includeModule('iblock');
@@ -52,16 +52,16 @@ $array_quantity = [];
 $array_min_quantity = [];
 foreach ($result['items'] as $key => &$item) {
     $item['status_code'] = 0;
-    $item['status'] = '<span style="color: #259501">Достаточно</span>';
+    $item['status'] = '<span style="color: #259501">Р”РѕСЃС‚Р°С‚РѕС‡РЅРѕ</span>';
 
     if ($item['QUANTITY'] <= $item['PROPERTY_MIN_REMAINS_VALUE']) {
         $item['status_code'] = 100;
-        $item['status'] = '<span style="color: #e34848">Требуется заказать</span>';
+        $item['status'] = '<span style="color: #e34848">РўСЂРµР±СѓРµС‚СЃСЏ Р·Р°РєР°Р·Р°С‚СЊ</span>';
     } else {
         $nearQuantity = $item['PROPERTY_MIN_REMAINS_VALUE'] + $item['PROPERTY_MIN_REMAINS_VALUE'] / 100 * 20;
         if ($item['QUANTITY'] <= $nearQuantity) {
             $item['status_code'] = 50;
-            $item['status'] = '<span style="color: #cbd524">Мало</span>';
+            $item['status'] = '<span style="color: #cbd524">РњР°Р»Рѕ</span>';
         }
     }
     if($item['status_code'] == 0){
@@ -93,10 +93,10 @@ $APPLICATION->IncludeComponent('bitrix:main.ui.grid', '', [
     'GRID_ID' => 'wl_maximum_quantity_goods_grid',
     'COLUMNS' => [
         ['id' => 'id', 'name' => 'ID', 'align' => 'left', 'default' => true],
-        ['id' => 'status', 'name' => 'Статус', 'sort' => 'status', 'align' => 'left', 'default' => true],
-        ['id' => 'name', 'name' => 'Название', 'sort' => 'NAME', 'align' => 'left', 'default' => true],
-        ['id' => 'quantity', 'name' => 'Количество на складе', 'sort' => 'quantity', 'align' => 'left', 'default' => true],
-        ['id' => 'min_quantity', 'name' => 'Минимальный остаток', 'sort' => 'min_quantity', 'align' => 'left', 'default' => true],
+        ['id' => 'status', 'name' => 'РЎС‚Р°С‚СѓСЃ', 'sort' => 'status', 'align' => 'left', 'default' => true],
+        ['id' => 'name', 'name' => 'РќР°Р·РІР°РЅРёРµ', 'sort' => 'NAME', 'align' => 'left', 'default' => true],
+        ['id' => 'quantity', 'name' => 'РљРѕР»РёС‡РµСЃС‚РІРѕ РЅР° СЃРєР»Р°РґРµ', 'sort' => 'quantity', 'align' => 'left', 'default' => true],
+        ['id' => 'min_quantity', 'name' => 'РњРёРЅРёРјР°Р»СЊРЅС‹Р№ РѕСЃС‚Р°С‚РѕРє', 'sort' => 'min_quantity', 'align' => 'left', 'default' => true],
     ],
     'ROWS' => $list,
     'SHOW_ROW_CHECKBOXES' => false,

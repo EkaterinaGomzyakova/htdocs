@@ -1,7 +1,7 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetPageProperty("viewed_show", "Y");
-$APPLICATION->SetTitle("ClanBeauty: Êîðåéñêàÿ êîñìåòèêà");
+$APPLICATION->SetTitle("ClanBeauty: ÐšÐ¾Ñ€ÐµÐ¹ÑÐºÐ°Ñ ÐºÐ¾ÑÐ¼ÐµÑ‚Ð¸ÐºÐ°");
 ?>
 
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

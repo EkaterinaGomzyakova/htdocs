@@ -31,10 +31,10 @@ function MyOnAdminListDisplay(&$oAdminList)
         }
 
         if(!empty($arActions)) {
-            $arActions['printSticker']["name"] = "[ClanBeauty] Ïå÷àòü ýòèêåòîê";
+            $arActions['printSticker']["name"] = "[ClanBeauty] ÐŸÐµÑ‡Ð°Ñ‚ÑŒ ÑÑ‚Ð¸ÐºÐµÑ‚Ð¾Ðº";
             $arActions['printSticker']["value"] = "printSticker";
 
-            $arActions['printStickerWithPrice']["name"] = "[ClanBeauty] Ïå÷àòü ýòèêåòîê ñ öåíîé";
+            $arActions['printStickerWithPrice']["name"] = "[ClanBeauty] ÐŸÐµÑ‡Ð°Ñ‚ÑŒ ÑÑ‚Ð¸ÐºÐµÑ‚Ð¾Ðº Ñ Ñ†ÐµÐ½Ð¾Ð¹";
             $arActions['printStickerWithPrice']["value"] = "printStickerWithPrice";
 
             $oAdminList->AddGroupActionTable($arActions);

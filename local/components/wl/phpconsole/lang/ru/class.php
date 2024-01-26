@@ -1,7 +1,7 @@
 <?php
-$MESS['ACCESS_DENIED'] = 'Äîñòóï çàïðåùåí';
-$MESS['FILE_ID_NOT_FOUND'] = 'ID ôàéëà íå íàéäåí';
-$MESS['FILE_CONTENTS_NOT_FOUND'] = 'Ñîäåðæèìîå ôàéëà íå íàéäåíî';
-$MESS['NEW_FILE_TITLE'] = 'Íîâûé ôàéë';
-$MESS['REQUIRED_REQUEST_ARGUMENTS_MISSING'] = 'Íåîáõîäèìûå ïàðàìåòðû çàïðîñà íå íàéäåíû';
-$MESS['FILE_ID_NOT_FOUND'] = 'ID ôàéëà íå íàéäåí';
+$MESS['ACCESS_DENIED'] = 'Ð”Ð¾ÑÑ‚ÑƒÐ¿ Ð·Ð°Ð¿Ñ€ÐµÑ‰ÐµÐ½';
+$MESS['FILE_ID_NOT_FOUND'] = 'ID Ñ„Ð°Ð¹Ð»Ð° Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½';
+$MESS['FILE_CONTENTS_NOT_FOUND'] = 'Ð¡Ð¾Ð´ÐµÑ€Ð¶Ð¸Ð¼Ð¾Ðµ Ñ„Ð°Ð¹Ð»Ð° Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½Ð¾';
+$MESS['NEW_FILE_TITLE'] = 'ÐÐ¾Ð²Ñ‹Ð¹ Ñ„Ð°Ð¹Ð»';
+$MESS['REQUIRED_REQUEST_ARGUMENTS_MISSING'] = 'ÐÐµÐ¾Ð±Ñ…Ð¾Ð´Ð¸Ð¼Ñ‹Ðµ Ð¿Ð°Ñ€Ð°Ð¼ÐµÑ‚Ñ€Ñ‹ Ð·Ð°Ð¿Ñ€Ð¾ÑÐ° Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½Ñ‹';
+$MESS['FILE_ID_NOT_FOUND'] = 'ID Ñ„Ð°Ð¹Ð»Ð° Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½';

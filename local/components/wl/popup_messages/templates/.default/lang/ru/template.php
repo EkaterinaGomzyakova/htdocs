@@ -1,1 +1,1 @@
-<?$MESS["TOAST_CONFIRM_BTN"] = "Ïðèíÿòü";
+<?$MESS["TOAST_CONFIRM_BTN"] = "ÐŸÑ€Ð¸Ð½ÑÑ‚ÑŒ";

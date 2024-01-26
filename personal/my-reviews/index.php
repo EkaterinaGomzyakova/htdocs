@@ -1,6 +1,6 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
-$APPLICATION->SetTitle("Ìîè îòçûâû");
+$APPLICATION->SetTitle("ÐœÐ¾Ð¸ Ð¾Ñ‚Ð·Ñ‹Ð²Ñ‹");
 if (!$USER->IsAuthorized()) {
     LocalRedirect('/auth/');
 } else { ?>

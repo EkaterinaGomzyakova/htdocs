@@ -19,9 +19,9 @@
                 <? endif; ?>
             </li>
         <? endforeach; ?>
-        <li><a href="#" class="js-brands-nav-ru">ΐ - ί</a></li>
+        <li><a href="#" class="js-brands-nav-ru">Π - Π―</a></li>
         <li><a href="#" class="js-brands-nav-en" style="display: none">A - Z</a></li>
-        <li><a href="#" class="js-brands-first-char" data-symb="all">Βρε απενδϋ</a></li>
+        <li><a href="#" class="js-brands-first-char" data-symb="all">Π’ΡΠµ Π±Ρ€ΠµΠ½Π΄Ρ‹</a></li>
     </ul>
 <?if($arResult["ITEMS"]):?>
 	<div class="brand_wrapper">

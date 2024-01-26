@@ -1,1 +1,1 @@
-<img loading="lazy" alt="ClanBeauty: êîñìåòèêà îíëàéí" src="/upload/square-light-logo.svg" title="ClanBeauty: êîñìåòèêà îíëàéí">
+<img loading="lazy" alt="ClanBeauty: ÐºÐ¾ÑÐ¼ÐµÑ‚Ð¸ÐºÐ° Ð¾Ð½Ð»Ð°Ð¹Ð½" src="/upload/square-light-logo.svg" title="ClanBeauty: ÐºÐ¾ÑÐ¼ÐµÑ‚Ð¸ÐºÐ° Ð¾Ð½Ð»Ð°Ð¹Ð½">

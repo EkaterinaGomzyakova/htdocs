@@ -1,4 +1,4 @@
 <?
-$MESS['S_MORE_ITEMS'] = "Åù¸";
-$MESS['CT_BST_SEARCH_BUTTON'] = "Íàéòè";
+$MESS['S_MORE_ITEMS'] = "Ð•Ñ‰Ñ‘";
+$MESS['CT_BST_SEARCH_BUTTON'] = "ÐÐ°Ð¹Ñ‚Ð¸";
 ?>

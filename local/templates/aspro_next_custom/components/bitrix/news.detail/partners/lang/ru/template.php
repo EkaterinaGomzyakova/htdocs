@@ -1,3 +1,3 @@
 <?
-$MESS['LINKED_PRODUCTS_HEADER'] = "Òîâàðû ";
+$MESS['LINKED_PRODUCTS_HEADER'] = "Ð¢Ð¾Ð²Ð°Ñ€Ñ‹ ";
 ?>

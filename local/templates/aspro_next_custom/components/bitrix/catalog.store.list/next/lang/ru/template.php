@@ -1,11 +1,11 @@
 <?
-$MESS["S_PHONE"] = "òåë:";
-$MESS["S_SCHEDULE"] = "ãðàôèê:";
-$MESS["PHONE"] = "Òåëåôîí:";
-$MESS["SCHEDULE"] = "Ðåæèì ðàáîòû";
-$MESS["ADDRESS"] = "Àäðåñ:";
-$MESS["ADDITIONAL_INFORMATION"] = "Äîïîëíèòåëüíî";
-$MESS["STORES_TITLE"] = "Íàøè ìàãàçèíû";
-$MESS["ALL_STORES"] = "Âñå ìàãàçèíû";
-$MESS["ALL_STORES_ON_MAP"] = "Ïîñìîòðåòü âñå ìàãàçèíû íà êàðòå";
+$MESS["S_PHONE"] = "Ñ‚ÐµÐ»:";
+$MESS["S_SCHEDULE"] = "Ð³Ñ€Ð°Ñ„Ð¸Ðº:";
+$MESS["PHONE"] = "Ð¢ÐµÐ»ÐµÑ„Ð¾Ð½:";
+$MESS["SCHEDULE"] = "Ð ÐµÐ¶Ð¸Ð¼ Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹";
+$MESS["ADDRESS"] = "ÐÐ´Ñ€ÐµÑ:";
+$MESS["ADDITIONAL_INFORMATION"] = "Ð”Ð¾Ð¿Ð¾Ð»Ð½Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ð¾";
+$MESS["STORES_TITLE"] = "ÐÐ°ÑˆÐ¸ Ð¼Ð°Ð³Ð°Ð·Ð¸Ð½Ñ‹";
+$MESS["ALL_STORES"] = "Ð’ÑÐµ Ð¼Ð°Ð³Ð°Ð·Ð¸Ð½Ñ‹";
+$MESS["ALL_STORES_ON_MAP"] = "ÐŸÐ¾ÑÐ¼Ð¾Ñ‚Ñ€ÐµÑ‚ÑŒ Ð²ÑÐµ Ð¼Ð°Ð³Ð°Ð·Ð¸Ð½Ñ‹ Ð½Ð° ÐºÐ°Ñ€Ñ‚Ðµ";
 ?>

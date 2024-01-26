@@ -9,12 +9,12 @@ use Bitrix\Main\UI\PageNavigation;
 require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_before.php");
 require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_after.php");
 Asset::getInstance()->addJs('/local/modules/wl.snailshop/admin/reports/wl_purchase_price/script.js');
-$APPLICATION->SetTitle("Óñòàíîâêà ðîçíè÷íûõ öåí");
+$APPLICATION->SetTitle("Ð£ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° Ñ€Ð¾Ð·Ð½Ð¸Ñ‡Ð½Ñ‹Ñ… Ñ†ÐµÐ½");
 try{
     Loader::includeModule('iblock');
     Loader::IncludeModule("wl.snailshop");
     if (!\WL\SnailShop::userIsStaff()) {
-        throw new Exception('Äîñòóï çàïðåùåí');
+        throw new Exception('Ð”Ð¾ÑÑ‚ÑƒÐ¿ Ð·Ð°Ð¿Ñ€ÐµÑ‰ÐµÐ½');
     }
     $gridID = 'wl_purchasing_price';
     $grid_options = new Options($gridID);
@@ -26,7 +26,7 @@ try{
     $currentOptions = $grid_options->getCurrentOptions();
     $sort = $grid_options->getSorting();
     $maxCount = (empty($currentOptions['page_size'])) ? 20 : $currentOptions['page_size'];
-    //Ñïèñîê áðåíäîâ
+    //Ð¡Ð¿Ð¸ÑÐ¾Ðº Ð±Ñ€ÐµÐ½Ð´Ð¾Ð²
     $brands = [];
     $filter = ['IBLOCK_ID' => BRANDS_IBLOCK_ID, 'ACTIVE' => 'Y'];
     if ($filterData['BRAND']) {
@@ -38,7 +38,7 @@ try{
     }
     $nav->allowAllRecords(true)->setPageSize($maxCount)->initFromUri();
 
-    //Ñïèñîê âñåõ òîâàðîâ
+    //Ð¡Ð¿Ð¸ÑÐ¾Ðº Ð²ÑÐµÑ… Ñ‚Ð¾Ð²Ð°Ñ€Ð¾Ð²
     $elements = [];
     $elementsID = [];
     $filter = ['IBLOCK_ID' => GOODS_IBLOCK_ID];
@@ -58,21 +58,21 @@ try{
         $elementsID[] = $row['ID'];
     }
 
-    //Ñïèñîê äîêóìåíòîâ çàêóïêè
+    //Ð¡Ð¿Ð¸ÑÐ¾Ðº Ð´Ð¾ÐºÑƒÐ¼ÐµÐ½Ñ‚Ð¾Ð² Ð·Ð°ÐºÑƒÐ¿ÐºÐ¸
     $catalogDocsElement = [];
     $rows = CCatalogStoreDocsElement::getList(['ID' => 'DESC'], ['ELEMENT_ID' => $elementsID], false, false, ['ID', 'ELEMENT_ID', 'PURCHASING_PRICE', 'DOC_ID']);
     while ($row = $rows->fetch()) {
         $catalogDocsElement[$row['ID']] = $row;
     }
 
-    //Ñïèñîê ïðîâåäåííûõ äîêóìåíòîâ
+    //Ð¡Ð¿Ð¸ÑÐ¾Ðº Ð¿Ñ€Ð¾Ð²ÐµÐ´ÐµÐ½Ð½Ñ‹Ñ… Ð´Ð¾ÐºÑƒÐ¼ÐµÐ½Ñ‚Ð¾Ð²
     $catalogStoreDocs = [];
     $rows = CCatalogDocs::getList([], ['ID' => array_column($catalogDocsElement, 'DOC_ID'), 'DOC_TYPE' => 'A', 'STATUS' => 'Y'], false, false, ['ID']);
     while ($row = $rows->fetch()) {
         $catalogStoreDocs[$row['ID']] = $row;
     }
 
-    //Çàïîëíÿåì çàêóïî÷íûå öåíû
+    //Ð—Ð°Ð¿Ð¾Ð»Ð½ÑÐµÐ¼ Ð·Ð°ÐºÑƒÐ¿Ð¾Ñ‡Ð½Ñ‹Ðµ Ñ†ÐµÐ½Ñ‹
     foreach ($catalogDocsElement as $element) {
         if (isset($catalogStoreDocs[$element['DOC_ID']])) {
             if (isset($elements[$element['ELEMENT_ID']])) {
@@ -81,7 +81,7 @@ try{
         }
     }
 
-    //Ðîçíè÷íûå öåíû
+    //Ð Ð¾Ð·Ð½Ð¸Ñ‡Ð½Ñ‹Ðµ Ñ†ÐµÐ½Ñ‹
     $rows = PriceTable::getList([
         'filter' => ['PRODUCT_ID' => $elementsID],
         'select' => ['ID', 'PRICE', 'PRODUCT_ID']
@@ -95,7 +95,7 @@ try{
         $item = [
             'ID' => $element['ID'],
             'BRAND_ID' => $element['BRAND']['ID'],
-            'ACTIVE' => $element['ACTIVE'] == 'Y' ? 'Äà' : 'Íåò',
+            'ACTIVE' => $element['ACTIVE'] == 'Y' ? 'Ð”Ð°' : 'ÐÐµÑ‚',
             'BRAND' => $element['BRAND']['NAME'],
             'NAME' => $element['NAME'],
             'OLD_PURCHASING_PRICE' => CCurrencyLang::CurrencyFormat($element['PURCHASING_PRICE'][1]['PURCHASING_PRICE'], 'RUB'),
@@ -111,16 +111,16 @@ try{
     foreach ($brands as $brand) {
         $list[$brand['ID']] = $brand['NAME'];
     }
-    $filter[] = ['id' => 'BRAND', 'name' => 'Áðåíä', 'type' => 'list', 'items' => $list, 'default' => true];
-    $filter[] = ['id' => 'ACTIVE', 'name' => 'Àêòèâíîñòü', 'type' => 'list', 'items' => ['Y' => 'Äà', 'N' => 'Íåò'], 'default' => true];
+    $filter[] = ['id' => 'BRAND', 'name' => 'Ð‘Ñ€ÐµÐ½Ð´', 'type' => 'list', 'items' => $list, 'default' => true];
+    $filter[] = ['id' => 'ACTIVE', 'name' => 'ÐÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚ÑŒ', 'type' => 'list', 'items' => ['Y' => 'Ð”Ð°', 'N' => 'ÐÐµÑ‚'], 'default' => true];
 
     $arHeaders = array(
-        ["id" => "BRAND", "name" => "Áðåíä", "sort" => false, "default" => true, "align" => "left"],
-        ["id" => "ACTIVE", "name" => "Àêòèâíîñòü", "sort" => false, "default" => true, "align" => "left"],
-        ["id" => "NAME", "name" => "Íàèìåíîâàíèå", "sort" => false, "default" => true, "align" => "left"],
-        ["id" => "OLD_PURCHASING_PRICE", "name" => "Ïðåäûäóùàÿ çàêóïî÷íàÿ öåíà", "sort" => false, "default" => true, "align" => "right"],
-        ["id" => "PURCHASING_PRICE", "name" => "Çàêóïî÷íàÿ öåíà", "sort" => false, "default" => true, "align" => "right"],
-        ["id" => "DISPLAY_PRICE", "name" => "Ðîçíè÷íàÿ öåíà", "sort" => false, "default" => true, "align" => "right"],
+        ["id" => "BRAND", "name" => "Ð‘Ñ€ÐµÐ½Ð´", "sort" => false, "default" => true, "align" => "left"],
+        ["id" => "ACTIVE", "name" => "ÐÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚ÑŒ", "sort" => false, "default" => true, "align" => "left"],
+        ["id" => "NAME", "name" => "ÐÐ°Ð¸Ð¼ÐµÐ½Ð¾Ð²Ð°Ð½Ð¸Ðµ", "sort" => false, "default" => true, "align" => "left"],
+        ["id" => "OLD_PURCHASING_PRICE", "name" => "ÐŸÑ€ÐµÐ´Ñ‹Ð´ÑƒÑ‰Ð°Ñ Ð·Ð°ÐºÑƒÐ¿Ð¾Ñ‡Ð½Ð°Ñ Ñ†ÐµÐ½Ð°", "sort" => false, "default" => true, "align" => "right"],
+        ["id" => "PURCHASING_PRICE", "name" => "Ð—Ð°ÐºÑƒÐ¿Ð¾Ñ‡Ð½Ð°Ñ Ñ†ÐµÐ½Ð°", "sort" => false, "default" => true, "align" => "right"],
+        ["id" => "DISPLAY_PRICE", "name" => "Ð Ð¾Ð·Ð½Ð¸Ñ‡Ð½Ð°Ñ Ñ†ÐµÐ½Ð°", "sort" => false, "default" => true, "align" => "right"],
     );
     ?>
     <link rel="stylesheet" type="text/css" href="/local/modules/wl.snailshop/admin/reports/wl_purchase_price/style.css">

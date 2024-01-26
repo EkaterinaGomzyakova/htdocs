@@ -24,14 +24,14 @@ if (!empty($request->get('action'))) {
         case 'confirmConsentProcessingPersonalData':
             $APPLICATION->RestartBuffer();
             if (empty($request['USER_ID'])) {
-                throw new Exception('Пользователь не задан');
+                throw new Exception('РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ РЅРµ Р·Р°РґР°РЅ');
             }
             $user = \Bitrix\Main\UserTable::getList([
                 'filter' => ['ID' => $request['USER_ID']],
                 'select' => ['ID', 'NAME', 'LAST_NAME', 'SECOND_NAME', 'PERSONAL_PHONE']
             ])->fetch();
             if (empty($user)) {
-                throw new Exception('Пользователь не найден');
+                throw new Exception('РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ РЅРµ РЅР°Р№РґРµРЅ');
             }
             $cuser = new CUser();
             $cuser->Update($user['ID'], ['UF_CONSENT_PROCESSING' => 1]);

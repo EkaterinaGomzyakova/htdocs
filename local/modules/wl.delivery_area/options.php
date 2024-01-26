@@ -19,22 +19,22 @@ if (Option::get($module_id, 'yandex_api_key') && Option::get($module_id, 'yandex
 $aTabs = [
     [
         "DIV" => "wl_delivery_area_tab_1",
-        "TAB" => "Îñíîâíûå íàñòðîéêè",
-        "TITLE" => "Îñíîâíûå íàñòðîéêè",
+        "TAB" => "ÐžÑÐ½Ð¾Ð²Ð½Ñ‹Ðµ Ð½Ð°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸",
+        "TITLE" => "ÐžÑÐ½Ð¾Ð²Ð½Ñ‹Ðµ Ð½Ð°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸",
         "OPTIONS" => [
-            'map' => ['yandex_coordinates', 'Êîîðäèíàòû îáëàñòè', '', ['text']],
-            ['price_in_area', 'Ñòîèìîñòü äîñòàâêè âíóòðè çîíû:', '', ['text', 10]],
-            ['price_out_area', 'Ñòîèìîñòü äîñòàâêè âíå çîíû:', '', ['text', 10]],
+            'map' => ['yandex_coordinates', 'ÐšÐ¾Ð¾Ñ€Ð´Ð¸Ð½Ð°Ñ‚Ñ‹ Ð¾Ð±Ð»Ð°ÑÑ‚Ð¸', '', ['text']],
+            ['price_in_area', 'Ð¡Ñ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒ Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ¸ Ð²Ð½ÑƒÑ‚Ñ€Ð¸ Ð·Ð¾Ð½Ñ‹:', '', ['text', 10]],
+            ['price_out_area', 'Ð¡Ñ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒ Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ¸ Ð²Ð½Ðµ Ð·Ð¾Ð½Ñ‹:', '', ['text', 10]],
         ]
     ],
     [
         "DIV" => "wl_delivery_area_tab_2",
-        "TAB" => "Ñëóæåáíûå äàííûå",
-        "TITLE" => "Ñëóæåáíûå äàííûå",
+        "TAB" => "Ð¡Ð»ÑƒÐ¶ÐµÐ±Ð½Ñ‹Ðµ Ð´Ð°Ð½Ð½Ñ‹Ðµ",
+        "TITLE" => "Ð¡Ð»ÑƒÐ¶ÐµÐ±Ð½Ñ‹Ðµ Ð´Ð°Ð½Ð½Ñ‹Ðµ",
         "OPTIONS" => [
-            ['yandex_api_key', 'Êëþ÷ Yandex.Êàðòû:', '', ['text', 80]],
-            ['yandex_suggests_api_key', 'Êëþ÷ Ïîäñêàçîê Yandex.Êàðòû:', '', ['text', 80]],
-            ['property_address_delivery', 'Ñèìâîëüíûé êîä ñâîéñòâà ñ àäðåñîì äîñòàâêè', 'WL_DELIVERY_ADDRESS', ['text', 80]],
+            ['yandex_api_key', 'ÐšÐ»ÑŽÑ‡ Yandex.ÐšÐ°Ñ€Ñ‚Ñ‹:', '', ['text', 80]],
+            ['yandex_suggests_api_key', 'ÐšÐ»ÑŽÑ‡ ÐŸÐ¾Ð´ÑÐºÐ°Ð·Ð¾Ðº Yandex.ÐšÐ°Ñ€Ñ‚Ñ‹:', '', ['text', 80]],
+            ['property_address_delivery', 'Ð¡Ð¸Ð¼Ð²Ð¾Ð»ÑŒÐ½Ñ‹Ð¹ ÐºÐ¾Ð´ ÑÐ²Ð¾Ð¹ÑÑ‚Ð²Ð° Ñ Ð°Ð´Ñ€ÐµÑÐ¾Ð¼ Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ¸', 'WL_DELIVERY_ADDRESS', ['text', 80]],
         ]
     ]
 ];
@@ -75,6 +75,6 @@ $tabControl->Begin();
 
         } ?>
         <?php $tabControl->Buttons(); ?>
-        <input type="submit" name="apply" value="Ñîõðàíèòü" class="adm-btn-save">
+        <input type="submit" name="apply" value="Ð¡Ð¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ" class="adm-btn-save">
     </form>
 <?php $tabControl->End(); ?>

@@ -1,6 +1,6 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Ëè÷íûé êàáèíåò");
+$APPLICATION->SetTitle("Ğ›Ğ¸Ñ‡Ğ½Ñ‹Ğ¹ ĞºĞ°Ğ±Ğ¸Ğ½ĞµÑ‚");
 ?>
 <?
 global $USER;
@@ -90,7 +90,7 @@ else{
 		"ONLY_INNER_FULL" => "N",
 		"ORDERS_PER_PAGE" => "20",
 		"PROFILES_PER_PAGE" => "20",
-		"MAIN_CHAIN_NAME" => "Ìîé êàáèíåò",
+		"MAIN_CHAIN_NAME" => "ĞœĞ¾Ğ¹ ĞºĞ°Ğ±Ğ¸Ğ½ĞµÑ‚",
 		"ORDER_REFRESH_PRICES" => "N",
 		"ORDER_DISALLOW_CANCEL" => "N",
 		"SEF_URL_TEMPLATES" => array(

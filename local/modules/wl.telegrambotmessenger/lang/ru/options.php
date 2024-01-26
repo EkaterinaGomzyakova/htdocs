@@ -1,9 +1,9 @@
 <?
-$MESS["WL_TELEGRAM_BOT_MESSENGER_MAIN_TAB_SET"] = "Íàñòðîéêè Òåëåãðàì áîòà";
-$MESS["FALBAR_TOTOP_OPTIONS_TAB_API_KEY"] = "Ââåäèòå API-êëþ÷ áîòà:";
-$MESS["FALBAR_TOTOP_OPTIONS_TAB_COMMON"] = "Îáùèå";
-$MESS["FALBAR_TOTOP_OPTIONS_NAME_BOT"] = "Ââåäèòå èìÿ Òåëåãðàì-áîòà:";
-$MESS["FALBAR_TOTOP_OPTIONS_INPUT_APPLY"]   = "Ïðèìåíèòü";
-$MESS["FALBAR_TOTOP_OPTIONS_INPUT_DEFAULT"] = "Ïî óìîë÷àíèþ";
-$MESS["FALBAR_TOTOP_OPTIONS_CHAT_ID"] = "Ââåäèòå ID ÷àòà:";
+$MESS["WL_TELEGRAM_BOT_MESSENGER_MAIN_TAB_SET"] = "ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸ Ð¢ÐµÐ»ÐµÐ³Ñ€Ð°Ð¼ Ð±Ð¾Ñ‚Ð°";
+$MESS["FALBAR_TOTOP_OPTIONS_TAB_API_KEY"] = "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ API-ÐºÐ»ÑŽÑ‡ Ð±Ð¾Ñ‚Ð°:";
+$MESS["FALBAR_TOTOP_OPTIONS_TAB_COMMON"] = "ÐžÐ±Ñ‰Ð¸Ðµ";
+$MESS["FALBAR_TOTOP_OPTIONS_NAME_BOT"] = "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð¸Ð¼Ñ Ð¢ÐµÐ»ÐµÐ³Ñ€Ð°Ð¼-Ð±Ð¾Ñ‚Ð°:";
+$MESS["FALBAR_TOTOP_OPTIONS_INPUT_APPLY"]   = "ÐŸÑ€Ð¸Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ";
+$MESS["FALBAR_TOTOP_OPTIONS_INPUT_DEFAULT"] = "ÐŸÐ¾ ÑƒÐ¼Ð¾Ð»Ñ‡Ð°Ð½Ð¸ÑŽ";
+$MESS["FALBAR_TOTOP_OPTIONS_CHAT_ID"] = "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ ID Ñ‡Ð°Ñ‚Ð°:";
 ?>

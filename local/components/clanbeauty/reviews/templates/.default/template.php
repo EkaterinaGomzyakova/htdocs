@@ -43,7 +43,7 @@
         "CACHE_GROUPS" => "Y",
         "DISPLAY_TOP_PAGER" => "Y",
         "DISPLAY_BOTTOM_PAGER" => "Y",
-        "PAGER_TITLE" => "Новости",
+        "PAGER_TITLE" => "РќРѕРІРѕСЃС‚Рё",
         "PAGER_SHOW_ALWAYS" => "Y",
         "PAGER_TEMPLATE" => "",
         "PAGER_DESC_NUMBERING" => "N",
@@ -63,7 +63,7 @@
 );?>
 
 <?if(!empty($arResult['UNPUBLISHED_COMMENTS'])) { ?>
-    <div class="unpublished-comments-main-title">На проверке</div>
+    <div class="unpublished-comments-main-title">РќР° РїСЂРѕРІРµСЂРєРµ</div>
     <div id="js-unpublished-comments" class="unpublished-comments">
         <? foreach ($arResult['UNPUBLISHED_COMMENTS'] as $arItem) { ?>
             <div class="unpublished-comments-item">
@@ -71,13 +71,13 @@
                 <div class="unpublished-comments-text"><?=$arItem["PREVIEW_TEXT"]?></div>
                 <? if(!empty($arItem["PROPERTY_DIGNITY_VALUE"])) { ?>
                     <div class="unpublished-comments-prop">
-                        <div class="unpublished-comments-title">Достоинства</div>
+                        <div class="unpublished-comments-title">Р”РѕСЃС‚РѕРёРЅСЃС‚РІР°</div>
                         <div class="unpublished-comments-text"><?=$arItem["PROPERTY_DIGNITY_VALUE"]?></div>
                     </div>
                 <? } ?>
                 <? if(!empty($arItem["PROPERTY_FAULT_VALUE"])) { ?>
                     <div class="unpublished-comments-prop">
-                        <div class="unpublished-comments-title">Недостатки</div>
+                        <div class="unpublished-comments-title">РќРµРґРѕСЃС‚Р°С‚РєРё</div>
                         <div class="unpublished-comments-text"><?=$arItem["PROPERTY_FAULT_VALUE"]?></div>
                     </div>
                 <? } ?>
@@ -87,7 +87,7 @@
 <? } ?>
 
 <?if(!empty($arResult['PUBLISHED_COMMENTS'])) { ?>
-    <div class="unpublished-comments-main-title">Опубликованы</div>
+    <div class="unpublished-comments-main-title">РћРїСѓР±Р»РёРєРѕРІР°РЅС‹</div>
     <div id="js-published-comments" class="unpublished-comments published-comments owl-carousel">
         <? foreach ($arResult['PUBLISHED_COMMENTS'] as $arItem) { ?>
             <div class="unpublished-comments-item">
@@ -95,17 +95,17 @@
                 <div class="unpublished-comments-text"><?=$arItem["PREVIEW_TEXT"]?></div>
                 <? if(!empty($arItem["PROPERTY_DIGNITY_VALUE"])) { ?>
                     <div class="unpublished-comments-prop">
-                        <div class="unpublished-comments-title">Достоинства</div>
+                        <div class="unpublished-comments-title">Р”РѕСЃС‚РѕРёРЅСЃС‚РІР°</div>
                         <div class="unpublished-comments-text"><?= $arItem["PROPERTY_DIGNITY_VALUE"]?></div>
                     </div>
                 <? } ?>
                 <? if(!empty($arItem["PROPERTY_FAULT_VALUE"])) { ?>
                     <div class="unpublished-comments-prop">
-                        <div class="unpublished-comments-title">Недостатки</div>
+                        <div class="unpublished-comments-title">РќРµРґРѕСЃС‚Р°С‚РєРё</div>
                         <div class="unpublished-comments-text"><?= $arItem["PROPERTY_FAULT_VALUE"]?></div>
                     </div>
                 <? } ?>
-                <a class="btn btn-default btn-lg white" href="<?= $arItem["DETAIL_PAGE_URL"]?>?open_review=Y">Посмотреть</a>
+                <a class="btn btn-default btn-lg white" href="<?= $arItem["DETAIL_PAGE_URL"]?>?open_review=Y">РџРѕСЃРјРѕС‚СЂРµС‚СЊ</a>
             </div>
         <? } ?>
     </div>

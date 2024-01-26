@@ -1,4 +1,4 @@
 <?
-	$MESS["placeholder"] = "Ïîèñê ïî ñàéòó";
-	$MESS["CATEGORY_PRODUÑTCS_SEARCH_NAME"] = "Òîâàðû";
+	$MESS["placeholder"] = "ÐŸÐ¾Ð¸ÑÐº Ð¿Ð¾ ÑÐ°Ð¹Ñ‚Ñƒ";
+	$MESS["CATEGORY_PRODUÐ¡TCS_SEARCH_NAME"] = "Ð¢Ð¾Ð²Ð°Ñ€Ñ‹";
 ?>

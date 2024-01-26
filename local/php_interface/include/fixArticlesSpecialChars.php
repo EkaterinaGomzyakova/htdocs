@@ -20,8 +20,8 @@ class ArticlesReplace
 
     public static function replaceWrongChar($string) {
         static $replaceTable = [
-            'è&#774;' => "é",
-            'å&#776;' => "¸",
+            'Ğ¸&#774;' => "Ğ¹",
+            'Ğµ&#776;' => "Ñ‘",
             '&#10240;' => ""
         ];
         return str_replace(array_keys($replaceTable), array_values($replaceTable), $string);

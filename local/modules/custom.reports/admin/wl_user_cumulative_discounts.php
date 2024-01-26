@@ -77,7 +77,7 @@ while ($arUser = $dbUsers->fetch()) {
 		"USER_ID" => $arUser['ID'],
 		"NAME" => $arUser['NAME'] . " " . $arUser['LAST_NAME'],
 		"PHONE" => $parsedPhone->format(Format::E164),
-		"DENY_SMS" => $arUser['UF_DENY_SMS'] ? 'Да' : 'Нет',
+		"DENY_SMS" => $arUser['UF_DENY_SMS'] ? 'Р”Р°' : 'РќРµС‚',
 	];
 
 	$tmpDiscount = end(CCatalogDiscountSave::GetDiscount(["USER_ID" => $arUser['ID'], "USER_GROUPS" => CUser::GetUserGroup($arUser['ID']), "SITE_ID" => "s1"]));
@@ -136,12 +136,12 @@ $arResult['ITEMS'] = $arUsers;
 
 $lAdmin->AddHeaders(array(
 	array("id" => "USER_ID", "content" => "ID", "sort" => "USER_ID", "default" => true),
-	array("id" => "NAME", "content" => "Имя",  "sort" => "NAME", "default" => true, "align" => "left"),
-	array("id" => "PHONE", "content" => "Телефон",  "sort" => "PHONE", "default" => true, "align" => "left"),
-	array("id" => "DISCOUNT", "content" => "Скидка",  "sort" => "DISCOUNT", "default" => true, "align" => "left"),
-	array("id" => "LAST_ORDER_DATE", "content" => "Последний заказ",  "sort" => "LAST_ORDER_DATE", "default" => true, "align" => "left"),
-	array("id" => "TOTAL_SUM", "content" => "Сумма покупок",  "sort" => "TOTAL_SUM", "default" => true, "align" => "left"),
-	array("id" => "DENY_SMS", "content" => "Отказ от смс",  "sort" => "DENY_SMS", "default" => true, "align" => "left"),
+	array("id" => "NAME", "content" => "РРјСЏ",  "sort" => "NAME", "default" => true, "align" => "left"),
+	array("id" => "PHONE", "content" => "РўРµР»РµС„РѕРЅ",  "sort" => "PHONE", "default" => true, "align" => "left"),
+	array("id" => "DISCOUNT", "content" => "РЎРєРёРґРєР°",  "sort" => "DISCOUNT", "default" => true, "align" => "left"),
+	array("id" => "LAST_ORDER_DATE", "content" => "РџРѕСЃР»РµРґРЅРёР№ Р·Р°РєР°Р·",  "sort" => "LAST_ORDER_DATE", "default" => true, "align" => "left"),
+	array("id" => "TOTAL_SUM", "content" => "РЎСѓРјРјР° РїРѕРєСѓРїРѕРє",  "sort" => "TOTAL_SUM", "default" => true, "align" => "left"),
+	array("id" => "DENY_SMS", "content" => "РћС‚РєР°Р· РѕС‚ СЃРјСЃ",  "sort" => "DENY_SMS", "default" => true, "align" => "left"),
 ));
 $arVisibleColumns = $lAdmin->GetVisibleHeaderColumns();
 
@@ -160,7 +160,7 @@ while ($arResult = $dbResult->GetNext()) {
 		$row->AddViewField("USER_ID", $arResult['USER_ID']);
 		$row->AddViewField("NAME", $arResult['NAME']);
 		$row->AddViewField("PHONE", $arResult['PHONE']);
-		$row->AddViewField("DISCOUNT", $arResult['DISCOUNT'] ? $arResult['DISCOUNT'] . "%" : "—");
+		$row->AddViewField("DISCOUNT", $arResult['DISCOUNT'] ? $arResult['DISCOUNT'] . "%" : "вЂ”");
 		$row->AddViewField("LAST_ORDER_DATE", $arResult['LAST_ORDER_DATE']);
 		$row->AddViewField("TOTAL_SUM", $arResult['TOTAL_SUM']);
 		$row->AddViewField("DENY_SMS", $arResult['DENY_SMS']);
@@ -184,7 +184,7 @@ $lAdmin->CheckListMode();
 /****************************************************************************/
 /***********  MAIN PAGE  ****************************************************/
 /****************************************************************************/
-$APPLICATION->SetTitle("Накопительные скидки покупателей");
+$APPLICATION->SetTitle("РќР°РєРѕРїРёС‚РµР»СЊРЅС‹Рµ СЃРєРёРґРєРё РїРѕРєСѓРїР°С‚РµР»РµР№");
 
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_after.php");
 ?>
@@ -193,14 +193,14 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 	$oFilter = new CAdminFilter(
 		$sTableID . "_filter",
 		[
-			"Без отказа от смс"
+			"Р‘РµР· РѕС‚РєР°Р·Р° РѕС‚ СЃРјСЃ"
 		]
 	);
 
 	$oFilter->Begin();
 	?>
 	<tr>
-		<td>Без отказа от смс:</td>
+		<td>Р‘РµР· РѕС‚РєР°Р·Р° РѕС‚ СЃРјСЃ:</td>
 		<td>
 			<input type="checkbox" name="filter_deny_sms" <? if ($filter_deny_sms == true) echo "checked"; ?> value="Y" />
 		</td>

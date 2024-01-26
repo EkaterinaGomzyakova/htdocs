@@ -13,6 +13,6 @@ $APPLICATION->SetAdditionalCSS('/local/gadgets/wl/generate_certificate/style.css
             <input type="text" width="100%" name="IDS" value="" style="width: 100%; width: -webkit-fill-available;">
         </label>
         <br>
-        <input type="submit" class="adm-btn-save" value="Ñãåíåðèðîâàòü"/>
+        <input type="submit" class="adm-btn-save" value="Ð¡Ð³ÐµÐ½ÐµÑ€Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ"/>
     </div>
 </form>

@@ -1,12 +1,12 @@
 <?
-	$MESS["S_PHONE"] = "òåë:";
-	$MESS["S_SCHEDULE"] = "ãðàôèê ðàáîòû:";
-	$MESS["MEASURE_DEFAULT"] = "øò.";
-	$MESS["BY_ORDER"] = "íà çàêàç";
-	$MESS["SUFFICIENT_GOODS"] = "äîñòàòî÷íî";
-	$MESS["NO_GOODS"] = "îòñóòñòâóåò";
-	$MESS["FEW_GOODS"] = "ìàëî";
-	$MESS["MANY_GOODS"] = "ìíîãî";
-	$MESS["BALANCES"] = "Îáùåå êîëè÷åñòâî íà ñêëàäàõ";
-	$MESS["NO_STORES"] = "Íåò ñêëàäîâ";
+	$MESS["S_PHONE"] = "Ñ‚ÐµÐ»:";
+	$MESS["S_SCHEDULE"] = "Ð³Ñ€Ð°Ñ„Ð¸Ðº Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹:";
+	$MESS["MEASURE_DEFAULT"] = "ÑˆÑ‚.";
+	$MESS["BY_ORDER"] = "Ð½Ð° Ð·Ð°ÐºÐ°Ð·";
+	$MESS["SUFFICIENT_GOODS"] = "Ð´Ð¾ÑÑ‚Ð°Ñ‚Ð¾Ñ‡Ð½Ð¾";
+	$MESS["NO_GOODS"] = "Ð¾Ñ‚ÑÑƒÑ‚ÑÑ‚Ð²ÑƒÐµÑ‚";
+	$MESS["FEW_GOODS"] = "Ð¼Ð°Ð»Ð¾";
+	$MESS["MANY_GOODS"] = "Ð¼Ð½Ð¾Ð³Ð¾";
+	$MESS["BALANCES"] = "ÐžÐ±Ñ‰ÐµÐµ ÐºÐ¾Ð»Ð¸Ñ‡ÐµÑÑ‚Ð²Ð¾ Ð½Ð° ÑÐºÐ»Ð°Ð´Ð°Ñ…";
+	$MESS["NO_STORES"] = "ÐÐµÑ‚ ÑÐºÐ»Ð°Ð´Ð¾Ð²";
 ?>

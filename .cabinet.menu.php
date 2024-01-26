@@ -1,91 +1,91 @@
 <?
 $aMenuLinks = Array(
 	Array(
-		"Мой кабинет", 
+		"РњРѕР№ РєР°Р±РёРЅРµС‚", 
 		"/personal/index.php", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	array(
-		"Избранное",
+		"РР·Р±СЂР°РЅРЅРѕРµ",
 		"/personal/wishlist/",
 		array(),
 		array(),
 		""
 	),
     array(
-        "Мои отзывы",
+        "РњРѕРё РѕС‚Р·С‹РІС‹",
         "/personal/my-reviews/",
         array(),
         array(),
         ""
     ),
     Array(
-        "Мои покупки",
+        "РњРѕРё РїРѕРєСѓРїРєРё",
         "/personal/shopping-list/",
         Array(),
         Array(),
         ""
     ),
 	Array(
-		"Мои заказы",
+		"РњРѕРё Р·Р°РєР°Р·С‹",
 		"/personal/orders/",
 		Array(),
 		Array(),
 		""
 	),
 	Array(
-		"Личные данные", 
+		"Р›РёС‡РЅС‹Рµ РґР°РЅРЅС‹Рµ", 
 		"/personal/private/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Сменить пароль", 
+		"РЎРјРµРЅРёС‚СЊ РїР°СЂРѕР»СЊ", 
 		"/personal/change-password/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Выйти", 
+		"Р’С‹Р№С‚Рё", 
 		"?logout=yes&login=yes", 
 		Array(), 
 		Array("class"=>"exit", "BLOCK"=>"<i class='icons'><svg id='Exit.svg' xmlns='http://www.w3.org/2000/svg' width='8' height='8.031' viewBox='0 0 8 8.031'><path id='Rounded_Rectangle_82_copy_2' data-name='Rounded Rectangle 82 copy 2' class='cls-1' d='M333.831,608.981l2.975,2.974a0.6,0.6,0,0,1-.85.85l-2.975-2.974-2.974,2.974a0.6,0.6,0,0,1-.85-0.85l2.974-2.974-2.974-2.975a0.6,0.6,0,0,1,.85-0.849l2.974,2.974,2.975-2.974a0.6,0.6,0,0,1,.85.849Z' transform='translate(-329 -604.969)'/></svg></i>"), 
 		"\$GLOBALS['USER']->IsAuthorized()" 
 	),
 	/*Array(
-		"Личный счет", 
+		"Р›РёС‡РЅС‹Р№ СЃС‡РµС‚", 
 		"/personal/account/", 
 		Array(), 
 		Array(), 
 		"CBXFeatures::IsFeatureEnabled('SaleAccounts')" 
 	),
 	Array(
-		"Профили заказов", 
+		"РџСЂРѕС„РёР»Рё Р·Р°РєР°Р·РѕРІ", 
 		"/personal/profiles/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Корзина", 
+		"РљРѕСЂР·РёРЅР°", 
 		"/basket/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Подписки", 
+		"РџРѕРґРїРёСЃРєРё", 
 		"/personal/subscribe/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Контакты", 
+		"РљРѕРЅС‚Р°РєС‚С‹", 
 		"/contacts/", 
 		Array(), 
 		Array(), 

@@ -55,8 +55,8 @@
 		"SORT_ORDER1" => "DESC",
 		"SORT_ORDER2" => "ASC",
 		"STRICT_SECTION_CHECK" => "N",
-		"TITLE_BLOCK" => "Статьи",
-		"TITLE_BLOCK_ALL" => "Все статьи"
+		"TITLE_BLOCK" => "РЎС‚Р°С‚СЊРё",
+		"TITLE_BLOCK_ALL" => "Р’СЃРµ СЃС‚Р°С‚СЊРё"
 	),
 false,
 Array(

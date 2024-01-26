@@ -1,28 +1,28 @@
 <?
 $aMenuLinks = Array(
 	Array(
-		"Äîñòàâêà è îïëàòà",
+		"Ð”Ð¾ÑÑ‚Ð°Ð²ÐºÐ° Ð¸ Ð¾Ð¿Ð»Ð°Ñ‚Ð°",
 		"/delivery-and-payment/",
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Îïëàòà \"Äîëÿìè\"",
+		"ÐžÐ¿Ð»Ð°Ñ‚Ð° \"Ð”Ð¾Ð»ÑÐ¼Ð¸\"",
 		"/info/dolyami/",
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Îïëàòà \"Ïëàòè ÷àñòÿìè\"",
+		"ÐžÐ¿Ð»Ð°Ñ‚Ð° \"ÐŸÐ»Ð°Ñ‚Ð¸ Ñ‡Ð°ÑÑ‚ÑÐ¼Ð¸\"",
 		"/info/plati-chastyami/",
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Êîíòàêòû",
+		"ÐšÐ¾Ð½Ñ‚Ð°ÐºÑ‚Ñ‹",
 		"/contacts/",
 		Array(),
 		Array(),

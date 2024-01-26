@@ -49,7 +49,7 @@
                                 <div class="row">
                                     <div class="form-group animated-labels input-filed">
                                         <div class="col-md-12">
-                                            <label for="NEW_USER_PASSWORD">Новый пароль <span class="required-star">*</span></label>
+                                            <label for="NEW_USER_PASSWORD">РќРѕРІС‹Р№ РїР°СЂРѕР»СЊ <span class="required-star">*</span></label>
                                             <div class="input">
                                                 <input type="password" name="NEW_USER_PASSWORD" class="form-control required password" maxlength="50" value="" autocomplete="on" tabindex="2"/>
                                             </div>
@@ -57,7 +57,7 @@
                                     </div>
                                     <div class="form-group animated-labels input-filed">
                                         <div class="col-md-12">
-                                            <label for="NEW_USER_PASSWORD_CONFIRM">Подтвердите пароль <span class="required-star">*</span></label>
+                                            <label for="NEW_USER_PASSWORD_CONFIRM">РџРѕРґС‚РІРµСЂРґРёС‚Рµ РїР°СЂРѕР»СЊ <span class="required-star">*</span></label>
                                             <div class="input">
                                                 <input type="password" name="NEW_USER_PASSWORD_CONFIRM" class="form-control required password" maxlength="50" value="" autocomplete="on" tabindex="2"/>
                                             </div>
@@ -69,8 +69,8 @@
                             <div class="row js-sms-code" style="display: none">
                                 <div class="form-group animated-labels input-filed">
                                     <div class="col-md-12">
-                                        <p>На указанный номер телефона отправлено смс с кодом подтверждения.</p>
-                                        <label for="USER_LOGIN_POPUP">Код из СМС <span class="required-star">*</span></label>
+                                        <p>РќР° СѓРєР°Р·Р°РЅРЅС‹Р№ РЅРѕРјРµСЂ С‚РµР»РµС„РѕРЅР° РѕС‚РїСЂР°РІР»РµРЅРѕ СЃРјСЃ СЃ РєРѕРґРѕРј РїРѕРґС‚РІРµСЂР¶РґРµРЅРёСЏ.</p>
+                                        <label for="USER_LOGIN_POPUP">РљРѕРґ РёР· РЎРњРЎ <span class="required-star">*</span></label>
                                         <div class="input">
                                             <input type="text" name="CODE" id="LOGIN_CONFIRM_CODE" class="form-control required" maxlength="50"  autocomplete="off"/>
                                         </div>

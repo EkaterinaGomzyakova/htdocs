@@ -5,24 +5,24 @@
     <div class="roulete-form">
         <a class="close" href="#" onclick="roulete.closeWindow(event);">X</a>
         <div class="hero-heading"></div>
-        <div class="roulete-heading"><?= $arResult['USER_NAME'] ?>, Вы участвуете в розыгрыше приза за ваш заказ!</div>
-        <div id="order-id" class="roulete-heading">Участвует заказ №<?= $arResult['ORDER_ID']?></div>
+        <div class="roulete-heading"><?= $arResult['USER_NAME'] ?>, Р’С‹ СѓС‡Р°СЃС‚РІСѓРµС‚Рµ РІ СЂРѕР·С‹РіСЂС‹С€Рµ РїСЂРёР·Р° Р·Р° РІР°С€ Р·Р°РєР°Р·!</div>
+        <div id="order-id" class="roulete-heading">РЈС‡Р°СЃС‚РІСѓРµС‚ Р·Р°РєР°Р· в„–<?= $arResult['ORDER_ID']?></div>
         
         <form id="agreement-form">
             <div class="form-group">
                 <input type="checkbox" id="roulete_agreement" name="roulete_agreement" required>
-                <label for="roulete_agreement">Я принимаю <a href="#">условия акции</a></label>
+                <label for="roulete_agreement">РЇ РїСЂРёРЅРёРјР°СЋ <a href="#">СѓСЃР»РѕРІРёСЏ Р°РєС†РёРё</a></label>
             </div>
         </form>
         
-        <a href="#" id="roll-btn" class="btn btn-roulete btn-default" onclick="roulete.roll()">КРУТИТЬ</a>
+        <a href="#" id="roll-btn" class="btn btn-roulete btn-default" onclick="roulete.roll()">РљР РЈРўРРўР¬</a>
 
         <div class="again" style="display: none;">
-            <a href="/" class="btn btn-roulete btn-default">Сыграть еще раз</a>
+            <a href="/" class="btn btn-roulete btn-default">РЎС‹РіСЂР°С‚СЊ РµС‰Рµ СЂР°Р·</a>
             <div class="roulete-order-count" style="display: none;"></div>
         </div>
         
-        <div id="roulete-message" style="display: none;"><small>Запускаем рулетку</small></div>
+        <div id="roulete-message" style="display: none;"><small>Р—Р°РїСѓСЃРєР°РµРј СЂСѓР»РµС‚РєСѓ</small></div>
 
         <div class="roulete-circle-container">
             <div id="roulete-circle"></div>

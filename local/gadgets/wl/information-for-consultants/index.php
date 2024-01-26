@@ -155,8 +155,8 @@ if ($showGadgetInfo == true) {
                 $sumPrice += $order["PRICE"];
                 $sumPaidWithoutCertificate += $order["TOTAL_SUM_ITEM"];
             }
-            $averageCheck = round($sumPaidWithoutCertificate / count($orderSortedByMonth), 2); //ñðåäíèé ÷åê
-            $averageQuantityProducts = round($quantityProducts / count($orderSortedByMonth), 2); //ñðåäíåå êîëè÷åñòâî òîâàðîâ â ÷åêå
+            $averageCheck = round($sumPaidWithoutCertificate / count($orderSortedByMonth), 2); //ÑÑ€ÐµÐ´Ð½Ð¸Ð¹ Ñ‡ÐµÐº
+            $averageQuantityProducts = round($quantityProducts / count($orderSortedByMonth), 2); //ÑÑ€ÐµÐ´Ð½ÐµÐµ ÐºÐ¾Ð»Ð¸Ñ‡ÐµÑÑ‚Ð²Ð¾ Ñ‚Ð¾Ð²Ð°Ñ€Ð¾Ð² Ð² Ñ‡ÐµÐºÐµ
 
             $selectMonths = "";
             foreach ($arMonths as $keyMonth => $month) {

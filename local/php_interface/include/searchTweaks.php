@@ -7,7 +7,7 @@ class ExcludeSearchItemsFromInactiveSections
         if($arFields["MODULE_ID"] == "iblock" && $arFields["PARAM2"] == GOODS_IBLOCK_ID) {
             $dbSections = CIBlockElement::GetElementGroups($arFields['ITEM_ID']);
             while($arSection = $dbSections->Fetch()) {
-                if($arSection['ID'] == 167) { //167 - Пробники
+                if($arSection['ID'] == 167) { //167 - РџСЂРѕР±РЅРёРєРё
                     unset($arFields["BODY"]);
                     unset($arFields["TITLE"]);
                     return $arFields;

@@ -1,8 +1,8 @@
 <div class="no_goods no_wishlist catalog_block_view">
     <div class="no_products">
         <div class="wrap_text_empty">
-            <span class="big_text">К сожалению, вы ничего не добавили в избранное</span><br>
-            <span class="middle_text">Перейдите в <a href="/catalog/" class="bold">каталог товаров</a> и нажмите на сердечко. У нас много интересного!</span>
+            <span class="big_text">Рљ СЃРѕР¶Р°Р»РµРЅРёСЋ, РІС‹ РЅРёС‡РµРіРѕ РЅРµ РґРѕР±Р°РІРёР»Рё РІ РёР·Р±СЂР°РЅРЅРѕРµ</span><br>
+            <span class="middle_text">РџРµСЂРµР№РґРёС‚Рµ РІ <a href="/catalog/" class="bold">РєР°С‚Р°Р»РѕРі С‚РѕРІР°СЂРѕРІ</a> Рё РЅР°Р¶РјРёС‚Рµ РЅР° СЃРµСЂРґРµС‡РєРѕ. РЈ РЅР°СЃ РјРЅРѕРіРѕ РёРЅС‚РµСЂРµСЃРЅРѕРіРѕ!</span>
         </div>
     </div>
 </div>

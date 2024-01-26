@@ -1,6 +1,6 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Подписка на новости");
+$APPLICATION->SetTitle("РџРѕРґРїРёСЃРєР° РЅР° РЅРѕРІРѕСЃС‚Рё");
 ?>
 
 <?$APPLICATION->IncludeComponent(

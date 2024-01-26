@@ -7,24 +7,24 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
             <form name="bform" method="post" target="_top" class="bf">
                 <input type="hidden" name="action" value="confirm">
                 <input type="hidden" name="PHONE" value="<?=$arResult['VALUES']['PHONE']?>">
-                <p>Введите код из смс</p>
+                <p>Р’РІРµРґРёС‚Рµ РєРѕРґ РёР· СЃРјСЃ</p>
                 <?if(!empty($arResult['ERROR'])):?>
                     <div class="alert alert-danger"><?=$arResult['ERROR']?></div>
                 <?endif;?>
                 <div class="form-control">
-                    <label>Код из смс <span class="star">*</span></label>
+                    <label>РљРѕРґ РёР· СЃРјСЃ <span class="star">*</span></label>
                     <input type="text" name="CODE" required="required" maxlength="255" value="<?=$arResult['VALUES']['CODE']?>"/>
                 </div>
                 <div class="form-control">
-                    <label>Пароль <span class="star">*</span></label>
+                    <label>РџР°СЂРѕР»СЊ <span class="star">*</span></label>
                     <input type="password" name="NEW_PASSWORD" required="required" maxlength="255" />
                 </div>
                 <div class="form-control">
-                    <label>Подтверждение пароля <span class="star">*</span></label>
+                    <label>РџРѕРґС‚РІРµСЂР¶РґРµРЅРёРµ РїР°СЂРѕР»СЏ <span class="star">*</span></label>
                     <input type="password" name="PASSWORD_CONFIRM" required="required" maxlength="255" />
                 </div>
                 <div class="but-r">
-                    <button class="btn btn-default vbig_btn wides" type="submit" name="send_account_info" value=""><span>Восстановить</span></button>
+                    <button class="btn btn-default vbig_btn wides" type="submit" name="send_account_info" value=""><span>Р’РѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ</span></button>
                 </div>
             </form>
         </div>

@@ -5,7 +5,7 @@ namespace Sprint\Migration;
 
 class PopupMessagesIblock20221212110350 extends Version
 {
-    protected $description = "Èíôîáëîê \"Âñïëûâàşùèå óâåäîìëåíèÿ\"";
+    protected $description = "Ğ˜Ğ½Ñ„Ğ¾Ğ±Ğ»Ğ¾Ğº \"Ğ’ÑĞ¿Ğ»Ñ‹Ğ²Ğ°ÑÑ‰Ğ¸Ğµ ÑƒĞ²ĞµĞ´Ğ¾Ğ¼Ğ»ĞµĞ½Ğ¸Ñ\"";
 
     protected $moduleVersion = "4.1.2";
 
@@ -24,7 +24,7 @@ class PopupMessagesIblock20221212110350 extends Version
   ),
   'CODE' => 'popup_messages',
   'API_CODE' => NULL,
-  'NAME' => 'Âñïëûâàşùèå óâåäîìëåíèÿ',
+  'NAME' => 'Ğ’ÑĞ¿Ğ»Ñ‹Ğ²Ğ°ÑÑ‰Ğ¸Ğµ ÑƒĞ²ĞµĞ´Ğ¾Ğ¼Ğ»ĞµĞ½Ğ¸Ñ',
   'ACTIVE' => 'Y',
   'SORT' => '500',
   'LIST_PAGE_URL' => '',
@@ -55,10 +55,10 @@ class PopupMessagesIblock20221212110350 extends Version
   'SOCNET_GROUP_ID' => NULL,
   'EDIT_FILE_BEFORE' => '',
   'EDIT_FILE_AFTER' => '',
-  'SECTIONS_NAME' => 'Ğàçäåëû',
-  'SECTION_NAME' => 'Ğàçäåë',
-  'ELEMENTS_NAME' => 'İëåìåíòû',
-  'ELEMENT_NAME' => 'İëåìåíò',
+  'SECTIONS_NAME' => 'Ğ Ğ°Ğ·Ğ´ĞµĞ»Ñ‹',
+  'SECTION_NAME' => 'Ğ Ğ°Ğ·Ğ´ĞµĞ»',
+  'ELEMENTS_NAME' => 'Ğ­Ğ»ĞµĞ¼ĞµĞ½Ñ‚Ñ‹',
+  'ELEMENT_NAME' => 'Ğ­Ğ»ĞµĞ¼ĞµĞ½Ñ‚',
   'REST_ON' => 'N',
   'EXTERNAL_ID' => NULL,
   'LANG_DIR' => '/',
@@ -66,17 +66,17 @@ class PopupMessagesIblock20221212110350 extends Version
   'IPROPERTY_TEMPLATES' => 
   array (
   ),
-  'ELEMENT_ADD' => 'Äîáàâèòü ıëåìåíò',
-  'ELEMENT_EDIT' => 'Èçìåíèòü ıëåìåíò',
-  'ELEMENT_DELETE' => 'Óäàëèòü ıëåìåíò',
-  'SECTION_ADD' => 'Äîáàâèòü ğàçäåë',
-  'SECTION_EDIT' => 'Èçìåíèòü ğàçäåë',
-  'SECTION_DELETE' => 'Óäàëèòü ğàçäåë',
+  'ELEMENT_ADD' => 'Ğ”Ğ¾Ğ±Ğ°Ğ²Ğ¸Ñ‚ÑŒ ÑĞ»ĞµĞ¼ĞµĞ½Ñ‚',
+  'ELEMENT_EDIT' => 'Ğ˜Ğ·Ğ¼ĞµĞ½Ğ¸Ñ‚ÑŒ ÑĞ»ĞµĞ¼ĞµĞ½Ñ‚',
+  'ELEMENT_DELETE' => 'Ğ£Ğ´Ğ°Ğ»Ğ¸Ñ‚ÑŒ ÑĞ»ĞµĞ¼ĞµĞ½Ñ‚',
+  'SECTION_ADD' => 'Ğ”Ğ¾Ğ±Ğ°Ğ²Ğ¸Ñ‚ÑŒ Ñ€Ğ°Ğ·Ğ´ĞµĞ»',
+  'SECTION_EDIT' => 'Ğ˜Ğ·Ğ¼ĞµĞ½Ğ¸Ñ‚ÑŒ Ñ€Ğ°Ğ·Ğ´ĞµĞ»',
+  'SECTION_DELETE' => 'Ğ£Ğ´Ğ°Ğ»Ğ¸Ñ‚ÑŒ Ñ€Ğ°Ğ·Ğ´ĞµĞ»',
 ));
         $helper->Iblock()->saveIblockFields($iblockId, array (
   'IBLOCK_SECTION' => 
   array (
-    'NAME' => 'Ïğèâÿçêà ê ğàçäåëàì',
+    'NAME' => 'ĞŸÑ€Ğ¸Ğ²ÑĞ·ĞºĞ° Ğº Ñ€Ğ°Ğ·Ğ´ĞµĞ»Ğ°Ğ¼',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => 
     array (
@@ -85,37 +85,37 @@ class PopupMessagesIblock20221212110350 extends Version
   ),
   'ACTIVE' => 
   array (
-    'NAME' => 'Àêòèâíîñòü',
+    'NAME' => 'ĞĞºÑ‚Ğ¸Ğ²Ğ½Ğ¾ÑÑ‚ÑŒ',
     'IS_REQUIRED' => 'Y',
     'DEFAULT_VALUE' => 'Y',
   ),
   'ACTIVE_FROM' => 
   array (
-    'NAME' => 'Íà÷àëî àêòèâíîñòè',
+    'NAME' => 'ĞĞ°Ñ‡Ğ°Ğ»Ğ¾ Ğ°ĞºÑ‚Ğ¸Ğ²Ğ½Ğ¾ÑÑ‚Ğ¸',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => '',
   ),
   'ACTIVE_TO' => 
   array (
-    'NAME' => 'Îêîí÷àíèå àêòèâíîñòè',
+    'NAME' => 'ĞĞºĞ¾Ğ½Ñ‡Ğ°Ğ½Ğ¸Ğµ Ğ°ĞºÑ‚Ğ¸Ğ²Ğ½Ğ¾ÑÑ‚Ğ¸',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => '',
   ),
   'SORT' => 
   array (
-    'NAME' => 'Ñîğòèğîâêà',
+    'NAME' => 'Ğ¡Ğ¾Ñ€Ñ‚Ğ¸Ñ€Ğ¾Ğ²ĞºĞ°',
     'IS_REQUIRED' => 'Y',
     'DEFAULT_VALUE' => '0',
   ),
   'NAME' => 
   array (
-    'NAME' => 'Íàçâàíèå',
+    'NAME' => 'ĞĞ°Ğ·Ğ²Ğ°Ğ½Ğ¸Ğµ',
     'IS_REQUIRED' => 'Y',
     'DEFAULT_VALUE' => '',
   ),
   'PREVIEW_PICTURE' => 
   array (
-    'NAME' => 'Êàğòèíêà äëÿ àíîíñà',
+    'NAME' => 'ĞšĞ°Ñ€Ñ‚Ğ¸Ğ½ĞºĞ° Ğ´Ğ»Ñ Ğ°Ğ½Ğ¾Ğ½ÑĞ°',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => 
     array (
@@ -143,19 +143,19 @@ class PopupMessagesIblock20221212110350 extends Version
   ),
   'PREVIEW_TEXT_TYPE' => 
   array (
-    'NAME' => 'Òèï îïèñàíèÿ äëÿ àíîíñà',
+    'NAME' => 'Ğ¢Ğ¸Ğ¿ Ğ¾Ğ¿Ğ¸ÑĞ°Ğ½Ğ¸Ñ Ğ´Ğ»Ñ Ğ°Ğ½Ğ¾Ğ½ÑĞ°',
     'IS_REQUIRED' => 'Y',
     'DEFAULT_VALUE' => 'text',
   ),
   'PREVIEW_TEXT' => 
   array (
-    'NAME' => 'Îïèñàíèå äëÿ àíîíñà',
+    'NAME' => 'ĞĞ¿Ğ¸ÑĞ°Ğ½Ğ¸Ğµ Ğ´Ğ»Ñ Ğ°Ğ½Ğ¾Ğ½ÑĞ°',
     'IS_REQUIRED' => 'Y',
     'DEFAULT_VALUE' => '',
   ),
   'DETAIL_PICTURE' => 
   array (
-    'NAME' => 'Äåòàëüíàÿ êàğòèíêà',
+    'NAME' => 'Ğ”ĞµÑ‚Ğ°Ğ»ÑŒĞ½Ğ°Ñ ĞºĞ°Ñ€Ñ‚Ğ¸Ğ½ĞºĞ°',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => 
     array (
@@ -180,25 +180,25 @@ class PopupMessagesIblock20221212110350 extends Version
   ),
   'DETAIL_TEXT_TYPE' => 
   array (
-    'NAME' => 'Òèï äåòàëüíîãî îïèñàíèÿ',
+    'NAME' => 'Ğ¢Ğ¸Ğ¿ Ğ´ĞµÑ‚Ğ°Ğ»ÑŒĞ½Ğ¾Ğ³Ğ¾ Ğ¾Ğ¿Ğ¸ÑĞ°Ğ½Ğ¸Ñ',
     'IS_REQUIRED' => 'Y',
     'DEFAULT_VALUE' => 'text',
   ),
   'DETAIL_TEXT' => 
   array (
-    'NAME' => 'Äåòàëüíîå îïèñàíèå',
+    'NAME' => 'Ğ”ĞµÑ‚Ğ°Ğ»ÑŒĞ½Ğ¾Ğµ Ğ¾Ğ¿Ğ¸ÑĞ°Ğ½Ğ¸Ğµ',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => '',
   ),
   'XML_ID' => 
   array (
-    'NAME' => 'Âíåøíèé êîä',
+    'NAME' => 'Ğ’Ğ½ĞµÑˆĞ½Ğ¸Ğ¹ ĞºĞ¾Ğ´',
     'IS_REQUIRED' => 'Y',
     'DEFAULT_VALUE' => '',
   ),
   'CODE' => 
   array (
-    'NAME' => 'Ñèìâîëüíûé êîä',
+    'NAME' => 'Ğ¡Ğ¸Ğ¼Ğ²Ğ¾Ğ»ÑŒĞ½Ñ‹Ğ¹ ĞºĞ¾Ğ´',
     'IS_REQUIRED' => 'Y',
     'DEFAULT_VALUE' => 
     array (
@@ -214,19 +214,19 @@ class PopupMessagesIblock20221212110350 extends Version
   ),
   'TAGS' => 
   array (
-    'NAME' => 'Òåãè',
+    'NAME' => 'Ğ¢ĞµĞ³Ğ¸',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => '',
   ),
   'SECTION_NAME' => 
   array (
-    'NAME' => 'Íàçâàíèå',
+    'NAME' => 'ĞĞ°Ğ·Ğ²Ğ°Ğ½Ğ¸Ğµ',
     'IS_REQUIRED' => 'Y',
     'DEFAULT_VALUE' => '',
   ),
   'SECTION_PICTURE' => 
   array (
-    'NAME' => 'Êàğòèíêà äëÿ àíîíñà',
+    'NAME' => 'ĞšĞ°Ñ€Ñ‚Ğ¸Ğ½ĞºĞ° Ğ´Ğ»Ñ Ğ°Ğ½Ğ¾Ğ½ÑĞ°',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => 
     array (
@@ -254,19 +254,19 @@ class PopupMessagesIblock20221212110350 extends Version
   ),
   'SECTION_DESCRIPTION_TYPE' => 
   array (
-    'NAME' => 'Òèï îïèñàíèÿ',
+    'NAME' => 'Ğ¢Ğ¸Ğ¿ Ğ¾Ğ¿Ğ¸ÑĞ°Ğ½Ğ¸Ñ',
     'IS_REQUIRED' => 'Y',
     'DEFAULT_VALUE' => 'text',
   ),
   'SECTION_DESCRIPTION' => 
   array (
-    'NAME' => 'Îïèñàíèå',
+    'NAME' => 'ĞĞ¿Ğ¸ÑĞ°Ğ½Ğ¸Ğµ',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => '',
   ),
   'SECTION_DETAIL_PICTURE' => 
   array (
-    'NAME' => 'Äåòàëüíàÿ êàğòèíêà',
+    'NAME' => 'Ğ”ĞµÑ‚Ğ°Ğ»ÑŒĞ½Ğ°Ñ ĞºĞ°Ñ€Ñ‚Ğ¸Ğ½ĞºĞ°',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => 
     array (
@@ -291,13 +291,13 @@ class PopupMessagesIblock20221212110350 extends Version
   ),
   'SECTION_XML_ID' => 
   array (
-    'NAME' => 'Âíåøíèé êîä',
+    'NAME' => 'Ğ’Ğ½ĞµÑˆĞ½Ğ¸Ğ¹ ĞºĞ¾Ğ´',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => '',
   ),
   'SECTION_CODE' => 
   array (
-    'NAME' => 'Ñèìâîëüíûé êîä',
+    'NAME' => 'Ğ¡Ğ¸Ğ¼Ğ²Ğ¾Ğ»ÑŒĞ½Ñ‹Ğ¹ ĞºĞ¾Ğ´',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => 
     array (

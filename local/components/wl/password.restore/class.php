@@ -14,7 +14,7 @@ class ProfilePasswordRestoreComponent extends CBitrixComponent
                     $this->arResult['VALUES'] = $_REQUEST;
                     $user = $this->findUserByPhone($_REQUEST['PHONE']);
                     if (empty($user)) {
-                        $this->arResult['ERROR'] = 'Ïîëüçîâàòåëü ñ òàêèì òåëåôîíîì íå çàðåãèñòðèðîâàí';
+                        $this->arResult['ERROR'] = 'ÐŸÐ¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»ÑŒ Ñ Ñ‚Ð°ÐºÐ¸Ð¼ Ñ‚ÐµÐ»ÐµÑ„Ð¾Ð½Ð¾Ð¼ Ð½Ðµ Ð·Ð°Ñ€ÐµÐ³Ð¸ÑÑ‚Ñ€Ð¸Ñ€Ð¾Ð²Ð°Ð½';
                         $this->includeComponentTemplate('form');
                     } else {
                         try {
@@ -45,10 +45,10 @@ class ProfilePasswordRestoreComponent extends CBitrixComponent
     {
         global $USER;
         if ($_SESSION['SMS_CODE'] != $code) {
-            throw new Exception('Íåâåðíûé êîä èç ñìñ');
+            throw new Exception('ÐÐµÐ²ÐµÑ€Ð½Ñ‹Ð¹ ÐºÐ¾Ð´ Ð¸Ð· ÑÐ¼Ñ');
         }
         if ($password != $confirmPassword) {
-            throw new Exception('Ïàðîëü è ïîäòâåðæäåíèå ïàðîëÿ íå ñîâïàäàþò');
+            throw new Exception('ÐŸÐ°Ñ€Ð¾Ð»ÑŒ Ð¸ Ð¿Ð¾Ð´Ñ‚Ð²ÐµÑ€Ð¶Ð´ÐµÐ½Ð¸Ðµ Ð¿Ð°Ñ€Ð¾Ð»Ñ Ð½Ðµ ÑÐ¾Ð²Ð¿Ð°Ð´Ð°ÑŽÑ‚');
         }
 
         $securityPolicy = \CUser::GetGroupPolicy([$_SESSION['SMS_CODE_USER_ID']]);
@@ -69,13 +69,13 @@ class ProfilePasswordRestoreComponent extends CBitrixComponent
         $USER->Authorize($_SESSION['SMS_CODE_USER_ID']);
     }
 
-    //Îòïðàâêà êîäà ïîäâåðæäåíèÿ
+    //ÐžÑ‚Ð¿Ñ€Ð°Ð²ÐºÐ° ÐºÐ¾Ð´Ð° Ð¿Ð¾Ð´Ð²ÐµÑ€Ð¶Ð´ÐµÐ½Ð¸Ñ
     function SendConfirmCode($userID, $phone)
     {
         $_SESSION['SMS_CODE_USER_ID'] = $userID;
         $_SESSION['SMS_CODE'] = rand(1000, 9999);
         $sms4b = new Csms4b();
-        $message = 'Âàø êîä ïîäòâåðæäåíèÿ: ' . $_SESSION['SMS_CODE'];
+        $message = 'Ð’Ð°Ñˆ ÐºÐ¾Ð´ Ð¿Ð¾Ð´Ñ‚Ð²ÐµÑ€Ð¶Ð´ÐµÐ½Ð¸Ñ: ' . $_SESSION['SMS_CODE'];
         $to = $phone;
         $sender = 'clanbeauty';
         $sms4b->sendSingleSms($message, $to, $sender);

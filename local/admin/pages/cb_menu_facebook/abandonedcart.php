@@ -1,7 +1,7 @@
 <?
 require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_before.php");
 IncludeModuleLangFile(__FILE__);
-$APPLICATION->SetTitle("Ïîëüçîâàòåëè ñ áðîøåííûìè êîðçèíàìè Facebook");
+$APPLICATION->SetTitle("ÐŸÐ¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»Ð¸ Ñ Ð±Ñ€Ð¾ÑˆÐµÐ½Ð½Ñ‹Ð¼Ð¸ ÐºÐ¾Ñ€Ð·Ð¸Ð½Ð°Ð¼Ð¸ Facebook");
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_after.php");
 \Bitrix\Main\Loader::includeModule('sale');
 $gridID = 'cb_facebook_audience';
@@ -31,7 +31,7 @@ $nav->setRecordCount($dbResultList->SelectedRowsCount());
 
 $usersID = array_column($arMergedBasketUsers, 'USER_ID');
 
-//Ñâîéñòâà çàêàçîâ
+//Ð¡Ð²Ð¾Ð¹ÑÑ‚Ð²Ð° Ð·Ð°ÐºÐ°Ð·Ð¾Ð²
 $arSaleProps = [];
 $rows = \Bitrix\Sale\Internals\OrderPropsTable::getList([
     'filter' => ['CODE' => ['EMAIL', 'PHONE', 'ZIP', 'CITY', 'ADDRESS', 'LOCATION']],
@@ -43,21 +43,21 @@ while ($item = $rows->fetch()) {
 }
 
 
-//Ïðîôèëè ïîëüçîâàòåëåé
+//ÐŸÑ€Ð¾Ñ„Ð¸Ð»Ð¸ Ð¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»ÐµÐ¹
 $rows = \Bitrix\Sale\Internals\UserPropsTable::getList([
     'filter' => ['USER_ID' => $usersID],
     'select' => ['ID', 'USER_ID'],
     'order' => ['ID' => 'ASC']
 ]);
 
-//Áåðåì ïîñëåäíèé ïðîôèëü
+//Ð‘ÐµÑ€ÐµÐ¼ Ð¿Ð¾ÑÐ»ÐµÐ´Ð½Ð¸Ð¹ Ð¿Ñ€Ð¾Ñ„Ð¸Ð»ÑŒ
 $arUserProps = [];
 while ($item = $rows->fetch()) {
     $arUserProps[$item['USER_ID']] = $item;
 }
 
 
-//Ïîëüçîâàòåëè
+//ÐŸÐ¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»Ð¸
 $rows = \Bitrix\Main\UserTable::getList([
     'filter' => ["ID" => $usersID],
     'select' => ['ID', 'NAME', 'LAST_NAME', 'EMAIL', 'PERSONAL_PHONE']
@@ -68,7 +68,7 @@ while ($item = $rows->fetch()) {
 }
 
 
-//Ïðîôèëè ïîëüçîâàòåëåé. Çíà÷åíèå ñâîéñòâ
+//ÐŸÑ€Ð¾Ñ„Ð¸Ð»Ð¸ Ð¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»ÐµÐ¹. Ð—Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ ÑÐ²Ð¾Ð¹ÑÑ‚Ð²
 $arUserPropsValue = [];
 $locationsCode = [];
 $rows = \Bitrix\Sale\Internals\UserPropsValueTable::getList([
@@ -143,7 +143,7 @@ foreach ($arLocations as &$location) {
     $location['ZIP'] = $zipLocations[$location['CITY_ID']];
     if (empty($location['ZIP']) && !empty($location['CITY'])) {
         $dadata = new \Dadata\DadataClient(DADATA_API_KEY, DADATA_SECRET_KEY);
-        $result = $dadata->clean("address", mb_convert_encoding($location['CITY']['NAME'], "utf-8", "windows-1251"));
+        $result = $dadata->clean("address", $location['CITY']['NAME']);
         if (!empty($result['postal_code'])) {
             $location['ZIP']['XML_ID'] = $result['postal_code'];
             $zipID = \Bitrix\Sale\Location\ExternalTable::add([
@@ -182,21 +182,21 @@ foreach ($arResult['ITEMS'] as $key => $item){
 
 $columns = [
     ['id' => 'email', 'name' => 'E-Mail', 'align' => 'left', 'default' => true],
-    ['id' => 'phone', 'name' => 'Òåëåôîí', 'align' => 'left', 'default' => true],
+    ['id' => 'phone', 'name' => 'Ð¢ÐµÐ»ÐµÑ„Ð¾Ð½', 'align' => 'left', 'default' => true],
     ['id' => 'madid', 'name' => 'madid', 'align' => 'left', 'default' => true],
-    ['id' => 'fn', 'name' => 'Èìÿ', 'align' => 'left', 'default' => true],
-    ['id' => 'ln', 'name' => 'Ôàìèëèÿ', 'align' => 'left', 'default' => true],
-    ['id' => 'zip', 'name' => 'Ïî÷òîâûé èíäåêñ', 'align' => 'left', 'default' => true],
-    ['id' => 'ct', 'name' => 'Ãîðîä', 'align' => 'left', 'default' => true],
-    ['id' => 'st', 'name' => 'Ðåãèîí', 'align' => 'left', 'default' => true],
-    ['id' => 'country', 'name' => 'Ñòðàíà', 'align' => 'left', 'default' => true],
-    ['id' => 'dob', 'name' => 'Äàòà ðîæäåíèÿ', 'align' => 'left', 'default' => true],
-    ['id' => 'doby', 'name' => 'Ãîä ðîæäåíèÿ', 'align' => 'left', 'default' => true],
-    ['id' => 'gen', 'name' => 'Ïîë', 'align' => 'left', 'default' => true],
-    ['id' => 'age', 'name' => 'Âîçðàñò', 'align' => 'left', 'default' => true],
+    ['id' => 'fn', 'name' => 'Ð˜Ð¼Ñ', 'align' => 'left', 'default' => true],
+    ['id' => 'ln', 'name' => 'Ð¤Ð°Ð¼Ð¸Ð»Ð¸Ñ', 'align' => 'left', 'default' => true],
+    ['id' => 'zip', 'name' => 'ÐŸÐ¾Ñ‡Ñ‚Ð¾Ð²Ñ‹Ð¹ Ð¸Ð½Ð´ÐµÐºÑ', 'align' => 'left', 'default' => true],
+    ['id' => 'ct', 'name' => 'Ð“Ð¾Ñ€Ð¾Ð´', 'align' => 'left', 'default' => true],
+    ['id' => 'st', 'name' => 'Ð ÐµÐ³Ð¸Ð¾Ð½', 'align' => 'left', 'default' => true],
+    ['id' => 'country', 'name' => 'Ð¡Ñ‚Ñ€Ð°Ð½Ð°', 'align' => 'left', 'default' => true],
+    ['id' => 'dob', 'name' => 'Ð”Ð°Ñ‚Ð° Ñ€Ð¾Ð¶Ð´ÐµÐ½Ð¸Ñ', 'align' => 'left', 'default' => true],
+    ['id' => 'doby', 'name' => 'Ð“Ð¾Ð´ Ñ€Ð¾Ð¶Ð´ÐµÐ½Ð¸Ñ', 'align' => 'left', 'default' => true],
+    ['id' => 'gen', 'name' => 'ÐŸÐ¾Ð»', 'align' => 'left', 'default' => true],
+    ['id' => 'age', 'name' => 'Ð’Ð¾Ð·Ñ€Ð°ÑÑ‚', 'align' => 'left', 'default' => true],
     ['id' => 'uid', 'name' => 'uid', 'align' => 'left', 'default' => true],
-    ['id' => 'value', 'name' => 'Ñóììà çàêàçîâ', 'align' => 'left', 'default' => true],
-    ['id' => 'date_order', 'name' => 'Äàòà ïîñëåäíåãî çàêàçà', 'align' => 'left', 'default' => true],
+    ['id' => 'value', 'name' => 'Ð¡ÑƒÐ¼Ð¼Ð° Ð·Ð°ÐºÐ°Ð·Ð¾Ð²', 'align' => 'left', 'default' => true],
+    ['id' => 'date_order', 'name' => 'Ð”Ð°Ñ‚Ð° Ð¿Ð¾ÑÐ»ÐµÐ´Ð½ÐµÐ³Ð¾ Ð·Ð°ÐºÐ°Ð·Ð°', 'align' => 'left', 'default' => true],
 ];
 
 $list = [];
@@ -265,10 +265,6 @@ if (isset($_REQUEST['export_csv'])) {
         unset($item['data']['date_order']);
 
         $data = $item['data'];
-        foreach ($data as &$dt){
-            $dt = mb_convert_encoding($dt, "utf-8", "windows-1251");
-        }
-        unset($dt);
         fputcsv($df, $data, ';');
     }
     fclose($df);

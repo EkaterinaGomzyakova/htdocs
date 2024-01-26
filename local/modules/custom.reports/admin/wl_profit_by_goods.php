@@ -78,7 +78,7 @@ while ($arCompany = $dbCompanies->Fetch()) {
 
 $arCompanies['eshop'] = [
 	'ID' => 'eshop',
-	'NAME' => 'Интернет-магазин',
+	'NAME' => 'РРЅС‚РµСЂРЅРµС‚-РјР°РіР°Р·РёРЅ',
 ];
 
 
@@ -179,18 +179,18 @@ if (isset($_REQUEST['by'])) {
 	});
 }
 
-$totalString = "Розница: " . CurrencyFormat($totalRetailSum, "RUB") . ",<br>Закупка: " . CurrencyFormat($totalPurchasingSum, 'RUB') . ',<br>Маржинальность: ' . CurrencyFormat($totalMarginSum, 'RUB');
+$totalString = "Р РѕР·РЅРёС†Р°: " . CurrencyFormat($totalRetailSum, "RUB") . ",<br>Р—Р°РєСѓРїРєР°: " . CurrencyFormat($totalPurchasingSum, 'RUB') . ',<br>РњР°СЂР¶РёРЅР°Р»СЊРЅРѕСЃС‚СЊ: ' . CurrencyFormat($totalMarginSum, 'RUB');
 
 $arHeaders = [
-	["id" => "NAME", "content" => "Товар", "sort" => "NAME", "default" => true],
-	["id" => "PRICE_RETAIL", "content" => "Розница",  "sort" => "PRICE_RETAIL", "default" => true, "align" => "left"],
-	["id" => "PRICE_PURCHASING", "content" => "Закупка",  "sort" => "PRICE_PURCHASING", "default" => true, "align" => "left"],
-	["id" => "MARGIN_BY_PIECE", "content" => "Наценка за шт.",  "sort" => "MARGIN_BY_PIECE", "default" => true, "align" => "left"],
-	["id" => "QUANTITY", "content" => "Кол-во",  "sort" => "QUANTITY", "default" => true, "align" => "left"],
-	["id" => "SUM_RETAIL", "content" => "Сумма в розницу",  "sort" => "SUM_RETAIL", "default" => true, "align" => "left"],
-	["id" => "SUM_PURCHASING", "content" => "Сумма в закупке",  "sort" => "SUM_PURCHASING", "default" => true, "align" => "left"],
-	["id" => "MARGIN", "content" => "Маржинальность",  "sort" => "MARGIN", "default" => true, "align" => "left"],
-	["id" => "PROFIT", "content" => "Рентабельность, %",  "sort" => "PROFIT", "default" => true, "align" => "left"],
+	["id" => "NAME", "content" => "РўРѕРІР°СЂ", "sort" => "NAME", "default" => true],
+	["id" => "PRICE_RETAIL", "content" => "Р РѕР·РЅРёС†Р°",  "sort" => "PRICE_RETAIL", "default" => true, "align" => "left"],
+	["id" => "PRICE_PURCHASING", "content" => "Р—Р°РєСѓРїРєР°",  "sort" => "PRICE_PURCHASING", "default" => true, "align" => "left"],
+	["id" => "MARGIN_BY_PIECE", "content" => "РќР°С†РµРЅРєР° Р·Р° С€С‚.",  "sort" => "MARGIN_BY_PIECE", "default" => true, "align" => "left"],
+	["id" => "QUANTITY", "content" => "РљРѕР»-РІРѕ",  "sort" => "QUANTITY", "default" => true, "align" => "left"],
+	["id" => "SUM_RETAIL", "content" => "РЎСѓРјРјР° РІ СЂРѕР·РЅРёС†Сѓ",  "sort" => "SUM_RETAIL", "default" => true, "align" => "left"],
+	["id" => "SUM_PURCHASING", "content" => "РЎСѓРјРјР° РІ Р·Р°РєСѓРїРєРµ",  "sort" => "SUM_PURCHASING", "default" => true, "align" => "left"],
+	["id" => "MARGIN", "content" => "РњР°СЂР¶РёРЅР°Р»СЊРЅРѕСЃС‚СЊ",  "sort" => "MARGIN", "default" => true, "align" => "left"],
+	["id" => "PROFIT", "content" => "Р РµРЅС‚Р°Р±РµР»СЊРЅРѕСЃС‚СЊ, %",  "sort" => "PROFIT", "default" => true, "align" => "left"],
 	["id" => "SUMMARY", "content" => $totalString,  "sort" => "PROFIT", "default" => true, "align" => "left"],
 ];
 
@@ -246,7 +246,7 @@ $lAdmin->CheckListMode();
 /****************************************************************************/
 /***********  MAIN PAGE  ****************************************************/
 /****************************************************************************/
-$APPLICATION->SetTitle("Доходность по товарам за период");
+$APPLICATION->SetTitle("Р”РѕС…РѕРґРЅРѕСЃС‚СЊ РїРѕ С‚РѕРІР°СЂР°Рј Р·Р° РїРµСЂРёРѕРґ");
 
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_after.php");
 ?>
@@ -256,24 +256,24 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 	$oFilter = new CAdminFilter(
 		$sTableID . "_filter",
 		[
-			"Дата оплаты",
-			"Офис",
+			"Р”Р°С‚Р° РѕРїР»Р°С‚С‹",
+			"РћС„РёСЃ",
 		]
 	);
 
 	$oFilter->Begin();
 	?>
 	<tr>
-		<td>Дата оплаты:</td>
+		<td>Р”Р°С‚Р° РѕРїР»Р°С‚С‹:</td>
 		<td>
 			<? echo CalendarPeriod("filter_date_payed_from", $filter_date_payed_from, "filter_date_payed_to", $filter_date_payed_to, "find_form", "Y") ?>
 		</td>
 	</tr>
 	<tr>
-		<td>Офис:</td>
+		<td>РћС„РёСЃ:</td>
 		<td>
 			<select name="filter_company_id">
-				<option value="">Не выбрано</option>
+				<option value="">РќРµ РІС‹Р±СЂР°РЅРѕ</option>
 				<? foreach ($arCompanies as $arCompany) { ?>
 					<option value="<?= $arCompany['ID'] ?>" <? if ($filter_company_id == $arCompany['ID']) { ?>selected<? } ?>><?= $arCompany['NAME'] ?></option>
 				<? } ?>

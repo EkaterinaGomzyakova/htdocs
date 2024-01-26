@@ -3,24 +3,24 @@
 
 <? if (!empty($arResult['RANGES'])) { ?>
     <div class="cumulative-discount">
-        <h3>Скидка по накопительной программе</h3>
-        <p>Накапливайте скидку за каждый выполненный заказ.</p>
+        <h3>РЎРєРёРґРєР° РїРѕ РЅР°РєРѕРїРёС‚РµР»СЊРЅРѕР№ РїСЂРѕРіСЂР°РјРјРµ</h3>
+        <p>РќР°РєР°РїР»РёРІР°Р№С‚Рµ СЃРєРёРґРєСѓ Р·Р° РєР°Р¶РґС‹Р№ РІС‹РїРѕР»РЅРµРЅРЅС‹Р№ Р·Р°РєР°Р·.</p>
         <table style="width: auto;" class="table table-striped">
             <? foreach ($arResult['RANGES'] as $arRange) { ?>
                 <tr>
-                    <td>От <strong><?= CurrencyFormat($arRange['RANGE_FROM'], "RUB") ?></strong> — скидка <strong><?= $arRange['VALUE'] ?>%</strong>.</td>
+                    <td>РћС‚ <strong><?= CurrencyFormat($arRange['RANGE_FROM'], "RUB") ?></strong> вЂ” СЃРєРёРґРєР° <strong><?= $arRange['VALUE'] ?>%</strong>.</td>
                 </tr>
             <? } ?>
         </table>
 
-        <p>Сумма выполненных заказов:
-            <strong><?= CurrencyFormat($arResult['USER_DISCOUNT']['SUMM'], "RUB") ?></strong> <? if (!$arResult['userHasMaxDiscount']) { ?>До следующего уровня скидки нужно заказов на сумму
+        <p>РЎСѓРјРјР° РІС‹РїРѕР»РЅРµРЅРЅС‹С… Р·Р°РєР°Р·РѕРІ:
+            <strong><?= CurrencyFormat($arResult['USER_DISCOUNT']['SUMM'], "RUB") ?></strong> <? if (!$arResult['userHasMaxDiscount']) { ?>Р”Рѕ СЃР»РµРґСѓСЋС‰РµРіРѕ СѓСЂРѕРІРЅСЏ СЃРєРёРґРєРё РЅСѓР¶РЅРѕ Р·Р°РєР°Р·РѕРІ РЅР° СЃСѓРјРјСѓ
             <strong><?= CurrencyFormat($arResult['sumToNextLevel'], "RUB") ?></strong><? } ?>
         </p>
         <? if ($arResult['userHasMaxDiscount']) { ?>
-            <p><strong>Поздравляем, у вас максимальная скидка: <strong class="discount-highlight"><?= $arResult['USER_DISCOUNT']['VALUE'] ?>%</strong></strong></p>
+            <p><strong>РџРѕР·РґСЂР°РІР»СЏРµРј, Сѓ РІР°СЃ РјР°РєСЃРёРјР°Р»СЊРЅР°СЏ СЃРєРёРґРєР°: <strong class="discount-highlight"><?= $arResult['USER_DISCOUNT']['VALUE'] ?>%</strong></strong></p>
         <? } else { ?>
-            <p>Ваша персональная скидка: <strong class="discount-highlight"><?= $arResult['USER_DISCOUNT']['VALUE'] ?>%</strong></p>
+            <p>Р’Р°С€Р° РїРµСЂСЃРѕРЅР°Р»СЊРЅР°СЏ СЃРєРёРґРєР°: <strong class="discount-highlight"><?= $arResult['USER_DISCOUNT']['VALUE'] ?>%</strong></p>
         <? } ?>
     </div>
 <? } ?>

@@ -149,8 +149,8 @@ if(isset($_REQUEST['by'])) {
 }
 
 $arHeaders = array(
-	array("id"=>"DELIVERY_ID", "content"=>"Служба доставки", "sort"=>"DELIVERY_ID", "default"=>true),
-	array("id"=>"SUM", "content"=>"Сумма продаж",  "sort"=>"SUM", "default"=>true, "align" => "left"),
+	array("id"=>"DELIVERY_ID", "content"=>"РЎР»СѓР¶Р±Р° РґРѕСЃС‚Р°РІРєРё", "sort"=>"DELIVERY_ID", "default"=>true),
+	array("id"=>"SUM", "content"=>"РЎСѓРјРјР° РїСЂРѕРґР°Р¶",  "sort"=>"SUM", "default"=>true, "align" => "left"),
 );
 
 $lAdmin->AddHeaders($arHeaders);
@@ -194,7 +194,7 @@ $lAdmin->CheckListMode();
 /****************************************************************************/
 /***********  MAIN PAGE  ****************************************************/
 /****************************************************************************/
-$APPLICATION->SetTitle("Способы доставки за период");
+$APPLICATION->SetTitle("РЎРїРѕСЃРѕР±С‹ РґРѕСЃС‚Р°РІРєРё Р·Р° РїРµСЂРёРѕРґ");
 
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_admin_after.php");
 ?>
@@ -204,8 +204,8 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_admin_aft
 $oFilter = new CAdminFilter(
 	$sTableID."_filter",
 	array(
-	"Дата выполнения",
-	"Дата присвоения статуса Выполнен",
+	"Р”Р°С‚Р° РІС‹РїРѕР»РЅРµРЅРёСЏ",
+	"Р”Р°С‚Р° РїСЂРёСЃРІРѕРµРЅРёСЏ СЃС‚Р°С‚СѓСЃР° Р’С‹РїРѕР»РЅРµРЅ",
 	"ID"
 	)
 );
@@ -213,19 +213,19 @@ $oFilter = new CAdminFilter(
 $oFilter->Begin();
 ?>
 	<tr>
-		<td>Дата создания заказа:</td>
+		<td>Р”Р°С‚Р° СЃРѕР·РґР°РЅРёСЏ Р·Р°РєР°Р·Р°:</td>
 		<td>
 			<?echo CalendarPeriod("filter_insert_date_from", $filter_insert_date_from, "filter_insert_date_to", $filter_insert_date_to, "find_form", "Y")?>
 		</td>
 	</tr>
 	<tr>
-		<td>Дата присвоения заказу статуса Выполнен:</td>
+		<td>Р”Р°С‚Р° РїСЂРёСЃРІРѕРµРЅРёСЏ Р·Р°РєР°Р·Сѓ СЃС‚Р°С‚СѓСЃР° Р’С‹РїРѕР»РЅРµРЅ:</td>
 		<td>
 			<?echo CalendarPeriod("filter_status_date_from", $filter_status_date_from, "filter_status_date_to", $filter_status_date_to, "find_form", "Y")?>
 		</td>
 	</tr>
 	<tr>
-		<td>ID заказа:</td>
+		<td>ID Р·Р°РєР°Р·Р°:</td>
 		<td>
 			<script language="JavaScript">
 				function filter_id_from_Change() {
@@ -234,9 +234,9 @@ $oFilter->Begin();
 					}
 				}
 			</script>
-			с
+			СЃ
 			<input type="text" name="filter_id_from" OnChange="filter_id_from_Change()" value="<?echo (IntVal($filter_id_from)>0)?IntVal($filter_id_from):""?>" size="10">
-			по
+			РїРѕ
 			<input type="text" name="filter_id_to" value="<?echo (IntVal($filter_id_to)>0)?IntVal($filter_id_to):""?>" size="10">
 		</td>
 	</tr>
@@ -255,7 +255,7 @@ $oFilter->End();
 <?
 
 $lAdmin->DisplayList();
-CAdminMessage::ShowNote("Сумма заказов в выборке: ".CurrencyFormat($priceOnPage, "RUB"));
+CAdminMessage::ShowNote("РЎСѓРјРјР° Р·Р°РєР°Р·РѕРІ РІ РІС‹Р±РѕСЂРєРµ: ".CurrencyFormat($priceOnPage, "RUB"));
 ?>
 <script>
 	document.body.addEventListener('DOMSubtreeModified', function(e) {
@@ -265,9 +265,9 @@ CAdminMessage::ShowNote("Сумма заказов в выборке: ".CurrencyFormat($priceOnPage,
 			var items = document.querySelectorAll('.adm-list-table-row > td:nth-child(2)');
 			var sum = 0.0;
 			for (var i = 0; i < items.length; i++) {
-				sum += parseFloat(items[i].innerHTML.replace(" руб.", "").replace(" ", ""));
+				sum += parseFloat(items[i].innerHTML.replace(" СЂСѓР±.", "").replace(" ", ""));
 			}
-			element[0].innerHTML = "Сумма заказов в выборке: " + sum.toLocaleString('ru-RU', {
+			element[0].innerHTML = "РЎСѓРјРјР° Р·Р°РєР°Р·РѕРІ РІ РІС‹Р±РѕСЂРєРµ: " + sum.toLocaleString('ru-RU', {
 				style: 'currency',
 				currency: 'RUB'
 			});

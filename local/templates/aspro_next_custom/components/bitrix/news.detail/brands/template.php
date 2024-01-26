@@ -19,9 +19,9 @@ if($arParams["DISPLAY_PICTURE"] != "N"){
 	<?
 		global $arTheme;
         $GLOBALS['arBrandFilter']['PROPERTY_BRAND'] = $arResult['ID'];
-        $GLOBALS['arBrandFilter']['!SECTION_ID'] = 167; //Ïðîáíèêè
-        $GLOBALS['arBrandFilter']['!SECTION_ID'] = 152; //Àðõèâ
-        $GLOBALS['arBrandFilter']['!SECTION_ID'] = false; //êîðåíü Êàòàëîãà
+        $GLOBALS['arBrandFilter']['!SECTION_ID'] = 167; //ÐŸÑ€Ð¾Ð±Ð½Ð¸ÐºÐ¸
+        $GLOBALS['arBrandFilter']['!SECTION_ID'] = 152; //ÐÑ€Ñ…Ð¸Ð²
+        $GLOBALS['arBrandFilter']['!SECTION_ID'] = false; //ÐºÐ¾Ñ€ÐµÐ½ÑŒ ÐšÐ°Ñ‚Ð°Ð»Ð¾Ð³Ð°
 	?>
     <? $APPLICATION->IncludeComponent(
 		"bitrix:catalog.section", 

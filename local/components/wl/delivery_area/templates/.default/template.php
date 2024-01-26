@@ -11,13 +11,13 @@ if ($arParams['SHOW_TEMPLATE']) {
        onclick="wlAreaDelivery.showMap({
                area: <?= Option::get('wl.delivery_area', 'yandex_coordinates') ?>
                }); return false;"
-    >Указать адрес доставки</a>
+    >РЈРєР°Р·Р°С‚СЊ Р°РґСЂРµСЃ РґРѕСЃС‚Р°РІРєРё</a>
     <div class="selected-address" id="wl_delivery_area_selected_text">
         <input type="hidden" id="wl_delivery_area_zone" name="ORDER_PROP_<?= $arParams['PROPERTY_DELIVERY_ZONE']['ID'] ?>"
                value="<?= $arParams['PROPERTY_DELIVERY_ZONE']['VALUE'][0] ?>">
         <input type="hidden" id="wl_delivery_area_address" name="ORDER_PROP_<?= $arParams['PROPERTY_DELIVERY_ADDRESS']['ID'] ?>"
                value="<?= $arParams['PROPERTY_DELIVERY_ADDRESS']['VALUE'][0] ?>">
-        <p class="wl-delivery-selected-address">Адрес доставки: <span
+        <p class="wl-delivery-selected-address">РђРґСЂРµСЃ РґРѕСЃС‚Р°РІРєРё: <span
                     id="wl_delivery_area_address_display"><?= $arParams['PROPERTY_DELIVERY_ADDRESS']['VALUE'][0] ?></span></p>
     </div>
     <?php

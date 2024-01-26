@@ -1,9 +1,9 @@
 <?
-$MESS['SECTION_EMPTY'] = "Ñïèñîê ýëåìåíòîâ ïóñò";
-$MESS['SECTION_NOTFOUND'] = "Ðàçäåë íå íàéäåí";
-$MESS['ALL_TIME'] = "Çà âñå âðåìÿ";
-$MESS['CURRENT_NEWS'] = "Íîâîñòè çà #YEAR# ãîä";
+$MESS['SECTION_EMPTY'] = "Ð¡Ð¿Ð¸ÑÐ¾Ðº ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð¾Ð² Ð¿ÑƒÑÑ‚";
+$MESS['SECTION_NOTFOUND'] = "Ð Ð°Ð·Ð´ÐµÐ» Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½";
+$MESS['ALL_TIME'] = "Ð—Ð° Ð²ÑÐµ Ð²Ñ€ÐµÐ¼Ñ";
+$MESS['CURRENT_NEWS'] = "ÐÐ¾Ð²Ð¾ÑÑ‚Ð¸ Ð·Ð° #YEAR# Ð³Ð¾Ð´";
 
-$MESS['S_ASK_QUESTION'] = "Çàäàòü âîïðîñ";
+$MESS['S_ASK_QUESTION'] = "Ð—Ð°Ð´Ð°Ñ‚ÑŒ Ð²Ð¾Ð¿Ñ€Ð¾Ñ";
 
 ?>

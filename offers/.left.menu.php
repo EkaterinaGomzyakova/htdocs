@@ -1,35 +1,35 @@
 <?
 $aMenuLinks = Array(
 	Array(
-		"Õèò",
+		"Ð¥Ð¸Ñ‚",
 		"hits/",
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Íîâèíêè",
+		"ÐÐ¾Ð²Ð¸Ð½ÐºÐ¸",
 		"novelty/",
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-        "Ñîâåòóåì",
+        "Ð¡Ð¾Ð²ÐµÑ‚ÑƒÐµÐ¼",
         "recommend/",
         Array(),
         Array(),
         ""
     ),
     Array(
-        "Ñêèäêè",
+        "Ð¡ÐºÐ¸Ð´ÐºÐ¸",
         "discount/",
         Array(),
         Array(),
         ""
     ),
 	Array(
-        "Òîï " . date('Y'),
+        "Ð¢Ð¾Ð¿ " . date('Y'),
         "top/",
         Array(),
         Array(),

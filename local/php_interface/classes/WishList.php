@@ -10,13 +10,13 @@ use CIBlockElement;
 use Exception;
 
 /**
- * Класс работы с избранным
+ * РљР»Р°СЃСЃ СЂР°Р±РѕС‚С‹ СЃ РёР·Р±СЂР°РЅРЅС‹Рј
  * Class WishList
  */
 class WishList
 {
     /**
-     * Роутер
+     * Р РѕСѓС‚РµСЂ
      */
     public static function execute()
     {
@@ -26,7 +26,7 @@ class WishList
         try {
             Loader::includeModule('iblock');
             if (!$USER->IsAuthorized()) {
-                throw new Exception('Ошибка авторизации', 401);
+                throw new Exception('РћС€РёР±РєР° Р°РІС‚РѕСЂРёР·Р°С†РёРё', 401);
             }
             if (!empty($request->get('action'))) {
                 switch ($request->get('action')) {
@@ -50,7 +50,7 @@ class WishList
     }
 
     /**
-     * Список ID избранных товаров для текущего пользователя
+     * РЎРїРёСЃРѕРє ID РёР·Р±СЂР°РЅРЅС‹С… С‚РѕРІР°СЂРѕРІ РґР»СЏ С‚РµРєСѓС‰РµРіРѕ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ
      */
     public static function getListID($itemsID = false)
     {
@@ -74,25 +74,25 @@ class WishList
     }
 
     /**
-     * Добавить в избранное
-     * @param $productID - ID продукта
+     * Р”РѕР±Р°РІРёС‚СЊ РІ РёР·Р±СЂР°РЅРЅРѕРµ
+     * @param $productID - ID РїСЂРѕРґСѓРєС‚Р°
      * @throws Exception
      */
     private static function add($productID)
     {
         global $USER;
         if (empty($productID)) {
-            throw new Exception('Не указан ID продукта');
+            throw new Exception('РќРµ СѓРєР°Р·Р°РЅ ID РїСЂРѕРґСѓРєС‚Р°');
         }
 
         $oldRow = self::checkItem($productID);
         if (!empty($oldRow)) {
-            throw new Exception('Товар уже в избранном');
+            throw new Exception('РўРѕРІР°СЂ СѓР¶Рµ РІ РёР·Р±СЂР°РЅРЅРѕРј');
         }
         $el = new CIBlockElement();
         $r = $el->Add([
             'IBLOCK_ID' => FAVORITES_IBLOCK_ID,
-            'NAME' => 'Элемент',
+            'NAME' => 'Р­Р»РµРјРµРЅС‚',
             'PROPERTY_VALUES' => [
                 'PRODUCT_ID' => $productID,
                 'USER_ID' => $USER->GetId()
@@ -104,24 +104,24 @@ class WishList
     }
 
     /**
-     * Удалить из избранного
-     * @param $productID - ID продукта
+     * РЈРґР°Р»РёС‚СЊ РёР· РёР·Р±СЂР°РЅРЅРѕРіРѕ
+     * @param $productID - ID РїСЂРѕРґСѓРєС‚Р°
      * @throws Exception
      */
     private static function remove($productID)
     {
         if (empty($productID)) {
-            throw new Exception('Не указан ID продукта');
+            throw new Exception('РќРµ СѓРєР°Р·Р°РЅ ID РїСЂРѕРґСѓРєС‚Р°');
         }
         $row = self::checkItem($productID);
         if (empty($row)) {
-            throw new Exception('Товара нет в избранном');
+            throw new Exception('РўРѕРІР°СЂР° РЅРµС‚ РІ РёР·Р±СЂР°РЅРЅРѕРј');
         }
         CIBlockElement::Delete($row['ID']);
     }
 
     /**
-     * Проверка на наличие продукта в избранном
+     * РџСЂРѕРІРµСЂРєР° РЅР° РЅР°Р»РёС‡РёРµ РїСЂРѕРґСѓРєС‚Р° РІ РёР·Р±СЂР°РЅРЅРѕРј
      * @param $productID
      * @return array
      */

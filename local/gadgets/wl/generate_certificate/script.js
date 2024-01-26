@@ -25,28 +25,28 @@ class GenerateCertificate {
                     <table class="bx-gadgets-info-site-table">
                         <tbody>
                         <tr>
-                            <td class="bx-gadget-gray">Название скидки</td>
+                            <td class="bx-gadget-gray">РќР°Р·РІР°РЅРёРµ СЃРєРёРґРєРё</td>
                             <td>${response.data.DISCOUNT_NAME}</td>
                         </tr>
                         <tr>
-                            <td class="bx-gadget-gray">Номинал</td>
+                            <td class="bx-gadget-gray">РќРѕРјРёРЅР°Р»</td>
                             <td>${response.data.SUM_DISPLAY}</td>
                             <input type="hidden" name="sum" value="${response.data.SUM}" >
                         </tr>
                         <tr>
-                            <td class="bx-gadget-gray">Активность</td>
+                            <td class="bx-gadget-gray">РђРєС‚РёРІРЅРѕСЃС‚СЊ</td>
                             <td class="status ${response.data.ACTIVE == 'Y'?'success':'fail'}">${response.data.ACTIVE_DISPLAY}</td>
                         </tr>
                         <tr>
-                            <td class="bx-gadget-gray">ID купона</td>
+                            <td class="bx-gadget-gray">ID РєСѓРїРѕРЅР°</td>
                             <td>${response.data.ID}</td>
                         </tr>
                         <tr>
-                            <td class="bx-gadget-gray">Дата создания</td>
+                            <td class="bx-gadget-gray">Р”Р°С‚Р° СЃРѕР·РґР°РЅРёСЏ</td>
                             <td>${response.data.DATE_CREATE}</td>
                         </tr>
                         <tr>
-                            <td class="bx-gadget-gray">Комментарий</td>
+                            <td class="bx-gadget-gray">РљРѕРјРјРµРЅС‚Р°СЂРёР№</td>
                             <td style="white-space: pre">${response.data.DESCRIPTION}</td>
                         </tr>
                         </tbody>

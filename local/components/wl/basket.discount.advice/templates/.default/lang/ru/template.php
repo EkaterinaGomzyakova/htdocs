@@ -1,6 +1,6 @@
 <?
-$MESS['ADD_TO_BASKET'] = "Добавьте в корзину товары:";
-$MESS['DOLYAMI_PAYMENT'] = "до #PRICE#<span style='color: #383838;'>, чтобы стала доступна оплата Долями и Плати частями";
-$MESS['FREE_DELIVERY_LIPETSK'] = "до #PRICE# <span style='color: #383838;'>до бесплатной доставки по Липецку и области</span>";
-$MESS['FREE_DELIVERY_RUSSIA_PVZ'] = "до #PRICE# <span style='color: #383838;'>до бесплатной доставки в ПВЗ по России</span>";
-$MESS['FREE_DELIVERY_RUSSIA_COURIER'] = "до #PRICE# <span style='color: #383838;'>до бесплатной доставки курьером по России</span>";
+$MESS['ADD_TO_BASKET'] = "Р”РѕР±Р°РІСЊС‚Рµ РІ РєРѕСЂР·РёРЅСѓ С‚РѕРІР°СЂС‹:";
+$MESS['DOLYAMI_PAYMENT'] = "РґРѕ #PRICE#<span style='color: #383838;'>, С‡С‚РѕР±С‹ СЃС‚Р°Р»Р° РґРѕСЃС‚СѓРїРЅР° РѕРїР»Р°С‚Р° Р”РѕР»СЏРјРё Рё РџР»Р°С‚Рё С‡Р°СЃС‚СЏРјРё";
+$MESS['FREE_DELIVERY_LIPETSK'] = "РґРѕ #PRICE# <span style='color: #383838;'>РґРѕ Р±РµСЃРїР»Р°С‚РЅРѕР№ РґРѕСЃС‚Р°РІРєРё РїРѕ Р›РёРїРµС†РєСѓ Рё РѕР±Р»Р°СЃС‚Рё</span>";
+$MESS['FREE_DELIVERY_RUSSIA_PVZ'] = "РґРѕ #PRICE# <span style='color: #383838;'>РґРѕ Р±РµСЃРїР»Р°С‚РЅРѕР№ РґРѕСЃС‚Р°РІРєРё РІ РџР’Р— РїРѕ Р РѕСЃСЃРёРё</span>";
+$MESS['FREE_DELIVERY_RUSSIA_COURIER'] = "РґРѕ #PRICE# <span style='color: #383838;'>РґРѕ Р±РµСЃРїР»Р°С‚РЅРѕР№ РґРѕСЃС‚Р°РІРєРё РєСѓСЂСЊРµСЂРѕРј РїРѕ Р РѕСЃСЃРёРё</span>";

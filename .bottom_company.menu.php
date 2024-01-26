@@ -1,14 +1,14 @@
 <?
 $aMenuLinks = Array(
 	Array(
-		"Áðåíäû", 
+		"Ð‘Ñ€ÐµÐ½Ð´Ñ‹", 
 		"/info/brands/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 		Array(
-		"Êîíòàêòû",
+		"ÐšÐ¾Ð½Ñ‚Ð°ÐºÑ‚Ñ‹",
 		"/contacts/",
 		Array(), 
 		Array(), 

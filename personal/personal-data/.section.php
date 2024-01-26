@@ -1,6 +1,6 @@
 <?
-$sSectionName = "Ïåðñîíàëüíûå äàííûå";
+$sSectionName = "ÐŸÐµÑ€ÑÐ¾Ð½Ð°Ð»ÑŒÐ½Ñ‹Ðµ Ð´Ð°Ð½Ð½Ñ‹Ðµ";
 $arDirProperties = Array(
-   "lmenu" => "äà"
+   "lmenu" => "Ð´Ð°"
 );
 ?>

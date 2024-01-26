@@ -1,4 +1,4 @@
 <?
-$MESS['SEARCH_LABEL'] = "Ïîèñê:";
-$MESS["SECTION_EMPTY"] = "Íåò óñëóã";
+$MESS['SEARCH_LABEL'] = "ÐŸÐ¾Ð¸ÑÐº:";
+$MESS["SECTION_EMPTY"] = "ÐÐµÑ‚ ÑƒÑÐ»ÑƒÐ³";
 ?>

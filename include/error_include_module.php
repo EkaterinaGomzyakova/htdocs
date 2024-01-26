@@ -1,4 +1,4 @@
 <div class="include_module_error">
 	<img src="<?=SITE_TEMPLATE_PATH?>/images/error.jpg" title=":-(">
-	<p>Ошибка подключения модуля &laquo;Аспро: Next - интернет-магазин&raquo;.<br />Пожалуйста <a href="/bitrix/admin/partner_modules.php?lang=ru">установите модуль</a> и повторите попытку</p>
+	<p>РћС€РёР±РєР° РїРѕРґРєР»СЋС‡РµРЅРёСЏ РјРѕРґСѓР»СЏ &laquo;РђСЃРїСЂРѕ: Next - РёРЅС‚РµСЂРЅРµС‚-РјР°РіР°Р·РёРЅ&raquo;.<br />РџРѕР¶Р°Р»СѓР№СЃС‚Р° <a href="/bitrix/admin/partner_modules.php?lang=ru">СѓСЃС‚Р°РЅРѕРІРёС‚Рµ РјРѕРґСѓР»СЊ</a> Рё РїРѕРІС‚РѕСЂРёС‚Рµ РїРѕРїС‹С‚РєСѓ</p>
 </div>

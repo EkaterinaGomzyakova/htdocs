@@ -4,8 +4,8 @@ $aMenu = [];
 $aMenu[] = [
     'parent_menu' => 'global_menu_store',
     'sort'        => 600,
-    'text'        => "Ìàðêåòèíãîâûå èíñòðóìåíòû",
-    'title'       => "Ìàðêåòèíãîâûå èíñòðóìåíòû",
+    'text'        => "ÐœÐ°Ñ€ÐºÐµÑ‚Ð¸Ð½Ð³Ð¾Ð²Ñ‹Ðµ Ð¸Ð½ÑÑ‚Ñ€ÑƒÐ¼ÐµÐ½Ñ‚Ñ‹",
+    'title'       => "ÐœÐ°Ñ€ÐºÐµÑ‚Ð¸Ð½Ð³Ð¾Ð²Ñ‹Ðµ Ð¸Ð½ÑÑ‚Ñ€ÑƒÐ¼ÐµÐ½Ñ‚Ñ‹",
     'icon'        => 'sale_menu_icon_statistic',
     'page_icon'   => 'sale_menu_icon_statistic',
     'items_id'    => 'cb_marketing_tools',
@@ -13,16 +13,16 @@ $aMenu[] = [
     'items'       => array(
         [
             'sort'        => 100,
-            'text'        => "Êóïîíû, ïðèìåíåííûå â çàêàçàõ",
-            'title'       => "Êóïîíû, ïðèìåíåííûå â çàêàçàõ",
+            'text'        => "ÐšÑƒÐ¿Ð¾Ð½Ñ‹, Ð¿Ñ€Ð¸Ð¼ÐµÐ½ÐµÐ½Ð½Ñ‹Ðµ Ð² Ð·Ð°ÐºÐ°Ð·Ð°Ñ…",
+            'title'       => "ÐšÑƒÐ¿Ð¾Ð½Ñ‹, Ð¿Ñ€Ð¸Ð¼ÐµÐ½ÐµÐ½Ð½Ñ‹Ðµ Ð² Ð·Ð°ÐºÐ°Ð·Ð°Ñ…",
             'url'         => 'wl_order_coupons.php?lang=',
             'module_id'	  => 'wl.snailshop',
             'more_url'    => Array("wl_order_coupons.php"),
         ],
         [
             'sort'        => 110,
-            'text'        => "Èñòîðèÿ öåí",
-            'title'       => "Èñòîðèÿ öåí",
+            'text'        => "Ð˜ÑÑ‚Ð¾Ñ€Ð¸Ñ Ñ†ÐµÐ½",
+            'title'       => "Ð˜ÑÑ‚Ð¾Ñ€Ð¸Ñ Ñ†ÐµÐ½",
             'url'         => 'wl_history_price.php',
             'module_id'	  => 'wl.snailshop',
             'more_url'    => Array("wl_history_price.php"),

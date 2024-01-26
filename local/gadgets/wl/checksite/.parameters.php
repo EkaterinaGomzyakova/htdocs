@@ -7,7 +7,7 @@ if (!CModule::IncludeModule("iblock"))
     return false;
 }
 
-//  получение списка инфоблоков
+//  РїРѕР»СѓС‡РµРЅРёРµ СЃРїРёСЃРєР° РёРЅС„РѕР±Р»РѕРєРѕРІ
 $dbIBlocks = CIBlock::GetList(
     array(
         "name"  =>  "asc",
@@ -24,7 +24,7 @@ while ($arIBlocks = $dbIBlocks->GetNext())
     $last = $arIBlocks["ID"];
 }
 
-//  Получение списка свойств
+//  РџРѕР»СѓС‡РµРЅРёРµ СЃРїРёСЃРєР° СЃРІРѕР№СЃС‚РІ
 $dbProperties = CIBlockProperty::GetList(
     array(
         "NAME"  =>  "ASC"

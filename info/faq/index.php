@@ -1,9 +1,9 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
-$APPLICATION->SetTitle("Вопросы и ответы");
+$APPLICATION->SetTitle("Р’РѕРїСЂРѕСЃС‹ Рё РѕС‚РІРµС‚С‹");
 ?>
 <div style="margin-top: 10px">
-	В данном разделе приведены ответа на часто задаваемые вопросы посетителей сайта. Если вы не нашли ответа на свой вопрос, напишите нам в WhatsApp на номер +7 920 248 88 98.
+	Р’ РґР°РЅРЅРѕРј СЂР°Р·РґРµР»Рµ РїСЂРёРІРµРґРµРЅС‹ РѕС‚РІРµС‚Р° РЅР° С‡Р°СЃС‚Рѕ Р·Р°РґР°РІР°РµРјС‹Рµ РІРѕРїСЂРѕСЃС‹ РїРѕСЃРµС‚РёС‚РµР»РµР№ СЃР°Р№С‚Р°. Р•СЃР»Рё РІС‹ РЅРµ РЅР°С€Р»Рё РѕС‚РІРµС‚Р° РЅР° СЃРІРѕР№ РІРѕРїСЂРѕСЃ, РЅР°РїРёС€РёС‚Рµ РЅР°Рј РІ WhatsApp РЅР° РЅРѕРјРµСЂ +7 920 248 88 98.
 </div>
 <div>
 	<br>
@@ -35,7 +35,7 @@ $APPLICATION->SetTitle("Вопросы и ответы");
 		),
 		"DETAIL_PAGER_SHOW_ALL" => "Y",
 		"DETAIL_PAGER_TEMPLATE" => "",
-		"DETAIL_PAGER_TITLE" => "Страница",
+		"DETAIL_PAGER_TITLE" => "РЎС‚СЂР°РЅРёС†Р°",
 		"DETAIL_PROPERTY_CODE" => array(
 			0 => "TITLE_BUTTON",
 			1 => "LINK_BUTTON",
@@ -68,7 +68,7 @@ $APPLICATION->SetTitle("Вопросы и ответы");
 		"PAGER_SHOW_ALL" => "N",
 		"PAGER_SHOW_ALWAYS" => "N",
 		"PAGER_TEMPLATE" => ".default",
-		"PAGER_TITLE" => "Вопросы",
+		"PAGER_TITLE" => "Р’РѕРїСЂРѕСЃС‹",
 		"PREVIEW_TRUNCATE_LEN" => "",
 		"SECTION_ELEMENTS_TYPE_VIEW" => "list_elements_1",
 		"SEF_FOLDER" => "/info/faq/",

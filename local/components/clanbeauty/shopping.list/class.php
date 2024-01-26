@@ -19,7 +19,7 @@ class ShoppingListComponent extends CBitrixComponent
         Loader::includeModule('sale');
         Loader::includeModule('product');
         if (!$USER->IsAuthorized()) {
-            ShowError('Äëÿ äîñòóïà ê ñïèñêó ïîêóïîê òðåáóåòñÿ àâòîðèçàöèÿ');
+            ShowError('Ð”Ð»Ñ Ð´Ð¾ÑÑ‚ÑƒÐ¿Ð° Ðº ÑÐ¿Ð¸ÑÐºÑƒ Ð¿Ð¾ÐºÑƒÐ¿Ð¾Ðº Ñ‚Ñ€ÐµÐ±ÑƒÐµÑ‚ÑÑ Ð°Ð²Ñ‚Ð¾Ñ€Ð¸Ð·Ð°Ñ†Ð¸Ñ');
         }
         $orders = Order::getList([
             'filter' => ['USER_ID' => $USER->GetID(), 'STATUS_ID' => 'F'],

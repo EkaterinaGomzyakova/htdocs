@@ -1,4 +1,4 @@
 <?
-$MESS ['G_WL_PRINT_STICKER_NAME'] = "Ïå÷àòü ýòèêåòîê ñ öåíîé";
-$MESS ['G_WL_PRINT_STICKER_DESCRIPTION'] = "Ïå÷àòü ýòèêåòîê ñ öåíîé";
+$MESS ['G_WL_PRINT_STICKER_NAME'] = "ÐŸÐµÑ‡Ð°Ñ‚ÑŒ ÑÑ‚Ð¸ÐºÐµÑ‚Ð¾Ðº Ñ Ñ†ÐµÐ½Ð¾Ð¹";
+$MESS ['G_WL_PRINT_STICKER_DESCRIPTION'] = "ÐŸÐµÑ‡Ð°Ñ‚ÑŒ ÑÑ‚Ð¸ÐºÐµÑ‚Ð¾Ðº Ñ Ñ†ÐµÐ½Ð¾Ð¹";
 ?>

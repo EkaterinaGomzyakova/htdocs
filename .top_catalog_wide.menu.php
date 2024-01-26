@@ -8,14 +8,14 @@ $aMenuLinks = Array(
 		"" 
 	),
 	Array(
-		"Акции", 
+		"РђРєС†РёРё", 
 		"/promo/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Бренды", 
+		"Р‘СЂРµРЅРґС‹", 
 		"/info/brands/", 
 		Array(), 
 		Array(), 

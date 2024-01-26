@@ -1,6 +1,6 @@
 <?
-$sSectionName = "Список покупок";
+$sSectionName = "РЎРїРёСЃРѕРє РїРѕРєСѓРїРѕРє";
 $arDirProperties = Array(
-   "lmenu" => "да"
+   "lmenu" => "РґР°"
 );
 ?>

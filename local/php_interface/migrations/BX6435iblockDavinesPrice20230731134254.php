@@ -7,7 +7,7 @@ use Sprint\Migration\Exceptions\HelperException;
 
 class BX6435IblockDavinesPrice20230731134254 extends Version
 {
-    protected $description = "Èíôîáëîê";
+    protected $description = "Ð˜Ð½Ñ„Ð¾Ð±Ð»Ð¾Ðº";
 
     protected $moduleVersion = "4.2.4";
 
@@ -22,7 +22,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
     }
 
     /**
-     * Ñòðóêòóðà èíôîáëîêà
+     * Ð¡Ñ‚Ñ€ÑƒÐºÑ‚ÑƒÑ€Ð° Ð¸Ð½Ñ„Ð¾Ð±Ð»Ð¾ÐºÐ°
      * @return void
      * @throws HelperException
      */
@@ -40,9 +40,9 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
                 array(
                     'ru' =>
                         array(
-                            'NAME' => 'Ïðàéñ',
-                            'SECTION_NAME' => 'Ïðàéñ',
-                            'ELEMENT_NAME' => 'Ïðàéñ',
+                            'NAME' => 'ÐŸÑ€Ð°Ð¹Ñ',
+                            'SECTION_NAME' => 'ÐŸÑ€Ð°Ð¹Ñ',
+                            'ELEMENT_NAME' => 'ÐŸÑ€Ð°Ð¹Ñ',
                         ),
                     'en' =>
                         array(
@@ -60,7 +60,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
                 ),
             'CODE' => 'davines_price',
             'API_CODE' => NULL,
-            'NAME' => 'Ïðàéñ óõîä Davines',
+            'NAME' => 'ÐŸÑ€Ð°Ð¹Ñ ÑƒÑ…Ð¾Ð´ Davines',
             'ACTIVE' => 'Y',
             'SORT' => '500',
             'LIST_PAGE_URL' => '#SITE_DIR#/price/index.php?ID=#IBLOCK_ID#',
@@ -91,27 +91,27 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
             'SOCNET_GROUP_ID' => NULL,
             'EDIT_FILE_BEFORE' => '',
             'EDIT_FILE_AFTER' => '',
-            'SECTIONS_NAME' => 'Ðàçäåëû',
-            'SECTION_NAME' => 'Ðàçäåë',
-            'ELEMENTS_NAME' => 'Ýëåìåíòû',
-            'ELEMENT_NAME' => 'Ýëåìåíò',
+            'SECTIONS_NAME' => 'Ð Ð°Ð·Ð´ÐµÐ»Ñ‹',
+            'SECTION_NAME' => 'Ð Ð°Ð·Ð´ÐµÐ»',
+            'ELEMENTS_NAME' => 'Ð­Ð»ÐµÐ¼ÐµÐ½Ñ‚Ñ‹',
+            'ELEMENT_NAME' => 'Ð­Ð»ÐµÐ¼ÐµÐ½Ñ‚',
             'REST_ON' => 'N',
             'EXTERNAL_ID' => NULL,
             'LANG_DIR' => '/',
             'SERVER_NAME' => 'clanbeauty.ru',
             'IPROPERTY_TEMPLATES' =>
                 array(),
-            'ELEMENT_ADD' => 'Äîáàâèòü ýëåìåíò',
-            'ELEMENT_EDIT' => 'Èçìåíèòü ýëåìåíò',
-            'ELEMENT_DELETE' => 'Óäàëèòü ýëåìåíò',
-            'SECTION_ADD' => 'Äîáàâèòü ðàçäåë',
-            'SECTION_EDIT' => 'Èçìåíèòü ðàçäåë',
-            'SECTION_DELETE' => 'Óäàëèòü ðàçäåë',
+            'ELEMENT_ADD' => 'Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚',
+            'ELEMENT_EDIT' => 'Ð˜Ð·Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚',
+            'ELEMENT_DELETE' => 'Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚',
+            'SECTION_ADD' => 'Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ Ñ€Ð°Ð·Ð´ÐµÐ»',
+            'SECTION_EDIT' => 'Ð˜Ð·Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ Ñ€Ð°Ð·Ð´ÐµÐ»',
+            'SECTION_DELETE' => 'Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ Ñ€Ð°Ð·Ð´ÐµÐ»',
         ));
         $helper->Iblock()->saveIblockFields($iblockId, array(
             'IBLOCK_SECTION' =>
                 array(
-                    'NAME' => 'Ïðèâÿçêà ê ðàçäåëàì',
+                    'NAME' => 'ÐŸÑ€Ð¸Ð²ÑÐ·ÐºÐ° Ðº Ñ€Ð°Ð·Ð´ÐµÐ»Ð°Ð¼',
                     'IS_REQUIRED' => 'N',
                     'DEFAULT_VALUE' =>
                         array(
@@ -121,42 +121,42 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
                 ),
             'ACTIVE' =>
                 array(
-                    'NAME' => 'Àêòèâíîñòü',
+                    'NAME' => 'ÐÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚ÑŒ',
                     'IS_REQUIRED' => 'Y',
                     'DEFAULT_VALUE' => 'Y',
                     'VISIBLE' => 'Y',
                 ),
             'ACTIVE_FROM' =>
                 array(
-                    'NAME' => 'Íà÷àëî àêòèâíîñòè',
+                    'NAME' => 'ÐÐ°Ñ‡Ð°Ð»Ð¾ Ð°ÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚Ð¸',
                     'IS_REQUIRED' => 'N',
                     'DEFAULT_VALUE' => '',
                     'VISIBLE' => 'Y',
                 ),
             'ACTIVE_TO' =>
                 array(
-                    'NAME' => 'Îêîí÷àíèå àêòèâíîñòè',
+                    'NAME' => 'ÐžÐºÐ¾Ð½Ñ‡Ð°Ð½Ð¸Ðµ Ð°ÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚Ð¸',
                     'IS_REQUIRED' => 'N',
                     'DEFAULT_VALUE' => '',
                     'VISIBLE' => 'Y',
                 ),
             'SORT' =>
                 array(
-                    'NAME' => 'Ñîðòèðîâêà',
+                    'NAME' => 'Ð¡Ð¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ°',
                     'IS_REQUIRED' => 'N',
                     'DEFAULT_VALUE' => '500',
                     'VISIBLE' => 'Y',
                 ),
             'NAME' =>
                 array(
-                    'NAME' => 'Íàçâàíèå',
+                    'NAME' => 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ',
                     'IS_REQUIRED' => 'Y',
                     'DEFAULT_VALUE' => '',
                     'VISIBLE' => 'Y',
                 ),
             'PREVIEW_PICTURE' =>
                 array(
-                    'NAME' => 'Êàðòèíêà äëÿ àíîíñà',
+                    'NAME' => 'ÐšÐ°Ñ€Ñ‚Ð¸Ð½ÐºÐ° Ð´Ð»Ñ Ð°Ð½Ð¾Ð½ÑÐ°',
                     'IS_REQUIRED' => 'N',
                     'DEFAULT_VALUE' =>
                         array(
@@ -185,21 +185,21 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
                 ),
             'PREVIEW_TEXT_TYPE' =>
                 array(
-                    'NAME' => 'Òèï îïèñàíèÿ äëÿ àíîíñà',
+                    'NAME' => 'Ð¢Ð¸Ð¿ Ð¾Ð¿Ð¸ÑÐ°Ð½Ð¸Ñ Ð´Ð»Ñ Ð°Ð½Ð¾Ð½ÑÐ°',
                     'IS_REQUIRED' => 'Y',
                     'DEFAULT_VALUE' => 'text',
                     'VISIBLE' => 'Y',
                 ),
             'PREVIEW_TEXT' =>
                 array(
-                    'NAME' => 'Îïèñàíèå äëÿ àíîíñà',
+                    'NAME' => 'ÐžÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ Ð´Ð»Ñ Ð°Ð½Ð¾Ð½ÑÐ°',
                     'IS_REQUIRED' => 'N',
                     'DEFAULT_VALUE' => '',
                     'VISIBLE' => 'Y',
                 ),
             'DETAIL_PICTURE' =>
                 array(
-                    'NAME' => 'Äåòàëüíàÿ êàðòèíêà',
+                    'NAME' => 'Ð”ÐµÑ‚Ð°Ð»ÑŒÐ½Ð°Ñ ÐºÐ°Ñ€Ñ‚Ð¸Ð½ÐºÐ°',
                     'IS_REQUIRED' => 'N',
                     'DEFAULT_VALUE' =>
                         array(
@@ -225,28 +225,28 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
                 ),
             'DETAIL_TEXT_TYPE' =>
                 array(
-                    'NAME' => 'Òèï äåòàëüíîãî îïèñàíèÿ',
+                    'NAME' => 'Ð¢Ð¸Ð¿ Ð´ÐµÑ‚Ð°Ð»ÑŒÐ½Ð¾Ð³Ð¾ Ð¾Ð¿Ð¸ÑÐ°Ð½Ð¸Ñ',
                     'IS_REQUIRED' => 'Y',
                     'DEFAULT_VALUE' => 'text',
                     'VISIBLE' => 'Y',
                 ),
             'DETAIL_TEXT' =>
                 array(
-                    'NAME' => 'Äåòàëüíîå îïèñàíèå',
+                    'NAME' => 'Ð”ÐµÑ‚Ð°Ð»ÑŒÐ½Ð¾Ðµ Ð¾Ð¿Ð¸ÑÐ°Ð½Ð¸Ðµ',
                     'IS_REQUIRED' => 'N',
                     'DEFAULT_VALUE' => '',
                     'VISIBLE' => 'Y',
                 ),
             'XML_ID' =>
                 array(
-                    'NAME' => 'Âíåøíèé êîä',
+                    'NAME' => 'Ð’Ð½ÐµÑˆÐ½Ð¸Ð¹ ÐºÐ¾Ð´',
                     'IS_REQUIRED' => 'Y',
                     'DEFAULT_VALUE' => '',
                     'VISIBLE' => 'Y',
                 ),
             'CODE' =>
                 array(
-                    'NAME' => 'Ñèìâîëüíûé êîä',
+                    'NAME' => 'Ð¡Ð¸Ð¼Ð²Ð¾Ð»ÑŒÐ½Ñ‹Ð¹ ÐºÐ¾Ð´',
                     'IS_REQUIRED' => 'N',
                     'DEFAULT_VALUE' =>
                         array(
@@ -263,21 +263,21 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
                 ),
             'TAGS' =>
                 array(
-                    'NAME' => 'Òåãè',
+                    'NAME' => 'Ð¢ÐµÐ³Ð¸',
                     'IS_REQUIRED' => 'N',
                     'DEFAULT_VALUE' => '',
                     'VISIBLE' => 'Y',
                 ),
             'SECTION_NAME' =>
                 array(
-                    'NAME' => 'Íàçâàíèå',
+                    'NAME' => 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ',
                     'IS_REQUIRED' => 'Y',
                     'DEFAULT_VALUE' => '',
                     'VISIBLE' => 'Y',
                 ),
             'SECTION_PICTURE' =>
                 array(
-                    'NAME' => 'Êàðòèíêà äëÿ àíîíñà',
+                    'NAME' => 'ÐšÐ°Ñ€Ñ‚Ð¸Ð½ÐºÐ° Ð´Ð»Ñ Ð°Ð½Ð¾Ð½ÑÐ°',
                     'IS_REQUIRED' => 'N',
                     'DEFAULT_VALUE' =>
                         array(
@@ -306,21 +306,21 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
                 ),
             'SECTION_DESCRIPTION_TYPE' =>
                 array(
-                    'NAME' => 'Òèï îïèñàíèÿ',
+                    'NAME' => 'Ð¢Ð¸Ð¿ Ð¾Ð¿Ð¸ÑÐ°Ð½Ð¸Ñ',
                     'IS_REQUIRED' => 'Y',
                     'DEFAULT_VALUE' => 'text',
                     'VISIBLE' => 'Y',
                 ),
             'SECTION_DESCRIPTION' =>
                 array(
-                    'NAME' => 'Îïèñàíèå',
+                    'NAME' => 'ÐžÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ',
                     'IS_REQUIRED' => 'N',
                     'DEFAULT_VALUE' => '',
                     'VISIBLE' => 'Y',
                 ),
             'SECTION_DETAIL_PICTURE' =>
                 array(
-                    'NAME' => 'Äåòàëüíàÿ êàðòèíêà',
+                    'NAME' => 'Ð”ÐµÑ‚Ð°Ð»ÑŒÐ½Ð°Ñ ÐºÐ°Ñ€Ñ‚Ð¸Ð½ÐºÐ°',
                     'IS_REQUIRED' => 'N',
                     'DEFAULT_VALUE' =>
                         array(
@@ -346,14 +346,14 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
                 ),
             'SECTION_XML_ID' =>
                 array(
-                    'NAME' => 'Âíåøíèé êîä',
+                    'NAME' => 'Ð’Ð½ÐµÑˆÐ½Ð¸Ð¹ ÐºÐ¾Ð´',
                     'IS_REQUIRED' => 'N',
                     'DEFAULT_VALUE' => '',
                     'VISIBLE' => 'Y',
                 ),
             'SECTION_CODE' =>
                 array(
-                    'NAME' => 'Ñèìâîëüíûé êîä',
+                    'NAME' => 'Ð¡Ð¸Ð¼Ð²Ð¾Ð»ÑŒÐ½Ñ‹Ð¹ ÐºÐ¾Ð´',
                     'IS_REQUIRED' => 'N',
                     'DEFAULT_VALUE' =>
                         array(
@@ -416,7 +416,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
             'everyone' => 'R',
         ));
         $helper->Iblock()->saveProperty($iblockId, array(
-            'NAME' => 'Êîðîòêèå',
+            'NAME' => 'ÐšÐ¾Ñ€Ð¾Ñ‚ÐºÐ¸Ðµ',
             'ACTIVE' => 'Y',
             'SORT' => '10',
             'CODE' => 'PRICE_LENGTH_SHORT',
@@ -440,7 +440,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
             'HINT' => '',
         ));
         $helper->Iblock()->saveProperty($iblockId, array(
-            'NAME' => 'Ñðåäíèå',
+            'NAME' => 'Ð¡Ñ€ÐµÐ´Ð½Ð¸Ðµ',
             'ACTIVE' => 'Y',
             'SORT' => '20',
             'CODE' => 'PRICE_LENGTH_MEDIUM',
@@ -464,7 +464,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
             'HINT' => '',
         ));
         $helper->Iblock()->saveProperty($iblockId, array(
-            'NAME' => 'Äëèííûå',
+            'NAME' => 'Ð”Ð»Ð¸Ð½Ð½Ñ‹Ðµ',
             'ACTIVE' => 'Y',
             'SORT' => '30',
             'CODE' => 'PRICE_LENGTH_LONG',
@@ -488,16 +488,16 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
             'HINT' => '',
         ));
         $helper->UserOptions()->saveElementForm($iblockId, array(
-            'Ïàðàìåòðû|edit1' =>
+            'ÐŸÐ°Ñ€Ð°Ð¼ÐµÑ‚Ñ€Ñ‹|edit1' =>
                 array(
                     'ID' => 'ID',
-                    'ACTIVE' => 'Àêòèâíîñòü',
-                    'NAME' => 'Íàçâàíèå',
-                    'SORT' => 'Ñîðòèðîâêà',
-                    'IBLOCK_ELEMENT_PROP_VALUE' => 'Ïðàéñ ïî äëèíå âîëîñ',
-                    'PROPERTY_PRICE_LENGTH_SHORT' => 'Êîðîòêèå',
-                    'PROPERTY_PRICE_LENGTH_MEDIUM' => 'Ñðåäíèå',
-                    'PROPERTY_PRICE_LENGTH_LONG' => 'Äëèííûå',
+                    'ACTIVE' => 'ÐÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚ÑŒ',
+                    'NAME' => 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ',
+                    'SORT' => 'Ð¡Ð¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ°',
+                    'IBLOCK_ELEMENT_PROP_VALUE' => 'ÐŸÑ€Ð°Ð¹Ñ Ð¿Ð¾ Ð´Ð»Ð¸Ð½Ðµ Ð²Ð¾Ð»Ð¾Ñ',
+                    'PROPERTY_PRICE_LENGTH_SHORT' => 'ÐšÐ¾Ñ€Ð¾Ñ‚ÐºÐ¸Ðµ',
+                    'PROPERTY_PRICE_LENGTH_MEDIUM' => 'Ð¡Ñ€ÐµÐ´Ð½Ð¸Ðµ',
+                    'PROPERTY_PRICE_LENGTH_LONG' => 'Ð”Ð»Ð¸Ð½Ð½Ñ‹Ðµ',
                 ),
         ));
         $helper->UserOptions()->saveElementGrid($iblockId, array(
@@ -555,7 +555,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
 
 
     /**
-     * Ýëåìåíòû èíôîáëîêà
+     * Ð­Ð»ÐµÐ¼ÐµÐ½Ñ‚Ñ‹ Ð¸Ð½Ñ„Ð¾Ð±Ð»Ð¾ÐºÐ°
      * @return void
      * @throws HelperException
      */
@@ -568,7 +568,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
         $helper->Iblock()->addElementIfNotExists($iblockID,
             [
                 'CODE' => 'abskv',
-                'NAME' => 'Àáñîëþòíàÿ êðàñîòà âîëîñ',
+                'NAME' => 'ÐÐ±ÑÐ¾Ð»ÑŽÑ‚Ð½Ð°Ñ ÐºÑ€Ð°ÑÐ¾Ñ‚Ð° Ð²Ð¾Ð»Ð¾Ñ',
                 'SORT' => 10,
             ],
             [
@@ -581,7 +581,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
         $helper->Iblock()->addElementIfNotExists($iblockID,
             [
                 'CODE' => 'krech',
-                'NAME' => 'Êåðàòèíîâîå ÷óäî',
+                'NAME' => 'ÐšÐµÑ€Ð°Ñ‚Ð¸Ð½Ð¾Ð²Ð¾Ðµ Ñ‡ÑƒÐ´Ð¾',
                 'SORT' => 20,
             ],
             [
@@ -594,7 +594,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
         $helper->Iblock()->addElementIfNotExists($iblockID,
             [
                 'CODE' => 'krechintense',
-                'NAME' => 'Êåðàòèíîâîå ÷óäî INTENSE',
+                'NAME' => 'ÐšÐµÑ€Ð°Ñ‚Ð¸Ð½Ð¾Ð²Ð¾Ðµ Ñ‡ÑƒÐ´Ð¾ INTENSE',
                 'SORT' => 30,
             ],
             [
@@ -607,7 +607,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
         $helper->Iblock()->addElementIfNotExists($iblockID,
             [
                 'CODE' => 'krechmoreintense',
-                'NAME' => 'Êåðàòèíîâîå ÷óäî MORE INTENSE',
+                'NAME' => 'ÐšÐµÑ€Ð°Ñ‚Ð¸Ð½Ð¾Ð²Ð¾Ðµ Ñ‡ÑƒÐ´Ð¾ MORE INTENSE',
                 'SORT' => 40,
             ],
             [
@@ -620,7 +620,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
         $helper->Iblock()->addElementIfNotExists($iblockID,
             [
                 'CODE' => 'upiobre',
-                'NAME' => 'Óïëîòíåíèå è îáúåì REPLUMPING',
+                'NAME' => 'Ð£Ð¿Ð»Ð¾Ñ‚Ð½ÐµÐ½Ð¸Ðµ Ð¸ Ð¾Ð±ÑŠÐµÐ¼ REPLUMPING',
                 'SORT' => 50,
             ],
             [
@@ -633,7 +633,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
         $helper->Iblock()->addElementIfNotExists($iblockID,
             [
                 'CODE' => 'idblonhog',
-                'NAME' => 'Èäåàëüíûé áëîíä HEART OF GLASS',
+                'NAME' => 'Ð˜Ð´ÐµÐ°Ð»ÑŒÐ½Ñ‹Ð¹ Ð±Ð»Ð¾Ð½Ð´ HEART OF GLASS',
                 'SORT' => 60,
             ],
             [
@@ -646,7 +646,7 @@ class BX6435IblockDavinesPrice20230731134254 extends Version
         $helper->Iblock()->addElementIfNotExists($iblockID,
             [
                 'CODE' => 'mulmask',
-                'NAME' => 'Ìóëüòèìàñêèíã',
+                'NAME' => 'ÐœÑƒÐ»ÑŒÑ‚Ð¸Ð¼Ð°ÑÐºÐ¸Ð½Ð³',
                 'SORT' => 70,
             ],
             [

@@ -16,7 +16,7 @@ Loader::includeModule('currency');
 
 $saleModulePermissions = $APPLICATION->GetGroupRight("sale");
 if ($saleModulePermissions == "D")
-	$APPLICATION->AuthForm("Доступ запрещен");
+	$APPLICATION->AuthForm("Р”РѕСЃС‚СѓРї Р·Р°РїСЂРµС‰РµРЅ");
 $bReadOnly = $saleModulePermissions < 'P';
 
 IncludeModuleLangFile(__FILE__);
@@ -165,7 +165,7 @@ $companies = $res->fetchAll();
 
 $companies['eshop'] = [
 	"ID" => 'eshop',
-	'NAME' => "Интернет-магазин"
+	'NAME' => "РРЅС‚РµСЂРЅРµС‚-РјР°РіР°Р·РёРЅ"
 ];
 
 
@@ -325,7 +325,7 @@ if (($ids = $lAdmin->GroupAction()) && !$bReadOnly) {
 $headers = array(
 	array(
 		"id"        => "DATE_PAID",
-		"content"   => "Дата оплаты",
+		"content"   => "Р”Р°С‚Р° РѕРїР»Р°С‚С‹",
 		"sort"      => "DATE_PAID",
 		"default"   => true
 	),
@@ -337,121 +337,121 @@ $headers = array(
 	),
 	array(
 		"id"        => "ORDER_ID",
-		"content"   => "ID заказа",
+		"content"   => "ID Р·Р°РєР°Р·Р°",
 		"sort"      => "ORDER_ID",
 		"default"   => true
 	),
 	array(
 		"id"        => "ACCOUNT_NUMBER",
-		"content"   => "Номер заказа",
+		"content"   => "РќРѕРјРµСЂ Р·Р°РєР°Р·Р°",
 		"sort"      => "ORDER.ACCOUNT_NUMBER",
 		"default"   => false
 	),
 	array(
 		"id"        => "ORDER_USER_NAME",
-		"content"   => "Покупатель",
+		"content"   => "РџРѕРєСѓРїР°С‚РµР»СЊ",
 		"sort"      => "ORDER_USER_NAME",
 		"default"   => true
 	),
 	array(
 		"id"        => "PAID",
-		"content"   => "Оплата заказа",
+		"content"   => "РћРїР»Р°С‚Р° Р·Р°РєР°Р·Р°",
 		"sort"      => "PAID",
 		"default"   => true
 	),
 	array(
 		"id"        => "PAY_SYSTEM_NAME",
-		"content"   => "Платежная система",
+		"content"   => "РџР»Р°С‚РµР¶РЅР°СЏ СЃРёСЃС‚РµРјР°",
 		"sort"      => "PAY_SYSTEM_NAME",
 		"default"   => true
 	),
 	array(
 		"id"        => "SUM",
-		"content"   => "Сумма",
+		"content"   => "РЎСѓРјРјР°",
 		"sort"      => "SUM",
 		"default"   => true
 	),
 	array(
 		"id"        => "COMPANY_BY",
-		"content"   => "Компания",
+		"content"   => "РљРѕРјРїР°РЅРёСЏ",
 		"sort"      => "COMPANY_BY.NAME",
 		"default"   => true
 	),
 	array(
 		"id"        => "PAY_VOUCHER_NUM",
-		"content"   => "Номер платежного документа",
+		"content"   => "РќРѕРјРµСЂ РїР»Р°С‚РµР¶РЅРѕРіРѕ РґРѕРєСѓРјРµРЅС‚Р°",
 		"sort"      => "PAY_VOUCHER_NUM",
 		"default"   => true
 	),
 	array(
 		"id"        => "RESPONSIBLE_BY",
-		"content"   => "Ответственный",
+		"content"   => "РћС‚РІРµС‚СЃС‚РІРµРЅРЅС‹Р№",
 		"sort"      => "",
 		"default"   => true
 	),
 	array(
 		"id"        => "PS_STATUS",
-		"content"   => "Статус ПС",
+		"content"   => "РЎС‚Р°С‚СѓСЃ РџРЎ",
 		"sort"      => "PS_STATUS",
 		"default"   => false
 	),
 	array(
 		"id"        => "PS_STATUS_CODE",
-		"content"   => "Код статуса ПС",
+		"content"   => "РљРѕРґ СЃС‚Р°С‚СѓСЃР° РџРЎ",
 		"sort"      => "PS_STATUS_CODE",
 		"default"   => false
 	),
 	array(
 		"id"        => "PS_STATUS_DESCRIPTION",
-		"content"   => "Описание статуса ПС",
+		"content"   => "РћРїРёСЃР°РЅРёРµ СЃС‚Р°С‚СѓСЃР° РџРЎ",
 		"sort"      => "PS_STATUS_DESCRIPTION",
 		"default"   => false
 	),
 	array(
 		"id"        => "PS_STATUS_MESSAGE",
-		"content"   => "Сообщение ПС",
+		"content"   => "РЎРѕРѕР±С‰РµРЅРёРµ РџРЎ",
 		"sort"      => "PS_STATUS_MESSAGE",
 		"default"   => false
 	),
 	array(
 		"id"        => "PS_SUM",
-		"content"   => "Сумма ПС",
+		"content"   => "РЎСѓРјРјР° РџРЎ",
 		"sort"      => "PS_SUM",
 		"default"   => false
 	),
 	array(
 		"id"        => "PS_CURRENCY",
-		"content"   => "Валюта ПС",
+		"content"   => "Р’Р°Р»СЋС‚Р° РџРЎ",
 		"sort"      => "PS_CURRENCY",
 		"default"   => false
 	),
 	array(
 		"id"        => "PS_RESPONSE_DATE",
-		"content"   => "Дата ответа ПС",
+		"content"   => "Р”Р°С‚Р° РѕС‚РІРµС‚Р° РџРЎ",
 		"sort"      => "PS_RESPONSE_DATE",
 		"default"   => false
 	),
 	array(
 		"id"        => "PAY_VOUCHER_DATE",
-		"content"   => "Дата создания платежного документа",
+		"content"   => "Р”Р°С‚Р° СЃРѕР·РґР°РЅРёСЏ РїР»Р°С‚РµР¶РЅРѕРіРѕ РґРѕРєСѓРјРµРЅС‚Р°",
 		"sort"      => "PAY_VOUCHER_DATE",
 		"default"   => false
 	),
 	array(
 		"id"        => "DATE_PAY_BEFORE",
-		"content"   => "Оплатить до",
+		"content"   => "РћРїР»Р°С‚РёС‚СЊ РґРѕ",
 		"sort"      => "DATE_PAY_BEFORE",
 		"default"   => false
 	),
 	array(
 		"id"        => "DATE_BILL",
-		"content"   => "Дата создания",
+		"content"   => "Р”Р°С‚Р° СЃРѕР·РґР°РЅРёСЏ",
 		"sort"      => "DATE_BILL",
 		"default"   => false
 	),
 	array(
 		"id"        => "PAY_SYSTEM_NAME",
-		"content"   => "Платежная система",
+		"content"   => "РџР»Р°С‚РµР¶РЅР°СЏ СЃРёСЃС‚РµРјР°",
 		"sort"      => "PAY_SYSTEM_NAME",
 		"default"   => false
 	)
@@ -562,64 +562,64 @@ while ($payment = $dbResultList->Fetch()) {
 	$row->AddField("ORDER_ID", "<a href=\"sale_order_edit.php?ID=" . $payment['ORDER_ID'] . "&lang=" . $lang . GetFilterParams("filter_") . "\">" . $payment['ORDER_ID'] . "</a>");
 	$row->AddField("ACCOUNT_NUMBER", "<a href=\"sale_order_edit.php?ID=" . $payment['ORDER_ID'] . "&lang=" . $lang . GetFilterParams("filter_") . "\">" . htmlspecialcharsbx($payment['ORDER_ACCOUNT_NUMBER']) . "</a>");
 	$row->AddField("SUM", \CCurrencyLang::CurrencyFormat($payment['SUM'], $payment['CURRENCY']));
-	$row->AddField("PAID", ($payment['PAID'] == 'Y') ? "Да" : "Нет");
+	$row->AddField("PAID", ($payment['PAID'] == 'Y') ? "Р”Р°" : "РќРµС‚");
 	$row->AddField("PAY_SYSTEM_NAME", "<a href='sale_pay_system_edit.php?ID=" . $payment['PAY_SYSTEM_ID'] . "&lang=" . $lang . "'>" . htmlspecialcharsbx($payment['PAY_SYSTEM_NAME']) . "</a>");
 	$row->AddField("COMPANY_BY", "<a href='sale_pay_system_edit.php?ID=" . $payment['COMPANY_ID'] . "&lang=" . $lang . "'>" . htmlspecialcharsbx($payment['COMPANY_BY_NAME']) . "</a>");
 	$row->AddField("ORDER_USER_NAME", "<a href='/bitrix/admin/user_edit.php?ID=" . $payment['ORDER_USER_ID'] . "&lang=" . $lang . "'>" . $userName . "</a>");
 	$row->AddField("RESPONSIBLE_BY", "<a href=\"user_edit.php?ID=" . $payment['RESPONSIBLE_ID'] . "\">" . htmlspecialcharsbx($payment['RESPONSIBLE_BY_NAME']) . " " . htmlspecialcharsbx($payment['RESPONSIBLE_BY_LAST_NAME']) . "</a>");
 	$arActions = array();
-	$arActions[] = array("ICON" => "edit", "TEXT" => "Изменить", "ACTION" => $lAdmin->ActionRedirect("sale_order_payment_edit.php?order_id=" . $payment['ORDER_ID'] . "&payment_id=" . $payment['ID'] . "&lang=" . $lang . GetFilterParams("filter_") . ""), "DEFAULT" => true);
+	$arActions[] = array("ICON" => "edit", "TEXT" => "РР·РјРµРЅРёС‚СЊ", "ACTION" => $lAdmin->ActionRedirect("sale_order_payment_edit.php?order_id=" . $payment['ORDER_ID'] . "&payment_id=" . $payment['ID'] . "&lang=" . $lang . GetFilterParams("filter_") . ""), "DEFAULT" => true);
 
 	if (!$bReadOnly) {
 		$arActions[] = array("SEPARATOR" => true);
-		$arActions[] = array("ICON" => "delete", "TEXT" => "Удалить", "ACTION" => "if(confirm('Вы уверены, что хотите удалить отмеченные записи?')) " . $lAdmin->ActionDoGroup($payment['ID'], "delete", "order_id=" . $payment['ORDER_ID']));
+		$arActions[] = array("ICON" => "delete", "TEXT" => "РЈРґР°Р»РёС‚СЊ", "ACTION" => "if(confirm('Р’С‹ СѓРІРµСЂРµРЅС‹, С‡С‚Рѕ С…РѕС‚РёС‚Рµ СѓРґР°Р»РёС‚СЊ РѕС‚РјРµС‡РµРЅРЅС‹Рµ Р·Р°РїРёСЃРё?')) " . $lAdmin->ActionDoGroup($payment['ID'], "delete", "order_id=" . $payment['ORDER_ID']));
 	}
 
 	$row->AddActions($arActions);
 }
 
 $lAdmin->AddGroupActionTable([
-	"delete" => "Удалить",
-	"paid" => "Оплатить",
-	"paid_n" => "Отменить оплату",
+	"delete" => "РЈРґР°Р»РёС‚СЊ",
+	"paid" => "РћРїР»Р°С‚РёС‚СЊ",
+	"paid_n" => "РћС‚РјРµРЅРёС‚СЊ РѕРїР»Р°С‚Сѓ",
 ]);
 
 $lAdmin->AddAdminContextMenu();
 
 $lAdmin->AddFooter([
 	[
-		"title" => "Всего",
+		"title" => "Р’СЃРµРіРѕ",
 		"value" => $dbResultList->SelectedRowsCount(),
 	],
 	[
 		"counter" => true,
-		"title" => "Выбрано",
+		"title" => "Р’С‹Р±СЂР°РЅРѕ",
 		"value" => "0",
 	],
 ]);
 
 $lAdmin->CheckListMode();
 
-$APPLICATION->SetTitle("Оплаты по магазинам");
+$APPLICATION->SetTitle("РћРїР»Р°С‚С‹ РїРѕ РјР°РіР°Р·РёРЅР°Рј");
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_after.php");
 ?>
 <form name="find_form" method="GET" action="<?= $curPage ?>?">
 	<?php
 	$filterFields = array(
-		"filter_order_id" => "ID заказа",
-		"filter_order_paid" => "Оплачено",
-		"filter_date_paid" => "Дата оплаты",
-		"filter_date_created" => "Дата создания",
-		"filter_site_id" => "Сайт",
-		"filter_pay_system_id" => "Платежные системы",
-		"filter_account_num" => "Номер заказа",
-		"filter_sum" => "Стоимость заказа",
-		"filter_currency" => "Валюта",
-		"filter_pay_voucher_num" => "Номер платежного документа",
-		"filter_user_id" => "Код покупателя",
-		"filter_user_login" => "Логин покупателя",
-		"filter_user_email" => "Email покупателя",
-		"filter_paid_by_user" => "Оплачено на сайте",
+		"filter_order_id" => "ID Р·Р°РєР°Р·Р°",
+		"filter_order_paid" => "РћРїР»Р°С‡РµРЅРѕ",
+		"filter_date_paid" => "Р”Р°С‚Р° РѕРїР»Р°С‚С‹",
+		"filter_date_created" => "Р”Р°С‚Р° СЃРѕР·РґР°РЅРёСЏ",
+		"filter_site_id" => "РЎР°Р№С‚",
+		"filter_pay_system_id" => "РџР»Р°С‚РµР¶РЅС‹Рµ СЃРёСЃС‚РµРјС‹",
+		"filter_account_num" => "РќРѕРјРµСЂ Р·Р°РєР°Р·Р°",
+		"filter_sum" => "РЎС‚РѕРёРјРѕСЃС‚СЊ Р·Р°РєР°Р·Р°",
+		"filter_currency" => "Р’Р°Р»СЋС‚Р°",
+		"filter_pay_voucher_num" => "РќРѕРјРµСЂ РїР»Р°С‚РµР¶РЅРѕРіРѕ РґРѕРєСѓРјРµРЅС‚Р°",
+		"filter_user_id" => "РљРѕРґ РїРѕРєСѓРїР°С‚РµР»СЏ",
+		"filter_user_login" => "Р›РѕРіРёРЅ РїРѕРєСѓРїР°С‚РµР»СЏ",
+		"filter_user_email" => "Email РїРѕРєСѓРїР°С‚РµР»СЏ",
+		"filter_paid_by_user" => "РћРїР»Р°С‡РµРЅРѕ РЅР° СЃР°Р№С‚Рµ",
 	);
 
 	$oFilter = new CAdminFilter(
@@ -630,10 +630,10 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 	$oFilter->Begin();
 	?>
 	<tr>
-		<td>Компания:</td>
+		<td>РљРѕРјРїР°РЅРёСЏ:</td>
 		<td>
 			<select name="filter_company_id">
-				<option value="">Все</option>
+				<option value="">Р’СЃРµ</option>
 				<? foreach ($companies as $company) { ?>
 					<option value="<?= $company['ID'] ?>" <?= $filter_company_id == $company['ID'] ? ' selected' : '' ?>><?= $company['NAME'] ?></option>
 				<? } ?>
@@ -649,14 +649,14 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 						document.find_form.filter_payment_id_to.value = document.find_form.filter_payment_id_from.value;
 				}
 			</script>
-			с
+			СЃ
 			<input type="text" name="filter_payment_id_from" onchange="changeFilterPaymentIdFrom()" value="<?= htmlspecialcharsbx($currentFilter['filter_payment_id_from']); ?>" size="10">
-			по
+			РїРѕ
 			<input type="text" name="filter_payment_id_to" value="<?= htmlspecialcharsbx($currentFilter['filter_payment_id_to']); ?>" size="10">
 		</td>
 	</tr>
 	<tr>
-		<td>ID заказа:</td>
+		<td>ID Р·Р°РєР°Р·Р°:</td>
 		<td>
 			<script type="text/javascript">
 				function changeFilterOrderIdFrom() {
@@ -664,24 +664,24 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 						document.find_form.filter_order_id_to.value = document.find_form.filter_order_id_from.value;
 				}
 			</script>
-			с
+			СЃ
 			<input type="text" name="filter_order_id_from" onchange="changeFilterOrderIdFrom()" value="<?= htmlspecialcharsbx($currentFilter['filter_order_id_from']); ?>" size="10">
-			по
+			РїРѕ
 			<input type="text" name="filter_order_id_to" value="<?= htmlspecialcharsbx($currentFilter['filter_order_id_to']); ?>" size="10">
 		</td>
 	</tr>
 	<tr>
-		<td>Оплачено:</td>
+		<td>РћРїР»Р°С‡РµРЅРѕ:</td>
 		<td>
 			<select name="filter_order_paid">
-				<option value="NOT_REF">(Все)</option>
-				<option value="Y" <?= ($currentFilter['filter_order_paid'] === 'Y' ? ' selected' : ''); ?>>Да</option>
-				<option value="N" <?= ($currentFilter['filter_order_paid'] === 'N' ? ' selected' : ''); ?>>Нет</option>
+				<option value="NOT_REF">(Р’СЃРµ)</option>
+				<option value="Y" <?= ($currentFilter['filter_order_paid'] === 'Y' ? ' selected' : ''); ?>>Р”Р°</option>
+				<option value="N" <?= ($currentFilter['filter_order_paid'] === 'N' ? ' selected' : ''); ?>>РќРµС‚</option>
 			</select>
 		</td>
 	</tr>
 	<tr>
-		<td>Дата оплаты:</td>
+		<td>Р”Р°С‚Р° РѕРїР»Р°С‚С‹:</td>
 		<td>
 			<?= CalendarPeriod(
 				"filter_date_paid_from",
@@ -694,7 +694,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 		</td>
 	</tr>
 	<tr>
-		<td>Дата создания:</td>
+		<td>Р”Р°С‚Р° СЃРѕР·РґР°РЅРёСЏ:</td>
 		<td>
 			<?= CalendarPeriod(
 				"filter_date_created_from",
@@ -716,10 +716,10 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 	}
 	?>
 	<tr>
-		<td>Сайт:</td>
+		<td>РЎР°Р№С‚:</td>
 		<td>
 			<select name="filter_site_id">
-				<option value="NOT_REF">(Все)</option>
+				<option value="NOT_REF">(Р’СЃРµ)</option>
 				<?php
 				foreach ($siteInfo as $id => $siteName)
 					echo '<option value="' . $id . '">' . htmlspecialcharsbx($siteName) . '</option>';
@@ -737,10 +737,10 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 	$paySystems = $res->fetchAll();
 	?>
 	<tr>
-		<td>Платежные системы:</td>
+		<td>РџР»Р°С‚РµР¶РЅС‹Рµ СЃРёСЃС‚РµРјС‹:</td>
 		<td>
 			<select multiple name="filter_pay_system_id[]">
-				<option value="NOT_REF">(Все)</option>
+				<option value="NOT_REF">(Р’СЃРµ)</option>
 				<?php
 				$ptRes = \Bitrix\Sale\Internals\PersonTypeTable::getList([
 					'order' => ["SORT" => "ASC", "NAME" => "ASC"]
@@ -775,28 +775,28 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 		</td>
 	</tr>
 	<tr>
-		<td>Номер заказа:</td>
+		<td>РќРѕРјРµСЂ Р·Р°РєР°Р·Р°:</td>
 		<td>
 			<input type="text" name="filter_account_num" value="<?= htmlspecialcharsbx($currentFilter['filter_account_num']); ?>">
 		</td>
 	</tr>
 	<tr>
-		<td>Стоимость заказа:</td>
+		<td>РЎС‚РѕРёРјРѕСЃС‚СЊ Р·Р°РєР°Р·Р°:</td>
 		<td>
-			от
+			РѕС‚
 			<input type="text" name="filter_sum_from" value="<?= htmlspecialcharsbx($currentFilter['filter_sum_from']); ?>" size="3">
 
-			до
+			РґРѕ
 			<input type="text" name="filter_sum_to" value="<?= htmlspecialcharsbx($currentFilter['filter_sum_to']); ?>" size="3">
 		</td>
 	</tr>
 	<tr>
-		<td>Валюта:</td>
+		<td>Р’Р°Р»СЋС‚Р°:</td>
 		<td>
 			<?= CCurrency::SelectBox(
 				"filter_currency",
 				htmlspecialcharsbx($currentFilter['filter_currency']),
-				"все",
+				"РІСЃРµ",
 				false,
 				"",
 				""
@@ -804,31 +804,31 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 		</td>
 	</tr>
 	<tr>
-		<td>Номер платежного документа:</td>
+		<td>РќРѕРјРµСЂ РїР»Р°С‚РµР¶РЅРѕРіРѕ РґРѕРєСѓРјРµРЅС‚Р°:</td>
 		<td>
 			<input type="text" name="filter_pay_voucher_num" value="<?= htmlspecialcharsbx($currentFilter['filter_pay_voucher_num']); ?>">
 		</td>
 	</tr>
 	<tr>
-		<td>Код покупателя:</td>
+		<td>РљРѕРґ РїРѕРєСѓРїР°С‚РµР»СЏ:</td>
 		<td>
 			<?= FindUserID("filter_user_id", $currentFilter['filter_user_id'], "", "find_form"); ?>
 		</td>
 	</tr>
 	<tr>
-		<td>Логин покупателя:</td>
+		<td>Р›РѕРіРёРЅ РїРѕРєСѓРїР°С‚РµР»СЏ:</td>
 		<td>
 			<input type="text" name="filter_user_login" value="<?= htmlspecialcharsbx($currentFilter['filter_user_login']); ?>" size="40">
 		</td>
 	</tr>
 	<tr>
-		<td>Email покупателя:</td>
+		<td>Email РїРѕРєСѓРїР°С‚РµР»СЏ:</td>
 		<td>
 			<input type="text" name="filter_user_email" value="<?= htmlspecialcharsbx($currentFilter['filter_user_email']); ?>" size="40">
 		</td>
 	</tr>
 	<tr>
-		<td>Оплачено на сайте:</td>
+		<td>РћРїР»Р°С‡РµРЅРѕ РЅР° СЃР°Р№С‚Рµ:</td>
 		<td>
 			<? $checked = false;
 			if ($currentFilter['filter_paid_by_user'] == "Y") {

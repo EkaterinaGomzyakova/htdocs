@@ -1,9 +1,9 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
-$APPLICATION->SetTitle("Êîñìåòèêà ñî ñêèäêîé");
+$APPLICATION->SetTitle("ÐšÐ¾ÑÐ¼ÐµÑ‚Ð¸ÐºÐ° ÑÐ¾ ÑÐºÐ¸Ð´ÐºÐ¾Ð¹");
 
 $GLOBALS['arFilter']['PROPERTY_HIT'] = 101;
-$GLOBALS['arFilter']['!SECTION_ID'] = 167; //Ïðîáíèêè
+$GLOBALS['arFilter']['!SECTION_ID'] = 167; //ÐŸÑ€Ð¾Ð±Ð½Ð¸ÐºÐ¸
 
 $isAjax = "N";
 if (isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == "xmlhttprequest" && isset($_GET["ajax_get"]) && $_GET["ajax_get"] == "Y" || (isset($_GET["ajax_basket"]) && $_GET["ajax_basket"] == "Y")) {
@@ -71,7 +71,7 @@ if (isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQU
         "PAGER_TEMPLATE" => "main",
         "DISPLAY_TOP_PAGER" => "N",
         "DISPLAY_BOTTOM_PAGER" => "Y",
-        "PAGER_TITLE" => "Òîâàðû",
+        "PAGER_TITLE" => "Ð¢Ð¾Ð²Ð°Ñ€Ñ‹",
         "PAGER_SHOW_ALWAYS" => "N",
         "PAGER_DESC_NUMBERING" => "N",
         "PAGER_DESC_NUMBERING_CACHE_TIME" => "36000",

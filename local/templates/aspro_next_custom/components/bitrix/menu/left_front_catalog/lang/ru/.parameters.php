@@ -1,5 +1,5 @@
 <?
-	$MESS["IBLOCK_CATALOG_TYPE"] = "Òèï èíôîáëîêà êàòàëîãà";
-	$MESS["IBLOCK_CATALOG_DIR"] = "Àäðåñ êàòàëîãà";
-	$MESS["IBLOCK_CATALOG_ID"] = "ID èíôîáëîêà êàòàëîãà";
+	$MESS["IBLOCK_CATALOG_TYPE"] = "Ð¢Ð¸Ð¿ Ð¸Ð½Ñ„Ð¾Ð±Ð»Ð¾ÐºÐ° ÐºÐ°Ñ‚Ð°Ð»Ð¾Ð³Ð°";
+	$MESS["IBLOCK_CATALOG_DIR"] = "ÐÐ´Ñ€ÐµÑ ÐºÐ°Ñ‚Ð°Ð»Ð¾Ð³Ð°";
+	$MESS["IBLOCK_CATALOG_ID"] = "ID Ð¸Ð½Ñ„Ð¾Ð±Ð»Ð¾ÐºÐ° ÐºÐ°Ñ‚Ð°Ð»Ð¾Ð³Ð°";
 ?>

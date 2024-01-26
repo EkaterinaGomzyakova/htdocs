@@ -149,13 +149,13 @@ foreach ($arResult as $key => $sum) {
 }
 
 $arHeaders = array(
-	array("id" => "RESPONSIBLE_ID", "content" => "Ответственный", "sort" => "RESPONSIBLE_ID", "default" => true),
-	array("id" => "SUM_RETAIL", "content" => "Сумма продаж в розницу",  "sort" => "SUM_RETAIL", "default" => true, "align" => "left"),
-	array("id" => "SUM_ESHOP", "content" => "Сумма продаж на сайте",  "sort" => "SUM_ESHOP", "default" => true, "align" => "left"),
-	array("id" => "SUM_TOTAL", "content" => "Итого",  "sort" => "SUM_TOTAL", "default" => true, "align" => "left"),
-	array("id" => "ORDER_COUNT", "content" => "Кол-во заказов",  "sort" => "ORDER_COUNT", "default" => true, "align" => "left"),
-	array("id" => "MEDIAN_CHECK", "content" => "Средний чек",  "sort" => "MEDIAN_CHECK", "default" => true, "align" => "left"),
-	array("id" => "MEDIAN_QUANTITY", "content" => "Среднее кол-во товаров в заказе",  "sort" => "MEDIAN_QUANTITY", "default" => true, "align" => "left"),
+	array("id" => "RESPONSIBLE_ID", "content" => "РћС‚РІРµС‚СЃС‚РІРµРЅРЅС‹Р№", "sort" => "RESPONSIBLE_ID", "default" => true),
+	array("id" => "SUM_RETAIL", "content" => "РЎСѓРјРјР° РїСЂРѕРґР°Р¶ РІ СЂРѕР·РЅРёС†Сѓ",  "sort" => "SUM_RETAIL", "default" => true, "align" => "left"),
+	array("id" => "SUM_ESHOP", "content" => "РЎСѓРјРјР° РїСЂРѕРґР°Р¶ РЅР° СЃР°Р№С‚Рµ",  "sort" => "SUM_ESHOP", "default" => true, "align" => "left"),
+	array("id" => "SUM_TOTAL", "content" => "РС‚РѕРіРѕ",  "sort" => "SUM_TOTAL", "default" => true, "align" => "left"),
+	array("id" => "ORDER_COUNT", "content" => "РљРѕР»-РІРѕ Р·Р°РєР°Р·РѕРІ",  "sort" => "ORDER_COUNT", "default" => true, "align" => "left"),
+	array("id" => "MEDIAN_CHECK", "content" => "РЎСЂРµРґРЅРёР№ С‡РµРє",  "sort" => "MEDIAN_CHECK", "default" => true, "align" => "left"),
+	array("id" => "MEDIAN_QUANTITY", "content" => "РЎСЂРµРґРЅРµРµ РєРѕР»-РІРѕ С‚РѕРІР°СЂРѕРІ РІ Р·Р°РєР°Р·Рµ",  "sort" => "MEDIAN_QUANTITY", "default" => true, "align" => "left"),
 );
 
 $lAdmin->AddHeaders($arHeaders);
@@ -202,7 +202,7 @@ $lAdmin->CheckListMode();
 /****************************************************************************/
 /***********  MAIN PAGE  ****************************************************/
 /****************************************************************************/
-$APPLICATION->SetTitle("Продажи сотрудников за период (без сертификатов)");
+$APPLICATION->SetTitle("РџСЂРѕРґР°Р¶Рё СЃРѕС‚СЂСѓРґРЅРёРєРѕРІ Р·Р° РїРµСЂРёРѕРґ (Р±РµР· СЃРµСЂС‚РёС„РёРєР°С‚РѕРІ)");
 
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_after.php");
 ?>
@@ -212,21 +212,21 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 	$oFilter = new CAdminFilter(
 		$sTableID . "_filter",
 		array(
-			"Дата создания",
-			"Дата выполнения",
+			"Р”Р°С‚Р° СЃРѕР·РґР°РЅРёСЏ",
+			"Р”Р°С‚Р° РІС‹РїРѕР»РЅРµРЅРёСЏ",
 		)
 	);
 
 	$oFilter->Begin();
 	?>
 	<tr>
-		<td>Дата создания заказа:</td>
+		<td>Р”Р°С‚Р° СЃРѕР·РґР°РЅРёСЏ Р·Р°РєР°Р·Р°:</td>
 		<td>
 			<? echo CalendarPeriod("filter_insert_date_from", $filter_insert_date_from, "filter_insert_date_to", $filter_insert_date_to, "find_form", "Y") ?>
 		</td>
 	</tr>
 	<tr>
-		<td>Дата присвоения заказу статуса Выполнен:</td>
+		<td>Р”Р°С‚Р° РїСЂРёСЃРІРѕРµРЅРёСЏ Р·Р°РєР°Р·Сѓ СЃС‚Р°С‚СѓСЃР° Р’С‹РїРѕР»РЅРµРЅ:</td>
 		<td>
 			<? echo CalendarPeriod("filter_status_date_from", $filter_status_date_from, "filter_status_date_to", $filter_status_date_to, "find_form", "Y") ?>
 		</td>
@@ -245,7 +245,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 
 <?
 $lAdmin->DisplayList();
-CAdminMessage::ShowNote("Сумма заказов в выборке: " . CurrencyFormat($priceOnPage, "RUB"));
+CAdminMessage::ShowNote("РЎСѓРјРјР° Р·Р°РєР°Р·РѕРІ РІ РІС‹Р±РѕСЂРєРµ: " . CurrencyFormat($priceOnPage, "RUB"));
 ?>
 <script>
 	document.body.addEventListener('DOMSubtreeModified', function(e) {
@@ -255,9 +255,9 @@ CAdminMessage::ShowNote("Сумма заказов в выборке: " . CurrencyFormat($priceOnPag
 			var items = document.querySelectorAll('.adm-list-table-row > td:nth-child(4)');
 			var sum = 0.0;
 			for (var i = 0; i < items.length; i++) {
-				sum += parseFloat(items[i].innerHTML.replace(" руб.", "").replace(" ", ""));
+				sum += parseFloat(items[i].innerHTML.replace(" СЂСѓР±.", "").replace(" ", ""));
 			}
-			element[0].innerHTML = "Сумма заказов в выборке: " + sum.toLocaleString('ru-RU', {
+			element[0].innerHTML = "РЎСѓРјРјР° Р·Р°РєР°Р·РѕРІ РІ РІС‹Р±РѕСЂРєРµ: " + sum.toLocaleString('ru-RU', {
 				style: 'currency',
 				currency: 'RUB'
 			});

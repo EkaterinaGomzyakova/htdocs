@@ -5,7 +5,7 @@ if ($arParams["ELEMENTS_PER_LINE"] < 1 && $arParams["ELEMENTS_PER_LINE"] > 5) {
 }
 if (!empty($arResult['PHOTOS'])) {
 	if ($arParams['TITLE']) { ?>
-		<h4 class="title-block">Инстаграм <a target="_blank" href="<?= $arParams["TITLE_LINK"] ?>"><?= $arParams['TITLE'] ?></a></h4>
+		<h4 class="title-block">РРЅСЃС‚Р°РіСЂР°Рј <a target="_blank" href="<?= $arParams["TITLE_LINK"] ?>"><?= $arParams['TITLE'] ?></a></h4>
 	<? } ?>
 	<div class="instagram__holder <?= ($arParams['VIEW_STYLE'] ? 'instagram__holder--' . $arParams['VIEW_STYLE'] : '') ?>">
 		<div class="instagram__wrapper">

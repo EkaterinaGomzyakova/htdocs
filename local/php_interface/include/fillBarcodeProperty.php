@@ -1,7 +1,7 @@
 <?
 CModule::IncludeModule("catalog");
 
-//ðåãèñòðàöèÿ ñîáûòèé: äîáàâëåíèå, èçìåíåíèÿ, óäàëåíèå øòðèõêîäà...
+//Ñ€ÐµÐ³Ð¸ÑÑ‚Ñ€Ð°Ñ†Ð¸Ñ ÑÐ¾Ð±Ñ‹Ñ‚Ð¸Ð¹: Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ, Ð¸Ð·Ð¼ÐµÐ½ÐµÐ½Ð¸Ñ, ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ðµ ÑˆÑ‚Ñ€Ð¸Ñ…ÐºÐ¾Ð´Ð°...
 AddEventHandler("catalog", "OnCatalogStoreBarCodeAdd", array("BarcodeProcess", "updateBarcode"));
 AddEventHandler("catalog", "OnCatalogStoreBarCodeUpdate", array("BarcodeProcess", "updateBarcode"));
 AddEventHandler("catalog", "OnBeforeCatalogStoreBarCodeDelete", array("BarcodeProcess", "DeleteBarCode"));

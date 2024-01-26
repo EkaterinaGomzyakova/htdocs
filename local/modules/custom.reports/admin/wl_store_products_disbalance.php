@@ -9,7 +9,7 @@ if ($saleModulePermissions == "D")
 IncludeModuleLangFile(__FILE__);
 require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/sale/prolog.php");
 require($DOCUMENT_ROOT . "/bitrix/modules/main/include/prolog_admin_after.php");
-$APPLICATION->SetTitle("Дисбаланс товаров на складах");
+$APPLICATION->SetTitle("Р”РёСЃР±Р°Р»Р°РЅСЃ С‚РѕРІР°СЂРѕРІ РЅР° СЃРєР»Р°РґР°С…");
 
 define('REPORT_PRODUCT_TYPE_SIMPLE', 1);
 define('REPORT_PRODUCT_TYPE_WITH_SKU', 3);
@@ -27,7 +27,7 @@ if ($_GET['groupBy'] == 'section') {
     $arReportData = getDataByBrand();
 }
 
-// список складов
+// СЃРїРёСЃРѕРє СЃРєР»Р°РґРѕРІ
 $dbResultStore = CCatalogStore::GetList(
 	[],
 	['ACTIVE' => 'Y'],
@@ -63,33 +63,33 @@ $tableColCount = $storeCount + 1;
 
 <form action="<?= $APPLICATION->GetCurPage() ?>" method="GET">
 	<fieldset>
-		<legend>Группировать товары по:</legend>
+		<legend>Р“СЂСѓРїРїРёСЂРѕРІР°С‚СЊ С‚РѕРІР°СЂС‹ РїРѕ:</legend>
 		<div>
 			<input type="radio" id="section" name="groupBy" value="section" <?= $_GET['groupBy'] == 'section' ? 'checked' : '' ?>>
-			<label for="section">Разделу</label>
+			<label for="section">Р Р°Р·РґРµР»Сѓ</label>
 		</div>
 		<div>
 			<input type="radio" id="brand" name="groupBy" value="brand" <?= $_GET['groupBy'] == 'brand' ? 'checked' : '' ?>>
-			<label for="brand">Бренду</label>
+			<label for="brand">Р‘СЂРµРЅРґСѓ</label>
 		</div>
 		<br>
-		<input type="submit" class="adm-btn adm-btn-save" value="Применить">
+		<input type="submit" class="adm-btn adm-btn-save" value="РџСЂРёРјРµРЅРёС‚СЊ">
 	</fieldset>
 </form>
 
-<h4>Отчет предоставляет сводку наличия товаров на складах, если товар есть хотя бы на одном из складов и также его
-	нету хотя бы на одном из складов</h4>
+<h4>РћС‚С‡РµС‚ РїСЂРµРґРѕСЃС‚Р°РІР»СЏРµС‚ СЃРІРѕРґРєСѓ РЅР°Р»РёС‡РёСЏ С‚РѕРІР°СЂРѕРІ РЅР° СЃРєР»Р°РґР°С…, РµСЃР»Рё С‚РѕРІР°СЂ РµСЃС‚СЊ С…РѕС‚СЏ Р±С‹ РЅР° РѕРґРЅРѕРј РёР· СЃРєР»Р°РґРѕРІ Рё С‚Р°РєР¶Рµ РµРіРѕ
+	РЅРµС‚Сѓ С…РѕС‚СЏ Р±С‹ РЅР° РѕРґРЅРѕРј РёР· СЃРєР»Р°РґРѕРІ</h4>
 <table class="main-table">
 	<tr>
 		<th>
-			Раздел/Товар
+			Р Р°Р·РґРµР»/РўРѕРІР°СЂ
 		</th>
 		<th>
-			Резерв
+			Р РµР·РµСЂРІ
 		</th>
 		<? foreach ($storages as $store) { ?>
 			<th style="width: 50px;">
-				Склад <?= $store["TITLE"] ?>
+				РЎРєР»Р°Рґ <?= $store["TITLE"] ?>
 			</th>
 		<? } ?>
 	</tr>
@@ -116,7 +116,7 @@ $tableColCount = $storeCount + 1;
 					<? foreach ($storages as $store) { ?>
 						<td>
 							<? if($store['IS_DEFAULT'] == 'Y' &&  $product["QUANTITY_RESERVED"] > 0) {?>
-								<nobr><?= $product["STORE_AMOUNT"][$store["ID"]] ?> <small>(С резервом: <?= $product["STORE_AMOUNT"][$store["ID"]] - $product["QUANTITY_RESERVED"] ?>)</small></nobr>
+								<nobr><?= $product["STORE_AMOUNT"][$store["ID"]] ?> <small>(РЎ СЂРµР·РµСЂРІРѕРј: <?= $product["STORE_AMOUNT"][$store["ID"]] - $product["QUANTITY_RESERVED"] ?>)</small></nobr>
 							<? } else { ?>
 								<?= $product["STORE_AMOUNT"][$store["ID"]] ?>
 							<? } ?>
@@ -164,7 +164,7 @@ function getDataBySections() {
 			"GOODS" => [],
 		];
 	
-		// товары из раздела
+		// С‚РѕРІР°СЂС‹ РёР· СЂР°Р·РґРµР»Р°
 		$dbSectionElements = CIBlockElement::GetList(
 			["name" => "ASC"],
 			[
@@ -177,7 +177,7 @@ function getDataBySections() {
 		);
 		while ($dbElement = $dbSectionElements->Fetch()) {
 	
-			// свойства товара
+			// СЃРІРѕР№СЃС‚РІР° С‚РѕРІР°СЂР°
 			$arProduct = CCatalogProduct::GetByID($dbElement["ID"]);
 	
 			if ($arProduct['TYPE'] != REPORT_PRODUCT_TYPE_WITH_SKU) {

@@ -1,14 +1,14 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Отследить заказ");?>
+$APPLICATION->SetTitle("РћС‚СЃР»РµРґРёС‚СЊ Р·Р°РєР°Р·");?>
 
-<h2>Посылка СДЭК</h2>
-<p>Введите трек-номер в поле "Номер заказа".</p>
-<a class="btn mt-0" target="_blank" href="https://cdek.ru/tracking">Отследить</a>
+<h2>РџРѕСЃС‹Р»РєР° РЎР”Р­Рљ</h2>
+<p>Р’РІРµРґРёС‚Рµ С‚СЂРµРє-РЅРѕРјРµСЂ РІ РїРѕР»Рµ "РќРѕРјРµСЂ Р·Р°РєР°Р·Р°".</p>
+<a class="btn mt-0" target="_blank" href="https://cdek.ru/tracking">РћС‚СЃР»РµРґРёС‚СЊ</a>
 <hr>
 
-<h2>Посылка Почта России</h2>
-<p>Введите трек-номер в поле "Трек-номер отправления".</p>
-<a class="btn mt-0" target="_blank" href="https://www.pochta.ru/tracking">Отследить</a>
+<h2>РџРѕСЃС‹Р»РєР° РџРѕС‡С‚Р° Р РѕСЃСЃРёРё</h2>
+<p>Р’РІРµРґРёС‚Рµ С‚СЂРµРє-РЅРѕРјРµСЂ РІ РїРѕР»Рµ "РўСЂРµРє-РЅРѕРјРµСЂ РѕС‚РїСЂР°РІР»РµРЅРёСЏ".</p>
+<a class="btn mt-0" target="_blank" href="https://www.pochta.ru/tracking">РћС‚СЃР»РµРґРёС‚СЊ</a>
 <hr>
 
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

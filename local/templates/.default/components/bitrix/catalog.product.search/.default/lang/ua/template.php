@@ -1,4 +1,4 @@
 <?
-$MESS["BX_CATALOG_CPS_TPL_MESS_APPEND_SECTION"] = "Ïåðåéòè äî ðîçä³ëó";
-$MESS["BX_CATALOG_CPS_TPL_MESS_USE_SUBSTRING_QUERY"] = "Íå âèêîðèñòîâóâàòè ñêëàäíó ëîã³êó ïîøóêîâîãî çàïèòó";
+$MESS["BX_CATALOG_CPS_TPL_MESS_APPEND_SECTION"] = "ÐŸÐµÑ€ÐµÐ¹Ñ‚Ð¸ Ð´Ð¾ Ñ€Ð¾Ð·Ð´Ñ–Ð»Ñƒ";
+$MESS["BX_CATALOG_CPS_TPL_MESS_USE_SUBSTRING_QUERY"] = "ÐÐµ Ð²Ð¸ÐºÐ¾Ñ€Ð¸ÑÑ‚Ð¾Ð²ÑƒÐ²Ð°Ñ‚Ð¸ ÑÐºÐ»Ð°Ð´Ð½Ñƒ Ð»Ð¾Ð³Ñ–ÐºÑƒ Ð¿Ð¾ÑˆÑƒÐºÐ¾Ð²Ð¾Ð³Ð¾ Ð·Ð°Ð¿Ð¸Ñ‚Ñƒ";
 ?>

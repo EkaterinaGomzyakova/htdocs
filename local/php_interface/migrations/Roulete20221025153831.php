@@ -5,7 +5,7 @@ namespace Sprint\Migration;
 
 class Roulete20221025153831 extends Version
 {
-    protected $description = "Èíôîáëîê ðóëåòêè";
+    protected $description = "Ð˜Ð½Ñ„Ð¾Ð±Ð»Ð¾Ðº Ñ€ÑƒÐ»ÐµÑ‚ÐºÐ¸";
 
     protected $moduleVersion = "4.1.2";
 
@@ -24,7 +24,7 @@ class Roulete20221025153831 extends Version
   ),
   'CODE' => 'roulete',
   'API_CODE' => NULL,
-  'NAME' => 'Ðóëåòêà',
+  'NAME' => 'Ð ÑƒÐ»ÐµÑ‚ÐºÐ°',
   'ACTIVE' => 'Y',
   'SORT' => '500',
   'LIST_PAGE_URL' => '',
@@ -55,10 +55,10 @@ class Roulete20221025153831 extends Version
   'SOCNET_GROUP_ID' => NULL,
   'EDIT_FILE_BEFORE' => '',
   'EDIT_FILE_AFTER' => '',
-  'SECTIONS_NAME' => 'Ðàçäåëû',
-  'SECTION_NAME' => 'Ðàçäåë',
-  'ELEMENTS_NAME' => 'Ýëåìåíòû',
-  'ELEMENT_NAME' => 'Ýëåìåíò',
+  'SECTIONS_NAME' => 'Ð Ð°Ð·Ð´ÐµÐ»Ñ‹',
+  'SECTION_NAME' => 'Ð Ð°Ð·Ð´ÐµÐ»',
+  'ELEMENTS_NAME' => 'Ð­Ð»ÐµÐ¼ÐµÐ½Ñ‚Ñ‹',
+  'ELEMENT_NAME' => 'Ð­Ð»ÐµÐ¼ÐµÐ½Ñ‚',
   'REST_ON' => 'N',
   'EXTERNAL_ID' => NULL,
   'LANG_DIR' => '/',
@@ -66,17 +66,17 @@ class Roulete20221025153831 extends Version
   'IPROPERTY_TEMPLATES' => 
   array (
   ),
-  'ELEMENT_ADD' => 'Äîáàâèòü ýëåìåíò',
-  'ELEMENT_EDIT' => 'Èçìåíèòü ýëåìåíò',
-  'ELEMENT_DELETE' => 'Óäàëèòü ýëåìåíò',
-  'SECTION_ADD' => 'Äîáàâèòü ðàçäåë',
-  'SECTION_EDIT' => 'Èçìåíèòü ðàçäåë',
-  'SECTION_DELETE' => 'Óäàëèòü ðàçäåë',
+  'ELEMENT_ADD' => 'Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚',
+  'ELEMENT_EDIT' => 'Ð˜Ð·Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚',
+  'ELEMENT_DELETE' => 'Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚',
+  'SECTION_ADD' => 'Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ Ñ€Ð°Ð·Ð´ÐµÐ»',
+  'SECTION_EDIT' => 'Ð˜Ð·Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ Ñ€Ð°Ð·Ð´ÐµÐ»',
+  'SECTION_DELETE' => 'Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ Ñ€Ð°Ð·Ð´ÐµÐ»',
 ));
         $helper->Iblock()->saveIblockFields($iblockId, array (
   'IBLOCK_SECTION' => 
   array (
-    'NAME' => 'Ïðèâÿçêà ê ðàçäåëàì',
+    'NAME' => 'ÐŸÑ€Ð¸Ð²ÑÐ·ÐºÐ° Ðº Ñ€Ð°Ð·Ð´ÐµÐ»Ð°Ð¼',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => 
     array (
@@ -85,37 +85,37 @@ class Roulete20221025153831 extends Version
   ),
   'ACTIVE' => 
   array (
-    'NAME' => 'Àêòèâíîñòü',
+    'NAME' => 'ÐÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚ÑŒ',
     'IS_REQUIRED' => 'Y',
     'DEFAULT_VALUE' => 'Y',
   ),
   'ACTIVE_FROM' => 
   array (
-    'NAME' => 'Íà÷àëî àêòèâíîñòè',
+    'NAME' => 'ÐÐ°Ñ‡Ð°Ð»Ð¾ Ð°ÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚Ð¸',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => '',
   ),
   'ACTIVE_TO' => 
   array (
-    'NAME' => 'Îêîí÷àíèå àêòèâíîñòè',
+    'NAME' => 'ÐžÐºÐ¾Ð½Ñ‡Ð°Ð½Ð¸Ðµ Ð°ÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚Ð¸',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => '',
   ),
   'SORT' => 
   array (
-    'NAME' => 'Ñîðòèðîâêà',
+    'NAME' => 'Ð¡Ð¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ°',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => '0',
   ),
   'NAME' => 
   array (
-    'NAME' => 'Íàçâàíèå',
+    'NAME' => 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ',
     'IS_REQUIRED' => 'Y',
     'DEFAULT_VALUE' => '',
   ),
   'PREVIEW_PICTURE' => 
   array (
-    'NAME' => 'Êàðòèíêà äëÿ àíîíñà',
+    'NAME' => 'ÐšÐ°Ñ€Ñ‚Ð¸Ð½ÐºÐ° Ð´Ð»Ñ Ð°Ð½Ð¾Ð½ÑÐ°',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => 
     array (
@@ -143,19 +143,19 @@ class Roulete20221025153831 extends Version
   ),
   'PREVIEW_TEXT_TYPE' => 
   array (
-    'NAME' => 'Òèï îïèñàíèÿ äëÿ àíîíñà',
+    'NAME' => 'Ð¢Ð¸Ð¿ Ð¾Ð¿Ð¸ÑÐ°Ð½Ð¸Ñ Ð´Ð»Ñ Ð°Ð½Ð¾Ð½ÑÐ°',
     'IS_REQUIRED' => 'Y',
     'DEFAULT_VALUE' => 'text',
   ),
   'PREVIEW_TEXT' => 
   array (
-    'NAME' => 'Îïèñàíèå äëÿ àíîíñà',
+    'NAME' => 'ÐžÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ Ð´Ð»Ñ Ð°Ð½Ð¾Ð½ÑÐ°',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => '',
   ),
   'DETAIL_PICTURE' => 
   array (
-    'NAME' => 'Äåòàëüíàÿ êàðòèíêà',
+    'NAME' => 'Ð”ÐµÑ‚Ð°Ð»ÑŒÐ½Ð°Ñ ÐºÐ°Ñ€Ñ‚Ð¸Ð½ÐºÐ°',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => 
     array (
@@ -180,25 +180,25 @@ class Roulete20221025153831 extends Version
   ),
   'DETAIL_TEXT_TYPE' => 
   array (
-    'NAME' => 'Òèï äåòàëüíîãî îïèñàíèÿ',
+    'NAME' => 'Ð¢Ð¸Ð¿ Ð´ÐµÑ‚Ð°Ð»ÑŒÐ½Ð¾Ð³Ð¾ Ð¾Ð¿Ð¸ÑÐ°Ð½Ð¸Ñ',
     'IS_REQUIRED' => 'Y',
     'DEFAULT_VALUE' => 'text',
   ),
   'DETAIL_TEXT' => 
   array (
-    'NAME' => 'Äåòàëüíîå îïèñàíèå',
+    'NAME' => 'Ð”ÐµÑ‚Ð°Ð»ÑŒÐ½Ð¾Ðµ Ð¾Ð¿Ð¸ÑÐ°Ð½Ð¸Ðµ',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => '',
   ),
   'XML_ID' => 
   array (
-    'NAME' => 'Âíåøíèé êîä',
+    'NAME' => 'Ð’Ð½ÐµÑˆÐ½Ð¸Ð¹ ÐºÐ¾Ð´',
     'IS_REQUIRED' => 'Y',
     'DEFAULT_VALUE' => '',
   ),
   'CODE' => 
   array (
-    'NAME' => 'Ñèìâîëüíûé êîä',
+    'NAME' => 'Ð¡Ð¸Ð¼Ð²Ð¾Ð»ÑŒÐ½Ñ‹Ð¹ ÐºÐ¾Ð´',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => 
     array (
@@ -214,19 +214,19 @@ class Roulete20221025153831 extends Version
   ),
   'TAGS' => 
   array (
-    'NAME' => 'Òåãè',
+    'NAME' => 'Ð¢ÐµÐ³Ð¸',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => '',
   ),
   'SECTION_NAME' => 
   array (
-    'NAME' => 'Íàçâàíèå',
+    'NAME' => 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ',
     'IS_REQUIRED' => 'Y',
     'DEFAULT_VALUE' => '',
   ),
   'SECTION_PICTURE' => 
   array (
-    'NAME' => 'Êàðòèíêà äëÿ àíîíñà',
+    'NAME' => 'ÐšÐ°Ñ€Ñ‚Ð¸Ð½ÐºÐ° Ð´Ð»Ñ Ð°Ð½Ð¾Ð½ÑÐ°',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => 
     array (
@@ -254,19 +254,19 @@ class Roulete20221025153831 extends Version
   ),
   'SECTION_DESCRIPTION_TYPE' => 
   array (
-    'NAME' => 'Òèï îïèñàíèÿ',
+    'NAME' => 'Ð¢Ð¸Ð¿ Ð¾Ð¿Ð¸ÑÐ°Ð½Ð¸Ñ',
     'IS_REQUIRED' => 'Y',
     'DEFAULT_VALUE' => 'text',
   ),
   'SECTION_DESCRIPTION' => 
   array (
-    'NAME' => 'Îïèñàíèå',
+    'NAME' => 'ÐžÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => '',
   ),
   'SECTION_DETAIL_PICTURE' => 
   array (
-    'NAME' => 'Äåòàëüíàÿ êàðòèíêà',
+    'NAME' => 'Ð”ÐµÑ‚Ð°Ð»ÑŒÐ½Ð°Ñ ÐºÐ°Ñ€Ñ‚Ð¸Ð½ÐºÐ°',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => 
     array (
@@ -291,13 +291,13 @@ class Roulete20221025153831 extends Version
   ),
   'SECTION_XML_ID' => 
   array (
-    'NAME' => 'Âíåøíèé êîä',
+    'NAME' => 'Ð’Ð½ÐµÑˆÐ½Ð¸Ð¹ ÐºÐ¾Ð´',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => '',
   ),
   'SECTION_CODE' => 
   array (
-    'NAME' => 'Ñèìâîëüíûé êîä',
+    'NAME' => 'Ð¡Ð¸Ð¼Ð²Ð¾Ð»ÑŒÐ½Ñ‹Ð¹ ÐºÐ¾Ð´',
     'IS_REQUIRED' => 'N',
     'DEFAULT_VALUE' => 
     array (
@@ -317,7 +317,7 @@ class Roulete20221025153831 extends Version
   'everyone' => 'R',
 ));
         $helper->Iblock()->saveProperty($iblockId, array (
-  'NAME' => 'Ïðèâÿçêà ê òîâàðó',
+  'NAME' => 'ÐŸÑ€Ð¸Ð²ÑÐ·ÐºÐ° Ðº Ñ‚Ð¾Ð²Ð°Ñ€Ñƒ',
   'ACTIVE' => 'Y',
   'SORT' => '500',
   'CODE' => 'PRODUCT',
@@ -341,7 +341,7 @@ class Roulete20221025153831 extends Version
   'HINT' => '',
 ));
             $helper->Iblock()->saveProperty($iblockId, array (
-  'NAME' => 'Ïîáåäèòåëè',
+  'NAME' => 'ÐŸÐ¾Ð±ÐµÐ´Ð¸Ñ‚ÐµÐ»Ð¸',
   'ACTIVE' => 'Y',
   'SORT' => '500',
   'CODE' => 'WINNERS',
@@ -392,7 +392,7 @@ class Roulete20221025153831 extends Version
   ),
 ));
             $helper->Iblock()->saveProperty($iblockId, array (
-  'NAME' => 'Âåðîÿòíîñòü, %',
+  'NAME' => 'Ð’ÐµÑ€Ð¾ÑÑ‚Ð½Ð¾ÑÑ‚ÑŒ, %',
   'ACTIVE' => 'Y',
   'SORT' => '500',
   'CODE' => 'PROBABILITY',
@@ -443,7 +443,7 @@ class Roulete20221025153831 extends Version
   ),
 ));
             $helper->Iblock()->saveProperty($iblockId, array (
-  'NAME' => 'Êîëè÷åñòâî ïðèçîâ',
+  'NAME' => 'ÐšÐ¾Ð»Ð¸Ñ‡ÐµÑÑ‚Ð²Ð¾ Ð¿Ñ€Ð¸Ð·Ð¾Ð²',
   'ACTIVE' => 'Y',
   'SORT' => '500',
   'CODE' => 'COUNT_PRODUCTS',
@@ -494,7 +494,7 @@ class Roulete20221025153831 extends Version
   ),
 ));
             $helper->Iblock()->saveProperty($iblockId, array (
-  'NAME' => 'Öâåò',
+  'NAME' => 'Ð¦Ð²ÐµÑ‚',
   'ACTIVE' => 'Y',
   'SORT' => '500',
   'CODE' => 'COLOR',

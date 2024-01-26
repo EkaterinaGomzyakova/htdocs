@@ -21,7 +21,7 @@ $siteId = Context::getCurrent()->getSite();
 $currencyCode = CurrencyManager::getBaseCurrency();
 
 
-$name = iconv('UTF-8', 'WINDOWS-1251', $request["NAME"]);
+$name = $request["NAME"];
 $phone = str_replace(['(', ')', '-'], '', $request["PHONE"]);
 $email = $request["EMAIL"];
 $userId = false;
@@ -70,12 +70,12 @@ try {
     $order = Order::create($siteId, $userId);
     $order->setPersonTypeId(1);
     $order->setField('CURRENCY', $currencyCode);
-    $order->setField('USER_DESCRIPTION', 'Äåâè÷íèê');
+    $order->setField('USER_DESCRIPTION', 'Ð”ÐµÐ²Ð¸Ñ‡Ð½Ð¸Ðº');
     $order->setField('COMPANY_ID', $companyID);
 
 
     $basket = Basket::create($siteId);
-    $item = $basket->createItem('catalog', $productId); // Òîâàð Äåâè÷íèê èç ñëóæåáíîãî êàòàëîãà
+    $item = $basket->createItem('catalog', $productId); // Ð¢Ð¾Ð²Ð°Ñ€ Ð”ÐµÐ²Ð¸Ñ‡Ð½Ð¸Ðº Ð¸Ð· ÑÐ»ÑƒÐ¶ÐµÐ±Ð½Ð¾Ð³Ð¾ ÐºÐ°Ñ‚Ð°Ð»Ð¾Ð³Ð°
     $item->setFields(array(
         'QUANTITY' => 1,
         'CURRENCY' => $currencyCode,
@@ -101,7 +101,7 @@ try {
     $arPrice = CCatalogProduct::GetOptimalPrice($productId, 1, $USER->GetUserGroupArray());
     $paymentCollection = $order->getPaymentCollection();
     $payment = $paymentCollection->createItem();
-    $paySystemService = PaySystem\Manager::getObjectById(16); //Áàíêîâñêîé êàðòîé íà ñàéòå
+    $paySystemService = PaySystem\Manager::getObjectById(16); //Ð‘Ð°Ð½ÐºÐ¾Ð²ÑÐºÐ¾Ð¹ ÐºÐ°Ñ€Ñ‚Ð¾Ð¹ Ð½Ð° ÑÐ°Ð¹Ñ‚Ðµ
     $payment->setFields(array(
         'PAY_SYSTEM_ID' => $paySystemService->getField("PAY_SYSTEM_ID"),
         'PAY_SYSTEM_NAME' => $paySystemService->getField("NAME"),
@@ -117,7 +117,7 @@ try {
     $emailProp = $propertyCollection->getUserEmail();
     $emailProp->setValue($email);
 
-    // Ñîõðàíÿåì
+    // Ð¡Ð¾Ñ…Ñ€Ð°Ð½ÑÐµÐ¼
     $order->doFinalAction(true);
     $result = $order->save();
     $orderId = $order->getId();

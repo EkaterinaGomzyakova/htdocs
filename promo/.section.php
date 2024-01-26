@@ -1,7 +1,7 @@
 <?
-$sSectionName = "Àêöèè è ïðîìîêîäû";
+$sSectionName = "ÐÐºÑ†Ð¸Ð¸ Ð¸ Ð¿Ñ€Ð¾Ð¼Ð¾ÐºÐ¾Ð´Ñ‹";
 $arDirProperties = Array(
-   "description" => "Àêöèè è ïðîìîêîäû íà êîñìåòèêó",
+   "description" => "ÐÐºÑ†Ð¸Ð¸ Ð¸ Ð¿Ñ€Ð¾Ð¼Ð¾ÐºÐ¾Ð´Ñ‹ Ð½Ð° ÐºÐ¾ÑÐ¼ÐµÑ‚Ð¸ÐºÑƒ",
    "HIDE_LEFT_BLOCK" => "Y"
 );
 ?>

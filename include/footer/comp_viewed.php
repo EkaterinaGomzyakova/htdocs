@@ -83,7 +83,7 @@ if($arViewedIDs){?>
 							"CONVERT_CURRENCY" => "N",
 							"DISPLAY_TOP_PAGER" => "N",
 							"DISPLAY_BOTTOM_PAGER" => "N",
-							"PAGER_TITLE" => "Òîâàðû",
+							"PAGER_TITLE" => "Ð¢Ð¾Ð²Ð°Ñ€Ñ‹",
 							"PAGER_SHOW_ALWAYS" => "N",
 							"PAGER_TEMPLATE" => ".default",
 							"PAGER_DESC_NUMBERING" => "N",

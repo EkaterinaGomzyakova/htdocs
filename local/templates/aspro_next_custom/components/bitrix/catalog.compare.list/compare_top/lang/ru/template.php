@@ -1,5 +1,5 @@
 <?
-$MESS ['CATALOG_COMPARE_ELEMENTS'] = "Ñðàâíåíèå";
-$MESS ['CATALOG_COMPARE_ELEMENTS_ALL'] = "Ñïèñîê ñðàâíèâàåìûõ ýëåìåíòîâ";
-$MESS ['CATALOG_COMPARE_ELEMENTS_COUNT'] = "ïóñòî";
+$MESS ['CATALOG_COMPARE_ELEMENTS'] = "Ð¡Ñ€Ð°Ð²Ð½ÐµÐ½Ð¸Ðµ";
+$MESS ['CATALOG_COMPARE_ELEMENTS_ALL'] = "Ð¡Ð¿Ð¸ÑÐ¾Ðº ÑÑ€Ð°Ð²Ð½Ð¸Ð²Ð°ÐµÐ¼Ñ‹Ñ… ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð¾Ð²";
+$MESS ['CATALOG_COMPARE_ELEMENTS_COUNT'] = "Ð¿ÑƒÑÑ‚Ð¾";
 ?>

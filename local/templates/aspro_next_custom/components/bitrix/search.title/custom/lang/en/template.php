@@ -1,3 +1,3 @@
 <?
-$MESS['CT_BST_SEARCH_BUTTON'] = "Íàéòè";
+$MESS['CT_BST_SEARCH_BUTTON'] = "ÐÐ°Ð¹Ñ‚Ð¸";
 ?>

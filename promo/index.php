@@ -1,6 +1,6 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Àêöèè è ïðîìîêîäû");
+$APPLICATION->SetTitle("ÐÐºÑ†Ð¸Ð¸ Ð¸ Ð¿Ñ€Ð¾Ð¼Ð¾ÐºÐ¾Ð´Ñ‹");
 ?>
 <?$APPLICATION->IncludeComponent(
 	"bitrix:news", 
@@ -119,7 +119,7 @@ $APPLICATION->SetTitle("Àêöèè è ïðîìîêîäû");
 		"FORM_ID_ORDER_SERVISE" => "",
 		"T_GALLERY" => "",
 		"T_DOCS" => "",
-		"T_GOODS" => "Òîâàðû ïî àêöèè",
+		"T_GOODS" => "Ð¢Ð¾Ð²Ð°Ñ€Ñ‹ Ð¿Ð¾ Ð°ÐºÑ†Ð¸Ð¸",
 		"T_SERVICES" => "",
 		"T_NEXT_LINK" => "",
 		"T_PREV_LINK" => "",

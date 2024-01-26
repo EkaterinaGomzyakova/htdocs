@@ -31,7 +31,7 @@ if (!empty($arResult['ERRORS']['FATAL'])) {
 		}
 	}
 ?>
-	<h3>Товары в заказе</h3>
+	<h3>РўРѕРІР°СЂС‹ РІ Р·Р°РєР°Р·Рµ</h3>
 	<div class="row sale-order-detail-payment-options-order-content">
 		<div class="col-md-12 col-sm-12 col-xs-12 sale-order-detail-payment-options-order-content-container">
 			<div class="row">

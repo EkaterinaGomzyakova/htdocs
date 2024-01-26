@@ -5,7 +5,7 @@ namespace Sprint\Migration;
 
 class BX5877db20230419173654 extends Version
 {
-    protected $description = "Ñîçäàòü ñâîéñòâî VIDEO è VIDEO_YOUTUBE ";
+    protected $description = "Ð¡Ð¾Ð·Ð´Ð°Ñ‚ÑŒ ÑÐ²Ð¾Ð¹ÑÑ‚Ð²Ð¾ VIDEO Ð¸ VIDEO_YOUTUBE ";
 
     protected $moduleVersion = "4.1.2";
 
@@ -18,7 +18,7 @@ class BX5877db20230419173654 extends Version
         $helper = $this->getHelperManager();
         $iblockId = $helper->Iblock()->getIblockIdIfExists('cosmetics', 'catalog');
         $helper->Iblock()->saveProperty($iblockId, array (
-  'NAME' => 'Âèäåî (êîä èç Youtube)',
+  'NAME' => 'Ð’Ð¸Ð´ÐµÐ¾ (ÐºÐ¾Ð´ Ð¸Ð· Youtube)',
   'ACTIVE' => 'Y',
   'SORT' => '500',
   'CODE' => 'VIDEO_YOUTUBE',
@@ -42,7 +42,7 @@ class BX5877db20230419173654 extends Version
   'HINT' => '',
 ));
             $helper->Iblock()->saveProperty($iblockId, array (
-  'NAME' => 'Âèäåî ëîêàëüíî',
+  'NAME' => 'Ð’Ð¸Ð´ÐµÐ¾ Ð»Ð¾ÐºÐ°Ð»ÑŒÐ½Ð¾',
   'ACTIVE' => 'Y',
   'SORT' => '500',
   'CODE' => 'VIDEO',

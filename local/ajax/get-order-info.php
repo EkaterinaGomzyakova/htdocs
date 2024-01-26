@@ -22,7 +22,7 @@ if (WL\SnailShop::userIsStaff()) {
     }
 
 ?>
-<textarea style="width: 100%; height: 100px !important;">Заказ №<?= $_REQUEST['order_id'] ?>
+<textarea style="width: 100%; height: 100px !important;">Р—Р°РєР°Р· в„–<?= $_REQUEST['order_id'] ?>
 <?= $properties['FIO']['VALUE'][0] ?>
 
 <?= $properties['PHONE']['VALUE'][0] ?>
@@ -33,13 +33,13 @@ if (WL\SnailShop::userIsStaff()) {
 <?= $properties['ADDRESS']['VALUE'][0] ?>
 <? endif; ?>
 
-<?= $paymentName ?>: <? if ($order->isPaid()) : ?>оплачено<? else : ?>не оплачено<? endif; ?>
+<?= $paymentName ?>: <? if ($order->isPaid()) : ?>РѕРїР»Р°С‡РµРЅРѕ<? else : ?>РЅРµ РѕРїР»Р°С‡РµРЅРѕ<? endif; ?>
 
 <? if (!empty($order->getField('USER_DESCRIPTION'))) : ?>
-Комм. клиента: <?= $order->getField('USER_DESCRIPTION'); ?>
+РљРѕРјРј. РєР»РёРµРЅС‚Р°: <?= $order->getField('USER_DESCRIPTION'); ?>
 <? endif; ?>
 <? if (!empty($order->getField('COMMENTS'))) : ?>
-Комм. менеджера: <?= $order->getField('COMMENTS'); ?>
+РљРѕРјРј. РјРµРЅРµРґР¶РµСЂР°: <?= $order->getField('COMMENTS'); ?>
 <? endif; ?>
 </textarea>
 <?

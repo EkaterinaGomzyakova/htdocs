@@ -1114,7 +1114,7 @@ if (is_array($arParams["SECTION_TIZER"]) && $arParams["SECTION_TIZER"]) {
 	$arResult["TIZERS_ITEMS"] = $arTizersData;
 }
 $arResult['COUNT_EARN_POINTS'] = ceil($arResult['MIN_PRICE']['DISCOUNT_VALUE'] / 100 * COUNT_BONUS_POINTS);
-$pointsDeclension = new \Bitrix\Main\Grid\Declension('áüþòè-áàëë', 'áüþòè-áàëëà', 'áüþòè-áàëëîâ');
+$pointsDeclension = new \Bitrix\Main\Grid\Declension('Ð±ÑŒÑŽÑ‚Ð¸-Ð±Ð°Ð»Ð»', 'Ð±ÑŒÑŽÑ‚Ð¸-Ð±Ð°Ð»Ð»Ð°', 'Ð±ÑŒÑŽÑ‚Ð¸-Ð±Ð°Ð»Ð»Ð¾Ð²');
 $arResult['EARN_POINT_TEXT'] = $pointsDeclension->get($arResult['COUNT_EARN_POINTS']);
 
 $ipropValues = new \Bitrix\Iblock\InheritedProperty\ElementValues($arResult['IBLOCK_ID'], $arResult['ID']);

@@ -1,4 +1,4 @@
 <?
-$MESS ['ADD_USER'] = "Ïîäïèñàòüñÿ";
+$MESS ['ADD_USER'] = "ÐŸÐ¾Ð´Ð¿Ð¸ÑÐ°Ñ‚ÑŒÑÑ";
 $MESS ['EMAIL_INPUT'] = "E-mail";
 ?>

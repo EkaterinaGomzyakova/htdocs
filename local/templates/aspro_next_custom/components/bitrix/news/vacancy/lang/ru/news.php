@@ -1,5 +1,5 @@
 <?
-$MESS['SEARCH_LABEL'] = "Ïîèñê:";
-$MESS['SECTION_EMPTY'] = "Íåò âàêàíñèé";
-$MESS['FORM_BUTTON_TITLE'] = "Îòïðàâèòü ðåçþìå";
+$MESS['SEARCH_LABEL'] = "ÐŸÐ¾Ð¸ÑÐº:";
+$MESS['SECTION_EMPTY'] = "ÐÐµÑ‚ Ð²Ð°ÐºÐ°Ð½ÑÐ¸Ð¹";
+$MESS['FORM_BUTTON_TITLE'] = "ÐžÑ‚Ð¿Ñ€Ð°Ð²Ð¸Ñ‚ÑŒ Ñ€ÐµÐ·ÑŽÐ¼Ðµ";
 ?>

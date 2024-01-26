@@ -6,13 +6,13 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
         <div class="form-block">
             <form name="bform" method="post" target="_top" class="bf" action="<?= SITE_DIR ?>auth/forgot-password/">
                 <input type="hidden" name="action" value="send">
-                <p>Если вы забыли пароль, введите телефон.
-                    Контрольная строка для смены пароля, а также ваши регистрационные данные, будут высланы вам по sms.</p>
+                <p>Р•СЃР»Рё РІС‹ Р·Р°Р±С‹Р»Рё РїР°СЂРѕР»СЊ, РІРІРµРґРёС‚Рµ С‚РµР»РµС„РѕРЅ.
+                    РљРѕРЅС‚СЂРѕР»СЊРЅР°СЏ СЃС‚СЂРѕРєР° РґР»СЏ СЃРјРµРЅС‹ РїР°СЂРѕР»СЏ, Р° С‚Р°РєР¶Рµ РІР°С€Рё СЂРµРіРёСЃС‚СЂР°С†РёРѕРЅРЅС‹Рµ РґР°РЅРЅС‹Рµ, Р±СѓРґСѓС‚ РІС‹СЃР»Р°РЅС‹ РІР°Рј РїРѕ sms.</p>
                 <?if(!empty($arResult['ERROR'])):?>
                     <div class="alert alert-danger"><?=$arResult['ERROR']?></div>
                 <?endif;?>
                 <div class="form-control">
-                    <label>Телефон <span class="star">*</span></label>
+                    <label>РўРµР»РµС„РѕРЅ <span class="star">*</span></label>
                     <input type="tel" class="phone" name="PHONE" required="required" maxlength="255" value="<?=$arResult['VALUES']['PHONE']?>"/>
                 </div>
                 <? if ($arResult["USE_CAPTCHA"]): ?>
@@ -29,7 +29,7 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
                     </div>
                 <? endif ?>
                 <div class="but-r">
-                    <button class="btn btn-default vbig_btn wides" type="submit" name="send_account_info" value=""><span>Восстановить</span></button>
+                    <button class="btn btn-default vbig_btn wides" type="submit" name="send_account_info" value=""><span>Р’РѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ</span></button>
                 </div>
             </form>
         </div>

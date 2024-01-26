@@ -1,8 +1,8 @@
 <?
-$MESS['CT_BNL_ELEMENT_DELETE_CONFIRM'] = 'Áóäåò óäàëåíà âñÿ èíôîðìàöèÿ, ñâÿçàííàÿ ñ ýòîé çàïèñüþ. Ïðîäîëæèòü?';
-$MESS['TO_ALL'] = 'Ïîäðîáíåå';
-$MESS['S_ORDER_PRODUCT'] = 'Çàêàçàòü';
-$MESS['S_ARTICLE'] = 'Àðò.';
-$MESS['BUTTON_TO_CART'] = 'Â êîðçèíó';
-$MESS['BUTTON_IN_CART'] = 'Â êîðçèíå';
+$MESS['CT_BNL_ELEMENT_DELETE_CONFIRM'] = 'Ð‘ÑƒÐ´ÐµÑ‚ ÑƒÐ´Ð°Ð»ÐµÐ½Ð° Ð²ÑÑ Ð¸Ð½Ñ„Ð¾Ñ€Ð¼Ð°Ñ†Ð¸Ñ, ÑÐ²ÑÐ·Ð°Ð½Ð½Ð°Ñ Ñ ÑÑ‚Ð¾Ð¹ Ð·Ð°Ð¿Ð¸ÑÑŒÑŽ. ÐŸÑ€Ð¾Ð´Ð¾Ð»Ð¶Ð¸Ñ‚ÑŒ?';
+$MESS['TO_ALL'] = 'ÐŸÐ¾Ð´Ñ€Ð¾Ð±Ð½ÐµÐµ';
+$MESS['S_ORDER_PRODUCT'] = 'Ð—Ð°ÐºÐ°Ð·Ð°Ñ‚ÑŒ';
+$MESS['S_ARTICLE'] = 'ÐÑ€Ñ‚.';
+$MESS['BUTTON_TO_CART'] = 'Ð’ ÐºÐ¾Ñ€Ð·Ð¸Ð½Ñƒ';
+$MESS['BUTTON_IN_CART'] = 'Ð’ ÐºÐ¾Ñ€Ð·Ð¸Ð½Ðµ';
 ?>

@@ -18,7 +18,7 @@
             Loader::includeModule('iblock');
             Loader::includeModule('sale');
             if (!$USER->IsAuthorized()) {
-                ShowError('Äëÿ äîñòóïà ê âàøèì îòçûâàì òðåáóåòñÿ àâòîðèçàöèÿ');
+                ShowError('Ð”Ð»Ñ Ð´Ð¾ÑÑ‚ÑƒÐ¿Ð° Ðº Ð²Ð°ÑˆÐ¸Ð¼ Ð¾Ñ‚Ð·Ñ‹Ð²Ð°Ð¼ Ñ‚Ñ€ÐµÐ±ÑƒÐµÑ‚ÑÑ Ð°Ð²Ñ‚Ð¾Ñ€Ð¸Ð·Ð°Ñ†Ð¸Ñ');
             } else {
                 $orders = Order::getList([
                     'filter' => ['USER_ID' => $USER->GetID(), 'STATUS_ID' => 'F'],

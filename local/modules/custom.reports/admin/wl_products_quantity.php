@@ -224,7 +224,7 @@ if ($set_filter == 'Y') {
 			while ($arDoc = $rsDoc->fetch()) {
 				if (trim($arDoc['DATE_DOCUMENT']) == '') {
 					if (trim($arDoc['DATE_STATUS']) == '') {
-						$arDoc['DATE_DOCUMENT']	= 'Дата не указана';
+						$arDoc['DATE_DOCUMENT']	= 'Р”Р°С‚Р° РЅРµ СѓРєР°Р·Р°РЅР°';
 					} else {
 						$arDoc['DATE_DOCUMENT']	= $arDoc['DATE_STATUS'];
 					}
@@ -251,15 +251,15 @@ if ($set_filter == 'Y') {
 		$arProduct["QUANTITY_RESERVED"] = 0;
 
 		foreach ($arProduct["DOC_LIST"] as $arDoc) {
-			if ($arDoc['DATE_DOCUMENT_TS'] < $date_document_from_ts) { //проведение документа раньше выбранного интервала
+			if ($arDoc['DATE_DOCUMENT_TS'] < $date_document_from_ts) { //РїСЂРѕРІРµРґРµРЅРёРµ РґРѕРєСѓРјРµРЅС‚Р° СЂР°РЅСЊС€Рµ РІС‹Р±СЂР°РЅРЅРѕРіРѕ РёРЅС‚РµСЂРІР°Р»Р°
 				if ($arDoc['DOC_TYPE'] == 'D') {
-					if (isset($arDoc['ACCOUNT_NUMBER'])) { //заказ
+					if (isset($arDoc['ACCOUNT_NUMBER'])) { //Р·Р°РєР°Р·
 						if ($arDoc['STATUS_ID'] == 'F') {
 							foreach ($arProduct["ORDER"][$arDoc['ID']] as $arDocElement) {
 								$arProduct["QUANTITY_START"] -= $arDocElement['QUANTITY'];
 							}
 						}
-					} else { //документ списания
+					} else { //РґРѕРєСѓРјРµРЅС‚ СЃРїРёСЃР°РЅРёСЏ
 						foreach ($arProduct["DOCS"][$arDoc['ID']] as $arDocElement) {
 							$arProduct["QUANTITY_START"] -= $arDocElement['AMOUNT'];
 						}
@@ -267,9 +267,9 @@ if ($set_filter == 'Y') {
 				} else {
 					if ($arDoc['DOC_TYPE'] == 'M') {
 						foreach ($arProduct["DOCS"][$arDoc['ID']] as $arDocElement) {
-							if ($arDocElement['STORE_FROM'] == 3) { //приход
+							if ($arDocElement['STORE_FROM'] == 3) { //РїСЂРёС…РѕРґ
 								$arProduct["QUANTITY_START"] += $arDocElement['AMOUNT'];
-							} elseif ($arDocElement['STORE_TO'] == 3) { //списание
+							} elseif ($arDocElement['STORE_TO'] == 3) { //СЃРїРёСЃР°РЅРёРµ
 								$arProduct["QUANTITY_START"] -= $arDocElement['AMOUNT'];
 							} else {
 								$arProduct["QUANTITY_START"] += $arDocElement['AMOUNT'];
@@ -284,17 +284,17 @@ if ($set_filter == 'Y') {
 				}
 			} else if ($arDoc['DATE_DOCUMENT_TS'] <= $date_document_to_ts) {
 				if ($arDoc['DOC_TYPE'] == 'D') {
-					if (isset($arDoc['ACCOUNT_NUMBER'])) { //заказ
-						if ($arDoc['STATUS_ID'] == 'F') { //в статусе выполнен
+					if (isset($arDoc['ACCOUNT_NUMBER'])) { //Р·Р°РєР°Р·
+						if ($arDoc['STATUS_ID'] == 'F') { //РІ СЃС‚Р°С‚СѓСЃРµ РІС‹РїРѕР»РЅРµРЅ
 							foreach ($arProduct["ORDER"][$arDoc['ID']] as $arDocElement) {
 								$arProduct["QUANTITY_OUT"] += $arDocElement['QUANTITY'];
 							}
-						} else { //не в статусе выполнен
+						} else { //РЅРµ РІ СЃС‚Р°С‚СѓСЃРµ РІС‹РїРѕР»РЅРµРЅ
 							foreach ($arProduct["ORDER"][$arDoc['ID']] as $arDocElement) {
 								$arProduct["QUANTITY_RESERVED"] += $arDocElement['QUANTITY'];
 							}
 						}
-					} else { //документ
+					} else { //РґРѕРєСѓРјРµРЅС‚
 						foreach ($arProduct["DOCS"][$arDoc['ID']] as $arDocElement) {
 							$arProduct["QUANTITY_OUT"] += $arDocElement['AMOUNT'];
 						}
@@ -302,9 +302,9 @@ if ($set_filter == 'Y') {
 				} else {
 					if ($arDoc['DOC_TYPE'] == 'M') {
 						foreach ($arProduct["DOCS"][$arDoc['ID']] as $arDocElement) {
-							if ($arDocElement['STORE_FROM'] == 3) { //приход
+							if ($arDocElement['STORE_FROM'] == 3) { //РїСЂРёС…РѕРґ
 								$arProduct["QUANTITY_IN"] += $arDocElement['AMOUNT'];
-							} elseif ($arDocElement['STORE_TO'] == 3) { //списание
+							} elseif ($arDocElement['STORE_TO'] == 3) { //СЃРїРёСЃР°РЅРёРµ
 								$arProduct["QUANTITY_OUT"] += $arDocElement['AMOUNT'];
 							} else {
 								$arProduct["QUANTITY_IN"] += $arDocElement['AMOUNT'];
@@ -368,14 +368,14 @@ uasort($arResult, "bxOrdersSort");
 
 $arHeaders = [
 	["id" => "ID", "content" => "ID", "sort" => "ID", "default" => true],
-	["id" => "BARCODE", "content" => "Штрихкод", "sort" => "BARCODE", "default" => true, "align" => "left"],
-	["id" => "NAME", "content" => "Наименование", "sort" => "NAME", "default" => true, "align" => "left"],
-	["id" => "QUANTITY_START", "content" => "Начальный остаток", "sort" => "QUANTITY_START", "default" => true, "align" => "left"],
-	["id" => "QUANTITY_IN", "content" => "Приход", "sort" => "QUANTITY_IN", "default" => true, "align" => "left"],
-	["id" => "QUANTITY_OUT", "content" => "Расход", "sort" => "QUANTITY_OUT", "default" => true, "align" => "left"],
-	["id" => "QUANTITY_FINISH", "content" => "Конечный остаток", "sort" => "QUANTITY_FINISH", "default" => true, "align" => "left"],
-	["id" => "QUANTITY_RESERVED", "content" => "Резерв", "sort" => "QUANTITY_RESERVED", "default" => true, "align" => "left"],
-	["id" => "QUANTITY_AVALIABLE", "content" => "Доступное количество", "sort" => "QUANTITY_AVALIABLE", "default" => true, "align" => "left"],
+	["id" => "BARCODE", "content" => "РЁС‚СЂРёС…РєРѕРґ", "sort" => "BARCODE", "default" => true, "align" => "left"],
+	["id" => "NAME", "content" => "РќР°РёРјРµРЅРѕРІР°РЅРёРµ", "sort" => "NAME", "default" => true, "align" => "left"],
+	["id" => "QUANTITY_START", "content" => "РќР°С‡Р°Р»СЊРЅС‹Р№ РѕСЃС‚Р°С‚РѕРє", "sort" => "QUANTITY_START", "default" => true, "align" => "left"],
+	["id" => "QUANTITY_IN", "content" => "РџСЂРёС…РѕРґ", "sort" => "QUANTITY_IN", "default" => true, "align" => "left"],
+	["id" => "QUANTITY_OUT", "content" => "Р Р°СЃС…РѕРґ", "sort" => "QUANTITY_OUT", "default" => true, "align" => "left"],
+	["id" => "QUANTITY_FINISH", "content" => "РљРѕРЅРµС‡РЅС‹Р№ РѕСЃС‚Р°С‚РѕРє", "sort" => "QUANTITY_FINISH", "default" => true, "align" => "left"],
+	["id" => "QUANTITY_RESERVED", "content" => "Р РµР·РµСЂРІ", "sort" => "QUANTITY_RESERVED", "default" => true, "align" => "left"],
+	["id" => "QUANTITY_AVALIABLE", "content" => "Р”РѕСЃС‚СѓРїРЅРѕРµ РєРѕР»РёС‡РµСЃС‚РІРѕ", "sort" => "QUANTITY_AVALIABLE", "default" => true, "align" => "left"],
 ];
 
 
@@ -412,7 +412,7 @@ while ($arResult = $dbResult->GetNext()) {
 			$arDocItem["NAME"] = $arDoc['DATE_DOCUMENT'] . ", ";
 
 			if ($arDoc['DOC_TYPE'] == 'A') {
-				$arDocItem["NAME"] .= "<strong>приход товара, ";
+				$arDocItem["NAME"] .= "<strong>РїСЂРёС…РѕРґ С‚РѕРІР°СЂР°, ";
 				$arDocItem["NAME"] .= " " . $arDoc['COMMENTARY'] . "</strong>";
 
 				foreach ($arResult['DOCS'][$arDoc['ID']] as $docElemItem) {
@@ -424,19 +424,19 @@ while ($arResult = $dbResult->GetNext()) {
 					}
 					$strStore = '';
 					if (isset($arStores[$docElemItem['STORE_FROM']])) {
-						$strStore = 'со склада ' . $arStores[$docElemItem['STORE_FROM']]['TITLE'] . ' ';
+						$strStore = 'СЃРѕ СЃРєР»Р°РґР° ' . $arStores[$docElemItem['STORE_FROM']]['TITLE'] . ' ';
 					}
 					if (isset($arStores[$docElemItem['STORE_TO']])) {
-						$strStore .= 'на склад ' . $arStores[$docElemItem['STORE_TO']]['TITLE'] . ' ';
+						$strStore .= 'РЅР° СЃРєР»Р°Рґ ' . $arStores[$docElemItem['STORE_TO']]['TITLE'] . ' ';
 					}
 					$strStore = trim($strStore);
 					$row = &$lAdmin->AddRow('DOC_' . $arDoc['ID'], $arDocItem);
 					$row->AddViewField("NAME", "<a href='/bitrix/admin/cat_store_document_edit.php?ID=" . $arDoc['ID'] . "&lang=ru'>" . $arDocItem['NAME'] . " (" . $strStore . ")</a>");
 				}
 			} elseif ($arDoc['DOC_TYPE'] == 'D') {
-				if (isset($arDoc['ACCOUNT_NUMBER'])) { //заказ
+				if (isset($arDoc['ACCOUNT_NUMBER'])) { //Р·Р°РєР°Р·
 					if ($arDoc['STATUS_ID'] == 'F') {
-						$arDocItem["NAME"] .= "списание товара, <strong>заказ №" . $arDoc['ID'] . '</strong>';
+						$arDocItem["NAME"] .= "СЃРїРёСЃР°РЅРёРµ С‚РѕРІР°СЂР°, <strong>Р·Р°РєР°Р· в„–" . $arDoc['ID'] . '</strong>';
 						$arDocItem["QUANTITY_OUT"] = 0;
 						foreach ($arResult['ORDER'][$arDoc['ID']] as $docElemItem) {
 							if ($docElemItem['PRODUCT_ID'] == $arResult['ID']) {
@@ -446,15 +446,15 @@ while ($arResult = $dbResult->GetNext()) {
 							}
 							$strStore = '';
 							if (!isset($arStores[$docElemItem['SHIPMENT']['STORE_ID']])) {
-								$strStore = 'склад не указан';
+								$strStore = 'СЃРєР»Р°Рґ РЅРµ СѓРєР°Р·Р°РЅ';
 							} else {
-								$strStore = 'со склада ' . $arStores[$docElemItem['SHIPMENT']['STORE_ID']]['TITLE'] . ' ';
+								$strStore = 'СЃРѕ СЃРєР»Р°РґР° ' . $arStores[$docElemItem['SHIPMENT']['STORE_ID']]['TITLE'] . ' ';
 							}
 							$row = &$lAdmin->AddRow('ORDER_' . $arDoc['ID'], $arDocItem);
 							$row->AddViewField("NAME", "<a href='/bitrix/admin/sale_order_view.php?ID=" . $arDoc['ID'] . "&lang=ru#basket'>" . $arDocItem['NAME'] . " (" . $strStore . ")</a>");
 						}
 					} else {
-						$arDocItem["NAME"] .= "резерв товара, <strong>заказ №" . $arDoc['ID'] . '</strong>';
+						$arDocItem["NAME"] .= "СЂРµР·РµСЂРІ С‚РѕРІР°СЂР°, <strong>Р·Р°РєР°Р· в„–" . $arDoc['ID'] . '</strong>';
 						$arDocItem["QUANTITY_RESERVED"] = 0;
 						foreach ($arResult['ORDER'][$arDoc['ID']] as $docElemItem) {
 							if ($docElemItem['PRODUCT_ID'] == $arResult['ID']) {
@@ -462,9 +462,9 @@ while ($arResult = $dbResult->GetNext()) {
 							}
 							$strStore = '';
 							if (!isset($arStores[$docElemItem['SHIPMENT']['STORE_ID']])) {
-								$strStore = 'склад не указан';
+								$strStore = 'СЃРєР»Р°Рґ РЅРµ СѓРєР°Р·Р°РЅ';
 							} else {
-								$strStore = 'со склада ' . $arStores[$docElemItem['SHIPMENT']['STORE_ID']]['TITLE'] . ' ';
+								$strStore = 'СЃРѕ СЃРєР»Р°РґР° ' . $arStores[$docElemItem['SHIPMENT']['STORE_ID']]['TITLE'] . ' ';
 							}
 							$strStore = trim($strStore);
 							$row = &$lAdmin->AddRow('ORDER_' . $arDoc['ID'], $arDocItem);
@@ -472,7 +472,7 @@ while ($arResult = $dbResult->GetNext()) {
 						}
 					}
 				} else {
-					$arDocItem["NAME"] .= "списание товара, ";
+					$arDocItem["NAME"] .= "СЃРїРёСЃР°РЅРёРµ С‚РѕРІР°СЂР°, ";
 					$arDocItem["NAME"] .= " " . $arDoc['COMMENTARY'];
 					foreach ($arResult['DOCS'][$arDoc['ID']] as $docElemItem) {
 						if ($docElemItem['ELEMENT_ID'] == $arResult['ID']) {
@@ -483,10 +483,10 @@ while ($arResult = $dbResult->GetNext()) {
 
 						$strStore = '';
 						if (isset($arStores[$docElemItem['STORE_FROM']])) {
-							$strStore = 'со склада ' . $arStores[$docElemItem['STORE_FROM']]['TITLE'] . ' ';
+							$strStore = 'СЃРѕ СЃРєР»Р°РґР° ' . $arStores[$docElemItem['STORE_FROM']]['TITLE'] . ' ';
 						}
 						if (isset($arStores[$docElemItem['STORE_TO']])) {
-							$strStore .= 'на склад ' . $arStores[$docElemItem['STORE_TO']]['TITLE'] . ' ';
+							$strStore .= 'РЅР° СЃРєР»Р°Рґ ' . $arStores[$docElemItem['STORE_TO']]['TITLE'] . ' ';
 						}
 						$strStore = trim($strStore);
 
@@ -495,7 +495,7 @@ while ($arResult = $dbResult->GetNext()) {
 					}
 				}
 			} elseif ($arDoc['DOC_TYPE'] == 'R') {
-				$arDocItem["NAME"] .= "возврат товара, ";
+				$arDocItem["NAME"] .= "РІРѕР·РІСЂР°С‚ С‚РѕРІР°СЂР°, ";
 				$arDocItem["NAME"] .= " " . $arDoc['COMMENTARY'];
 				foreach ($arResult['DOCS'][$arDoc['ID']] as $docElemItem) {
 					if ($docElemItem['ELEMENT_ID'] == $arResult['ID']) {
@@ -505,10 +505,10 @@ while ($arResult = $dbResult->GetNext()) {
 					}
 					$strStore = '';
 					if (isset($arStores[$docElemItem['STORE_FROM']])) {
-						$strStore = 'со склада ' . $arStores[$docElemItem['STORE_FROM']]['TITLE'] . ' ';
+						$strStore = 'СЃРѕ СЃРєР»Р°РґР° ' . $arStores[$docElemItem['STORE_FROM']]['TITLE'] . ' ';
 					}
 					if (isset($arStores[$docElemItem['STORE_TO']])) {
-						$strStore .= 'на склад ' . $arStores[$docElemItem['STORE_TO']]['TITLE'] . ' ';
+						$strStore .= 'РЅР° СЃРєР»Р°Рґ ' . $arStores[$docElemItem['STORE_TO']]['TITLE'] . ' ';
 					}
 					$strStore = trim($strStore);
 
@@ -516,7 +516,7 @@ while ($arResult = $dbResult->GetNext()) {
 					$row->AddViewField("NAME", "<a href='/bitrix/admin/cat_store_document_edit.php?ID=" . $arDoc['ID'] . "&lang=ru'>" . $arDocItem['NAME'] . " (" . $strStore . ")</a>");
 				}
 			} elseif ($arDoc['DOC_TYPE'] == 'M') {
-				$arDocItem["NAME"] .= "перемещение товара, ";
+				$arDocItem["NAME"] .= "РїРµСЂРµРјРµС‰РµРЅРёРµ С‚РѕРІР°СЂР°, ";
 				$arDocItem["NAME"] .= " " . $arDoc['COMMENTARY'];
 				foreach ($arResult['DOCS'][$arDoc['ID']] as $docElemItem) {
 					if ($docElemItem['ELEMENT_ID'] == $arResult['ID']) {
@@ -536,10 +536,10 @@ while ($arResult = $dbResult->GetNext()) {
 					}
 					$strStore = '';
 					if (isset($arStores[$docElemItem['STORE_FROM']])) {
-						$strStore = 'со склада ' . $arStores[$docElemItem['STORE_FROM']]['TITLE'] . ' ';
+						$strStore = 'СЃРѕ СЃРєР»Р°РґР° ' . $arStores[$docElemItem['STORE_FROM']]['TITLE'] . ' ';
 					}
 					if (isset($arStores[$docElemItem['STORE_TO']])) {
-						$strStore .= 'на склад ' . $arStores[$docElemItem['STORE_TO']]['TITLE'] . ' ';
+						$strStore .= 'РЅР° СЃРєР»Р°Рґ ' . $arStores[$docElemItem['STORE_TO']]['TITLE'] . ' ';
 					}
 					$strStore = trim($strStore);
 
@@ -596,7 +596,7 @@ $lAdmin->CheckListMode();
 /****************************************************************************/
 /***********  MAIN PAGE  ****************************************************/
 /****************************************************************************/
-$APPLICATION->SetTitle("История складских остатков");
+$APPLICATION->SetTitle("РСЃС‚РѕСЂРёСЏ СЃРєР»Р°РґСЃРєРёС… РѕСЃС‚Р°С‚РєРѕРІ");
 
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_after.php");
 ?>
@@ -606,20 +606,20 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 	$oFilter = new CAdminFilter(
 		$sTableID . "_filter",
 		[
-			'Наименование товара',
+			'РќР°РёРјРµРЅРѕРІР°РЅРёРµ С‚РѕРІР°СЂР°',
 			'ID',
-			'Штрихкод',
-			'Раздел',
-			'Дата',
-			'Показывать документы',
-			'Склад',
+			'РЁС‚СЂРёС…РєРѕРґ',
+			'Р Р°Р·РґРµР»',
+			'Р”Р°С‚Р°',
+			'РџРѕРєР°Р·С‹РІР°С‚СЊ РґРѕРєСѓРјРµРЅС‚С‹',
+			'РЎРєР»Р°Рґ',
 		]
 	);
 
 	$oFilter->Begin();
 	?>
 	<tr>
-		<td>Наименование товара:</td>
+		<td>РќР°РёРјРµРЅРѕРІР°РЅРёРµ С‚РѕРІР°СЂР°:</td>
 		<td>
 			<input type="text" name="filter_product_name" value="<?= $filter_product_name ?>" size="40" class="adm-input">
 		</td>
@@ -631,16 +631,16 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 		</td>
 	</tr>
 	<tr>
-		<td>Штрихкод:</td>
+		<td>РЁС‚СЂРёС…РєРѕРґ:</td>
 		<td>
 			<input type="text" name="filter_product_barcode" value="<?= $filter_product_barcode ?>" size="40" class="adm-input">
 		</td>
 	</tr>
 	<tr>
-		<td>Раздел:</td>
+		<td>Р Р°Р·РґРµР»:</td>
 		<td>
 			<select name="filter_product_section_id[]" multiple style="height:200px;">
-				<option value="">любой</option>
+				<option value="">Р»СЋР±РѕР№</option>
 				<? foreach ($arSections as $arSection) { ?>
 					<option value="<?= $arSection['ID'] ?>" <?= $arSection['SELECTED'] == 'Y' ? 'selected="selected"' : '' ?>><?= $arSection['D_NAME'] ?></option>
 				<? } ?>
@@ -648,25 +648,25 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 		</td>
 	</tr>
 	<tr>
-		<td>Дата:</td>
+		<td>Р”Р°С‚Р°:</td>
 		<td>
 			<? echo CalendarPeriod("filter_date_document_from", $filter_date_document_from, "filter_date_document_to", $filter_date_document_to, "find_form", "Y") ?>
 		</td>
 	</tr>
 	<tr>
-		<td>Скрыть документы:</td>
+		<td>РЎРєСЂС‹С‚СЊ РґРѕРєСѓРјРµРЅС‚С‹:</td>
 		<td>
 			<label>
 				<input type="checkbox" name="filter_hide_doc" value="Y">
-				Да
+				Р”Р°
 			</label>
 		</td>
 	</tr>
 	<tr>
-		<td>Склад:</td>
+		<td>РЎРєР»Р°Рґ:</td>
 		<td>
 			<select name="filter_store_id[]" multiple>
-				<option value="">любой</option>
+				<option value="">Р»СЋР±РѕР№</option>
 				<? foreach ($arStores as $arStore) { ?>
 					<option value="<?= $arStore['ID'] ?>" <?= $arStore['SELECTED'] == 'Y' ? 'selected="selected"' : '' ?>><?= $arStore['TITLE'] ?></option>
 				<? } ?>

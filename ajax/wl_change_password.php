@@ -12,7 +12,7 @@ switch ($_REQUEST['type']) {
             $_SESSION['SMS_CODE_USER_ID'] = $arUser['ID'];
             $_SESSION['SMS_CODE'] = rand(1000, 9999);
             $sms4b = new Csms4b();
-            $message = 'Ваш код подтверждения: ' . $_SESSION['SMS_CODE'];
+            $message = 'Р’Р°С€ РєРѕРґ РїРѕРґС‚РІРµСЂР¶РґРµРЅРёСЏ: ' . $_SESSION['SMS_CODE'];
             $to = $phone;
             $sender = 'clanbeauty';
             $sms4b->sendSingleSms($message, $to, $sender);
@@ -29,7 +29,7 @@ switch ($_REQUEST['type']) {
             $phone = '+' . preg_replace("/[^0-9]/", '', $_REQUEST['PHONE']);
             $arUser = ValidateData($_REQUEST['NEW_USER_PASSWORD'], $_REQUEST['NEW_USER_PASSWORD_CONFIRM'], $_REQUEST['USER_ID']);
             if($_SESSION['SMS_CODE'] != $_REQUEST['CODE']){
-                throw new Exception('Неверный код подтверждения');
+                throw new Exception('РќРµРІРµСЂРЅС‹Р№ РєРѕРґ РїРѕРґС‚РІРµСЂР¶РґРµРЅРёСЏ');
             }
 
             $user = new CUser;
@@ -58,17 +58,17 @@ switch ($_REQUEST['type']) {
 function ValidateData($password, $confirmPassword, $userID)
 {
     if ($password !== $confirmPassword) {
-        throw new Exception('Пароль и подтверждение пароля не совпадают');
+        throw new Exception('РџР°СЂРѕР»СЊ Рё РїРѕРґС‚РІРµСЂР¶РґРµРЅРёРµ РїР°СЂРѕР»СЏ РЅРµ СЃРѕРІРїР°РґР°СЋС‚');
     }
     if (empty($userID)) {
-        throw new Exception('Не указан ID пользователя');
+        throw new Exception('РќРµ СѓРєР°Р·Р°РЅ ID РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ');
     }
 
     $filter = ['ID' => $_REQUEST['USER_ID']];
     $select = ['FIELDS' => ['ID', 'LOGIN']];
     $arUser = CUser::GetList(($by = "id"), ($order = "desc"), $filter, $select)->fetch();
     if (empty($arUser)) {
-        throw new Exception('Пользователь не найден');
+        throw new Exception('РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ РЅРµ РЅР°Р№РґРµРЅ');
     }
 
     $securityPolicy = \CUser::GetGroupPolicy([$_REQUEST['USER_ID']]);

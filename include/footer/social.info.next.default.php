@@ -5,7 +5,7 @@
 		"CACHE_TYPE" => "A",
 		"CACHE_TIME" => "3600000",
 		"CACHE_GROUPS" => "N",
-		"TITLE_BLOCK" => "Ìû â ñîöèàëüíûõ ñåòÿõ:",
+		"TITLE_BLOCK" => "ĞœÑ‹ Ğ² ÑĞ¾Ñ†Ğ¸Ğ°Ğ»ÑŒĞ½Ñ‹Ñ… ÑĞµÑ‚ÑÑ…:",
 		"COMPONENT_TEMPLATE" => ".default",
 	),
 	false

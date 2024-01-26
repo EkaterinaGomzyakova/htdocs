@@ -49,13 +49,13 @@
 		);?>
 	
 		<div class="mobile-menu-footer">
-			<p><a href="/delivery-and-payment/">Доставка и оплата</a></p>
-			<p><a href="/include/licenses_detail.php">Правовая информация</a></p>
+			<p><a href="/delivery-and-payment/">Р”РѕСЃС‚Р°РІРєР° Рё РѕРїР»Р°С‚Р°</a></p>
+			<p><a href="/include/licenses_detail.php">РџСЂР°РІРѕРІР°СЏ РёРЅС„РѕСЂРјР°С†РёСЏ</a></p>
 
-			<p class="pb-3"><small>ИП Ануфриева Ирина Сергеевна<br>
-			ИНН: 482614116612<br>
-			ОГРНИП: 320482700034770<br>
-			г. Липецк, пр. Победы, 61Б</small>
+			<p class="pb-3"><small>РРџ РђРЅСѓС„СЂРёРµРІР° РСЂРёРЅР° РЎРµСЂРіРµРµРІРЅР°<br>
+			РРќРќ: 482614116612<br>
+			РћР“Р РќРРџ: 320482700034770<br>
+			Рі. Р›РёРїРµС†Рє, РїСЂ. РџРѕР±РµРґС‹, 61Р‘</small>
 			</p>
 
 			<p><small>&copy; ClanBeauty 2020 - <?= date('Y')?></small></p>

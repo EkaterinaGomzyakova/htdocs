@@ -1,12 +1,12 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Оформление заказа");
+$APPLICATION->SetTitle("РћС„РѕСЂРјР»РµРЅРёРµ Р·Р°РєР°Р·Р°");
 
-//Формат телефона
+//Р¤РѕСЂРјР°С‚ С‚РµР»РµС„РѕРЅР°
 $_REQUEST['ORDER_PROP_3'] =  '+' . preg_replace("/[^0-9]/", '', $_REQUEST['ORDER_PROP_3']);
 ?>
 <?if(!$USER->isAuthorized()) {?>
 	<div class="alert alert-warning">
-		Вы не вошли в свой профиль и не можете воспользоваться персональной скидкой и копить бонусы.<br><a href="/auth/?backurl=%2Fbasket%2F" >Войдите</a>, если у вас уже есть учетная запись, или <a href="/auth/registration/?register=yes&backurl=%2Fbasket%2F">зарегистрируйтесь</a>.
+		Р’С‹ РЅРµ РІРѕС€Р»Рё РІ СЃРІРѕР№ РїСЂРѕС„РёР»СЊ Рё РЅРµ РјРѕР¶РµС‚Рµ РІРѕСЃРїРѕР»СЊР·РѕРІР°С‚СЊСЃСЏ РїРµСЂСЃРѕРЅР°Р»СЊРЅРѕР№ СЃРєРёРґРєРѕР№ Рё РєРѕРїРёС‚СЊ Р±РѕРЅСѓСЃС‹.<br><a href="/auth/?backurl=%2Fbasket%2F" >Р’РѕР№РґРёС‚Рµ</a>, РµСЃР»Рё Сѓ РІР°СЃ СѓР¶Рµ РµСЃС‚СЊ СѓС‡РµС‚РЅР°СЏ Р·Р°РїРёСЃСЊ, РёР»Рё <a href="/auth/registration/?register=yes&backurl=%2Fbasket%2F">Р·Р°СЂРµРіРёСЃС‚СЂРёСЂСѓР№С‚РµСЃСЊ</a>.
 	</div>
 <? } ?>
 <?$APPLICATION->IncludeComponent(

@@ -2,7 +2,7 @@
 use Bitrix\Sale;
 
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
-$APPLICATION->SetTitle("Оплата заказа");
+$APPLICATION->SetTitle("РћРїР»Р°С‚Р° Р·Р°РєР°Р·Р°");
 ?>
 <?
 if(intval($_GET['ORDER_ID']) > 0) {
@@ -20,7 +20,7 @@ if(intval($_GET['ORDER_ID']) > 0) {
 		$context = \Bitrix\Main\Application::getInstance()->getContext();
 		$service->initiatePay($onePayment, $context->getRequest());
 	} else { ?>
-		Заказ полностью оплачен.
+		Р—Р°РєР°Р· РїРѕР»РЅРѕСЃС‚СЊСЋ РѕРїР»Р°С‡РµРЅ.
 	<? }
 }
 ?>
