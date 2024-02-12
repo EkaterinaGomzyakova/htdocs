@@ -1060,7 +1060,7 @@ if (strlen($arResult["DISPLAY_PROPERTIES"]["BRAND"]["VALUE"]) && $arResult["PROP
 
 $arResult["BRAND_ITEM"] = $arBrand;
 
-if (isset($arResult['DISPLAY_PROPERTIES']['BRAND'])) {
+if (is_array($arResult['DISPLAY_PROPERTIES']['BRAND']['LINK_ELEMENT_VALUE'])) {
 	$brand = current($arResult['DISPLAY_PROPERTIES']['BRAND']['LINK_ELEMENT_VALUE']);
 	$arResult['DISPLAY_PROPERTIES']['BRAND']['DISPLAY_VALUE'] = '<a href="' . $brand['DETAIL_PAGE_URL'] . '">' . $brand['NAME'] . '<br><span class="small pops_list_brand_link">' . GetMessage('ALL_BRAND_PRODUCTS_TEXT') . '</span></a>';
 }
