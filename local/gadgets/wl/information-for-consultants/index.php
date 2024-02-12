@@ -31,7 +31,7 @@ foreach ($arFullUserGroups as $group) {
         $showGadgetInfo = true;
     }
 }
-if ($showGadgetInfo == true) {
+if ($showGadgetInfo) {
     $arMonths = [
         '01' => Loc::getMessage('January'),
         '02' => Loc::getMessage('February'),
@@ -76,8 +76,11 @@ if ($showGadgetInfo == true) {
                 "CANCELED" => "N",
                 "PAYED" => "Y",
                 "!PAY_SYSTEM_ID" => PAY_SYSTEMS_ID_EXCLUDE_FROM_SALARY,
+                'PROPERTY.CODE' => 'ORDER_CREATED_BY_BUYER',
+                'PROPERTY.VALUE' => 'N',
             ],
             'order' => ['DATE_STATUS' => 'DESC'],
+            'select' => ['ID', 'DATE_STATUS']
         ]
     );
 
@@ -85,26 +88,13 @@ if ($showGadgetInfo == true) {
     $allIdOrders = [];
 
     while ($arOrder = $dbRes->fetch()) {
+
         $totalSum = 0.00;
         $order = Bitrix\Sale\Order::load($arOrder['ID']);
-
-        $isOrderCreatedByBuyer = false;
-        $propertyCollection = $order->getPropertyCollection();
-        foreach ($propertyCollection as $property) {
-            if ($property->getField('CODE') == "ORDER_CREATED_BY_BUYER") {
-                $isOrderCreatedByBuyer = ($property->getValue() == "Y") ? true : false;
-            }
-        }
-    
-        if($isOrderCreatedByBuyer) {
-            continue;
-        }
 
 
         $allIdOrders[] = $arOrder["ID"];
         $month = date('m', strtotime($arOrder["DATE_STATUS"]));
-
-        $order = Bitrix\Sale\Order::load($arOrder['ID']);
 
         $shipmentCollection = $order->getShipmentCollection()->getNotSystemItems();
         foreach ($shipmentCollection as $shipment) {
@@ -114,8 +104,8 @@ if ($showGadgetInfo == true) {
             foreach ($itemCollection as $shipmentItem) {
                 $basketItem = $shipmentItem->getBasketItem();
                 if (in_array($basketItem->getProductId(), $giftCertificateIds) || CIBlockElement::GetIBlockByID(
-                        $basketItem->getProductId()
-                    ) == ADDITIONAL_CATALOG_IBLOCK_ID) {
+                    $basketItem->getProductId()
+                ) == ADDITIONAL_CATALOG_IBLOCK_ID) {
                     continue;
                 }
                 $totalSum += $basketItem->getQuantity() * $basketItem->getPrice();
@@ -126,11 +116,12 @@ if ($showGadgetInfo == true) {
         $arOrdersSortedByMonth[$month][] = $arOrder;
     }
 
-    $res = CSaleBasket::GetList([], ["ORDER_ID" => $allIdOrders]);
+    $res = CSaleBasket::GetList([], ["ORDER_ID" => $allIdOrders], false, false, ['ORDER_ID', 'QUANTITY']);
     $productsBasket = [];
     while ($arItem = $res->Fetch()) {
         $productsBasket[$arItem["ORDER_ID"]] += $arItem["QUANTITY"];
-    } ?>
+    }
+?>
 
     <table class="bx-gadgets-table">
         <tr>
@@ -151,12 +142,12 @@ if ($showGadgetInfo == true) {
                         $quantityProducts += $item;
                     }
                 }
-                
+
                 $sumPrice += $order["PRICE"];
                 $sumPaidWithoutCertificate += $order["TOTAL_SUM_ITEM"];
             }
-            $averageCheck = round($sumPaidWithoutCertificate / count($orderSortedByMonth), 2); //средний чек
-            $averageQuantityProducts = round($quantityProducts / count($orderSortedByMonth), 2); //среднее количество товаров в чеке
+            $averageCheck = round($sumPaidWithoutCertificate / count($orderSortedByMonth), 2);
+            $averageQuantityProducts = round($quantityProducts / count($orderSortedByMonth), 2);
 
             $selectMonths = "";
             foreach ($arMonths as $keyMonth => $month) {
@@ -172,9 +163,10 @@ if ($showGadgetInfo == true) {
                 <td align="center"><?= count($orderSortedByMonth) ?></td>
                 <td align="center"><?= CurrencyFormat($sumPaidWithoutCertificate, 'RUB'); ?></td>
             </tr>
-            <?php
+        <?php
         }
         ?>
     </table>
-<?php }
+<?php
+}
 ?>

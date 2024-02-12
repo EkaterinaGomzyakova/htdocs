@@ -55,28 +55,36 @@ while ($obPrize = $dbPrizes->GetNextElement()) {
 	$arPrize['PROPERTIES'] = $obPrize->GetProperties();
 
 	$arWinner = [];
-	foreach ($arPrize['PROPERTIES']['WINNERS']['VALUE'] as $key => $value) {
-		$arWinner['ORDER_ID'] = $value;
-		$arWinner['ORDER_ID_LINK'] = '/bitrix/admin/sale_order_view.php?ID=' . $value;
+	foreach ($arPrize['PROPERTIES']['WINNERS']['VALUE'] as $key => $orderId) {
+		$arWinner['ORDER_ID'] = $orderId;
 		$arWinner['DATE'] = $arPrize['PROPERTIES']['WINNERS']['DESCRIPTION'][$key];
 
-		$order = Bitrix\Sale\Order::load($value);
-		if ($order) {
-			$userId = $order->getUserId();
-			$arUser = Bitrix\Main\UserTable::getList([
-				'filter' => ['ID' => $userId],
-				'select' => ['ID', 'NAME', 'LAST_NAME']
-			])->fetch();
+		if (intval($orderId) > 0) {
+			$arWinner['ORDER_ID_LINK'] = '/bitrix/admin/sale_order_view.php?ID=' . $orderId;
 
-			$arWinner['USER_NAME'] = $arUser['NAME'] . " " . $arUser['LAST_NAME'];
-			$arWinner['USER_NAME_LINK'] = '/bitrix/admin/user_edit.php?lang=ru&ID=' . $arUser['ID'];
+			$order = Bitrix\Sale\Order::load($orderId);
+			if ($order) {
+				$userId = $order->getUserId();
+				$arUser = Bitrix\Main\UserTable::getList([
+					'filter' => ['ID' => $userId],
+					'select' => ['ID', 'NAME', 'LAST_NAME']
+				])->fetch();
 
+				$arWinner['USER_NAME'] = $arUser['NAME'] . " " . $arUser['LAST_NAME'];
+				$arWinner['USER_NAME_LINK'] = '/bitrix/admin/user_edit.php?lang=ru&ID=' . $arUser['ID'];
+
+				$arWinner['PRIZE'] = $arPrize['NAME'];
+				$arWinner['PRIZE_LINK'] = CIBlock::GetAdminElementEditLink($arPrize['IBLOCK_ID'], $arPrize['ID']);
+
+				$arWinners[] = $arWinner;
+			} else {
+				die('Заказ с номером ' . $orderId . ' не найден. Нужно разобраться куда он делся.');
+			}
+		} else {
 			$arWinner['PRIZE'] = $arPrize['NAME'];
 			$arWinner['PRIZE_LINK'] = CIBlock::GetAdminElementEditLink($arPrize['IBLOCK_ID'], $arPrize['ID']);
 
 			$arWinners[] = $arWinner;
-		} else {
-			die('Заказ с номером ' . $value . ' не найден. Нужно разобраться куда он делся.');
 		}
 	}
 }
@@ -139,8 +147,14 @@ while ($arResult = $dbResult->GetNext()) {
 	if (!empty($dbResult->arResult)) {
 		$row->AddViewField("NUMBER", $i);
 		$row->AddViewField("DATE", $arResult['DATE']);
-		$row->AddViewField("ORDER_ID", '<a target="_blank" href="' . $arResult['ORDER_ID_LINK'] . '">' . $arResult['ORDER_ID'] . '</a>');
-		$row->AddViewField("USER_NAME", '<a target="_blank" href="' . $arResult['USER_NAME_LINK'] . '">' . $arResult['USER_NAME'] . '</a>');
+
+		if ($arResult['USER_NAME_LINK']) {
+			$row->AddViewField("ORDER_ID", '<a target="_blank" href="' . $arResult['ORDER_ID_LINK'] . '">' . $arResult['ORDER_ID'] . '</a>');
+			$row->AddViewField("USER_NAME", '<a target="_blank" href="' . $arResult['USER_NAME_LINK'] . '">' . $arResult['USER_NAME'] . '</a>');
+		} else {
+			$row->AddViewField("ORDER_ID", '');
+			$row->AddViewField("USER_NAME", $arResult['ORDER_ID']);
+		}
 		$row->AddViewField("PRIZE", '<a target="_blank" href="' . $arResult['PRIZE_LINK'] . '">' . $arResult['PRIZE'] . '</a>');
 	}
 	$i++;

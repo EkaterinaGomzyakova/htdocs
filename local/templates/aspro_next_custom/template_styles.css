@@ -14425,6 +14425,14 @@ body .catalog_item .footer_button, body .catalog_item.hover .footer_button {
     background-color: #893ca9
 }
 
+.stickers .sticker_february_14, .stickers .sticker_14_fevralya {
+    background-color: #ff59e9
+}
+
+.stickers .sticker_for_him, .stickers .sticker_dlya_nego {
+    background-color: #5983ff
+}
+
 .stickers .sticker_top, .stickers .sticker_top_2023 {
     background-color: #ff7db8
 }

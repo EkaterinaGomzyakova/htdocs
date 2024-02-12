@@ -35,5 +35,19 @@ $aMenuLinks = Array(
         Array(),
         ""
     ),
+    Array(
+        "Для него",
+        "for_him/",
+        Array(),
+        Array(),
+        ""
+    ),
+    Array(
+        "14 февраля",
+        "february_14/",
+        Array(),
+        Array(),
+        ""
+    ),
 );
 ?>

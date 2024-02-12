@@ -69,6 +69,6 @@ foreach ($arElements as $element)
 
 	$csvFile->SaveFile($filePath, $row);
 }
-echo '<a class="adm-btn adm-btn-green" href="/upload/pricetags.csv" download>Скачать</a>';
+echo '<a class="adm-btn adm-btn-green" href="/upload/pricetags.csv" download>РЎРєР°С‡Р°С‚СЊ</a>';
 
 

@@ -842,7 +842,7 @@ $without_tags = trim($without_tags);
         <? } ?>
 
         <div class="element_detail_text wrap_md">
-            <?if(!$USER->IsAuthorized()):?><div class="price_txt">Войдите в свой профиль, чтобы получать бьюти-баллы.</div><?endif;?>
+            <?if(!$USER->IsAuthorized()):?><div class="price_txt"><a href="/auth/">Войдите в свой профиль</a>, чтобы получать бьюти-баллы.</div><?endif;?>
             <div class="price_txt">При покупке товара вы получите: <span
                         class="beauity-ico"></span> <?= number_format($arResult['COUNT_EARN_POINTS'], 0, '.', ' ') ?> <?= $arResult['EARN_POINT_TEXT'] ?>.</div>
             <div class="price_txt">
