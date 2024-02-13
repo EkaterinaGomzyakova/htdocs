@@ -310,6 +310,7 @@ $APPLICATION->SetTitle("Каталог косметики");?>
 			"VARIANT",
             'NOMINAL',
             'DESIGN',
+            'GIFT_CERTIFICATE_PRINT'
 		),
         "OFFER_TREE_LIST_PROPS" => [],
 		"PAGER_BASE_LINK_ENABLE" => "N",
