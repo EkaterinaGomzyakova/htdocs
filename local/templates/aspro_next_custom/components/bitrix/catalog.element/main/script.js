@@ -4000,9 +4000,6 @@ window.JCCatalogElement.prototype.incViewedCounter = function()
 	}
 };
 
-
-
-
 window.JCCatalogElement.prototype.allowViewedCount = function(update)
 {
 	update = !!update;
