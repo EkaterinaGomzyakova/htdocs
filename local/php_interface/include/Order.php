@@ -89,7 +89,7 @@ class Order
                 $productsIDs[] = $basketItem->getProductId();
             }
             $filter = ['ID' => $productsIDs];
-            $select = ['ID', 'IBLOCK_ID', 'PROPERTY_GIFT_CERTIFICATE', 'PROPERTY_DESIGN', 'DETAIL_PICTURE'];
+            $select = ['ID', 'IBLOCK_ID', 'PROPERTY_GIFT_CERTIFICATE', 'PROPERTY_DESIGN', 'DETAIL_PICTURE', 'PROPERTY_GIFT_CERTIFICATE_PRINT'];
             $rows = \CIBlockElement::GetList([], $filter, false, false, $select);
             while ($row = $rows->fetch()) {
                 if (!empty($row['PROPERTY_GIFT_CERTIFICATE_VALUE']) && !empty($row['PROPERTY_DESIGN_VALUE'])) {
@@ -143,7 +143,7 @@ class Order
 
                         $couponFile = GenerateCertificate::generateAction($coupon, $couponSum);
 
-                        \Bitrix\Main\Mail\Event::send([
+                        $sendFields = [
                             "EVENT_NAME" => "CLAN_SEND_COUPON",
                             "LID" => "s1",
                             "C_FIELDS" => [
@@ -153,10 +153,16 @@ class Order
                                 "COUPONSUM" => $couponSum,
                                 "COUPON_IMG" => $product['PREVIEW_PICTURE'],
                             ],
-                            'FILE' => [
+                        ];
+
+                        if ($product['PROPERTY_GIFT_CERTIFICATE_PRINT_VALUE'] == 'PDF') {
+                            $sendFields['FILE'] = [
                                 Application::getDocumentRoot() . $couponFile['link']
-                            ]
-                        ]);
+                            ];
+                        }
+
+                        \Bitrix\Main\Mail\Event::send($sendFields);
+
                         if (!empty($user['PERSONAL_PHONE']) && file_exists($_SERVER['DOCUMENT_ROOT'] . '/include/sms_templates/certificate.php')) {
                             $template = file_get_contents($_SERVER['DOCUMENT_ROOT'] . '/include/sms_templates/certificate.php');
                             $template = str_replace('#COUPON#', $coupon, $template);

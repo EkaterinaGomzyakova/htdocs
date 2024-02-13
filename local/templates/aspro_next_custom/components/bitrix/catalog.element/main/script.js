@@ -5,6 +5,13 @@ $(document).on('click', ".item-stock .store_view", function(){
 	scroll_block($('.tabs_section'));
 });
 
+let li = document.querySelectorAll('.bx_scu_scroller_container li').forEach((element, key) => {
+	element.addEventListener('click', event => {
+		document.querySelector('.offers_img a img').setAttribute('src', element.dataset.image)
+
+	})
+})
+
 // SKU Id to Code and push history
 $(".bx_size_scroller_container ul li").click(event => {
 	if (historyActive)
@@ -3992,6 +3999,9 @@ window.JCCatalogElement.prototype.incViewedCounter = function()
 		);
 	}
 };
+
+
+
 
 window.JCCatalogElement.prototype.allowViewedCount = function(update)
 {
