@@ -3466,17 +3466,35 @@ class CNext{
 					$templateRow .= '</select></div>'.
 	'</div></div>';
 				}elseif ('TEXT' == $arProp['SHOW_MODE']){
-					$templateRow .= '<div class="bx_item_detail_size" id="#ITEM#_prop_'.$arProp['ID'].'_cont">'.
-	'<span class="'.$class_title.'">'.$hint_block.'<span>'.htmlspecialcharsex($arProp['NAME']).'</span></span>'.
-	'<div class="bx_size_scroller_container"><div class="bx_size"><ul id="#ITEM#_prop_'.$arProp['ID'].'_list">';
-					foreach ($arProp['VALUES'] as $arOneValue){
-						if($arOneValue['ID']>0){
-							$arOneValue['NAME'] = htmlspecialcharsbx($arOneValue['NAME']);
-							$templateRow .= '<li data-treevalue="'.$arProp['ID'].'_'.$arOneValue['ID'].'" data-showtype="li" data-onevalue="'.$arOneValue['ID'].'" title="'.$arProp['NAME'].': '.$arOneValue['NAME'].'"><i></i><span class="cnt">'.$arOneValue['NAME'].'</span></li>';
-						}
-					}
-					$templateRow .= '</ul></div>'.
-	'</div></div>';
+                    $templateRow .= '<div class="bx_item_detail_size" id="#ITEM#_prop_'.$arProp['ID'].'_cont">'.
+                        '<span class="'.$class_title.'">'.$hint_block.'<span>'.htmlspecialcharsex($arProp['NAME']).'</span></span>'.
+                        '<div class="bx_size_scroller_container"><div class="bx_size">';
+
+                    $classHide = '';
+                    if ($arProp['CODE'] == 'NOMINAL') {
+                        $templateRow .= '<select class="select-list-element">';
+                        foreach ($arProp['VALUES'] as $arOneValue){
+                            if($arOneValue['ID']>0) {
+                                $templateRow .= '<option value="' . $arOneValue['ID'] . '">';
+                                $templateRow .= htmlspecialcharsbx($arOneValue['NAME']);
+                                $templateRow .= '</option>';
+                            }
+                        }
+                        $templateRow .= '</select>';
+
+                        $classHide = 'class="hidden"';
+                    }
+
+                    $templateRow .= '<ul ' . $classHide . ' id="#ITEM#_prop_'.$arProp['ID'].'_list">';
+                    foreach ($arProp['VALUES'] as $arOneValue){
+                        if($arOneValue['ID']>0){
+                            $arOneValue['NAME'] = htmlspecialcharsbx($arOneValue['NAME']);
+                            $templateRow .= '<li data-treevalue="'.$arProp['ID'].'_'.$arOneValue['ID'].'" data-showtype="li" data-onevalue="'.$arOneValue['ID'].'" title="'.$arProp['NAME'].': '.$arOneValue['NAME'].'"><i></i><span class="cnt">'.$arOneValue['NAME'].'</span></li>';
+                        }
+                    }
+                    $templateRow .= '</ul>';
+
+                    $templateRow .= '</div></div></div>';
 				}elseif ('PICT' == $arProp['SHOW_MODE']){
 					$isHasPicture = true;
 					foreach ($arProp['VALUES'] as $arOneValue){
