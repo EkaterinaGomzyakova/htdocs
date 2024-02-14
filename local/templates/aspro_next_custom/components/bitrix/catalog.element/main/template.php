@@ -93,18 +93,17 @@ unset($currencyList, $templateLibrary);
 
 
 $arSkuTemplate = array();
-
-if ($arParams['ELEMENT_CODE'] == 'gift-certificate') {
-    foreach ($arResult['OFFERS'] as $o => $arOffer) {
-        foreach ($arResult['SKU_PROPS']['DESIGN']['VALUES'] as $i => $arValue) {
-            if (($arValue['ID'] > 0) && ($arValue['XML_ID'] == $arOffer['PROPERTIES']['DESIGN']['VALUE'])) {
-                $arResult['SKU_PROPS']['DESIGN']['VALUES'][$i]['PICT']['SRC'] = $arResult['OFFERS'][$o]['PREVIEW_PICTURE']['SRC'];
+if (!empty($arResult['SKU_PROPS'])) {
+    if ($arParams['ELEMENT_CODE'] == 'gift-certificate') {
+        foreach ($arResult['OFFERS'] as $o => $arOffer) {
+            foreach ($arResult['SKU_PROPS']['DESIGN']['VALUES'] as $i => $arValue) {
+                if (($arValue['ID'] > 0) && ($arValue['XML_ID'] == $arOffer['PROPERTIES']['DESIGN']['VALUE'])) {
+                    $arResult['SKU_PROPS']['DESIGN']['VALUES'][$i]['PICT']['SRC'] = $arResult['OFFERS'][$o]['PREVIEW_PICTURE']['SRC'];
+                }
             }
         }
     }
-}
 
-if (!empty($arResult['SKU_PROPS'])) {
     $arSkuTemplate = CNext::GetSKUPropsArray($arResult['SKU_PROPS'], $arResult["SKU_IBLOCK_ID"], "list", $arParams["OFFER_HIDE_NAME_PROPS"]);
 }
 $strMainID = $this->GetEditAreaId($arResult['ID']);
@@ -2048,3 +2047,28 @@ $without_tags = trim($without_tags);
   "name": "<?=$arResult['NAME']?>"
 }
 </script>
+
+<?php if (!empty($arResult['SKU_PROPS'])) {
+    $skuPropId = $arResult['SKU_PROPS']['DESIGN']['ID'];
+    $skuPropValueId = 0;
+    foreach ($arResult['SKU_PROPS']['DESIGN']['VALUES'] as $arValue) {
+        if ($arValue['ID'] > 0) {
+            $skuPropValueId = $arValue['ID'];
+            break;
+        }
+    }
+
+    $treeValueElement = $skuPropId . '_' . $skuPropValueId;
+
+    if ($arParams['ELEMENT_CODE'] == 'gift-certificate') {?>
+        <script>
+            BX.ready(function() {
+                const firstElement = document.querySelector('.bx_scu_scroller_container li[data-treevalue="<?=$treeValueElement?>"]')
+
+                if (firstElement != null) {
+                    firstElement.click();
+                }
+            });
+        </script>
+<?php }
+}?>
