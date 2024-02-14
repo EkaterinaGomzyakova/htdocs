@@ -93,6 +93,17 @@ unset($currencyList, $templateLibrary);
 
 
 $arSkuTemplate = array();
+
+if ($arParams['ELEMENT_CODE'] == 'gift-certificate') {
+    foreach ($arResult['OFFERS'] as $o => $arOffer) {
+        foreach ($arResult['SKU_PROPS']['DESIGN']['VALUES'] as $i => $arValue) {
+            if (($arValue['ID'] > 0) && ($arValue['XML_ID'] == $arOffer['PROPERTIES']['DESIGN']['VALUE'])) {
+                $arResult['SKU_PROPS']['DESIGN']['VALUES'][$i]['PICT']['SRC'] = $arResult['OFFERS'][$o]['PREVIEW_PICTURE']['SRC'];
+            }
+        }
+    }
+}
+
 if (!empty($arResult['SKU_PROPS'])) {
     $arSkuTemplate = CNext::GetSKUPropsArray($arResult['SKU_PROPS'], $arResult["SKU_IBLOCK_ID"], "list", $arParams["OFFER_HIDE_NAME_PROPS"]);
 }
