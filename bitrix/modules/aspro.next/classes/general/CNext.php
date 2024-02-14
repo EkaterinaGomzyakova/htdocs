@@ -13,6 +13,7 @@ use \Bitrix\Main\Type\Collection,
 	\Bitrix\Main\IO\File,
 	\Bitrix\Main\Localization\Loc,
 	\Bitrix\Main\Config\Option;
+use Bitrix\Main\Context;
 
 Loc::loadMessages(__FILE__);
 
@@ -3442,7 +3443,6 @@ class CNext{
 				}
 			}
 		}else{
-
 			foreach ($arSkuProps as $key=>&$arProp){
 				$templateRow = '';
 				$class_title.= (($arProp["HINT"] && $arProp["SHOW_HINTS"] == "Y") ? ' whint char_name' : '');
@@ -3472,10 +3472,18 @@ class CNext{
 
                     $classHide = '';
                     if ($arProp['CODE'] == 'NOMINAL') {
+                        $request = Context::getCurrent()->getRequest();
                         $templateRow .= '<select class="select-list-element">';
                         foreach ($arProp['VALUES'] as $arOneValue){
                             if($arOneValue['ID']>0) {
-                                $templateRow .= '<option value="' . $arOneValue['ID'] . '">';
+                                $name = htmlspecialcharsbx($arOneValue['NAME']);
+
+                                $selected = '';
+                                if ($request->get('variant') == $name) {
+                                    $selected = 'selected';
+                                }
+
+                                $templateRow .= '<option value="' . $arOneValue['ID'] . '"' . $selected . '>';
                                 $templateRow .= htmlspecialcharsbx($arOneValue['NAME']);
                                 $templateRow .= '</option>';
                             }
