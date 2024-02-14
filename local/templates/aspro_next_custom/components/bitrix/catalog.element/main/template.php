@@ -1,5 +1,6 @@
 <?
 
+use Bitrix\Main\Context;
 use Bitrix\Main\Localization\Loc;
 use Bitrix\Main\Grid\Declension;
 
@@ -91,14 +92,14 @@ $templateData = array(
 );
 unset($currencyList, $templateLibrary);
 
-
 $arSkuTemplate = array();
 if (!empty($arResult['SKU_PROPS'])) {
     if ($arParams['ELEMENT_CODE'] == 'podarochnyy_sertifikat') {
-        foreach ($arResult['OFFERS'] as $o => $arOffer) {
-            foreach ($arResult['SKU_PROPS']['DESIGN']['VALUES'] as $i => $arValue) {
+        foreach ($arResult['SKU_PROPS']['DESIGN']['VALUES'] as $i => $arValue) {
+            foreach ($arResult['OFFERS'] as $o => $arOffer) {
                 if (($arValue['ID'] > 0) && ($arValue['XML_ID'] == $arOffer['PROPERTIES']['DESIGN']['VALUE'])) {
-                    $arResult['SKU_PROPS']['DESIGN']['VALUES'][$i]['PICT']['SRC'] = $arResult['OFFERS'][$o]['PREVIEW_PICTURE']['SRC'];
+                    $arResult['SKU_PROPS']['DESIGN']['VALUES'][$i]['PICT']['SRC'] = $arResult['OFFERS'][$o]['DETAIL_PICTURE']['SRC'];
+                    break;
                 }
             }
         }
@@ -2060,6 +2061,19 @@ $without_tags = trim($without_tags);
 
     $treeValueElement = $skuPropId . '_' . $skuPropValueId;
 
+    $request = Context::getCurrent()->getRequest();
+
+    $variantPropId = $arResult['SKU_PROPS']['NOMINAL']['ID'];
+    $variantId = 0;
+
+    foreach ($arResult['SKU_PROPS']['NOMINAL']['VALUES'] as $i => $arValue) {
+        if (($arValue['ID'] > 0) && ($arValue['NAME'] == $request->get('variant'))) {
+            $variantId = $arValue['ID'];
+        }
+    }
+
+    $propVariantTreeValue = $variantPropId . '_' . $variantId;
+
     if ($arParams['ELEMENT_CODE'] == 'podarochnyy_sertifikat') {?>
         <script>
             BX.ready(function() {
@@ -2067,6 +2081,11 @@ $without_tags = trim($without_tags);
 
                 if (firstElement != null) {
                     firstElement.click();
+                }
+
+                const variantElement = document.querySelector('li[data-treevalue="<?=$propVariantTreeValue?>"]')
+                if (variantElement != null) {
+                    variantElement.click();
                 }
             });
         </script>
