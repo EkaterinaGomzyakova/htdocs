@@ -106,8 +106,22 @@ class Order
                 $products[$row['ID']] = $row;
             }
 
+            $propPdfId = false;
+
             foreach ($basketItems as $basketItem) {
                 $product = $products[$basketItem->getProductId()];
+
+                if (!$propPdfId) {
+                    $res = \CIBlockPropertyEnum::GetList([],
+                        ['IBLOCK_ID' => $product['IBLOCK_ID'], 'CODE' => 'GIFT_CERTIFICATE_PRINT']
+                    );
+                    while ($arFields = $res->Fetch()) {
+                        if ($arFields['XML_ID'] == 'pdf') {
+                            $propPdfId = $arFields['ID'];
+                        }
+                    }
+                }
+
                 if ($product['PROPERTY_GIFT_CERTIFICATE_VALUE'] > 0) {
                     $basketPropertyCollection = $basketItem->getPropertyCollection();
                     $props = $basketPropertyCollection->getPropertyValues();
@@ -155,7 +169,7 @@ class Order
                             ],
                         ];
 
-                        if ($product['PROPERTY_GIFT_CERTIFICATE_PRINT_VALUE'] == 'PDF') {
+                        if ($product['PROPERTY_GIFT_CERTIFICATE_PRINT_VALUE'] == $propPdfId) {
                             $sendFields['FILE'] = [
                                 Application::getDocumentRoot() . $couponFile['link']
                             ];

@@ -69,7 +69,6 @@
 .info_item .middle_info .bx_catalog_item_scu .bx_item_detail_scu .bx_scu_scroller_container .cnt_item {
     background-size: cover;
     background-repeat: no-repeat;
-    min-height: 70px;
     border: 2px solid #fff;
 }
 
@@ -143,4 +142,10 @@
 
 .owl-carousel li {
     margin-bottom: 0px !important;
+}
+
+@media (max-width: 538px) {
+    .img_wrapper .item_slider .slides {
+        height: unset;
+    }
 }

@@ -5,11 +5,14 @@ $(document).on('click', ".item-stock .store_view", function(){
 	scroll_block($('.tabs_section'));
 });
 
-let li = document.querySelectorAll('.bx_scu_scroller_container li').forEach((element, key) => {
+document.querySelectorAll('.bx_scu_scroller_container li').forEach((element, key) => {
 	element.addEventListener('click', event => {
 		document.querySelector('.offers_img a img').setAttribute('src', element.dataset.image)
-
 	})
+})
+
+$('body').on('change', '.select-list-element', event => {
+	$('.bx_size_scroller_container li[data-onevalue="' + event.target.value + '"]').click();
 })
 
 // SKU Id to Code and push history
