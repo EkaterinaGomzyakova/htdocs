@@ -94,7 +94,7 @@ unset($currencyList, $templateLibrary);
 
 $arSkuTemplate = array();
 if (!empty($arResult['SKU_PROPS'])) {
-    if ($arParams['ELEMENT_CODE'] == 'gift-certificate') {
+    if ($arParams['ELEMENT_CODE'] == 'podarochnyy_sertifikat') {
         foreach ($arResult['OFFERS'] as $o => $arOffer) {
             foreach ($arResult['SKU_PROPS']['DESIGN']['VALUES'] as $i => $arValue) {
                 if (($arValue['ID'] > 0) && ($arValue['XML_ID'] == $arOffer['PROPERTIES']['DESIGN']['VALUE'])) {
@@ -2060,7 +2060,7 @@ $without_tags = trim($without_tags);
 
     $treeValueElement = $skuPropId . '_' . $skuPropValueId;
 
-    if ($arParams['ELEMENT_CODE'] == 'gift-certificate') {?>
+    if ($arParams['ELEMENT_CODE'] == 'podarochnyy_sertifikat') {?>
         <script>
             BX.ready(function() {
                 const firstElement = document.querySelector('.bx_scu_scroller_container li[data-treevalue="<?=$treeValueElement?>"]')
