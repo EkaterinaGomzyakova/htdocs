@@ -98,7 +98,7 @@ if (!empty($arResult['SKU_PROPS'])) {
         foreach ($arResult['SKU_PROPS']['DESIGN']['VALUES'] as $i => $arValue) {
             foreach ($arResult['OFFERS'] as $o => $arOffer) {
                 if (($arValue['ID'] > 0) && ($arValue['XML_ID'] == $arOffer['PROPERTIES']['DESIGN']['VALUE'])) {
-                    $arResult['SKU_PROPS']['DESIGN']['VALUES'][$i]['PICT']['SRC'] = $arResult['OFFERS'][$o]['DETAIL_PICTURE']['SRC'];
+                    $arResult['SKU_PROPS']['DESIGN']['VALUES'][$i]['PICT']['SRC'] = $arResult['OFFERS'][$o]['PREVIEW_PICTURE']['SRC'];
                     break;
                 }
             }
