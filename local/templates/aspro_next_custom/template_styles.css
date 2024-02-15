@@ -6643,7 +6643,7 @@ b, strong, .popup .popup-intro .pop-up-title, .registraion-page .top p, .basket_
 }
 
 .module-cart tfoot td .item_title, .bottom.middle td>.coupon .coupon-t, .module-cart .row_values .price, .module-cart table tr td.count-cell, .sort_header .sort_filter a.current, .sort_header .sort_filter a:hover, .bx_filter_vertical .bx_filter_block label:hover span, .bx_filter_vertical .bx_filter_block input:checked+label span, .bx_filter .bx_filter_select_text, .bx_filter_vertical input[type="checkbox"]+label.sku span, .bx_filter_select_popup ul li label, .common_select *, .sku_props .bx_item_detail_size ul li, .catalog_detail .stock_board .title, .filter label span, .reviews-post-table .reviews-text, .forum-quote tbody tr td a, .reviews-header-title a, .stores_block .stores_text_wrapp, .coupons_list .bx_ordercart_coupon, .basket_wrapp table tbody td, .border_block_wide table td, .colored_table tbody tr td {
-    color: #333
+    color: black;
 }
 
 .header_wrap .top-h-row .menu li>a:hover, .top-h-row .menu li.current>a, .phones .phone_wrap a, .phones .order_wrap_btn:hover, .avtorization-call.enter, .main-nav ul.menu>li>a, ul.mini-menu li a, body .main-nav .menu>li.current>a, .white #header .catalog_menu ul.menu>li a, ul.menu .child li.menu_title a, ul.menu .child li.menu_item a:hover, #header .catalog_menu ul.menu>li>a, #header .catalog_menu ul.menu>li.current>a, .wrapper.has_menu .white #header .catalog_menu ul.menu>li:hover>a, body .white #header ul.menu li .child.submenu .child_wrapp a:hover, body .wrapper.has_menu #header ul.menu li .child.submenu .child_wrapp a:not(.title):hover, ul.menu li .depth3 a.title:hover, #header .wrapper_middle_menu .menu>li .child.submenu .child_wrapp a.current:not(.title), #header .menu>li .child_wrapp a.current:not(.title), body #header ul.menu li .child.submenu.line .child_wrapp>a, .search_middle_block .middle_form .noborder, .basket_wrapp .wraps_icon_block .count a, .basket_wrapp .wraps_icon_block .count .text, .basket_wrapp .basket_block .title, .cost.prices .price, .sale_block .text, .sale_block .value, .news .item .info .date, .stores .stores_list .item a:hover span, .footer_top .sblock .wrap_more_text, .footer_top .sblock .wrap_more_text div, .footer_bottom .submenu_top .menu_item a, .img_block_capcha .reload:hover, .form-control .forgot:hover, .basket_fly .basket_title, .basket_sort ul.tabs li.cur span, .basket_sort ul.tabs li:hover .wrap_li>span, .basket_sort ul.tabs li:hover .wrap_li>span *, .module-cart .name-cell a:hover, .basket_sort ul.tabs li.cur .wrap_li>span, .basket_sort ul.tabs li.cur .wrap_li>span *, .basket_sort ul.tabs li .wrap_li>span *, .section_item_inner .section_info ul li a:hover, .bx_filter .bx_filter_popup_result a, .catalog_item:hover .item-title a, .item-title a:not(.dark-color):hover, li.item:hover a, .item_wrap:hover .item-title a, .view_sale_block .values, .more_text_ajax:hover, .bx_compare .compare_view .item_block:hover a, .item-stock .store_link:hover, .set_block .item:hover .item_info a, .item .date_small, .articles-list.news .item:hover .item-title a, .jobs_wrapp .item .name tr:hover .link, .basket_wrapp .empty_cart:not(.bcart) .wraps_icon_block .count span a, .basket_wrapp .basket_empty .wraps_icon_block.basket .count span, .basket_wrapp .basket_fly .basket_count.empty .wraps_icon_block.basket .count span {
@@ -18379,7 +18379,8 @@ input::-ms-clear {
     font-size: 11px;
     margin: 0 0 9px;
     padding: 0 9px 0 0;
-    display: inline-block
+    display: inline-block;
+    border-radius: 4px;
 }
 
 .gifts .bx_catalog_item_scu ul li {
@@ -18876,20 +18877,19 @@ body .hint .tooltip {
 .bx_filter .bx_filter_select_block, .common_select .common_select-link {
     position: relative;
     display: block;
-
     box-sizing: border-box;
     width: 100%;
     height: 30px;
     margin: 0;
     padding: 0 33px 0 7px;
-    border-radius: 2px;
-    background: #f7f7f7;
-    border: 1px solid #f2f2f2;
+    border-radius: 4px;
+    background: white;
+    border: 1px solid #1C5D4F;
     cursor: pointer
 }
 
 .bx_filter .bx_filter_select_text, .common_select .common_select-link .ik_select_link_text {
-    font-size: 13px;
+    font-size: 14px;
     line-height: 28px;
     max-width: 100%;
     height: 30px;
@@ -18922,10 +18922,10 @@ body .hint .tooltip {
     width: 26px;
     height: 28px;
     cursor: pointer;
-    border-left: 1px solid #f2f2f2;
     background: #fff;
     text-align: center;
-    line-height: 32px
+    line-height: 32px;
+    border-radius: 0px 4px 4px 0px;
 }
 
 .bx_filter .bx_filter_select_arrow:before, .common_select .common_select-link .trigger:before {
@@ -18978,7 +18978,8 @@ body .hint .tooltip {
     text-align: left;
     padding: 4px 9px;
     cursor: pointer;
-    background: #fff
+    background: #fff;
+    font-size: 14px;
 }
 
 .ik_select_list .ik_select_list_inner ul li:hover, .bx_filter_select_popup ul li label:hover {

@@ -72,6 +72,7 @@
     border: 2px solid #fff;
     min-width: 100px;
     min-height: 65px;
+    border-radius: 4px;
 }
 
 .middle_info .bx_catalog_item_scu .bx_item_detail_scu .bx_scu .cnt_item {
@@ -84,7 +85,7 @@
 }
 
 .info_item .middle_info .bx_catalog_item_scu .bx_item_detail_scu .bx_scu_scroller_container li.active {
-    border: 1px solid #333;
+    border: 1px solid #1C5D4F;
 }
 
 .info_item .middle_info .bx_catalog_item_scu .bx_item_detail_scu .bx_scu_scroller_container li {
