@@ -259,7 +259,7 @@ $APPLICATION->SetTitle("Каталог косметики");?>
 			2 => "DETAIL_PAGE_URL",
 			3 => "",
 		),
-		"LIST_OFFERS_LIMIT" => "50",
+		"LIST_OFFERS_LIMIT" => "1000",
 		"LIST_OFFERS_PROPERTY_CODE" => array(
 			0 => "ARTICLE",
 			1 => "VOLUME",

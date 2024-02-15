@@ -497,36 +497,37 @@ if (!empty($arResult['ITEMS'])) {
 					unset($arItem['DISPLAY_PROPERTIES'][$propKey]);
 			}
 		}
-		$arItem['LAST_ELEMENT'] = 'N';
 
 		$dbReviews = CIBlockElement::GetList([], ['IBLOCK_ID' => REVIEWS_IBLOCK_ID, 'PROPERTY_OBJECT' => $arItem['ID'], 'ACTIVE' => "Y"]);
 		$arItem['REVIEWS_COUNT'] = $dbReviews->result->num_rows;
 
-		if($arItem['CODE'] == "podarochnyy_sertifikat") {
-			$arSkuIdToCode = 
-			array_column(
+		if ($arItem['CODE'] == "podarochnyy_sertifikat") {
+			$arSkuIdToCode =
 				array_column(
+					array_column(
 						array_column(
 							$arItem['OFFERS'],
 							'DISPLAY_PROPERTIES'
 						),
-						'NOMINAL'),
-						'VALUE', 'VALUE_ENUM_ID');
+						'NOMINAL'
+					),
+					'VALUE',
+					'VALUE_ENUM_ID'
+				);
 			if (count($arSkuIdToCode)) {
 				sort($arSkuIdToCode);
 				$defaultPageUrl = $arItem['DETAIL_PAGE_URL'];
-				foreach($arSkuIdToCode as $nominal) {
+				foreach ($arSkuIdToCode as $nominal) {
 					$arItem['MIN_PRICE']['PRINT_DISCOUNT_VALUE'] = CurrencyFormat($nominal, 'RUB');
 					$arItem['DETAIL_PAGE_URL'] = $defaultPageUrl . '?variant=' . $nominal;
 					$arNewItemsList[$key . '-' . $nominal] = $arItem;
 				}
 			}
-			
 		} else {
 			$arNewItemsList[$key] = $arItem;
 		}
 	}
-	$arNewItemsList[$key]['LAST_ELEMENT'] = 'Y';
+
 	$arResult['ITEMS'] = $arNewItemsList;
 	if ($arSKUPropList) {
 		foreach ($arSKUPropList as $prop => $arProps) {
