@@ -1799,7 +1799,6 @@ body .breadcrumbs .dropdown {
     width: 100%;
     height: 340px;
     overflow: hidden;
-    position: absolute;
     line-height: 400px;
     z-index: 50
 }
