@@ -709,9 +709,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
                             children: [
                                 BX.create('DIV', {
                                     props: { className: 'col-xs-12' },
-                                    style: { position: 'relative', paddingLeft: '48px' },
                                     children: [
-                                        BX.create('DIV', { props: { className: 'icon-' + className } }),
                                         BX.create('DIV', { html: text })
                                     ]
                                 })

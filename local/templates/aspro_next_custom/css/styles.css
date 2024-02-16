@@ -45,11 +45,6 @@
     background-position: 0px 15px;
 }
 
-.basket-items-list-item-descriptions-inner .basket-item-block-image .basket-item-image {
-    max-width: unset;
-    max-height: unset;
-}
-
 .basket-item-block-properties .basket-item-property-scu-text {
     flex-flow: column;
     align-items: flex-start;
