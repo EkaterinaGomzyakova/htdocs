@@ -517,7 +517,22 @@ if (!empty($arResult['ITEMS'])) {
 			if (count($arSkuIdToCode)) {
 				sort($arSkuIdToCode);
 				$defaultPageUrl = $arItem['DETAIL_PAGE_URL'];
-				foreach ($arSkuIdToCode as $nominal) {
+				foreach ($arSkuIdToCode as $key => $nominal) {
+
+					$previewPictureVariants =
+						array_values(
+							array_unique(
+								array_column(
+									array_column(
+										$arItem['OFFERS'],
+										'PREVIEW_PICTURE'
+									),
+									'SRC'
+								)
+							)
+						);
+
+					$arItem['PREVIEW_PICTURE']['SRC'] = $previewPictureVariants[$key % (count($previewPictureVariants) - 1)];
 					$arItem['MIN_PRICE']['PRINT_DISCOUNT_VALUE'] = CurrencyFormat($nominal, 'RUB');
 					$arItem['DETAIL_PAGE_URL'] = $defaultPageUrl . '?variant=' . $nominal;
 					$arNewItemsList[$key . '-' . $nominal] = $arItem;
