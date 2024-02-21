@@ -28,6 +28,13 @@ $aMenuLinks = Array(
         Array(),
         ""
     ),
+    Array(
+        "Скидки 20%",
+        "discount20/",
+        Array(),
+        Array(),
+        ""
+    ),
 	Array(
         "Топ " . date('Y'),
         "top/",
