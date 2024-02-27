@@ -19,8 +19,8 @@ if (WL\SnailShop::userIsStaff()) {
             $arElement['PROPERTIES']['STICKER_IMPORTER'] = CIBlockFormatProperties::GetDisplayValue($arElement, $arElement['PROPERTIES']['STICKER_IMPORTER'], false);
 
 			$maxLength = 700;
-			if(strlen($arElement['PROPERTIES']['STICKER_DETAIL']['DISPLAY_VALUE']) > $maxLength) {
-				$arElement['PROPERTIES']['STICKER_DETAIL']['DISPLAY_VALUE'] = substr($arElement['PROPERTIES']['STICKER_DETAIL']['DISPLAY_VALUE'], 0, $maxLength) . '..';
+			if(mb_strlen($arElement['PROPERTIES']['STICKER_DETAIL']['DISPLAY_VALUE']) > $maxLength) {
+				$arElement['PROPERTIES']['STICKER_DETAIL']['DISPLAY_VALUE'] = mb_substr($arElement['PROPERTIES']['STICKER_DETAIL']['DISPLAY_VALUE'], 0, $maxLength) . '..';
 			}
             ?>
             <div class="stickerTable">

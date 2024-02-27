@@ -185,7 +185,4 @@ CModule::IncludeModule("wl.snailshop");
 		</div>
 	<? endif; ?>
 	<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_brands.php"); ?>
-
-	<? // include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_instagram.php");
-	?>
 </div>
