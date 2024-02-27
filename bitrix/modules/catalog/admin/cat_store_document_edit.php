@@ -63,9 +63,11 @@ function showStoreDocumentDate($field, string $name, bool $isNew, bool $readOnly
 		}
 	}
 
+	/* WL Custom */
 	if(!$readOnly && $name == "ITEMS_RECEIVED_DATE") {
 		$sourceDate = date(Type\Date::convertFormatToPhp(CSite::GetDateFormat('FULL')));
 	}
+	/* WL Custom end */
 
 	return CalendarDate(
 		$name,
