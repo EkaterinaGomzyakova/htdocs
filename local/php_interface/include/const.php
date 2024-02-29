@@ -22,8 +22,7 @@ define('INNER_PAY_SYSTEM_ID', 10);
 define('PAY_SYSTEMS_ID_EXCLUDE_FROM_SALARY', [15, 20]); //[Уточняется, Реклама]
 
 
-// define('COUNT_BONUS_POINTS', 0.5); //Какой процент бонусных баллов начисляется после выполнения заказа
-define('COUNT_BONUS_POINTS', 1); //Какой процент бонусных баллов начисляется после выполнения заказа
+define('COUNT_BONUS_POINTS', 0.5); //Какой процент бонусных баллов начисляется после выполнения заказа
 
 define('MAX_PERCENT_POINTS_PAY', 5); //Какой процент от заказа можно оплатить баллами
 
