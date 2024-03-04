@@ -242,7 +242,8 @@ class TinkoffMerchantAPI extends Tax
         $token = '';
 
         foreach ($params as $param) {
-            $token .= $param;
+            if(!is_array($param))
+                $token .= $param;
         }
 
         return hash('sha256', $token);
@@ -286,7 +287,7 @@ class TinkoffMerchantAPI extends Tax
         //todo add string $args support
 
         if (is_array($args)) {
-            $args = \Bitrix\Main\Web\Json::encode($args);
+            $args = json_encode($args);
         }
 
         if ($curl = curl_init()) {
@@ -299,11 +300,11 @@ class TinkoffMerchantAPI extends Tax
             curl_setopt($curl, CURLOPT_HTTPHEADER, array(
                 'Content-Type: application/json',
             ));
-            
+
             $out = curl_exec($curl);
             $this->_response = $out;
 
-            $json = \Bitrix\Main\Web\Json::decode($out);
+            $json = json_decode($out);
             if ($json) {
                 if (@$json->ErrorCode !== "0") {
                     $this->_error = @$json->Details;
