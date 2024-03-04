@@ -41,6 +41,9 @@ class Sale
         $request = Context::getCurrent()->getRequest();
         $userStoreId = SnailShop::getUserStoreId();
         $paymentCollection = $order->getPaymentCollection();
+        $propertyCollection = $order->getPropertyCollection();
+        $userId = $order->getField('USER_ID');
+
 
         //Свойство $order IS_NEW недоступно в этом событии
         if ($order->getId() == 0) {
@@ -49,6 +52,23 @@ class Sale
             } elseif ($request->isAdminSection() && $userStoreId > 0) {
                 if (!$order->getField('RESPONSIBLE_ID')) {
                     $order->setField('RESPONSIBLE_ID', $USER->getId());
+                }
+            }
+
+            $dbBuyerStatistic = \Bitrix\Sale\Internals\BuyerStatisticTable::getList([
+                'select' => ['USER_ID'],
+                'count_total' => true,
+                'filter' => ['USER_ID' => $userId],
+                'limit' => 1
+            ]);
+        
+            $userTotalOrderCount = $dbBuyerStatistic->getCount();
+    
+            if ($userTotalOrderCount == 0) {
+                foreach ($propertyCollection as $property) {
+                    if ($property->getField('CODE') == "IS_FIRST_ORDER") {
+                        $property->setValue('Y');
+                    }
                 }
             }
         }
@@ -131,23 +151,6 @@ class Sale
 
                 if ($order->getField('STATUS_ID') == "F" && !isset(self::$shipmentNeedToBeDeducted)) {
                     self::$shipmentNeedToBeDeducted = true;
-                }
-            }
-
-            $dbBuyerStatistic = \Bitrix\Sale\Internals\BuyerStatisticTable::getList([
-                'select' => ['USER_ID'],
-                'count_total' => true,
-                'filter' => ['USER_ID' => $userId],
-                'limit' => 1
-            ]);
-
-            $userTotalOrderCount = $dbBuyerStatistic->getCount();
-
-            if ($userTotalOrderCount == 0) {
-                foreach ($propertyCollection as $property) {
-                    if ($property->getField('CODE') == "IS_FIRST_ORDER") {
-                        $property->setValue('Y');
-                    }
                 }
             }
 
