@@ -28,12 +28,6 @@
     margin-bottom: 10px
 }
 
-.basket-item-amount-btn-plus, .basket-item-amount-btn-minus {
-    padding: 9px;
-    box-sizing: border-box;
-    top: 4px
-}
-
 .top-block .top-block-item .basket-link.compare, #headerfixed .logo-row .basket-link.compare, #mobileheader .basket-link.compare {
     display: none
 }
@@ -225,10 +219,6 @@
     padding: 0
 }
 
-.basket-coupon-alert-section {
-    width: 100%
-}
-
 .no_goods.no_wishlist .no_products:after {
     background: url(../images/fav.svg) 0 0 no-repeat;
     top: 25px
@@ -236,22 +226,6 @@
 
 #bx-soa-order-form .bx-soa-location-input-container[data-property-id-row="5"] {
     display: none
-}
-
-.basket-coupon-block-field input[type="text"] {
-    background-color: white;
-    font-weight: bold;
-    color: #285b4d;
-    border-radius: 15px;
-}
-
-.basket-item-property-custom-value[data-column-property-code="DISCOUNT"], .discount-highlight {
-    display: inline-block;
-    background: #ffd02e;
-    padding: 3px 8px 2px;
-    line-height: 16px;
-    border-radius: 3px;
-    margin: 1px 0 1px 3px;
 }
 
 .email-subscribe-description {
@@ -274,20 +248,6 @@
     color: #555;
     cursor: default;
     pointer-events: none;
-}
-
-.basket-item-price-difference {
-    background: #ffd02e;
-    color: #3a3a3a;
-    border-radius: 3px;
-}
-
-.basket-coupon-block-total-price-difference {
-    background: #ffd02e;
-    color: #3a3a3a;
-    padding: 6px 10px;
-    border-radius: 3px;
-    font-weight: 600;
 }
 
 .brand-title {
@@ -323,15 +283,6 @@
     background-size: contain;
     background-color: transparent;
     background-position: center;
-}
-
-.basket-coupon-block-field .form-group {
-    display: flex;
-}
-
-.basket-coupon-block-field #submit-coupon {
-    flex: 0 0 auto;
-    margin-left: 10px;
 }
 
 .bx-ui-sls-quick-locations-label {
@@ -1043,7 +994,6 @@
     .sale-order-detail-order-item-properties.bx-text-right .sale-order-detail-order-item-td-title, .sale-order-detail-order-item-properties.bx-text-right .sale-order-detail-order-item-td-text {
         text-align: left;
         max-width: 130px;
-
     }
 
     .sale-order-detail-order-item-tr {
@@ -1052,18 +1002,6 @@
 
     .sale-order-detail-order-item-tr.sale-order-detail-order-item-tr-first {
         border-bottom: 1px solid #f2f2f2;
-    }
-
-    .basket-item-amount-btn-plus,
-    .basket-item-amount-btn-minus {
-        width: 30px;
-        height: 37px;
-        top: 0 !important;
-    }
-
-    input[type="text"].basket-item-amount-filed {
-        width: 50px;
-        border: unset;
     }
 
     .personal-account {
@@ -1106,15 +1044,6 @@
 
     .sale-order-detail-order-item-properties.bx-text-right .sale-order-detail-order-item-td-text {
         text-align: right;
-    }
-
-    .basket-item-image {
-        margin-top: 0px;
-    }
-
-    .basket-items-list-wrapper-compact .basket-item-block-image {
-        margin-right: 10px;
-        flex: 0 0 50px;
     }
 
     .yandex-rating {

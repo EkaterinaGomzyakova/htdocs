@@ -4093,7 +4093,7 @@ ul.tabs li.stretch {
 	}
 
 	.basket-items-list-wrapper-compact .basket-item-block-properties {
-		text-align: center;
+		text-align: left;
 		display: flex;
 		justify-content: flex-end;
 	}
