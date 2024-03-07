@@ -127,18 +127,20 @@ class Order
                 $products[$arFields['ID']] = $arFields;
             }
 
+            /** @var \Bitrix\Sale\BasketItem $basketItem */
             foreach ($basketItems as $basketItem) {
                 $product = $products[$basketItem->getProductId()];
 
                 $propPdfId ??= self::getProductPropPdfId($product['IBLOCK_ID']);
 
-                dump('----------------', $product);
+//                dump('----------------', $product);
 
                 if ($product['PROPERTY_GIFT_CERTIFICATE_VALUE'] > 0) {
                     $basketPropertyCollection = $basketItem->getPropertyCollection();
                     $props = $basketPropertyCollection->getPropertyValues();
 
-                    //dump($props);
+//                    $quantity = (int) $basketItem->getQuantity();
+//                    dump($props);
 
                     $certificateTemplateData = GenerateCertificate::getCertificateTemplateData(
                         defaultPictureId: $product['DETAIL_PICTURE'],
@@ -151,15 +153,12 @@ class Order
                     ])->fetch();
                     $couponSum = number_format($basketItem->getBasePrice(), 0, '.', ' ');
 
-                    if (isset($props['COUPON'])) {
-/*                            $coupon = \Bitrix\Sale\Internals\DiscountCouponTable::getList([
-                            'filter' => ['COUPON' => $props['COUPON']['VALUE']],
-                        ])->fetch();*/
-
-
+                    /*if (isset($props['COUPON'])) {
                         $certificateTemplateData['TEXT']['COUPON']['VALUE'] = $props['COUPON']['VALUE'];
                         $certificateTemplateData['TEXT']['SUM']['VALUE'] = $couponSum;
-                        dump($certificateTemplateData);
+
+//                        dump($certificateTemplateData);
+
                         $couponFile = GenerateCertificate::generateAction($certificateTemplateData);
 
                         $sendFields = [
@@ -182,7 +181,7 @@ class Order
                         \Bitrix\Main\Mail\Event::send($sendFields);
 
                         dump($propPdfId, $couponFile, $sendFields);
-                    }
+                    }*/
 
 
                     if (!isset($props['COUPON'])) {
