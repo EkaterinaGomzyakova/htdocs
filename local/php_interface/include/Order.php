@@ -208,7 +208,7 @@ class Order
                             $basketPropertyCollection->save();
                         }
 
-                        if ($propPdfId && $product['PROPERTY_GIFT_CERTIFICATE_PRINT_ENUM_ID'] == $propPdfId) {
+                        if ($propPdfId && $product['PROPERTY_GIFT_CERTIFICATE_PRINT_ENUM_ID'] == $propPdfId && $user['EMAIL']) {
                             $certificateTemplateData['TEXT']['COUPON']['VALUE'] = $coupon;
                             $certificateTemplateData['TEXT']['SUM']['VALUE'] = $couponSum;
                             $couponFile = GenerateCertificate::generateAction($certificateTemplateData);
