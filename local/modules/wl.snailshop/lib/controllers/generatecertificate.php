@@ -148,16 +148,16 @@ class GenerateCertificate extends Controller
         $imageData = false;
         $mockData = $defaultMockData;
         if ($designXmlId) {
-            $items = HL::table('Certificatedesigns')
+            $item = HL::table('Certificatedesigns')
                 ->filter([
                     'UF_XML_ID' => $designXmlId
                 ])->sort([
                     'ID' => 'DESC'
-                ])->all();
-            if (count($items)) {
-                $imageData = \CFile::GetFileArray(current($items)['UF_FILE']);
+                ])->get();
+            if ($item) {
+                $imageData = \CFile::GetFileArray($item['UF_FILE']);
                 try {
-                    $newMockData = \Bitrix\Main\Web\Json::decode(current($items)['UF_MOCK_DATA']);
+                    $newMockData = \Bitrix\Main\Web\Json::decode($item['UF_MOCK_DATA']);
                     foreach ($mockData as $groupKey => &$groupData) {
                         if (isset($newMockData[$groupKey]) && is_array($newMockData[$groupKey])) {
                             foreach ($groupData as $key => &$data) {
