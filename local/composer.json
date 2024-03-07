@@ -5,7 +5,6 @@
         }
     },
     "require": {
-        "symfony/var-dumper": "^5.4",
         "hflabs/dadata": "^20.12",
         "longman/telegram-bot": "^0.82.0",
         "setasign/tfpdf": "1.33",
