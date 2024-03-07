@@ -3,7 +3,11 @@
 namespace WL;
 
 use Bitrix\Main\Application;
+use Bitrix\Main\ArgumentException;
+use Bitrix\Main\Config\Option;
 use Bitrix\Main\Loader;
+use Bitrix\Main\ObjectPropertyException;
+use Bitrix\Main\SystemException;
 use SnailShop\Controller\GenerateCertificate;
 use WL\Handlers\Catalog;
 
@@ -76,55 +80,111 @@ class Order
         }
     }
 
+    private static function getProductPropPdfId(int $iblockId): ?int
+    {
+        if ($arFields = \CIBlockPropertyEnum::GetList(
+                arFilter: [
+                    'IBLOCK_ID' => $iblockId,
+                    'CODE' => 'GIFT_CERTIFICATE_PRINT',
+                    'XML_ID' => 'pdf'
+                ]
+            )->Fetch()
+        ) {
+            return (int) $arFields['ID'];
+        }
+        return null;
+    }
+
+
     public static function sendCoupon(\Bitrix\Sale\Order $order)
     {
         if ($order->isPaid()) {
-            $basket = $order->getBasket();
-            $basketItems = $basket->getBasketItems();
+            $basketItems = $order->getBasket()->getBasketItems();
 
-            //Список продуктов
+            // Список продуктов
             $products = [];
-            $productsIDs = [];
-            foreach ($basket as $basketItem) {
-                $productsIDs[] = $basketItem->getProductId();
+            $dbProducts = \CIBlockElement::GetList(
+                arFilter: [
+                    'ID' => array_map(fn($obItem) => $obItem->getProductId(), $basketItems)
+                ],
+                arSelectFields: [
+                    'ID',
+                    'IBLOCK_ID',
+                    'PROPERTY_GIFT_CERTIFICATE',
+                    'PROPERTY_DESIGN',
+                    'DETAIL_PICTURE',
+                    'PREVIEW_PICTURE',
+                    'PROPERTY_GIFT_CERTIFICATE_PRINT'
+                ]
+            );
+            while ($arFields = $dbProducts->fetch()) {
+                $arFields['DETAIL_PICTURE'] = $arFields['DETAIL_PICTURE']
+                    ? (int) $arFields['DETAIL_PICTURE']
+                    : null;
+                $arFields['PREVIEW_PICTURE'] = $arFields['PREVIEW_PICTURE']
+                    ? (int) $arFields['PREVIEW_PICTURE']
+                    : '';
+                $products[$arFields['ID']] = $arFields;
             }
-            $filter = ['ID' => $productsIDs];
-            $select = ['ID', 'IBLOCK_ID', 'PROPERTY_GIFT_CERTIFICATE', 'PROPERTY_DESIGN', 'DETAIL_PICTURE', 'PROPERTY_GIFT_CERTIFICATE_PRINT'];
-            $rows = \CIBlockElement::GetList([], $filter, false, false, $select);
-            while ($row = $rows->fetch()) {
-                if (!empty($row['PROPERTY_GIFT_CERTIFICATE_VALUE']) && !empty($row['PROPERTY_DESIGN_VALUE'])) {
-                    $xmlId = $row['PROPERTY_DESIGN_VALUE'];
-                    $items = HL::table('Certificatedesigns')->filter(['UF_XML_ID' => $xmlId])->sort(['ID' => 'DESC'])->all();
-                    foreach ($items as $item) {
-                        $img = \CFile::GetFileArray($item['UF_FILE']);
-                    }
-                } else {
-                    $img = \CFile::GetFileArray($row['DETAIL_PICTURE']);
-                }
-
-                $row['DETAIL_PICTURE_SRC'] = $img['SRC'];
-                $products[$row['ID']] = $row;
-            }
-
-            $propPdfId = false;
 
             foreach ($basketItems as $basketItem) {
                 $product = $products[$basketItem->getProductId()];
 
-                if (!$propPdfId) {
-                    $res = \CIBlockPropertyEnum::GetList([],
-                        ['IBLOCK_ID' => $product['IBLOCK_ID'], 'CODE' => 'GIFT_CERTIFICATE_PRINT']
-                    );
-                    while ($arFields = $res->Fetch()) {
-                        if ($arFields['XML_ID'] == 'pdf') {
-                            $propPdfId = $arFields['ID'];
-                        }
-                    }
-                }
+                $propPdfId ??= self::getProductPropPdfId($product['IBLOCK_ID']);
+
+                dump('----------------', $product);
 
                 if ($product['PROPERTY_GIFT_CERTIFICATE_VALUE'] > 0) {
                     $basketPropertyCollection = $basketItem->getPropertyCollection();
                     $props = $basketPropertyCollection->getPropertyValues();
+
+                    //dump($props);
+
+                    $certificateTemplateData = GenerateCertificate::getCertificateTemplateData(
+                        defaultPictureId: $product['DETAIL_PICTURE'],
+                        designXmlId: $product['PROPERTY_DESIGN_VALUE'] ?: null
+                    );
+
+                    $user = \Bitrix\Main\UserTable::getList([
+                        'filter' => ['ID' => $order->getUserId()],
+                        'select' => ['ID', 'EMAIL', 'PERSONAL_PHONE']
+                    ])->fetch();
+                    $couponSum = number_format($basketItem->getBasePrice(), 0, '.', ' ');
+
+                    if (isset($props['COUPON'])) {
+/*                            $coupon = \Bitrix\Sale\Internals\DiscountCouponTable::getList([
+                            'filter' => ['COUPON' => $props['COUPON']['VALUE']],
+                        ])->fetch();*/
+
+
+                        $certificateTemplateData['TEXT']['COUPON']['VALUE'] = $props['COUPON']['VALUE'];
+                        $certificateTemplateData['TEXT']['SUM']['VALUE'] = $couponSum;
+                        dump($certificateTemplateData);
+                        $couponFile = GenerateCertificate::generateAction($certificateTemplateData);
+
+                        $sendFields = [
+                            "EVENT_NAME" => "CLAN_SEND_COUPON",
+                            "LID" => "s1",
+                            "C_FIELDS" => [
+                                "USER_ID" => $user['ID'],
+                                "EMAIL" => $user['EMAIL'],
+                                "COUPON" => $props['COUPON']['VALUE'],
+                                "COUPONSUM" => $couponSum,
+                                "COUPON_IMG" => 'https://' . Option::get('main', 'server_name') . $product['PREVIEW_PICTURE'],
+                            ],
+                        ];
+                        if ($propPdfId && $product['PROPERTY_GIFT_CERTIFICATE_PRINT_ENUM_ID'] == $propPdfId) {
+                            $sendFields['FILE'] = [
+                                Application::getDocumentRoot() . $couponFile['link']
+                            ];
+                        }
+
+                        \Bitrix\Main\Mail\Event::send($sendFields);
+
+                        dump($propPdfId, $couponFile, $sendFields);
+                    }
+
+
                     if (!isset($props['COUPON'])) {
                         $coupon = \Bitrix\Sale\Internals\DiscountCouponTable::generateCoupon(true);
                         $addDb = \Bitrix\Sale\Internals\DiscountCouponTable::add(array(
@@ -149,13 +209,9 @@ class Order
                             $basketPropertyCollection->save();
                         }
 
-                        $user = \Bitrix\Main\UserTable::getList([
-                            'filter' => ['ID' => $order->getUserId()],
-                            'select' => ['ID', 'EMAIL', 'PERSONAL_PHONE']
-                        ])->fetch();
-                        $couponSum = number_format($basketItem->getBasePrice(), 0, '.', ' ');
-
-                        $couponFile = GenerateCertificate::generateAction($coupon, $couponSum);
+                        $certificateTemplateData['TEXT']['COUPON']['VALUE'] = $coupon;
+                        $certificateTemplateData['TEXT']['SUM']['VALUE'] = $couponSum;
+                        $couponFile = GenerateCertificate::generateAction($certificateTemplateData);
 
                         $sendFields = [
                             "EVENT_NAME" => "CLAN_SEND_COUPON",
@@ -165,11 +221,11 @@ class Order
                                 "EMAIL" => $user['EMAIL'],
                                 "COUPON" => $coupon,
                                 "COUPONSUM" => $couponSum,
-                                "COUPON_IMG" => $product['PREVIEW_PICTURE'],
+                                "COUPON_IMG" => 'https://' . Option::get('main', 'server_name') . $product['PREVIEW_PICTURE'],
                             ],
                         ];
 
-                        if ($product['PROPERTY_GIFT_CERTIFICATE_PRINT_VALUE'] == $propPdfId) {
+                        if ($propPdfId && $product['PROPERTY_GIFT_CERTIFICATE_PRINT_ENUM_ID'] == $propPdfId) {
                             $sendFields['FILE'] = [
                                 Application::getDocumentRoot() . $couponFile['link']
                             ];
@@ -196,6 +252,7 @@ class Order
                 }
             }
         }
+        //die();
     }
 
     public static function AddBonusesForOrderDelivery(\Bitrix\Sale\Order $order)
