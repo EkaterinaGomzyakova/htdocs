@@ -122,7 +122,7 @@ class Order
                     ? (int) $arFields['DETAIL_PICTURE']
                     : null;
                 $arFields['PREVIEW_PICTURE'] = $arFields['PREVIEW_PICTURE']
-                    ? (int) $arFields['PREVIEW_PICTURE']
+                    ? (\CFile::GetFileArray($arFields['PREVIEW_PICTURE'])['SRC'] ?? '')
                     : '';
                 $products[$arFields['ID']] = $arFields;
             }
