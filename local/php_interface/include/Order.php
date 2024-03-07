@@ -212,25 +212,23 @@ class Order
                         $certificateTemplateData['TEXT']['SUM']['VALUE'] = $couponSum;
                         $couponFile = GenerateCertificate::generateAction($certificateTemplateData);
 
-                        $sendFields = [
-                            "EVENT_NAME" => "CLAN_SEND_COUPON",
-                            "LID" => "s1",
-                            "C_FIELDS" => [
-                                "USER_ID" => $user['ID'],
-                                "EMAIL" => $user['EMAIL'],
-                                "COUPON" => $coupon,
-                                "COUPONSUM" => $couponSum,
-                                "COUPON_IMG" => 'https://' . Option::get('main', 'server_name') . $product['PREVIEW_PICTURE'],
-                            ],
-                        ];
-
                         if ($propPdfId && $product['PROPERTY_GIFT_CERTIFICATE_PRINT_ENUM_ID'] == $propPdfId) {
-                            $sendFields['FILE'] = [
-                                Application::getDocumentRoot() . $couponFile['link']
+                            $sendFields = [
+                                "EVENT_NAME" => "CLAN_SEND_COUPON",
+                                "LID" => "s1",
+                                "C_FIELDS" => [
+                                    "USER_ID" => $user['ID'],
+                                    "EMAIL" => $user['EMAIL'],
+                                    "COUPON" => $coupon,
+                                    "COUPONSUM" => $couponSum,
+                                    "COUPON_IMG" => 'https://' . Option::get('main', 'server_name') . $product['PREVIEW_PICTURE'],
+                                ],
+                                "FILE" => [
+                                    Application::getDocumentRoot() . $couponFile['link']
+                                ],
                             ];
+                            \Bitrix\Main\Mail\Event::send($sendFields);
                         }
-
-                        \Bitrix\Main\Mail\Event::send($sendFields);
 
                         if (!empty($user['PERSONAL_PHONE']) && file_exists($_SERVER['DOCUMENT_ROOT'] . '/include/sms_templates/certificate.php')) {
                             $template = file_get_contents($_SERVER['DOCUMENT_ROOT'] . '/include/sms_templates/certificate.php');
