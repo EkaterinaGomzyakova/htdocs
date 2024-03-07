@@ -208,11 +208,10 @@ class Order
                             $basketPropertyCollection->save();
                         }
 
-                        $certificateTemplateData['TEXT']['COUPON']['VALUE'] = $coupon;
-                        $certificateTemplateData['TEXT']['SUM']['VALUE'] = $couponSum;
-                        $couponFile = GenerateCertificate::generateAction($certificateTemplateData);
-
                         if ($propPdfId && $product['PROPERTY_GIFT_CERTIFICATE_PRINT_ENUM_ID'] == $propPdfId) {
+                            $certificateTemplateData['TEXT']['COUPON']['VALUE'] = $coupon;
+                            $certificateTemplateData['TEXT']['SUM']['VALUE'] = $couponSum;
+                            $couponFile = GenerateCertificate::generateAction($certificateTemplateData);
                             $sendFields = [
                                 "EVENT_NAME" => "CLAN_SEND_COUPON",
                                 "LID" => "s1",
