@@ -143,8 +143,8 @@ class Order
 //                    dump($props);
 
                     $certificateTemplateData = GenerateCertificate::getCertificateTemplateData(
-                        defaultPictureId: $product['DETAIL_PICTURE'],
-                        designXmlId: $product['PROPERTY_DESIGN_VALUE'] ?: null
+                        designXmlId: $product['PROPERTY_DESIGN_VALUE'] ?: null,
+                        defaultPictureId: $product['DETAIL_PICTURE']
                     );
 
                     $user = \Bitrix\Main\UserTable::getList([
@@ -211,7 +211,7 @@ class Order
                         if ($propPdfId && $product['PROPERTY_GIFT_CERTIFICATE_PRINT_ENUM_ID'] == $propPdfId && $user['EMAIL']) {
                             $certificateTemplateData['TEXT']['COUPON']['VALUE'] = $coupon;
                             $certificateTemplateData['TEXT']['SUM']['VALUE'] = $couponSum;
-                            $couponFile = GenerateCertificate::generateAction($certificateTemplateData);
+                            $couponFile = GenerateCertificate::makePdf($certificateTemplateData);
                             $sendFields = [
                                 "EVENT_NAME" => "CLAN_SEND_COUPON",
                                 "LID" => "s1",

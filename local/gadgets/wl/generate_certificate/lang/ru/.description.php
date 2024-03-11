@@ -1,4 +1,3 @@
-<?
-$MESS ['G_WL_GENERATE_CERTIFICATE_NAME'] = "Генерация купона в PDF";
-$MESS ['G_WL_GENERATE_CERTIFICATE_DESCRIPTION'] = "Генерация купона в PDF";
-?>
+<?php
+$MESS ['G_WL_GENERATE_CERTIFICATE_NAME'] = "Генерация PDF для сертификата";
+$MESS ['G_WL_GENERATE_CERTIFICATE_DESCRIPTION'] = "Генерация PDF для сертификата";
