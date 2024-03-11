@@ -6,13 +6,13 @@ class GenerateCertificate {
         this.$info = this.$form.querySelector('[data-info]')
         this.$form.addEventListener('submit', this.generate.bind(this));
         this.$fieldCoupon.addEventListener('input', this.showCouponInfo.bind(this));
-        this.$btnSend = this.$form.querySelector('[data-btn-generate]');
+        this.$generateBlock = this.$form.querySelector('[data-generate-block]');
     }
 
     // language=HTML
     showCouponInfo(e) {
         let query = e.target.value;
-        this.$btnSend.disabled = true;
+        this.$generateBlock.style.display = 'none';
         if (query.length > 0) {
             BX.ajax.runAction('wl:snailshop.api.generatecertificate.certificateInfo', {
                 data: {
@@ -22,27 +22,9 @@ class GenerateCertificate {
                 this.$error.style.display = 'none';
                 this.$info.style.display = 'block';
 
-                let designRow = '';
-                let notCertificate = '';
-                if (response.data.IS_CERTIFICATE === 'Y') {
-                    let options = '';
-                    response.data.SELECT_OPTIONS.forEach(item => {
-                       options += `
-                           <option value="${item.VALUE}">${item.NAME}</option>
-                       `;
-                    });
-                    designRow = `
-                        <tr>
-                            <td class="bx-gadget-gray">Дизайн</td>
-                            <td>
-                                <select name="design">
-                                    ${options}
-                                </select>
-                            </td>
-                        </tr>
-                    `;
-                } else {
-                    notCertificate = `
+                let notCertificateRow = '';
+                if (response.data.IS_CERTIFICATE !== 'Y') {
+                    notCertificateRow = `
                         <tr>
                             <td colspan="2">
                                 <p class="bx-gadgets-warning-cont" data-error="">Купон не является сертификатом</p>
@@ -54,7 +36,7 @@ class GenerateCertificate {
                 let template = `
                     <table class="bx-gadgets-info-site-table">
                         <tbody>
-                        ${notCertificate}
+                        ${notCertificateRow}
                         <tr>
                             <td class="bx-gadget-gray">Название скидки</td>
                             <td>${response.data.DISCOUNT_NAME}</td>
@@ -80,12 +62,11 @@ class GenerateCertificate {
                             <td class="bx-gadget-gray">Комментарий</td>
                             <td style="white-space: pre">${response.data.DESCRIPTION}</td>
                         </tr>
-                        ${designRow}
                         </tbody>
                     </table>
                 `;
                 this.$info.innerHTML = template;
-                this.$btnSend.disabled = response.data.IS_CERTIFICATE !== 'Y';
+                this.$generateBlock.style.display = response.data.IS_CERTIFICATE === 'Y' ? 'block' : 'none';
             }, response => {
                 this.$info.style.display = 'none';
                 this.$error.style.display = 'block';
@@ -94,7 +75,7 @@ class GenerateCertificate {
         } else {
             this.$error.style.display = 'none';
             this.$info.style.display = 'none';
-            this.$btnSend.disabled = true;
+            this.$generateBlock.style.display = 'none';
         }
     }
 

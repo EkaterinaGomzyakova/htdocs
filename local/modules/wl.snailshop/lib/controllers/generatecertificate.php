@@ -65,16 +65,6 @@ class GenerateCertificate extends Controller
             }
         }
 
-        $selectOptions = [];
-        if ($isCertificate) {
-            $items = HL::table('Certificatedesigns')
-                ->sort([
-                        'UF_SORT' => 'ASC', 'ID' => 'ASC'
-                    ]
-                )->all();
-            $selectOptions = array_values(array_map(fn($item) => ['NAME' => $item['UF_NAME'], 'VALUE' => $item['UF_XML_ID']], $items));
-        }
-
         return [
             'ID' => $arResult['COUPON']['ID'],
             'DISCOUNT_NAME' => $arResult['COUPON']['DISCOUNT_NAME'],
@@ -85,7 +75,6 @@ class GenerateCertificate extends Controller
             'SUM' => $arResult['COUPON']['SUM'],
             'SUM_DISPLAY' => CurrencyFormat($arResult['COUPON']['SUM'], "RUB"),
             'IS_CERTIFICATE' => $isCertificate ? 'Y' : 'N',
-            'SELECT_OPTIONS' => $selectOptions,
         ];
     }
 

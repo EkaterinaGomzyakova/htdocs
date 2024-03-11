@@ -12,6 +12,7 @@
 .wl-gadget-generate-certificate__generate-block{
     display: flex;
     align-items: center;
+    margin-top: 15px;
 }
 
 .wl-gadget-generate-certificate__field-label{
