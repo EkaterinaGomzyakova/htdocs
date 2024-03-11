@@ -21,9 +21,40 @@ class GenerateCertificate {
             }).then(response => {
                 this.$error.style.display = 'none';
                 this.$info.style.display = 'block';
+
+                let designRow = '';
+                let notCertificate = '';
+                if (response.data.IS_CERTIFICATE === 'Y') {
+                    let options = '';
+                    response.data.SELECT_OPTIONS.forEach(item => {
+                       options += `
+                           <option value="${item.VALUE}">${item.NAME}</option>
+                       `;
+                    });
+                    designRow = `
+                        <tr>
+                            <td class="bx-gadget-gray">Дизайн</td>
+                            <td>
+                                <select name="design">
+                                    ${options}
+                                </select>
+                            </td>
+                        </tr>
+                    `;
+                } else {
+                    notCertificate = `
+                        <tr>
+                            <td colspan="2">
+                                <p class="bx-gadgets-warning-cont" data-error="">Купон не является сертификатом</p>
+                            </td>
+                        </tr>
+                    `;
+                }
+
                 let template = `
                     <table class="bx-gadgets-info-site-table">
                         <tbody>
+                        ${notCertificate}
                         <tr>
                             <td class="bx-gadget-gray">Название скидки</td>
                             <td>${response.data.DISCOUNT_NAME}</td>
@@ -31,7 +62,7 @@ class GenerateCertificate {
                         <tr>
                             <td class="bx-gadget-gray">Номинал</td>
                             <td>${response.data.SUM_DISPLAY}</td>
-                            <input type="hidden" name="sum" value="${response.data.SUM}" >
+                            <input type="hidden" name="sum" value="${response.data.SUM}" />
                         </tr>
                         <tr>
                             <td class="bx-gadget-gray">Активность</td>
@@ -49,11 +80,12 @@ class GenerateCertificate {
                             <td class="bx-gadget-gray">Комментарий</td>
                             <td style="white-space: pre">${response.data.DESCRIPTION}</td>
                         </tr>
+                        ${designRow}
                         </tbody>
                     </table>
                 `;
                 this.$info.innerHTML = template;
-                this.$btnSend.disabled = false;
+                this.$btnSend.disabled = response.data.IS_CERTIFICATE !== 'Y';
             }, response => {
                 this.$info.style.display = 'none';
                 this.$error.style.display = 'block';

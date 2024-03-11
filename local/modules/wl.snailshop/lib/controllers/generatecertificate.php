@@ -9,7 +9,6 @@ use Bitrix\Main\IO\Directory;
 use Bitrix\Main\Loader;
 use Bitrix\Main\ObjectPropertyException;
 use Bitrix\Main\SystemException;
-use CCatalogDiscountCoupon;
 use Exception;
 use setasign\Fpdi\Tfpdf;
 use setasign\Fpdi\Fpdi;
@@ -41,6 +40,8 @@ class GenerateCertificate extends Controller
     public function certificateInfoAction(string $text): array
     {
         Loader::includeModule('catalog');
+        $isCertificate = false;
+
         $arResult['COUPON'] = \CCatalogDiscountCoupon::GetList([], ['=COUPON' => $text])->fetch();
         if(!empty($arResult['COUPON'])) {
             $arResult['COUPON']['SUM'] = ' ';
@@ -49,22 +50,31 @@ class GenerateCertificate extends Controller
         if (empty($arResult['COUPON'])) {
             Loader::includeModule('sale');
             $arResult['COUPON'] = \Bitrix\Sale\Internals\DiscountCouponTable::getList(['filter' => ['COUPON' => $text]])->fetch();
-            $arResult['COUPON']['SUM'] = 0;
 
             if(!empty($arResult['COUPON'])) {
+                $arResult['COUPON']['SUM'] = 0;
                 $dateCreate = new \DateTime($arResult['COUPON']['DATE_CREATE']);
                 $arResult['COUPON']['DATE_CREATE'] = $dateCreate->format('d.m.Y H:i:s');
 
                 $parentDiscount = \Bitrix\Sale\Internals\DiscountTable::getList(['filter' => ['ID' => $arResult['COUPON']['DISCOUNT_ID']]])->fetch();
                 $arResult['COUPON']['DISCOUNT_NAME'] = $parentDiscount['NAME'];
-
                 $arResult['COUPON']['SUM'] = $parentDiscount['SHORT_DESCRIPTION_STRUCTURE']['VALUE'];
-            }
-
-            if (empty($arResult['COUPON'])) {
+                $isCertificate = self::discountIsSertificate($parentDiscount);
+            } else {
                 throw new Exception('Купон не найден');
             }
         }
+
+        $selectOptions = [];
+        if ($isCertificate) {
+            $items = HL::table('Certificatedesigns')
+                ->sort([
+                        'UF_SORT' => 'ASC', 'ID' => 'ASC'
+                    ]
+                )->all();
+            $selectOptions = array_values(array_map(fn($item) => ['NAME' => $item['UF_NAME'], 'VALUE' => $item['UF_XML_ID']], $items));
+        }
+
         return [
             'ID' => $arResult['COUPON']['ID'],
             'DISCOUNT_NAME' => $arResult['COUPON']['DISCOUNT_NAME'],
@@ -73,21 +83,23 @@ class GenerateCertificate extends Controller
             'ACTIVE_DISPLAY' => ($arResult['COUPON']['ACTIVE'] == 'Y') ? 'Да' : 'Нет',
             'DESCRIPTION' => $arResult['COUPON']['DESCRIPTION'],
             'SUM' => $arResult['COUPON']['SUM'],
-            'SUM_DISPLAY' => CurrencyFormat($arResult['COUPON']['SUM'], "RUB")
+            'SUM_DISPLAY' => CurrencyFormat($arResult['COUPON']['SUM'], "RUB"),
+            'IS_CERTIFICATE' => $isCertificate ? 'Y' : 'N',
+            'SELECT_OPTIONS' => $selectOptions,
         ];
     }
 
     /**
      * Получение метаданных для шаблона сертификата
      *
-     * @param int|null $defaultPictureId
      * @param string|null $designXmlId
+     * @param int|null $defaultPictureId
      * @return array
      * @throws ArgumentException
      * @throws ObjectPropertyException
      * @throws SystemException
      */
-    public static function getCertificateTemplateData(int $defaultPictureId = null, string $designXmlId = null): array
+    public static function getCertificateTemplateData(string $designXmlId = null, int $defaultPictureId = null): array
     {
         $result = [
             'PDF_TEMPLATE' => Application::getDocumentRoot() . '/local/gadgets/wl/generate_certificate/template.pdf',
@@ -151,8 +163,6 @@ class GenerateCertificate extends Controller
             $item = HL::table('Certificatedesigns')
                 ->filter([
                     'UF_XML_ID' => $designXmlId
-                ])->sort([
-                    'ID' => 'DESC'
                 ])->get();
             if ($item) {
                 $imageData = \CFile::GetFileArray($item['UF_FILE']);
@@ -181,6 +191,30 @@ class GenerateCertificate extends Controller
     }
 
     /**
+     * Генерация файла сертификата по шаблону, выбранному по дизайну
+     *
+     * @param string $coupon купон
+     * @param string $sum сумма
+     * @param string $design вариант дизайна
+     * @return string[]
+     * @throws ArgumentException
+     * @throws CrossReferenceException
+     * @throws FilterException
+     * @throws ObjectPropertyException
+     * @throws PdfParserException
+     * @throws PdfReaderException
+     * @throws PdfTypeException
+     * @throws SystemException
+     */
+    public static function generateAction(string $coupon, string $sum, string $design): array
+    {
+        $pdfTemplate = GenerateCertificate::getCertificateTemplateData($design);
+        $pdfTemplate['TEXT']['COUPON']['VALUE'] = $coupon;
+        $pdfTemplate['TEXT']['SUM']['VALUE'] = $sum;
+        return self::makePdf($pdfTemplate);
+    }
+
+    /**
      * Генерация файла сертификата по шаблону
      *
      * @param array $pdfTemplate
@@ -191,10 +225,11 @@ class GenerateCertificate extends Controller
      * @throws PdfTypeException
      * @throws PdfReaderException
      */
-    public static function generateAction(array $pdfTemplate): array
+    public static function makePdf (array $pdfTemplate): array
     {
         $pdf = new Tfpdf\Fpdi();
-        $hashCoupon = md5($pdfTemplate['TEXT']['COUPON']['VALUE']);
+        $coupon = $pdfTemplate['TEXT']['COUPON']['VALUE'];
+        $hashCoupon = md5($coupon);
         $dir = new Directory(Application::getDocumentRoot() . "/upload/coupons/");
         if (!$dir->isExists()) {
             $dir->create();
@@ -222,7 +257,7 @@ class GenerateCertificate extends Controller
         $pdf->Output('F', Application::getDocumentRoot() . $path);
         return [
             'link' => $path,
-            'file_name' => strtolower($pdfTemplate['TEXT']['COUPON']['VALUE']).'.pdf'
+            'file_name' => strtolower($coupon).'.pdf'
         ];
     }
 
@@ -274,5 +309,27 @@ class GenerateCertificate extends Controller
         $textWidth = $pdf->GetStringWidth($text);
         $positionX = $positionX - round($textWidth / 2);
         $pdf->Text($positionX, $positionY, $text);
+    }
+
+    /**
+     * Проверка, принадлежит ли набор полей скидки к установленным в системе сертификатам
+     *
+     * @param array $arFields
+     * @return bool
+     */
+    private function discountIsSertificate (array $arFields) {
+        if (serialize($arFields['CONDITIONS_LIST']) != 'a:3:{s:8:"CLASS_ID";s:9:"CondGroup";s:4:"DATA";a:2:{s:3:"All";s:3:"AND";s:4:"True";s:4:"True";}s:8:"CHILDREN";a:0:{}}') {
+            return false;
+        }
+        $act = $arFields['ACTIONS_LIST'];
+        if ($act['CLASS_ID'] != 'CondGroup' || !isset($act['CHILDREN']) || !is_array($act['CHILDREN']) || count($act['CHILDREN']) != 1)
+            return false;
+        $children = current($act['CHILDREN']);
+        if ($children['CLASS_ID'] != 'ActSaleBsktGrp' || count($children['CHILDREN']) != 0)
+            return false;
+        $data = $children['DATA'];
+        if ($data['Type'] != 'Discount' || $data['Unit'] != 'CurAll' || $data['Value'] < 1)
+            return false;
+        return true;
     }
 }
