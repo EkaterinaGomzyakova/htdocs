@@ -89,7 +89,7 @@
         </div>
         */?>
 
-        <div class="davines-top">
+        <div class="davines-top" id="davines">
             <a href="/info/brands/davines/?utm_source=hello">
                 <i class="davines-logo"></i>
             </a>

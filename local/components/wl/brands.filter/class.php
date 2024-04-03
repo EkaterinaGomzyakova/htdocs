@@ -80,7 +80,7 @@ class BrandsFilterComponent extends CBitrixComponent
         unset($arItem);
 
         if(isset($request['section']) && !empty($this->arParams['FILTER_NAME'])){
-            $GLOBALS[$this->arParams['FILTER_NAME']]['IBLOCK_SECTION_ID'] = $request['section'];
+            $GLOBALS[$this->arParams['FILTER_NAME']]['SECTION_ID'] = $request['section'];
         }
 
         $this->includeComponentTemplate();

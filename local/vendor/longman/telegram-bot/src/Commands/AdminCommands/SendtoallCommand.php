@@ -53,7 +53,7 @@ class SendtoallCommand extends AdminCommand
      * @return ServerResponse
      * @throws TelegramException
      */
-    public function execute()
+    public function execute(): ServerResponse
     {
         $text = $this->getMessage()->getText(true);
 
@@ -86,7 +86,7 @@ class SendtoallCommand extends AdminCommand
             $name = '';
             $type = '';
             if ($result->isOk()) {
-                $status = 'вњ”пёЏ';
+                $status = '✔️';
 
                 /** @var Message $message */
                 $message = $result->getResult();
@@ -99,7 +99,7 @@ class SendtoallCommand extends AdminCommand
                     $type = 'chat';
                 }
             } else {
-                $status = 'вњ–пёЏ';
+                $status = '✖️';
                 ++$failed;
             }
             ++$total;

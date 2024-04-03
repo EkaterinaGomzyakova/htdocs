@@ -30,7 +30,7 @@ class Check extends CBitrixComponent
 
 		$this->arResult["UNPUBLISHED_COMMENTS"]["NAME"] = "Неопубликованные комментарии";
 		$this->arResult["UNPUBLISHED_COMMENTS"]["VALUE"] = $this->checkUnpublishedComments();
-		
+
 		$this->arResult["UNPUBLISHED_COMMENTS"]["NAME"] = "Товары без закупочной цены";
 		$this->arResult["UNPUBLISHED_COMMENTS"]["VALUE"] = $this->checkProductsWithoutPurchasingPrice();
 
@@ -94,6 +94,9 @@ class Check extends CBitrixComponent
 		$this->arResult["GOODS_WITH_WRONG_SYMBOLS_IN_NAME"]["NAME"] = "В названии товаров нет запрещенных символов";
 		$this->arResult["GOODS_WITH_WRONG_SYMBOLS_IN_NAME"]["VALUE"] = $this->checkGoodsWithWrongSymbolsInName();
 
+		$this->arResult["GOODS_WITH_WRONG_STORE_QUANTITY"]["NAME"] = "Товары с неверным доступным количеством или лишним флагом доступности";
+		$this->arResult["GOODS_WITH_WRONG_STORE_QUANTITY"]["VALUE"] = $this->checkGoodsWithWrongStoreQuantity();
+
 
 		usort($this->arResult, function ($a, $b) {
 			if ($a["VALUE"]['isSuccess'] == $b["VALUE"]['isSuccess']) {
@@ -104,6 +107,51 @@ class Check extends CBitrixComponent
 		});
 
 		$this->includeComponentTemplate();
+	}
+
+	/**
+	 * Товары где QUANTITY отличается от суммы остакта товаров на складах
+	 * @return array
+	 */
+	public static function checkGoodsWithWrongStoreQuantity()
+	{
+		$arItems = [];
+		$arProducts = [];
+
+		$dbElements = \CIBlockElement::GetList([], ['ACTIVE' => 'Y', 'IBLOCK_ID' => [GOODS_IBLOCK_ID, SKU_IBLOCK_ID]], false, false, ['ID', 'NAME', 'IBLOCK_ID']);
+		while ($arElement = $dbElements->Fetch()) {
+			$arProducts[$arElement['ID']] = $arElement;
+		}
+
+		$dbProducts = \CCatalogProduct::GetList([], ['ID' => array_keys($arProducts)], false, false, ['ID', 'QUANTITY', 'QUANTITY_RESERVED', 'TYPE', 'AVAILABLE']);
+		while ($arProduct = $dbProducts->Fetch()) {
+			if (in_array($arProduct['TYPE'], [\Bitrix\Catalog\ProductTable::TYPE_PRODUCT, \Bitrix\Catalog\ProductTable::TYPE_OFFER])) {
+				$arProducts[$arProduct['ID']] = array_merge($arProducts[$arProduct['ID']], $arProduct);
+			}
+		}
+
+		$dbStoreProducts = \CCatalogStoreProduct::GetList([], ['PRODUCT_ID' => array_keys($arProducts)], false, false, ['PRODUCT_ID', 'STORE_ID', 'AMOUNT']);
+		while ($arStoreProduct = $dbStoreProducts->Fetch()) {
+			$arProducts[$arStoreProduct['PRODUCT_ID']]['STORES'][$arStoreProduct['STORE_ID']] = $arStoreProduct['AMOUNT'];
+		}
+
+		foreach ($arProducts as $arProduct) {
+			if (!empty($arProduct['STORES']) && $arProduct['QUANTITY'] + $arProduct['QUANTITY_RESERVED'] != \array_sum($arProduct['STORES'])) {
+				$arItems[] = ['name' => 'Товар с ID = ' . $arProduct['ID'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
+			} elseif($arProduct['QUANTITY'] > 0 && $arProduct['AVAILABLE'] != 'Y') {
+				$arItems[] = ['name' => 'Товар с ID = ' . $arProduct['ID'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
+			} elseif($arProduct['QUANTITY'] == 0 && $arProduct['AVAILABLE'] == 'Y') {
+				$arItems[] = ['name' => 'Товар с ID = ' . $arProduct['ID'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
+			}
+		}
+
+
+		$result = [
+			'isSuccess' => empty($arItems),
+			'items' => $arItems
+		];
+
+		return $result;
 	}
 
 	/**
@@ -182,10 +230,10 @@ class Check extends CBitrixComponent
 	{
 		$arItems = [];
 
-		$dbProducts = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID], false, false, ['ID', 'IBLOCK_ID', 'NAME']);
+		$dbProducts = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'ACTIVE' => 'Y'], false, false, ['ID', 'IBLOCK_ID', 'NAME']);
 		while ($arProduct = $dbProducts->Fetch()) {
 
-			if (!preg_match("/^[\w\p{N}&\'\’\-\,:\.\+\№\(\)\%\*\/\[\]\"\#\! ]+$/", $arProduct['NAME'])) {
+			if (!preg_match("/^[\w\p{N}&\'\’\-\,:\.\+\№\(\)\%\*\/\[\]\"\#\! а-яА-Я]+$/iu", $arProduct['NAME'])) {
 				$arItems[] = ['name' => $arProduct['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
 			}
 		}
@@ -221,17 +269,18 @@ class Check extends CBitrixComponent
 		return $result;
 	}
 
-	public static function checkProductsWithoutPurchasingPrice() {
+	public static function checkProductsWithoutPurchasingPrice()
+	{
 		$arItems = [];
 
 		$arElements = [];
 		$dbElements = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, "ACTIVE" => "Y"], false, false, ['ID', 'IBLOCK_ID', 'NAME']);
-		while($arElement = $dbElements->Fetch()) {
+		while ($arElement = $dbElements->Fetch()) {
 			$arElements[$arElement['ID']] = $arElement;
 		}
 
 		$dbProducts = CCatalogProduct::GetList([], ['PURCHASING_PRICE' => false, 'ID' => array_keys($arElements)], false, false, ['ID']);
-		while($arProduct = $dbProducts->Fetch()) {
+		while ($arProduct = $dbProducts->Fetch()) {
 			$arItems[] = ['name' => $arElements[$arProduct['ID']]['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arElements[$arProduct['ID']]['IBLOCK_ID'], $arProduct['ID'])];
 		}
 

@@ -5,6 +5,8 @@ CREATE TABLE IF NOT EXISTS `user` (
   `last_name` CHAR(255) DEFAULT NULL COMMENT 'User''s or bot''s last name',
   `username` CHAR(191) DEFAULT NULL COMMENT 'User''s or bot''s username',
   `language_code` CHAR(10) DEFAULT NULL COMMENT 'IETF language tag of the user''s language',
+  `is_premium` tinyint(1) DEFAULT 0 COMMENT 'True, if this user is a Telegram Premium user',
+  `added_to_attachment_menu` tinyint(1) DEFAULT 0 COMMENT 'True, if this user added the bot to the attachment menu',
   `created_at` timestamp NULL DEFAULT NULL COMMENT 'Entry date creation',
   `updated_at` timestamp NULL DEFAULT NULL COMMENT 'Entry date update',
 
@@ -19,6 +21,7 @@ CREATE TABLE IF NOT EXISTS `chat` (
   `username` CHAR(255) DEFAULT NULL COMMENT 'Username, for private chats, supergroups and channels if available',
   `first_name` CHAR(255) DEFAULT NULL COMMENT 'First name of the other party in a private chat',
   `last_name` CHAR(255) DEFAULT NULL COMMENT 'Last name of the other party in a private chat',
+  `is_forum` TINYINT(1) DEFAULT 0 COMMENT 'True, if the supergroup chat is a forum (has topics enabled)',
   `all_members_are_administrators` tinyint(1) DEFAULT 0 COMMENT 'True if a all members of this group are admins',
   `created_at` timestamp NULL DEFAULT NULL COMMENT 'Entry date creation',
   `updated_at` timestamp NULL DEFAULT NULL COMMENT 'Entry date update',
@@ -44,6 +47,7 @@ CREATE TABLE IF NOT EXISTS `inline_query` (
   `location` CHAR(255) NULL DEFAULT NULL COMMENT 'Location of the user',
   `query` TEXT NOT NULL COMMENT 'Text of the query',
   `offset` CHAR(255) NULL DEFAULT NULL COMMENT 'Offset of the result',
+  `chat_type` CHAR(255) NULL DEFAULT NULL COMMENT 'Optional. Type of the chat, from which the inline query was sent.',
   `created_at` timestamp NULL DEFAULT NULL COMMENT 'Entry date creation',
 
   PRIMARY KEY (`id`),
@@ -69,7 +73,9 @@ CREATE TABLE IF NOT EXISTS `chosen_inline_result` (
 
 CREATE TABLE IF NOT EXISTS `message` (
   `chat_id` bigint COMMENT 'Unique chat identifier',
+  `sender_chat_id` bigint COMMENT 'Sender of the message, sent on behalf of a chat',
   `id` bigint UNSIGNED COMMENT 'Unique message identifier',
+  `message_thread_id` bigint(20) DEFAULT NULL COMMENT 'Unique identifier of a message thread to which the message belongs; for supergroups only',
   `user_id` bigint NULL COMMENT 'Unique user identifier',
   `date` timestamp NULL DEFAULT NULL COMMENT 'Date the message was sent in timestamp format',
   `forward_from` bigint NULL DEFAULT NULL COMMENT 'Unique user identifier, sender of the original message',
@@ -78,10 +84,13 @@ CREATE TABLE IF NOT EXISTS `message` (
   `forward_signature` TEXT NULL DEFAULT NULL COMMENT 'For messages forwarded from channels, signature of the post author if present',
   `forward_sender_name` TEXT NULL DEFAULT NULL COMMENT 'Sender''s name for messages forwarded from users who disallow adding a link to their account in forwarded messages',
   `forward_date` timestamp NULL DEFAULT NULL COMMENT 'date the original message was sent in timestamp format',
+  `is_topic_message` tinyint(1) DEFAULT 0 COMMENT 'True, if the message is sent to a forum topic',
+  `is_automatic_forward` tinyint(1) DEFAULT 0 COMMENT 'True, if the message is a channel post that was automatically forwarded to the connected discussion group',
   `reply_to_chat` bigint NULL DEFAULT NULL COMMENT 'Unique chat identifier',
   `reply_to_message` bigint UNSIGNED DEFAULT NULL COMMENT 'Message that this message is reply to',
   `via_bot` bigint NULL DEFAULT NULL COMMENT 'Optional. Bot through which the message was sent',
-  `edit_date` bigint UNSIGNED DEFAULT NULL COMMENT 'Date the message was last edited in Unix time',
+  `edit_date` timestamp NULL DEFAULT NULL COMMENT 'Date the message was last edited in Unix time',
+  `has_protected_content` tinyint(1) DEFAULT 0 COMMENT 'True, if the message can''t be forwarded',
   `media_group_id` TEXT COMMENT 'The unique identifier of a media message group this message belongs to',
   `author_signature` TEXT COMMENT 'Signature of the post author for messages in channels',
   `text` TEXT COMMENT 'For text messages, the actual UTF-8 text of the message max message length 4096 char utf8mb4',
@@ -93,10 +102,12 @@ CREATE TABLE IF NOT EXISTS `message` (
   `game` TEXT COMMENT 'Game object. Message is a game, information about the game',
   `photo` TEXT COMMENT 'Array of PhotoSize objects. Message is a photo, available sizes of the photo',
   `sticker` TEXT COMMENT 'Sticker object. Message is a sticker, information about the sticker',
+  `story` TEXT COMMENT 'Story object. Message is a forwarded story',
   `video` TEXT COMMENT 'Video object. Message is a video, information about the video',
   `voice` TEXT COMMENT 'Voice Object. Message is a Voice, information about the Voice',
   `video_note` TEXT COMMENT 'VoiceNote Object. Message is a Video Note, information about the Video Note',
   `caption` TEXT COMMENT  'For message with caption, the actual UTF-8 text of the caption',
+  `has_media_spoiler` tinyint(1) DEFAULT 0 COMMENT 'True, if the message media is covered by a spoiler animation',
   `contact` TEXT COMMENT 'Contact object. Message is a shared contact, information about the contact',
   `location` TEXT COMMENT 'Location object. Message is a shared location, information about the location',
   `venue` TEXT COMMENT 'Venue object. Message is a Venue, information about the Venue',
@@ -110,13 +121,29 @@ CREATE TABLE IF NOT EXISTS `message` (
   `group_chat_created` tinyint(1) DEFAULT 0 COMMENT 'Informs that the group has been created',
   `supergroup_chat_created` tinyint(1) DEFAULT 0 COMMENT 'Informs that the supergroup has been created',
   `channel_chat_created` tinyint(1) DEFAULT 0 COMMENT 'Informs that the channel chat has been created',
+  `message_auto_delete_timer_changed` TEXT COMMENT 'MessageAutoDeleteTimerChanged object. Message is a service message: auto-delete timer settings changed in the chat',
   `migrate_to_chat_id` bigint NULL DEFAULT NULL COMMENT 'Migrate to chat identifier. The group has been migrated to a supergroup with the specified identifier',
   `migrate_from_chat_id` bigint NULL DEFAULT NULL COMMENT 'Migrate from chat identifier. The supergroup has been migrated from a group with the specified identifier',
   `pinned_message` TEXT NULL COMMENT 'Message object. Specified message was pinned',
   `invoice` TEXT NULL COMMENT 'Message is an invoice for a payment, information about the invoice',
   `successful_payment` TEXT NULL COMMENT 'Message is a service message about a successful payment, information about the payment',
+  `user_shared` TEXT NULL COMMENT 'Optional. Service message: a user was shared with the bot',
+  `chat_shared` TEXT NULL COMMENT 'Optional. Service message: a chat was shared with the bot',
   `connected_website` TEXT NULL COMMENT 'The domain name of the website on which the user has logged in.',
+  `write_access_allowed` TEXT DEFAULT NULL COMMENT 'Service message: the user allowed the bot added to the attachment menu to write messages',
   `passport_data` TEXT NULL COMMENT 'Telegram Passport data',
+  `proximity_alert_triggered` TEXT NULL COMMENT 'Service message. A user in the chat triggered another user''s proximity alert while sharing Live Location.',
+  `forum_topic_created` TEXT DEFAULT NULL COMMENT 'Service message: forum topic created',
+  `forum_topic_edited` TEXT DEFAULT NULL COMMENT 'Service message: forum topic edited',
+  `forum_topic_closed` TEXT DEFAULT NULL COMMENT 'Service message: forum topic closed',
+  `forum_topic_reopened` TEXT DEFAULT NULL COMMENT 'Service message: forum topic reopened',
+  `general_forum_topic_hidden` TEXT DEFAULT NULL COMMENT 'Service message: the General forum topic hidden',
+  `general_forum_topic_unhidden` TEXT DEFAULT NULL COMMENT 'Service message: the General forum topic unhidden',
+  `video_chat_scheduled` TEXT COMMENT 'Service message: video chat scheduled',
+  `video_chat_started` TEXT COMMENT 'Service message: video chat started',
+  `video_chat_ended` TEXT COMMENT 'Service message: video chat ended',
+  `video_chat_participants_invited` TEXT COMMENT 'Service message: new participants invited to a video chat',
+  `web_app_data` TEXT COMMENT 'Service message: data sent by a Web App',
   `reply_markup` TEXT NULL COMMENT 'Inline keyboard attached to the message',
 
   PRIMARY KEY (`chat_id`, `id`),
@@ -210,7 +237,7 @@ CREATE TABLE IF NOT EXISTS `pre_checkout_query` (
 
 CREATE TABLE IF NOT EXISTS `poll` (
   `id` bigint UNSIGNED COMMENT 'Unique poll identifier',
-  `question` char(255) NOT NULL COMMENT 'Poll question',
+  `question` text NOT NULL COMMENT 'Poll question',
   `options` text NOT NULL COMMENT 'List of poll options',
   `total_voter_count` int UNSIGNED COMMENT 'Total number of users that voted in the poll',
   `is_closed` tinyint(1) DEFAULT 0 COMMENT 'True, if the poll is closed',
@@ -237,6 +264,36 @@ CREATE TABLE IF NOT EXISTS `poll_answer` (
   FOREIGN KEY (`poll_id`) REFERENCES `poll` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
 
+CREATE TABLE IF NOT EXISTS `chat_member_updated` (
+  `id` BIGINT UNSIGNED AUTO_INCREMENT COMMENT 'Unique identifier for this entry',
+  `chat_id` BIGINT NOT NULL COMMENT 'Chat the user belongs to',
+  `user_id` BIGINT NOT NULL COMMENT 'Performer of the action, which resulted in the change',
+  `date` TIMESTAMP NOT NULL COMMENT 'Date the change was done in Unix time',
+  `old_chat_member` TEXT NOT NULL COMMENT 'Previous information about the chat member',
+  `new_chat_member` TEXT NOT NULL COMMENT 'New information about the chat member',
+  `invite_link` TEXT NULL COMMENT 'Chat invite link, which was used by the user to join the chat; for joining by invite link events only',
+  `created_at` timestamp NULL DEFAULT NULL COMMENT 'Entry date creation',
+
+  PRIMARY KEY (`id`),
+  FOREIGN KEY (`chat_id`) REFERENCES `chat` (`id`),
+  FOREIGN KEY (`user_id`) REFERENCES `user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
+CREATE TABLE IF NOT EXISTS `chat_join_request` (
+  `id` BIGINT UNSIGNED AUTO_INCREMENT COMMENT 'Unique identifier for this entry',
+  `chat_id` BIGINT NOT NULL COMMENT 'Chat to which the request was sent',
+  `user_id` BIGINT NOT NULL COMMENT 'User that sent the join request',
+  `date` TIMESTAMP NOT NULL COMMENT 'Date the request was sent in Unix time',
+  `bio` TEXT NULL COMMENT 'Optional. Bio of the user',
+  `invite_link` TEXT NULL COMMENT 'Optional. Chat invite link that was used by the user to send the join request',
+  `created_at` timestamp NULL DEFAULT NULL COMMENT 'Entry date creation',
+
+  PRIMARY KEY (`id`),
+
+  FOREIGN KEY (`chat_id`) REFERENCES `chat` (`id`),
+  FOREIGN KEY (`user_id`) REFERENCES `user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
 CREATE TABLE IF NOT EXISTS `telegram_update` (
   `id` bigint UNSIGNED COMMENT 'Update''s unique identifier',
   `chat_id` bigint NULL DEFAULT NULL COMMENT 'Unique chat identifier',
@@ -251,6 +308,9 @@ CREATE TABLE IF NOT EXISTS `telegram_update` (
   `pre_checkout_query_id` bigint UNSIGNED DEFAULT NULL COMMENT 'New incoming pre-checkout query. Contains full information about checkout',
   `poll_id` bigint UNSIGNED DEFAULT NULL COMMENT 'New poll state. Bots receive only updates about polls, which are sent or stopped by the bot',
   `poll_answer_poll_id` bigint UNSIGNED DEFAULT NULL COMMENT 'A user changed their answer in a non-anonymous poll. Bots receive new votes only in polls that were sent by the bot itself.',
+  `my_chat_member_updated_id` BIGINT UNSIGNED NULL COMMENT 'The bot''s chat member status was updated in a chat. For private chats, this update is received only when the bot is blocked or unblocked by the user.',
+  `chat_member_updated_id` BIGINT UNSIGNED NULL COMMENT 'A chat member''s status was updated in a chat. The bot must be an administrator in the chat and must explicitly specify “chat_member” in the list of allowed_updates to receive these updates.',
+  `chat_join_request_id` BIGINT UNSIGNED NULL COMMENT 'A request to join the chat has been sent',
 
   PRIMARY KEY (`id`),
   KEY `message_id` (`message_id`),
@@ -265,6 +325,9 @@ CREATE TABLE IF NOT EXISTS `telegram_update` (
   KEY `pre_checkout_query_id` (`pre_checkout_query_id`),
   KEY `poll_id` (`poll_id`),
   KEY `poll_answer_poll_id` (`poll_answer_poll_id`),
+  KEY `my_chat_member_updated_id` (`my_chat_member_updated_id`),
+  KEY `chat_member_updated_id` (`chat_member_updated_id`),
+  KEY `chat_join_request_id` (`chat_join_request_id`),
 
   FOREIGN KEY (`chat_id`, `message_id`) REFERENCES `message` (`chat_id`, `id`),
   FOREIGN KEY (`edited_message_id`) REFERENCES `edited_message` (`id`),
@@ -276,7 +339,10 @@ CREATE TABLE IF NOT EXISTS `telegram_update` (
   FOREIGN KEY (`shipping_query_id`) REFERENCES `shipping_query` (`id`),
   FOREIGN KEY (`pre_checkout_query_id`) REFERENCES `pre_checkout_query` (`id`),
   FOREIGN KEY (`poll_id`) REFERENCES `poll` (`id`),
-  FOREIGN KEY (`poll_answer_poll_id`) REFERENCES `poll_answer` (`poll_id`)
+  FOREIGN KEY (`poll_answer_poll_id`) REFERENCES `poll_answer` (`poll_id`),
+  FOREIGN KEY (`my_chat_member_updated_id`) REFERENCES `chat_member_updated` (`id`),
+  FOREIGN KEY (`chat_member_updated_id`) REFERENCES `chat_member_updated` (`id`),
+  FOREIGN KEY (`chat_join_request_id`) REFERENCES `chat_join_request` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
 
 CREATE TABLE IF NOT EXISTS `conversation` (

@@ -35,13 +35,13 @@ $aMenuLinks = Array(
 	// 	Array("CLASS"=>"fa fa-tree has_color_fill"), 
 	// 	"" 
 	// ),
-	Array(
-		"8 марта", 
-		"/catalog/8_marta/", 
-		Array(), 
-		Array("CLASS"=>"fa fa-heart has_color_fill"), 
-		"" 
-	),
+	// Array(
+	// 	"8 марта", 
+	// 	"/catalog/8_marta/", 
+	// 	Array(), 
+	// 	Array("CLASS"=>"fa fa-heart has_color_fill"), 
+	// 	"" 
+	// ),
 	Array(
 		"Подарочные сертификаты", 
 		"/catalog/gift-certificates/", 

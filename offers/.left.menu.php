@@ -29,7 +29,7 @@ $aMenuLinks = Array(
         ""
     ),
     Array(
-        "Скидки 20%",
+        "Скидки 50%",
         "discount20/",
         Array(),
         Array(),

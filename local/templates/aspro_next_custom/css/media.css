@@ -1611,7 +1611,14 @@ ul.tabs li.stretch {
 		}
 
 		body .top_slider_wrapp .flexslider .slides li.has-mobile td.text {
-			display: none;
+			position: absolute;
+			display: block;
+			bottom: 70px;
+			height: auto;
+		}
+
+		.flexslider li tr {
+			display: block;
 		}
 
 		body .top_slider_wrapp .flexslider .slides li td.text * {
@@ -5026,9 +5033,10 @@ ul.tabs li.stretch {
 	}
 
 	.top_slider_wrapp .flexslider .banner_buttons a {
-		padding: 7px 10px;
-		font-size: 8px;
+		padding: 10px 20px;
+		font-size: 14px;
 		line-height: 9px;
+		font-weight: 400;
 		margin-bottom: 5px;
 	}
 
@@ -5090,7 +5098,7 @@ ul.tabs li.stretch {
 
 	body .top_slider_wrapp .flexslider .slides li td.text .banner_text {
 		margin: 2px 2px 0px;
-		font-size: 12px;
+		font-size: 14px;
 		line-height: 17px;
 		max-height: 38px;
 	}

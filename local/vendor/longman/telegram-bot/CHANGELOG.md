@@ -13,6 +13,174 @@ Exclamation symbols (:exclamation:) note something of importance e.g. breaking c
 ### Fixed
 ### Security
 
+## [0.82.0] - 2023-10-26
+### Notes
+- [:ledger: View file changes][0.82.0] ∙ [:page_with_curl: DB migration script][0.82.0-sql-migration]
+- Really the last version that supports PHP 7! Only PHP 8 after this one.
+### Added
+- Bot API 6.8, 6.9 (@noplanman) (#1418, #1427)
+- Test against PHP 8.3 (@sergiy-petrov) (#1421)
+### Fixed
+- Missing `thumbnail_url` renaming.
+- Fix broken exception handling (@mlocati) (#1425)
+
+## [0.81.0] - 2023-05-27
+### Notes
+- [:ledger: View file changes][0.81.0] ∙ [:page_with_curl: DB migration script][0.81.0-sql-migration]
+- Last version that supports PHP 7.
+### Added
+- Support dynamic Entity properties for newer PHP versions (@alesinicio, @TiiFuchs) (#1390)
+- Bot API 6.4, 6.5, 6.6, 6.7 (@noplanman) (#1389)
+### Removed
+- Keyboard validations (@noplanman) (#1395)
+### Fixed
+- Fixed a bug where new incoming updates are not correctly passed to the Command object after the first time when getUpdates is used. (@uspilot) (#1384)
+
+## [0.80.0] - 2022-11-09
+### Notes
+- [:ledger: View file changes][0.80.0] ∙ [:page_with_curl: DB migration script][0.80.0-sql-migration]
+### Added
+- Bot API 6.3 (@TiiFuchs) (#1371)
+### Changed
+- [:exclamation:][0.80.0-bc-commands-with-underscores] Commands can now contain underscores (`FooBarCommand` is handled by `/foo_bar`). (@mlocati) (#1365)
+
+## [0.79.0] - 2022-09-04
+### Notes
+- [:ledger: View file changes][0.79.0]
+### Added
+- Bot API 6.2 (@OxMohsen) (#1350)
+### Removed
+- `VoiceChatX` entities, use `VideoChatX` entities instead.
+- `all_members_are_administrators` property from `Message` entity. Database column still exists, but may be removed in the future.
+- `Request::getChatMembersCount()`, use `Request::getChatMemberCount()` instead.
+- `Request::kickChatMember()`, use `Request::banChatMember()` instead.
+
+## [0.78.0] - 2022-07-03
+### Notes
+- [:ledger: View file changes][0.78.0] ∙ [:page_with_curl: DB migration script][0.78.0-sql-migration]
+- 64 bit PHP install required to handle files larger than 2GB!
+### Added
+- Bot API 6.1 (@jyxjjj, @OxMohsen, @noplanman) (#1333, #1338, #1339)
+- New Update field helpers for Command class.
+
+## [0.77.1] - 2022-04-24
+### Notes
+- [:ledger: View file changes][0.77.1]
+### Fixed
+- PHP8+ `mixed` type hint removed
+
+## [0.77.0] - 2022-04-24
+### Notes
+- [:ledger: View file changes][0.77.0] ∙ [:page_with_curl: DB migration script][0.77.0-sql-migration]
+### Added
+- Bot API 6.0 (@TiiFuchs) (#1318)
+### Deprecated
+- Telegram changed `voice_chat_X` to `video_chat_X`. `VoiceChatX` event classes are deprecated, use new `VideoChatX` event classes instead.
+### Fixed
+- Return correct data in `Entity::jsonSerialize` (@TiiFuchs)
+
+## [0.76.1] - 2022-03-30
+### Notes
+- [:ledger: View file changes][0.76.1]
+### Fixed
+- Fix Entity serialising for Keyboards (@TiiFuchs) (#1304)
+
+## [0.76.0] - 2022-03-20
+### Notes
+- [:ledger: View file changes][0.76.0]
+### Added
+- Bot API 5.6 (@TiiFuchs) (#1275)
+- Bot API 5.7 (@TiiFuchs) (#1284)
+- PSR3 (psr/log) version 2 and 3 compatible (@noplanman) (#1287)
+- Entity implements and uses JsonSerializable now (@TiiFuchs)
+- Test with PHP 8.1 on Travis CI (@osavchenko) (#1291)
+### Changed
+- Bugfix: Fixed condition in \Longman\TelegramBot\Entities\Chat::isGroupChat() that previously also counted super groups and channels. (@TiiFuchs)
+
+## [0.75.0] - 2021-12-29
+### Notes
+- [:ledger: View file changes][0.75.0] ∙ [:page_with_curl: DB migration script][0.75.0-sql-migration]
+### Added
+- Ability to directly set commands paths. (@wright-tw, @noplanman) (#1252)
+- Bot API 5.4. (@TiiFuchs, @noplanman) (#1266)
+- Bot API 5.5. (@TiiFuchs, @noplanman) (#1267)
+- The field `message_auto_delete_time` was added to the Chat Entity (@TiiFuchs) (#1265)
+### Removed
+- [:exclamation:][0.75.0-bc-removed-chatactions] Removed deprecated `ChatAction::` `RECORD_AUDIO` and `UPLOAD_AUDIO`. Use `RECORD_VOICE` and `UPLOAD_VOICE` instead. (@TiiFuchs) (#1267)
+### Fixed
+- PHP 8.1 deprecations. (@maxgorovenko) (#1260)
+
+## [0.74.0] - 2021-06-26
+### Notes
+- [:ledger: View file changes][0.74.0]
+### Added
+- [:exclamation:][0.74.0-bc-chatmember-subentities] Bot API 5.3 (Personalized Commands, Keyboard Placeholders). (@TiiFuchs, @noplanman) (#1229, #1231)
+
+## [0.73.1] - 2021-06-20
+### Notes
+- [:ledger: View file changes][0.73.1]
+### Fixed
+- Allow new optional parameters when setting and deleting webhook. (@TiiFuchs) (#1226)
+
+## [0.73.0] - 2021-06-14
+### Notes
+- [:ledger: View file changes][0.73.0] ∙ [:page_with_curl: DB migration script][0.73.0-sql-migration]
+### Added
+- Bot API 5.2 (Payments 2.0). (#1216)
+- Possibility to connect to MySQL DB with unix socket. (@Tynik) (#1220)
+### Changed
+- `Telegram::runCommands` returns array of `ServerResponse` objects of executed commands. (#1223)
+### Fixed
+- Regex for namespace extraction from custom command classes.
+- Nested and user-triggered `Telegram::runCommands`. (#1223)
+
+## [0.72.0] - 2021-04-16
+### Notes
+- [:ledger: View file changes][0.72.0] ∙ [:page_with_curl: DB migration script][0.72.0-sql-migration]
+### Added
+- Bot API 5.1 (ChatMember Update types, Improved Invite Links, Voice Chat). (@massadm, @noplanman) (#1199)
+- Method to allow adding command classes directly. (@alligator77, @noplanman) (#1207, #1209)
+### Deprecated
+- `Telegram::handleGetUpdates` method should be passed a `$data` array for parameters. (#1202)
+### Fixed
+- `message.edit_date` is now of type `timestamp`. (#1191)
+- Allow all update types by default when using `getUpdates` method. (#1202)
+
+## [0.71.0] - 2021-03-05
+### Notes
+- [:ledger: View file changes][0.71.0]
+### Added
+- Define a custom Bot API server and file download URI. (#1168)
+### Changed
+- Improved error messages for empty input. (#1164)
+- Log update when processing it, not when fetching input. (#1164)
+### Fixed
+- `getUpdates` method wrongly sends only 1 Update when a limit of 0 is passed. (#1169)
+- `Telegram::runCommands()` now passes the correct message text to the commands. (#1181)
+- Request limiter accepts chat ID as integer and string. (#1182)
+- Calling Keyboard constructor without any parameters. (@hutattedonmyarm) (#1184)
+
+## [0.70.1] - 2020-12-25
+### Notes
+- [:ledger: View file changes][0.70.1]
+### Added
+- Extra parameter for `Request::sendMessage()` to pass options and return all response objects for split messages. (#1163)
+### Fixed
+- Ensure download and upload path variables are defined. (#1162)
+
+## [0.70.0] - 2020-12-21
+### Notes
+- [:ledger: View file changes][0.70.0] ∙ [:page_with_curl: DB migration script][0.70.0-sql-migration]
+- [:exclamation:][0.70.0-bc-minimum-php-73] PHP 7.3+ required, so make sure your code is up to date with correct types!
+### Added
+- Bot API 5.0 (Big update!). (#1147)
+### Changed
+- Upgrade code to PHP 7.3. (#1136, #1158)
+- Speed up `/clean` query. (@dva-re) (#1139)
+- Various code prettifications. (@akalongman) (#1140, #1141, #1142, #1143)
+### Security
+- Minimum PHP 7.3, allow PHP 8.0. (#1136, #1158)
+
 ## [0.64.0] - 2020-10-04
 ### Notes
 - [:ledger: View file changes][0.64.0]
@@ -336,7 +504,7 @@ Exclamation symbols (:exclamation:) note something of importance e.g. breaking c
 - [:ledger: View file changes][0.45.0] ∙ [:page_with_curl: DB migration script][0.45.0-sql-migration]
 ### Added
 - Documents can be sent by providing its contents via Psr7 stream (as opposed to passing a file path).
-- Allow setting a custom Guzzle HTTP Client for requests (#511).
+- Allow setting a custom Guzzle HTTP Client for requests (#511, #536).
 - First implementations towards Bots API 3.0.
 ### Changed
 - [:exclamation:][0.45.0-bc-chats-params-array] `Request::sendToActiveChats` and `DB::selectChats` now accept parameters as an options array and allow selecting of channels.
@@ -466,6 +634,19 @@ Exclamation symbols (:exclamation:) note something of importance e.g. breaking c
 ### Deprecated
 - Move `hideKeyboard` to `removeKeyboard`.
 
+[0.82.0-sql-migration]: https://github.com/php-telegram-bot/core/tree/master/utils/db-schema-update/0.81.0-0.82.0.sql
+[0.81.0-sql-migration]: https://github.com/php-telegram-bot/core/tree/master/utils/db-schema-update/0.80.0-0.81.0.sql
+[0.80.0-sql-migration]: https://github.com/php-telegram-bot/core/tree/master/utils/db-schema-update/0.79.0-0.80.0.sql
+[0.80.0-bc-commands-with-underscores]: https://github.com/php-telegram-bot/core/wiki/Breaking-backwards-compatibility#commands-with-underscores
+[0.78.0-sql-migration]: https://github.com/php-telegram-bot/core/tree/master/utils/db-schema-update/0.77.1-0.78.0.sql
+[0.77.0-sql-migration]: https://github.com/php-telegram-bot/core/tree/master/utils/db-schema-update/0.76.1-0.77.0.sql
+[0.75.0-sql-migration]: https://github.com/php-telegram-bot/core/tree/master/utils/db-schema-update/0.74.0-0.75.0.sql
+[0.75.0-bc-removed-chatactions]: https://github.com/php-telegram-bot/core/wiki/Breaking-backwards-compatibility#removed-deprecated-chatactions
+[0.74.0-bc-chatmember-subentities]: https://github.com/php-telegram-bot/core/wiki/Breaking-backwards-compatibility#chatmember-subentities
+[0.73.0-sql-migration]: https://github.com/php-telegram-bot/core/tree/master/utils/db-schema-update/0.72.0-0.73.0.sql
+[0.72.0-sql-migration]: https://github.com/php-telegram-bot/core/tree/master/utils/db-schema-update/0.71.0-0.72.0.sql
+[0.70.0-sql-migration]: https://github.com/php-telegram-bot/core/tree/master/utils/db-schema-update/0.64.0-0.70.0.sql
+[0.70.0-bc-minimum-php-73]: https://github.com/php-telegram-bot/core/wiki/Breaking-backwards-compatibility#minimum-php-73
 [0.63.0-sql-migration]: https://github.com/php-telegram-bot/core/tree/master/utils/db-schema-update/0.62.0-0.63.0.sql
 [0.63.0-bc-static-method-entityescapemarkdown]: https://github.com/php-telegram-bot/core/wiki/Breaking-backwards-compatibility#static-method-entityescapemarkdown
 [0.62.0-sql-migration]: https://github.com/php-telegram-bot/core/tree/master/utils/db-schema-update/0.61.1-0.62.0.sql
@@ -496,6 +677,23 @@ Exclamation symbols (:exclamation:) note something of importance e.g. breaking c
 [Tidelift]: https://tidelift.com/subscription/pkg/packagist-longman-telegram-bot?utm_source=packagist-longman-telegram-bot&utm_medium=referral&utm_campaign=changelog
 
 [Unreleased]: https://github.com/php-telegram-bot/core/compare/master...develop
+[0.82.0]: https://github.com/php-telegram-bot/core/compare/0.81.0...0.82.0
+[0.81.0]: https://github.com/php-telegram-bot/core/compare/0.80.0...0.81.0
+[0.80.0]: https://github.com/php-telegram-bot/core/compare/0.79.0...0.80.0
+[0.79.0]: https://github.com/php-telegram-bot/core/compare/0.78.0...0.79.0
+[0.78.0]: https://github.com/php-telegram-bot/core/compare/0.77.1...0.78.0
+[0.77.1]: https://github.com/php-telegram-bot/core/compare/0.77.0...0.77.1
+[0.77.0]: https://github.com/php-telegram-bot/core/compare/0.76.1...0.77.0
+[0.76.1]: https://github.com/php-telegram-bot/core/compare/0.76.0...0.76.1
+[0.76.0]: https://github.com/php-telegram-bot/core/compare/0.75.0...0.76.0
+[0.75.0]: https://github.com/php-telegram-bot/core/compare/0.74.0...0.75.0
+[0.74.0]: https://github.com/php-telegram-bot/core/compare/0.73.1...0.74.0
+[0.73.1]: https://github.com/php-telegram-bot/core/compare/0.73.0...0.73.1
+[0.73.0]: https://github.com/php-telegram-bot/core/compare/0.72.0...0.73.0
+[0.72.0]: https://github.com/php-telegram-bot/core/compare/0.71.0...0.72.0
+[0.71.0]: https://github.com/php-telegram-bot/core/compare/0.70.1...0.71.0
+[0.70.1]: https://github.com/php-telegram-bot/core/compare/0.70.0...0.70.1
+[0.70.0]: https://github.com/php-telegram-bot/core/compare/0.64.0...0.70.0
 [0.64.0]: https://github.com/php-telegram-bot/core/compare/0.63.1...0.64.0
 [0.63.1]: https://github.com/php-telegram-bot/core/compare/0.63.0...0.63.1
 [0.63.0]: https://github.com/php-telegram-bot/core/compare/0.62.0...0.63.0

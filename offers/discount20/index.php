@@ -1,6 +1,6 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
-$APPLICATION->SetTitle("Косметика со скидкой 20%");
+$APPLICATION->SetTitle("Косметика со скидкой 50%");
 
 $GLOBALS['arFilter']['PROPERTY_HIT'] = 180;
 $GLOBALS['arFilter']['!SECTION_ID'] = 167; //Пробники

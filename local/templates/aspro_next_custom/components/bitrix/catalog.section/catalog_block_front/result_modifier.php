@@ -228,6 +228,9 @@ switch ($GLOBALS['arrFilterProp']['PROPERTY_HIT_VALUE'][0]) {
     case 'Новинка':
         $arResult['DETAIL_SECTION_URL'] = '/offers/novelty/';
         break;
+    case 'Скидка -50%':
+        $arResult['DETAIL_SECTION_URL'] = '/offers/discount20/';
+        break;
     case 'Скидка':
         $arResult['DETAIL_SECTION_URL'] = '/offers/discount/';
         break;
