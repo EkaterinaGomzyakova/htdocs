@@ -200,7 +200,7 @@ if ($set_filter == 'Y') {
 		$arProduct["DOC_LIST"] = [];
 
 		if (!empty($arProduct["ORDER"])) {
-			$rsOrder = CSaleOrder::GetList([], ['ID' => array_keys($arProduct["ORDER"])], false, false, ['ID', 'DATE_INSERT_FORMAT', 'STATUS_ID', 'ACCOUNT_NUMBER']);
+			$rsOrder = CSaleOrder::GetList([], ['ID' => array_keys($arProduct["ORDER"])], false, false, ['ID', 'DATE_INSERT_FORMAT', 'STATUS_ID', 'ACCOUNT_NUMBER', 'DEDUCTED']);
 			while ($arOrder = $rsOrder->fetch()) {
 				if ($arOrder['STATUS_ID'] == 'RE') continue;
 
@@ -285,11 +285,11 @@ if ($set_filter == 'Y') {
 			} else if ($arDoc['DATE_DOCUMENT_TS'] <= $date_document_to_ts) {
 				if ($arDoc['DOC_TYPE'] == 'D') {
 					if (isset($arDoc['ACCOUNT_NUMBER'])) { //заказ
-						if ($arDoc['STATUS_ID'] == 'F') { //в статусе выполнен
+						if ($arDoc['DEDUCTED'] == 'Y') { //отгруженг
 							foreach ($arProduct["ORDER"][$arDoc['ID']] as $arDocElement) {
 								$arProduct["QUANTITY_OUT"] += $arDocElement['QUANTITY'];
 							}
-						} else { //не в статусе выполнен
+						} else { //не отгружен
 							foreach ($arProduct["ORDER"][$arDoc['ID']] as $arDocElement) {
 								$arProduct["QUANTITY_RESERVED"] += $arDocElement['QUANTITY'];
 							}
@@ -435,7 +435,24 @@ while ($arResult = $dbResult->GetNext()) {
 				}
 			} elseif ($arDoc['DOC_TYPE'] == 'D') {
 				if (isset($arDoc['ACCOUNT_NUMBER'])) { //заказ
-					if ($arDoc['STATUS_ID'] == 'F') {
+					if($arDoc['DEDUCTED'] == "N") {
+						$arDocItem["NAME"] .= "резерв товара, <strong>заказ №" . $arDoc['ID'] . '</strong>';
+						$arDocItem["QUANTITY_RESERVED"] = 0;
+						foreach ($arResult['ORDER'][$arDoc['ID']] as $docElemItem) {
+							if ($docElemItem['PRODUCT_ID'] == $arResult['ID']) {
+								$arDocItem["QUANTITY_RESERVED"] += $docElemItem['QUANTITY'];
+							}
+							$strStore = '';
+							if (!isset($arStores[$docElemItem['SHIPMENT']['STORE_ID']])) {
+								$strStore = 'склад не указан';
+							} else {
+								$strStore = 'со склада ' . $arStores[$docElemItem['SHIPMENT']['STORE_ID']]['TITLE'] . ' ';
+							}
+							$strStore = trim($strStore);
+							$row = &$lAdmin->AddRow('ORDER_' . $arDoc['ID'], $arDocItem);
+							$row->AddViewField("NAME", "<a href='/bitrix/admin/sale_order_view.php?ID=" . $arDoc['ID'] . "&lang=ru#basket'>" . $arDocItem['NAME'] . " (" . $strStore . ")</a>");
+						}
+					} else {
 						$arDocItem["NAME"] .= "списание товара, <strong>заказ №" . $arDoc['ID'] . '</strong>';
 						$arDocItem["QUANTITY_OUT"] = 0;
 						foreach ($arResult['ORDER'][$arDoc['ID']] as $docElemItem) {
@@ -450,23 +467,6 @@ while ($arResult = $dbResult->GetNext()) {
 							} else {
 								$strStore = 'со склада ' . $arStores[$docElemItem['SHIPMENT']['STORE_ID']]['TITLE'] . ' ';
 							}
-							$row = &$lAdmin->AddRow('ORDER_' . $arDoc['ID'], $arDocItem);
-							$row->AddViewField("NAME", "<a href='/bitrix/admin/sale_order_view.php?ID=" . $arDoc['ID'] . "&lang=ru#basket'>" . $arDocItem['NAME'] . " (" . $strStore . ")</a>");
-						}
-					} else {
-						$arDocItem["NAME"] .= "резерв товара, <strong>заказ №" . $arDoc['ID'] . '</strong>';
-						$arDocItem["QUANTITY_RESERVED"] = 0;
-						foreach ($arResult['ORDER'][$arDoc['ID']] as $docElemItem) {
-							if ($docElemItem['PRODUCT_ID'] == $arResult['ID']) {
-								$arDocItem["QUANTITY_RESERVED"] += $docElemItem['QUANTITY'];
-							}
-							$strStore = '';
-							if (!isset($arStores[$docElemItem['SHIPMENT']['STORE_ID']])) {
-								$strStore = 'склад не указан';
-							} else {
-								$strStore = 'со склада ' . $arStores[$docElemItem['SHIPMENT']['STORE_ID']]['TITLE'] . ' ';
-							}
-							$strStore = trim($strStore);
 							$row = &$lAdmin->AddRow('ORDER_' . $arDoc['ID'], $arDocItem);
 							$row->AddViewField("NAME", "<a href='/bitrix/admin/sale_order_view.php?ID=" . $arDoc['ID'] . "&lang=ru#basket'>" . $arDocItem['NAME'] . " (" . $strStore . ")</a>");
 						}

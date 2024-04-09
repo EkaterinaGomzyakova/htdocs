@@ -115,3 +115,31 @@ function dump($data, $allUsers = false, $die = false)
         die();
     }
 }
+
+register_shutdown_function('shutdown_callback');
+
+function shutdown_callback(){
+    $error = error_get_last();
+
+    if($error !== NULL) {
+        $errno   = $error["type"];
+        $errfile = $error["file"];
+        $errline = $error["line"];
+        $errstr  = $error["message"];
+
+        switch($errno){
+            case E_WARNING:
+                return;
+                break;
+            case E_NOTICE:
+                return;
+                break;
+            case E_DEPRECATED:
+                return;
+                break;
+        }
+
+        AddMessage2Log(['type' => $errno, 'message' => $errstr, 'file' => $errfile, 'line' => $errline]);
+        mail('director@weblipka.ru', 'Clanbeauty PHP error', 'Смотри лог: https://clanbeauty.ru/dev_log.txt');
+    }
+}

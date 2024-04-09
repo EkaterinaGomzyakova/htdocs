@@ -85,6 +85,12 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
 
     private function isRouleteActive()
     {
+        global $USER;
+        $isRouleteForAdminsOnly = \COption::GetOptionString("wl.snailshop", "roulete_active_to_admins_only", "01.01.2022");
+        if($isRouleteForAdminsOnly == "Y" && !$USER->isAdmin()) {
+            return false;
+        }
+
         $isRouleteActiveByDate = false;
         $rouleteActiveFromDate = \COption::GetOptionString("wl.snailshop", "roulete_date_active_from", "01.01.2022");
         $rouleteActiveToDate = \COption::GetOptionString("wl.snailshop", "roulete_date_active_to", "01.01.2022");

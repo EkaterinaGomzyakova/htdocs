@@ -38,6 +38,9 @@ function CalculateDiscountProperty()
         }
 
         $arPrice = CCatalogProduct::GetOptimalPrice($arElement['ID'], 1, [2], "N", [], "s1");
+        if($arElement['ID'] == 8618) {
+            dump($arPrice);
+        }
         $hasDiscount = false;
         if($arPrice['RESULT_PRICE']['DISCOUNT'] > 0) {
             $hasDiscount = true;

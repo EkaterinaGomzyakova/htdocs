@@ -20,6 +20,7 @@ $aTabs = [
         "TITLE" => "Общие настройки",
         "ICON" => 'tbIcon',
         "OPTIONS" => [
+            ['roulete_active_to_admins_only', '[Рулетка] Активна только для администраторов', '', ['checkbox', '']],
             ['roulete_date_active_from', '[Рулетка] Активна с', '30.10.2022', ['date', 10]],
             ['roulete_date_active_to', '[Рулетка] Активна до', '30.10.2022', ['date', 10]],
             ['roulete_order_date_payed', '[Рулетка] Начальная дата Оплаты заказов', '30.10.2022', ['date', 10]],
@@ -34,7 +35,7 @@ $aTabs = [
         "ICON" => 'tbIcon',
         "OPTIONS" => [
             ['referal_is_active', 'Активна реферальная программа', '', ['checkbox', '']],
-            ['referal_xml_id_basket_rule', 'Внешний код правила корзины, учивствующий в реферальной программе', '', ['text', 20]],
+            ['referal_xml_id_basket_rule', 'Внешний код правила корзины, участвующий в реферальной программе', '', ['text', 20]],
             ['referal_minimum_order_amount', 'Минимальная сумма заказа от которой начисляются баллы', '', ['text', 10]],
             ['referal_number_points', 'Количество начисляемых баллов', '', ['text', 10]],
         ]
