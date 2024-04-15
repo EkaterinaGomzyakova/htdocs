@@ -26,7 +26,7 @@
 .roulete-container #roulete-circle::before {
     content: '';
     display: block;
-    background-image: url('img/green-circle.svg');
+    background-image: url('img/blue-circle.svg');
     width: calc(100% + 40px);
     height: calc(100% + 40px);
     position: absolute;
@@ -41,7 +41,7 @@
 }
 
 .roulete-container .roulete-form {
-    background: url('img/background.png');
+    background: url('img/background.jpg');
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center top;
@@ -123,11 +123,11 @@
     top: 50%;
     transform: translateX(-50%) translateY(-50%);
     background: white;
-    width: 30px;
-    height: 30px;
+    width: 60px;
+    height: 60px;
     border-radius: 100%;
-    background-image: url('img/star.svg');
-    background-size: 16px;
+    background-image: url('img/star.png');
+    background-size: 50px;
     background-position: center;
     background-repeat: no-repeat;
 }

@@ -1,34 +1,19 @@
-<?if(!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();?>
+<? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die(); ?>
 <?
-global $arTheme, $arRegion;
-$IsViewedTypeLocal = $arTheme['VIEWED_TYPE']['VALUE'] === 'LOCAL';
-if($arRegion)
-{
-	if($arRegion['LIST_PRICES'])
-	{
-		if(reset($arRegion['LIST_PRICES']) != 'component')
-			$arParams['PRICE_CODE'] = array_keys($arRegion['LIST_PRICES']);
-	}
-	if($arRegion['LIST_STORES'])
-	{
-		if(reset($arRegion['LIST_STORES']) != 'component')
-			$arParams['STORES'] = $arRegion['LIST_STORES'];
-	}
-}
-$arViewedIDs=CNext::getViewedProducts((int)CSaleBasket::GetBasketUserID(false), SITE_ID);
-if($arViewedIDs){?>
-	<?Bitrix\Main\Page\Frame::getInstance()->startDynamicWithID("viewed-block");?>
-	<div class="viewed_product_block <?=($arTheme["SHOW_BG_BLOCK"]["VALUE"] == "Y" ? "fill" : "no_fill");?>">
+$arViewedIDs = CNext::getViewedProducts((int)CSaleBasket::GetBasketUserID(false), SITE_ID);
+if ($arViewedIDs) { ?>
+	<? Bitrix\Main\Page\Frame::getInstance()->startDynamicWithID("viewed-block"); ?>
+	<div class="viewed_product_block no_fill">
 		<div class="wrapper_inner">
 			<div class="similar_products_wrapp">
-				<?if(!$IsViewedTypeLocal):?>
-					<?$GLOBALS['arrFilterViewed'] = array( "ID" => $arViewedIDs );?>
-					<?$APPLICATION->IncludeComponent(
-						"bitrix:catalog.section", 
-						"catalog_viewed_".strtolower($arTheme['VIEWED_TEMPLATE']['VALUE']), 
+				<? if (!$IsViewedTypeLocal) : ?>
+					<? $GLOBALS['arrFilterViewed'] = array("ID" => $arViewedIDs); ?>
+					<? $APPLICATION->IncludeComponent(
+						"bitrix:catalog.section",
+						"catalog_viewed_" . strtolower($arTheme['VIEWED_TEMPLATE']['VALUE']),
 						array(
 							"IBLOCK_TYPE" => "aspro_next_catalog",
-							"IBLOCK_ID" => "20",
+							"IBLOCK_ID" => "2",
 							"SECTION_ID" => "",
 							"SECTION_CODE" => "",
 							"SECTION_USER_FIELDS" => array(
@@ -77,8 +62,7 @@ if($arViewedIDs){?>
 							"USE_PRICE_COUNT" => "N",
 							"SHOW_PRICE_COUNT" => "1",
 							"PRICE_VAT_INCLUDE" => "Y",
-							"PRODUCT_PROPERTIES" => array(
-							),
+							"PRODUCT_PROPERTIES" => array(),
 							"USE_PRODUCT_QUANTITY" => "N",
 							"CONVERT_CURRENCY" => "N",
 							"DISPLAY_TOP_PAGER" => "N",
@@ -108,8 +92,7 @@ if($arViewedIDs){?>
 							"OFFERS_SORT_FIELD2" => "id",
 							"OFFERS_SORT_ORDER2" => "desc",
 							"SHOW_MEASURE" => "Y",
-							"OFFERS_CART_PROPERTIES" => array(
-							),
+							"OFFERS_CART_PROPERTIES" => array(),
 							"DISPLAY_WISH_BUTTONS" => "Y",
 							"SHOW_DISCOUNT_PERCENT" => "Y",
 							"BACKGROUND_IMAGE" => "-",
@@ -130,20 +113,20 @@ if($arViewedIDs){?>
 							'COMPATIBLE_MODE' => 'Y',
 						),
 						false
-					);?>
-				<?else:?>
-					<?$APPLICATION->IncludeComponent(
+					); ?>
+				<? else : ?>
+					<? $APPLICATION->IncludeComponent(
 						"aspro:catalog.viewed.next",
-						"main_".strtolower($arTheme['VIEWED_TEMPLATE']['VALUE']),
+						"main_" . strtolower($arTheme['VIEWED_TEMPLATE']['VALUE']),
 						array(
 							"TITLE_BLOCK" => GetMessage('VIEWED_BEFORE'),
 							"SHOW_MEASURE" => "Y",
 						),
 						false
-					);?>
-				<?endif;?>
+					); ?>
+				<? endif; ?>
 			</div>
 		</div>
 	</div>
-	<?Bitrix\Main\Page\Frame::getInstance()->finishDynamicWithID("viewed-block", "");?>
-<?}?>
+	<? Bitrix\Main\Page\Frame::getInstance()->finishDynamicWithID("viewed-block", ""); ?>
+<? } ?>

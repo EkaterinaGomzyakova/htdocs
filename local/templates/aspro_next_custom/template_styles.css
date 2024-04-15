@@ -14703,11 +14703,6 @@ body .wrapper .catalog_item .item_info .buttons_block {
     display: none
 }
 
-.brands_slider_wrapp .flex-viewport {
-    height: 48px;
-    overflow: hidden
-}
-
 .brands_slider>li {
     line-height: 48px;
     text-align: center;
@@ -15366,10 +15361,6 @@ body .wrapper .catalog_item .item_info .buttons_block {
 
 .viewed_product_block {
     border-bottom: 1px solid #eee
-}
-
-.viewed_product_block.no_fill {
-    background: #f6f6f7
 }
 
 .viewed_product_block.fill {
