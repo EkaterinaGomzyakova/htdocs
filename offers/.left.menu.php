@@ -1,0 +1,60 @@
+<?
+$aMenuLinks = Array(
+	Array(
+		"Хит",
+		"hits/",
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"Новинки",
+		"novelty/",
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+        "Советуем",
+        "recommend/",
+        Array(),
+        Array(),
+        ""
+    ),
+    Array(
+        "Скидки",
+        "discount/",
+        Array(),
+        Array(),
+        ""
+    ),
+    Array(
+        "Скидки 50%",
+        "discount20/",
+        Array(),
+        Array(),
+        ""
+    ),
+	Array(
+        "Топ " . date('Y'),
+        "top/",
+        Array(),
+        Array(),
+        ""
+    ),
+    Array(
+        "Для него",
+        "for_him/",
+        Array(),
+        Array(),
+        ""
+    ),
+    Array(
+        "14 февраля",
+        "february_14/",
+        Array(),
+        Array(),
+        ""
+    ),
+);
+?>

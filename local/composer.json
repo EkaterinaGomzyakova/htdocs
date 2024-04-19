@@ -1,0 +1,14 @@
+{
+    "config": {
+        "platform": {
+            "php": "8.1"
+        }
+    },
+    "require": {
+        "hflabs/dadata": "^20.12",
+        "longman/telegram-bot": "^0.82.0",
+        "setasign/tfpdf": "1.33",
+        "setasign/fpdf": "^1.8",
+        "setasign/fpdi": "^2.6"
+    }
+}
