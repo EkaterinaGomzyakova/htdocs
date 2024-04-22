@@ -61,7 +61,7 @@ class Catalog
         \CModule::IncludeModule('catalog');
         \CModule::IncludeModule('wl.snailshop');
 
-        if (!isset($arFields['PRODUCT_ID'])) {
+        if (!isset($arFields['EVENT_NAME']) || $arFields['EVENT_NAME'] != 'CATALOG_PRODUCT_SUBSCRIBE_NOTIFY') {
             return true;
         }
 
