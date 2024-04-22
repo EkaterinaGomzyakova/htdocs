@@ -56,4 +56,27 @@ class Catalog
             ]);
         }
     }
+
+    public static function sendOnSubscribeSubmit(&$event, &$lid, &$arFields, &$message_id, &$files) {
+        \CModule::IncludeModule('catalog');
+        \CModule::IncludeModule('wl.snailshop');
+
+        if (!isset($arFields['PRODUCT_ID'])) {
+            return true;
+        }
+
+        $arSelect = ['ID', 'AMOUNT'];
+        $arFilter = [
+            'PRODUCT_ID' => $arFields['PRODUCT_ID'],
+            'SORE_ID' => \WL\Snailshop::getDefaultStore()
+        ];
+
+        $arStoreProduct = \CCatalogStoreProduct::GetList([], $arFilter, false, false, $arSelect)->Fetch();
+
+        if (!empty($arStoreProduct) && $arStoreProduct["AMOUNT"] == 0) {
+            return false;
+        }
+
+        return true;
+    }
 }
