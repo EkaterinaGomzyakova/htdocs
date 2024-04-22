@@ -61,19 +61,22 @@ class Catalog
         \CModule::IncludeModule('catalog');
         \CModule::IncludeModule('wl.snailshop');
 
-        if (!isset($arFields['EVENT_NAME']) || $arFields['EVENT_NAME'] != 'CATALOG_PRODUCT_SUBSCRIBE_NOTIFY') {
+        if (
+            !isset($arFields['EVENT_NAME']) || $arFields['EVENT_NAME'] != 'CATALOG_PRODUCT_SUBSCRIBE_NOTIFY' ||
+            !isset($arFields['PRODUCT_ID']) || $arFields['PRODUCT_ID'] <= 0
+        ) {
             return true;
         }
 
         $arSelect = ['ID', 'AMOUNT'];
         $arFilter = [
             'PRODUCT_ID' => $arFields['PRODUCT_ID'],
-            'SORE_ID' => \WL\Snailshop::getDefaultStore()
+            'STORE_ID' => \WL\Snailshop::getDefaultStore()
         ];
 
         $arStoreProduct = \CCatalogStoreProduct::GetList([], $arFilter, false, false, $arSelect)->Fetch();
 
-        if (!empty($arStoreProduct) && $arStoreProduct["AMOUNT"] == 0) {
+        if (!empty($arStoreProduct) && $arStoreProduct["AMOUNT"] <= 0) {
             return false;
         }
 
