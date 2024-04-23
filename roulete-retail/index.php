@@ -22,7 +22,9 @@
     }
 
     body {
-        background-image: url('/local/components/clanbeauty/roulete/templates/.default/img/background.png') !important;
+        background-image: url('/local/components/clanbeauty/roulete/templates/.default/img/background.jpg') !important;
+        background-position: top center !important;
+        background-size: cover !important;
     }
 
     #panel {

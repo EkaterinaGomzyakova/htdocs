@@ -86,6 +86,7 @@ if ($showGadgetInfo) {
 
     $arOrdersSortedByMonth = [];
     $allIdOrders = [];
+    $productCount = [];
 
     while ($arOrder = $dbRes->fetch()) {
 
@@ -103,6 +104,8 @@ if ($showGadgetInfo) {
 
             foreach ($itemCollection as $shipmentItem) {
                 $basketItem = $shipmentItem->getBasketItem();
+                $productCount[$month] += $basketItem->getQuantity();
+
                 if (in_array($basketItem->getProductId(), $giftCertificateIds) || CIBlockElement::GetIBlockByID(
                     $basketItem->getProductId()
                 ) == ADDITIONAL_CATALOG_IBLOCK_ID) {
@@ -129,6 +132,7 @@ if ($showGadgetInfo) {
             <th><?= Loc::getMessage('average_check') ?></th>
             <th><?= Loc::getMessage('average_quantity_products') ?></th>
             <th><?= Loc::getMessage('check_count') ?></th>
+            <th><?= Loc::getMessage('product_count') ?></th>
             <th><?= Loc::getMessage('sum_paid_without_certificate') ?></th>
         </tr>
 
@@ -161,6 +165,7 @@ if ($showGadgetInfo) {
                 <td align="center"><?= CurrencyFormat($averageCheck, 'RUB'); ?></td>
                 <td align="center"><?= $averageQuantityProducts ?></td>
                 <td align="center"><?= count($orderSortedByMonth) ?></td>
+                <td align="center"><?= $productCount[$key] ?></td>
                 <td align="center"><?= CurrencyFormat($sumPaidWithoutCertificate, 'RUB'); ?></td>
             </tr>
         <?php
