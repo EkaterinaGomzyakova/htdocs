@@ -100,6 +100,7 @@ EventManager::getInstance()->addEventHandler('catalog', '\Bitrix\Catalog\Price::
 EventManager::getInstance()->addEventHandler('catalog', 'Bitrix\Catalog\Model\Product::OnAfterAdd', [WL\Handlers\Catalog::class, 'onProductUpdate']);
 EventManager::getInstance()->addEventHandler('catalog', 'Bitrix\Catalog\Model\Product::OnAfterUpdate', [WL\Handlers\Catalog::class, 'onProductUpdate']);
 EventManager::getInstance()->addEventHandler('main', 'OnBeforeProlog', [WL\Handlers\Main::class, 'OnBeforeProlog']);
+EventManager::getInstance()->addEventHandler("main", "OnBeforeEventAdd", [WL\Handlers\Catalog::class, 'sendOnSubscribeSubmit']);
 
 function dump($data, $allUsers = false, $die = false)
 {
