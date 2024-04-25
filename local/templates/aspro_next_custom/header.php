@@ -10,6 +10,7 @@ global $APPLICATION, $arRegion, $arSite, $arTheme;
 $arSite = CSite::GetByID(SITE_ID)->Fetch();
 $htmlClass = ($_REQUEST && isset($_REQUEST['print']) ? 'print' : false);
 \Bitrix\Main\Loader::includeModule("aspro.next");
+\Bitrix\Main\Loader::includeModule("wl.snailshop");
 ?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="<?= LANGUAGE_ID ?>" lang="<?= LANGUAGE_ID ?>" <?= ($htmlClass ? 'class="' . $htmlClass . '"' : '') ?>>
@@ -111,7 +112,10 @@ $htmlClass = ($_REQUEST && isset($_REQUEST['print']) ? 'print' : false);
 		}
 		?>
 
-		<? if (!$USER->isAuthorized() || $userTotalOrderCount == 0) { ?>
+		<? if (
+			(!$USER->isAuthorized() || $userTotalOrderCount == 0) &&
+			!\WL\SnailShop::userIsStaff()
+		) { ?>
 			<div class="top-mobile-banner">
 				<span><?= GetMessage('DISCOUNT_COUPON_FIRST'); ?></span>
 			</div>
