@@ -622,5 +622,5 @@ if (!empty($arResult['ITEMS'])) {
 $cp = $this->__component;
 if (is_object($cp)) {
 	$cp->arResult['ITEMS_ID'] = array_column($arResult['ITEMS'], 'ID');
-	$cp->SetResultCacheKeys(array('ITEMS_ID'));
+	$cp->SetResultCacheKeys(['ITEMS_ID', 'UF_BACKGROUND_COLOR']);
 }

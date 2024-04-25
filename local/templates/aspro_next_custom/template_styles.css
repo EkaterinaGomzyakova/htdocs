@@ -4994,7 +4994,6 @@ div.blog-comment-hidden .blog-comment-cont-white, div.blog-comment-hidden .blog-
 .wrapper_inner, .maxwidth-theme {
     padding: 0 30px;
     margin: 0 auto;
-    background: #fff5e8;
     float: none
 }
 
@@ -6919,7 +6918,7 @@ body .print-link+h1 {
 }
 
 .top-block .menu.topest {
-    margin: 0;
+    margin: 4px 0px;
     padding: 0;
     white-space: nowrap;
     font-size: 0;
@@ -7545,15 +7544,19 @@ body .top-block .info-text .ajax_basket {
     cursor: pointer
 }
 
+.top-block .social-icons {
+    background: #fff4e9;
+}
+
 .top-block .social-icons li {
     margin: 0
 }
 
 .top-block .social-icons li a {
     position: relative;
-    margin: -14px 0;
-    padding: 14px 17px;
-    height: 45px;
+    margin: 0 0;
+    padding: 0px 17px;
+    height: 25px;
     width: 45px;
     background: none;
     mix-blend-mode: darken;
@@ -16817,10 +16820,6 @@ section.page-top .line_block+h1 {
 
 .container .page-top-wrapper {
     padding: 0 15px
-}
-
-.page-top-wrapper.grey {
-    background: #fff4e9;
 }
 
 .right_block .page-top-wrapper.grey, .right_block .page-top-wrapper.color {

@@ -143,7 +143,7 @@ $htmlClass = ($_REQUEST && isset($_REQUEST['print']) ? 'print' : false);
 			$GLOBALS['arrFrontElements'] = array('PROPERTY_SHOW_ON_INDEX_PAGE_VALUE' => 'Y');
 		} ?>
 
-		<div class="wraps hover_<?= $arTheme["HOVER_TYPE_IMG"]["VALUE"]; ?>" id="content">
+		<div class="wraps hover_<?= $arTheme["HOVER_TYPE_IMG"]["VALUE"]; ?>" id="content" style="background-color: <? $APPLICATION->ShowViewContent("section_color") ?>">
 			<? if (!$is404 && !$isForm && !$isIndex) : ?>
 				<? $APPLICATION->ShowViewContent('section_bnr_content'); ?>
 				<? if ($APPLICATION->GetProperty("HIDETITLE") !== 'Y') : ?>

@@ -1,7 +1,7 @@
 <? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php"); ?>
 
-<? global $USER; ?>
-<? if ($USER->isAdmin() && $_REQUEST['USER_ID'] > 0) { ?>
+<? CModule::IncludeModule("wl.snailshop");?>
+<? if (\WL\SnailShop::userIsStaff() && $_REQUEST['USER_ID'] > 0) { ?>
     <? $APPLICATION->IncludeComponent(
         "clanbeauty:roulete",
         "",
@@ -12,7 +12,7 @@
         false
     ); ?>
 <? } else { ?>
-    Вы не администратор или не указан пользователь
+    Вы не сотрудник или не указан пользователь
 <? } ?>
 
 <style>

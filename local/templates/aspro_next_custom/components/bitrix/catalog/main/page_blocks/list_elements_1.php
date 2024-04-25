@@ -105,7 +105,7 @@
 			"bitrix:catalog.section.list",
 			"front_sections_only",
 			array(
-				"SECTION_USER_FIELDS" => ['UF_*'],
+				"SECTION_USER_FIELDS" => [],
 				"IBLOCK_TYPE" => $arParams["IBLOCK_TYPE"],
 				"IBLOCK_ID" => $arParams["IBLOCK_ID"],
 				"SECTION_ID" => $arResult["VARIABLES"]["SECTION_ID"],
@@ -286,6 +286,7 @@
 					"bitrix:catalog.section",
 					$template,
 					array(
+						"SECTION_USER_FIELDS" => ['UF_*'],
 						"USE_REGION" => ($arRegion ? "Y" : "N"),
 						"STORES" => $arParams['STORES'],
 						"SHOW_UNABLE_SKU_PROPS" => $arParams["SHOW_UNABLE_SKU_PROPS"],

@@ -1,5 +1,6 @@
 <? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die(); ?>
 <?
+global $arTheme;
 $arViewedIDs = CNext::getViewedProducts((int)CSaleBasket::GetBasketUserID(false), SITE_ID);
 if ($arViewedIDs) { ?>
 	<? Bitrix\Main\Page\Frame::getInstance()->startDynamicWithID("viewed-block"); ?>

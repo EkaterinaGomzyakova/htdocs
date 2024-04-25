@@ -17,11 +17,14 @@ if (isset($templateData['TEMPLATE_LIBRARY']) && !empty($templateData['TEMPLATE_L
         </script>
         <?
     }
-} ?>
-<? if (!empty($arResult['ITEMS_ID'])) {
+}
+
+if (!empty($arResult['ITEMS_ID'])) {
     $wishIDs = \WL\WishList::getListID($arResult['ITEMS_ID']);
-//    dump($wishIDs);
-} ?>
+}
+
+$APPLICATION->AddViewContent('section_color', $arResult['UF_BACKGROUND_COLOR']);
+?>
 <script>
     $(document).ready(function () {
         <?if(!empty($wishIDs)):?>

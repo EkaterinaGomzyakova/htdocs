@@ -1585,7 +1585,6 @@ h2.basket-item-info-name {
 	transition: 300ms all ease;
 	align-items: center;
 	justify-content: space-between;
-	margin: 0px -15px;
 }
 
 .basket-items-list-item-container-expend .basket-items-list-item-removed-container div {
