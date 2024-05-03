@@ -83,7 +83,7 @@ class MainHandlers
 
         $isRouleteActiveByOption = false;
         $rouleteActiveToDate = \COption::GetOptionString("wl.snailshop", "roulete_date_active_to", "01.01.2022");
-        if(strtotime(date('d.m.Y')) < strtotime($rouleteActiveToDate)) {
+        if(strtotime(date('d.m.Y h:i:s')) < strtotime($rouleteActiveToDate . " 23:59:59")) {
             $isRouleteActiveByOption = true;
         }
 
