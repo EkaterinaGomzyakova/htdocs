@@ -160,13 +160,20 @@ if (WL\SnailShop::userIsShopAdmin()) {
                 'url'         => 'wl_buyer_products_subscription.php',
                 'module_id'      => 'custom.reports',
             ],
-            6 => [
+            19 => [
                 'sort'        => 100,
                 'text'        => "Доходность по товарам за период",
                 'title'       => "Доходность по товарам за период",
                 'url'         => 'wl_profit_by_goods.php' . $profit_filter,
                 'module_id'      => 'custom.reports',
             ],
+            20 => [
+                'sort'        => 100,
+                'text'        => "Источники покупателей",
+                'title'       => "Источники покупателей",
+                'url'         => 'wl_buyer_source_stats.php?filter_source=advice',
+                'module_id'      => 'custom.reports',
+            ]
         ]
     ];
 
