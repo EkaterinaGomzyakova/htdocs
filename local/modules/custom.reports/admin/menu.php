@@ -171,7 +171,7 @@ if (WL\SnailShop::userIsShopAdmin()) {
                 'sort'        => 100,
                 'text'        => "Источники покупателей",
                 'title'       => "Источники покупателей",
-                'url'         => 'wl_buyer_source_stats.php?filter_source=advice',
+                'url'         => 'wl_buyer_source_stats.php?set_filter=Y&filter_source=advice',
                 'module_id'      => 'custom.reports',
             ]
         ]
@@ -222,6 +222,14 @@ if (WL\SnailShop::userIsShopAdmin()) {
                 'title'       => "Оплаты по магазинам",
                 'url'         => 'wl_order_payment.php',
                 'module_id'      => 'wl.snailshop',
+                'icon'        => '',
+            ],
+            1 => [
+                'sort'        => 100,
+                'text'        => "Оплаты заказов с сайта по дням",
+                'title'       => "Оплаты заказов с сайта по дням",
+                'url'         => 'wl_order_payment_daily.php?set_filter=Y&filter_date_paid_from=' . date('01.m.Y'),
+                'module_id'   => 'wl.snailshop',
                 'icon'        => '',
             ],
         ]

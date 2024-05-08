@@ -22,7 +22,7 @@
     display: none !important;
 }
 
-[onclick*=choosePerson], [onclick*=showChooseBuyerWindow], [onclick*=clearBuyer], [onclick*=showCommentsDialog] {
+[onclick*=choosePerson], [onclick*=showChooseBuyerWindow], [onclick*=clearBuyer] {
     display: none !important;
 }
 

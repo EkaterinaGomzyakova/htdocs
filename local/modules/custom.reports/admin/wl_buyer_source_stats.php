@@ -61,11 +61,11 @@ if (empty($filter_source)) {
 }
 
 $arUserFilter = [];
-if(!empty($filter_date_register_from)) {
+if (!empty($filter_date_register_from)) {
     $arUserFilter['>=DATE_REGISTER'] = $filter_date_register_from;
 }
 
-if(!empty($filter_date_register_to)) {
+if (!empty($filter_date_register_to)) {
     $arUserFilter['<=DATE_REGISTER'] = $filter_date_register_to . " 23:59:59";
 }
 
@@ -88,7 +88,7 @@ foreach ($dbOrders as $dbOrder) {
     foreach ($propertyCollection as $property) {
         if ($property->getField('CODE') == "BUYER_SOURCE") {
             $buyerSource = $property->getValue();
-            continue;
+            break;
         }
     }
 
@@ -164,7 +164,7 @@ $lAdmin->NavText($dbResult->GetNavPrint(""));
 while ($arResult = $dbResult->GetNext()) {
     $row = &$lAdmin->AddRow($arResult["ID"], $arResult);
     if (!empty($dbResult->arResult)) {
-        $row->AddViewField("NAME", '<a href="/bitrix/admin/sale_buyers_profile.php?USER_ID='. $arResult['ID']. '" target="_blank">' . $arResult['NAME'] . '</a>');
+        $row->AddViewField("NAME", '<a href="/bitrix/admin/sale_buyers_profile.php?USER_ID=' . $arResult['ID'] . '" target="_blank">' . $arResult['NAME'] . '</a>');
         $row->AddViewField("SOURCE", $arResult['SOURCE']);
         $row->AddViewField("DATE_REGISTER", $arResult['DATE_REGISTER']);
         $row->AddViewField("LAST_ORDER_DATE", $arResult['LAST_ORDER_DATE']);
