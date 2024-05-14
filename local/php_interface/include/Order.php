@@ -157,6 +157,8 @@ class Order
             return;
         }
 
+        static $smsSent = false;
+
         $basketItems = $order->getBasket()->getBasketItems();
 
         // Список продуктов
@@ -273,12 +275,13 @@ class Order
                         }
                     }
 
-                    if ($smsTemplate) {
+                    if (!$smsSent && $smsTemplate) {
                         try {
                             foreach ($coupons as $coupon) {
                                 $message = str_replace(['#COUPON#', '#COUPONSUM#'], [$coupon, $couponSum], $smsTemplate);
                                 $sms4b->sendSingleSms($message, $smsTo, $smsSender);
                             }
+                            $smsSent = true;
                         } catch (\Rarus\Sms4b\Exceptions\Sms4bException $e) {
                             AddMessage2Log($e->getMessage());
                         }
