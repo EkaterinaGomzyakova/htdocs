@@ -226,8 +226,8 @@ if (WL\SnailShop::userIsShopAdmin()) {
             ],
             1 => [
                 'sort'        => 100,
-                'text'        => "Оплаты заказов с сайта по дням",
-                'title'       => "Оплаты заказов с сайта по дням",
+                'text'        => "Оплаты по дням",
+                'title'       => "Оплаты по дням",
                 'url'         => 'wl_order_payment_daily.php?set_filter=Y&filter_date_paid_from=' . date('01.m.Y'),
                 'module_id'   => 'wl.snailshop',
                 'icon'        => '',

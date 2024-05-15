@@ -59,7 +59,7 @@ $companies['eshop'] = [
 	'NAME' => "Интернет-магазин"
 ];
 
-$arResult['ITEMS'];
+$arResult['ITEMS'] = [];
 $arFilter['PAID'] = "Y";
 
 $select = array();
@@ -112,7 +112,6 @@ foreach ($companies as $company) {
 $lAdmin->AddHeaders($arHeaders);
 $arVisibleColumns = $lAdmin->GetVisibleHeaderColumns();
 
-$count = count($arResult['ITEMS']);
 $dbResult = new CDBResult;
 $dbResult->InitFromArray($arResult['ITEMS']);
 
@@ -190,25 +189,6 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 <?
 $lAdmin->DisplayList();
 ?>
-<script>
-	document.body.addEventListener('DOMSubtreeModified', function(e) {
-
-		if (e.target.id == "tbl_coupons_orders_result_div") {
-			var element = document.getElementsByClassName('adm-info-message-title');
-			var items = document.querySelectorAll('.adm-list-table-row > td:nth-child(2)');
-			var sum = 0.0;
-			for (var i = 0; i < items.length; i++) {
-				sum += parseFloat(items[i].innerHTML.replace(" руб.", "").replace(" ", ""));
-			}
-			element[0].innerHTML = "Сумма заказов в выборке: " + sum.toLocaleString('ru-RU', {
-				style: 'currency',
-				currency: 'RUB'
-			});
-		}
-
-		//console.log(document.getElementsByClassName('adm-info-message-title'));
-	});
-</script>
 <?
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/epilog_admin.php");
 ?>

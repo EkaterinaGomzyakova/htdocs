@@ -10,10 +10,34 @@ use CSaleOrder;
 use CIBlockSection;
 use CBitrixComponent;
 use CIBlock;
+use Bitrix\Main\Engine\Contract\Controllerable;
+use Bitrix\Main\Engine\ActionFilter\Authentication;
+use Bitrix\Main\Engine\ActionFilter\Csrf;
 
 
-class Check extends CBitrixComponent
+class Check extends CBitrixComponent implements Controllerable
 {
+	// Обязательный метод
+	public function configureActions()
+	{
+		return [
+			'updateSection' => [
+				'prefilters' => [new Csrf(), new Authentication()],
+			],
+		];
+	}
+
+	public function updateSectionAction($methodName)
+	{
+		$result = false;
+		$availableMethods = get_class_methods(get_class($this));
+
+		if (in_array($methodName, $availableMethods)) {
+			$result = self::{$methodName}();
+		}
+		return $result;
+	}
+
 	public function executeComponent()
 	{
 		CModule::IncludeModule("iblock");
@@ -138,9 +162,9 @@ class Check extends CBitrixComponent
 		foreach ($arProducts as $arProduct) {
 			if (!empty($arProduct['STORES']) && $arProduct['QUANTITY'] + $arProduct['QUANTITY_RESERVED'] != \array_sum($arProduct['STORES'])) {
 				$arItems[] = ['name' => 'Товар с ID = ' . $arProduct['ID'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
-			} elseif($arProduct['QUANTITY'] > 0 && $arProduct['AVAILABLE'] != 'Y') {
+			} elseif ($arProduct['QUANTITY'] > 0 && $arProduct['AVAILABLE'] != 'Y') {
 				$arItems[] = ['name' => 'Товар с ID = ' . $arProduct['ID'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
-			} elseif($arProduct['QUANTITY'] == 0 && $arProduct['AVAILABLE'] == 'Y') {
+			} elseif ($arProduct['QUANTITY'] == 0 && $arProduct['AVAILABLE'] == 'Y') {
 				$arItems[] = ['name' => 'Товар с ID = ' . $arProduct['ID'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
 			}
 		}
@@ -148,7 +172,8 @@ class Check extends CBitrixComponent
 
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -172,7 +197,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -215,7 +241,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -239,7 +266,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -263,7 +291,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -286,7 +315,8 @@ class Check extends CBitrixComponent
 
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -311,7 +341,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -331,7 +362,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -351,7 +383,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -378,7 +411,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -401,7 +435,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -430,7 +465,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -459,7 +495,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -490,7 +527,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -513,7 +551,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -539,7 +578,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -568,7 +608,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -597,7 +638,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 		return $result;
 	}
@@ -626,7 +668,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -655,7 +698,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -676,7 +720,8 @@ class Check extends CBitrixComponent
 			$arFields = $ob->GetFields();
 		}
 		$result = [
-			'isSuccess' => !empty($arFields)
+			'isSuccess' => !empty($arFields),
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -699,7 +744,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -722,7 +768,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -744,7 +791,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -769,7 +817,8 @@ class Check extends CBitrixComponent
 		}
 		$result = [
 			'isSuccess' => empty($arItems),
-			'items' => $arItems
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 
 		return $result;
@@ -818,6 +867,7 @@ class Check extends CBitrixComponent
 		return [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
+			'methodName' => __FUNCTION__,
 		];
 	}
 }

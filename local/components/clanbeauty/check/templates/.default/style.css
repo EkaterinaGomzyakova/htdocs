@@ -1,4 +1,4 @@
-.check-wrapper{
+.check-wrapper {
     padding: 0px;
     margin: 0px;
     list-style: none;
@@ -22,9 +22,11 @@
 
 .check-heading {
     font-size: 14px;
+    display: flex;
+    justify-content: space-between;
 }
 
-.check-heading + .check-errors {
+.check-heading+.check-errors {
     margin-top: 10px;
 }
 
@@ -33,7 +35,7 @@
 }
 
 .check-error {
-    color:red;
+    color: red;
 }
 
 .check-wrapper li {
@@ -47,7 +49,7 @@
     padding: 5px;
 }
 
-.check-errors a{
+.check-errors a {
     color: dodgerblue;
     text-decoration: underline;
     font-size: 10pt;
