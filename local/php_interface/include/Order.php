@@ -157,6 +157,9 @@ class Order
             return;
         }
 
+        static $smsSent = false;
+        static $emailSent = false;
+
         $basketItems = $order->getBasket()->getBasketItems();
 
         // Список продуктов
@@ -250,7 +253,7 @@ class Order
                 }
 
                 if (count($coupons)) {
-                    if ($byEmail && $propPdfId && $product['PROPERTY_GIFT_CERTIFICATE_PRINT_ENUM_ID'] == $propPdfId && $user['EMAIL']) {
+                    if (!$emailSent && $byEmail && $propPdfId && $product['PROPERTY_GIFT_CERTIFICATE_PRINT_ENUM_ID'] == $propPdfId && $user['EMAIL']) {
                         $certificateTemplateData['TEXT']['SUM']['VALUE'] = $couponSum;
                         foreach ($coupons as $coupon) {
                             $certificateTemplateData['TEXT']['COUPON']['VALUE'] = $coupon;
@@ -271,14 +274,16 @@ class Order
                             ];
                             \Bitrix\Main\Mail\Event::send($sendFields);
                         }
+                        $emailSent = true;
                     }
 
-                    if ($smsTemplate) {
+                    if (!$smsSent && $smsTemplate) {
                         try {
                             foreach ($coupons as $coupon) {
                                 $message = str_replace(['#COUPON#', '#COUPONSUM#'], [$coupon, $couponSum], $smsTemplate);
                                 $sms4b->sendSingleSms($message, $smsTo, $smsSender);
                             }
+                            $smsSent = true;
                         } catch (\Rarus\Sms4b\Exceptions\Sms4bException $e) {
                             AddMessage2Log($e->getMessage());
                         }
