@@ -8,7 +8,7 @@
 		"USE_LANGUAGE_GUESS" => "N",
 		"CHECK_DATES" => "Y",
 		"SHOW_OTHERS" => "Y",
-		"PAGE" => '/search/',
+		"PAGE" => '/catalog/',
 		"CATEGORY_0_TITLE" => "ALL",
 		"CATEGORY_OTHERS_TITLE" => "OTHER",
 		"CATEGORY_0_iblock_aspro_next_catalog" => array("all"),
