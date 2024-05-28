@@ -10,5 +10,11 @@
         "setasign/tfpdf": "1.33",
         "setasign/fpdf": "^1.8",
         "setasign/fpdi": "^2.6"
+    },
+    "replace": {
+        "psr/log": "*",
+        "psr/http-message": "*",
+        "php-http/message-factory": "*",
+        "mdf/psr-http-message-shim": "*"
     }
 }
