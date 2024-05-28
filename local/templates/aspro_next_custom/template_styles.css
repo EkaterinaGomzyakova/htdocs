@@ -11,6 +11,10 @@
     border-width: 0
 }
 
+.mt-5 {
+    margin-top: 50px;
+}
+
 .tabs>li:before, .tabs_content>li:before, .flex-viewport li:before, .flex-direction-nav li:before, .slider_navigation li:before, #footer .bottom_submenu li:before, .extended_pagination li:before, .main-nav li:before, .bottom_main_menu li:before, .item_slider ul.slides li:before, .module-gallery-list li:before, ul.left_menu li:before, ul.brands_list li:before, ul.stores_list li:before, .section_item_inner ul li:before, ul.tabs-content li:before, .internal_sections_list li:before, li.catalog_item:before, .compare_list ul li:before, .catalog_detail .set_wrapp li:before, .catalog_detail .bx_item_set_hor_container_big li:before, .bx_modal_body .bx_kit_one_section li:before, .bx_modal_body .bx_kit_two_section li:before, .bx_kit_one_section li:before, .bx_kit_two_section li:before, .menu li:before, ul.flex-control-nav li:before, .flex-control-nav ol li:before {
     content: none !important;
     padding-right: 0
@@ -28557,7 +28561,7 @@ body .contacts.top-cart {
 }
 
 .contacts.contacts-page-map-overlay {
-    padding: 20px;
+    padding: 15px 0px;
     position: relative;
     background: none
 }
@@ -28568,8 +28572,8 @@ body .contacts.top-cart {
 
 .contacts.contacts-page-map-overlay .contacts-wrapper {
     background: #fff;
-    padding: 16px;
-    box-shadow: 0 0 4px rgba(0, 0, 0, .3)
+    padding: 15px;
+    border-radius: 10px;
 }
 
 .contacts.contacts-page-map-overlay table {
@@ -28848,4 +28852,9 @@ table.contacts-stores tr.item td:last-of-type {
 
 .news.detail .slides img {
     max-height: 100%;
+}
+
+.contacts-reviews {
+    background: white;
+    border-radius: 10px;
 }
