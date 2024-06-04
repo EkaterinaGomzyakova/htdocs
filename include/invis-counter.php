@@ -25,6 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
         <?foreach($arCounters as $counter) {
             echo $counter . "\n\n";
         } ?>
-	}, 2000); 
+	}, 4000); 
 });
 </script>

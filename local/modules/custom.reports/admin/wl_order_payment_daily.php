@@ -83,11 +83,11 @@ while ($arPayment = $dbPayments->Fetch()) {
 	$arResult['ITEMS'][$arPayment['DATE_PAID']->format('d.m.Y')][$companyId]['DATE'] = $arPayment['DATE_PAID']->format('d.m.Y');
 }
 
-foreach($arResult['ITEMS'] as $date => $array) {
+foreach($arResult['ITEMS'] as $date => &$array) {
 	foreach($companies as $company) {
 		if(empty($array[$company['ID']]['SUM'])) {
-			$date[$company['ID']]['SUM'] = 0;
-			$date[$company['ID']]['DATE'] = $date;
+			$array[$company['ID']]['SUM'] = 0;
+			$array[$company['ID']]['DATE'] = $date;
 		}
 	}
 }

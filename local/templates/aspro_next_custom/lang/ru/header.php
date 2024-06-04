@@ -108,5 +108,5 @@ $MESS['CONFIG_SAVE_FAIL'] = 'Ошибка сохранения настроек'
 $MESS["ITEM_ECONOMY"] = "Экономия";
 $MESS["ITEM_ARTICLE"] = "Артикул: ";
 $MESS['JS_FORMAT_ORDER'] = 'имеет неверный формат';
-$MESS['DISCOUNT_COUPON_FIRST'] = "Скидка 5% на первый заказ по промокоду <strong>FIRST</strong>!";
+$MESS['DISCOUNT_COUPON_FIRST'] = "Скидка 15% на первый заказ по промокоду <strong>FIRST</strong>!";
 $MESS['IMPORTANT_INFO'] = "Бесплатная доставка по Липецку с <nobr>30.12.2021</nobr> по <nobr>03.01.2022</nobr> при заказе от 3 000 руб.";
