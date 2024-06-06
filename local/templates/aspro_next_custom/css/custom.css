@@ -255,8 +255,7 @@
 }
 
 /* fix ipad checkbox hover bug */
-.bx_filter_vertical .bx_filter_block label span,
-.filter label>span {
+.bx_filter_vertical .bx_filter_block label span, .filter label>span {
     pointer-events: none;
 }
 
@@ -360,7 +359,6 @@
 .pb-0 {
     padding-bottom: 0;
 }
-
 
 .pb-1 {
     padding-bottom: 10px;
@@ -637,8 +635,7 @@
     color: black;
 }
 
-.mobile-app-menu .icon-basket .count,
-.mobile-app-menu .icon-fav .count {
+.mobile-app-menu .icon-basket .count, .mobile-app-menu .icon-fav .count {
     font-size: 11px;
     border-radius: 100%;
     text-align: center;
@@ -654,8 +651,6 @@
     box-shadow: 0 0 0 2px #fff;
     letter-spacing: -1px;
 }
-
-
 
 .wl-delivery-selected-address {
     background: #ffeeb2;
@@ -968,7 +963,7 @@
     box-shadow: unset !important;
 }
 
-.section-new_year .block .catalog_block .catalog_item_wrapp  .catalog_item {
+.section-new_year .block .catalog_block .catalog_item_wrapp .catalog_item {
     box-shadow: 0px 0px 0px 1px rgba(0,0,0,0.2);
 }
 
@@ -978,6 +973,63 @@
 
 .bx-ui-sls-pane {
     bottom: unset !important;
+}
+
+#vk_community_messages {
+    bottom: 120px !important;
+    right: 10px !important;
+}
+
+.fly-btn-feedback {
+    position: fixed;
+    right: 10px;
+    z-index: 9999;
+    bottom: 15px;
+}
+
+.fly-btn-feedback__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    box-shadow: 0px 5px 10px rgba(0,0,0,0.2);
+    background-color: #F5F4F9;
+    cursor: pointer;
+    padding: 12px;
+    margin-bottom: 20px;
+    transition: all 0.2s ease-in;
+    bottom: 50px;
+}
+
+.fly-btn-feedback__item:hover {
+    transform: scale(1.05);
+}
+
+.fly-btn-feedback__item::before {
+    content: '';
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 50px;
+    height: 50px;
+    display: block;
+}
+
+.fly-btn-feedback__item--whatsapp {
+    background: #26A819;
+    background: linear-gradient(0deg, rgba(38,168,25,1) 0%, rgba(58,194,45,1) 100%);
+}
+
+.fly-btn-feedback__item--whatsapp::before {
+    background-image: url("../images/svg/fly-btn-whatsapp.svg");
+}
+
+#mobileheader .phone-block {
+    text-align: center;
+    font-weight: 600;
 }
 
 @media (max-width: 1370px) {
