@@ -17,7 +17,7 @@ $prefix = ($subWindow ? 'COUPON_' : '');
 
 $saleModulePermissions = $APPLICATION->GetGroupRight('sale');
 /* WL Custom */
-$readOnly = ($saleModulePermissions < 'U'); // Ð‘Ñ‹Ð»Ð¾ - W
+$readOnly = ($saleModulePermissions < 'U'); // Áûëî - W
 /* WL Custom end */
 if ($saleModulePermissions < 'R')
 	$APPLICATION->AuthForm(GetMessage("ACCESS_DENIED"));
@@ -216,7 +216,7 @@ if (
 		if ($subWindow)
 		{
 			?>
-			<script type="text/javascript">
+			<script>
 				var currentWindow = top.window;
 				if (top.BX.SidePanel && top.BX.SidePanel.Instance && top.BX.SidePanel.Instance.getTopSlider())
 				{
@@ -259,7 +259,7 @@ elseif ($subWindow)
 	if ((string)$request->get('dontsave') != '')
 	{
 		?>
-		<script type="text/javascript">
+		<script>
 			var currentWindow = top.window;
 			if (top.BX.SidePanel.Instance && top.BX.SidePanel.Instance.getTopSlider())
 			{
@@ -500,7 +500,7 @@ if ($multiCoupons)
 	$control->Buttons(false, '');
 	$control->Show();
 ?>
-<script type="text/javascript">
+<script>
 	var couponType = BX('<?=$prefix.'TYPE'; ?>'),
 		maxUse = BX('<?=$prefix.'MAX_USE'; ?>'),
 		rowMaxUse;
@@ -705,7 +705,7 @@ else
 	}
 	$control->Show();
 ?>
-<script type="text/javascript">
+<script>
 BX.ready(function(){
 	var obCouponValue = BX('COUPON'),
 		obCouponBtn = BX('COUPON_GENERATE'),

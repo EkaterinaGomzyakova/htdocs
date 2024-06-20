@@ -82,32 +82,6 @@ if ($filter_shipment_id_to > 0)
 if ($filter_company_id <> '' && $filter_company_id != 'NOT_REF')
 	$arFilter['COMPANY_ID'] = intval($filter_company_id);
 
-/* WL Custom */
-$params = array(
-	'select' => array('ID', 'NAME')
-);
-$res = \Bitrix\Sale\Internals\CompanyTable::getList($params);
-$companies = $res->fetchAll();
-
-
-CModule::IncludeModule("wl.snailshop");
-
-if(!$USER->isAdmin() && WL\SnailShop::userIsStaff()) {
-	$userShopId = WL\SnailShop::getUserShopId();
-
-	if($userShopId) {
-		$filter_company_id = $userShopId;
-		$arFilter["COMPANY_ID"] = $userShopId;
-
-		foreach($companies as $key => $company) {
-			if($company['ID'] != $userShopId) {
-				unset($companies[$key]);
-			}
-		}
-	}
-}
-/* WL Custom end */
-
 if ($filter_date_deducted_from <> '')
 	$arFilter[">=DATE_DEDUCTED"] = trim($filter_date_deducted_from);
 
@@ -652,7 +626,7 @@ $oFilter->Begin();
 <tr>
 	<td><?=GetMessage("SHIPMENT_ORDER_ID");?>:</td>
 	<td>
-		<script type="text/javascript">
+		<script>
 			function changeFilterOrderIdFrom()
 			{
 				if (document.find_form.filter_order_id_to.value.length<=0)
@@ -668,7 +642,7 @@ $oFilter->Begin();
 <tr>
 	<td><?=GetMessage("SHIPMENT_ID");?>:</td>
 	<td>
-		<script type="text/javascript">
+		<script>
 			function changeFilterOrderIdFrom()
 			{
 				if (document.find_form.filter_shipment_id_to.value.length<=0)
@@ -757,6 +731,32 @@ $oFilter->Begin();
 		<input type="text" name="filter_account_num" value="<?=htmlspecialcharsbx($filter_account_num)?>">
 	</td>
 </tr>
+<?
+	$params = array(
+		'select' => array('ID', 'NAME')
+	);
+	$res = \Bitrix\Sale\Internals\CompanyTable::getList($params);
+	$companies = $res->fetchAll();
+
+	/* WL Custom */
+	CModule::IncludeModule("wl.snailshop");
+
+	if (!$USER->isAdmin() && WL\SnailShop::userIsStaff()) {
+		$userShopId = WL\SnailShop::getUserShopId();
+
+		if ($userShopId) {
+			$filter_company_id = $userShopId;
+			$arFilter["COMPANY_ID"] = $userShopId;
+
+			foreach ($companies as $key => $company) {
+				if ($company['ID'] != $userShopId) {
+					unset($companies[$key]);
+				}
+			}
+		}
+	}
+	/* WL Custom end */
+?>
 <tr>
 	<td><?=GetMessage("SALE_ORDER_COMPANY_ID");?>:</td>
 	<td>

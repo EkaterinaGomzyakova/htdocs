@@ -113,7 +113,7 @@ class CAllSalePaySystemAction
 			return false;
 
 		/* WL Custom */
-		/* Ð£Ð±Ñ€Ð°Ñ‚ÑŒ Ð¾Ð¿Ð¾Ð²ÐµÑ‰ÐµÐ½Ð¸Ðµ Ð² Ð°Ð´Ð¼Ð¸Ð½ÐºÐµ, Ñ‡Ñ‚Ð¾ ÐµÑÑ‚ÑŒ Ð¿Ñ€Ð¾Ð±Ð»ÐµÐ¼Ð° Ñ Ð¾Ð¿Ð»Ð°Ñ‚Ð°Ð¼Ð¸
+		/* Óáðàòü îïîâåùåíèå â àäìèíêå, ÷òî åñòü ïðîáëåìà ñ îïëàòàìè
 		if(!array_key_exists($key, $GLOBALS["SALE_CORRESPONDENCE"]))
 		{
 			if($defaultValue !== null)
@@ -179,7 +179,7 @@ class CAllSalePaySystemAction
 	public static function OnEventLogGetAuditTypes()
 	{
 		return array(
-			"PAY_SYSTEM_ACTION_ALARM" => "[PAY_SYSTEM_ACTION_ALARM] ".GetMessage("SKGPSA_ALARM_EVENT_LOG")
+			"PAY_SYSTEM_ACTION_ALARM" => "[PAY_SYSTEM_ACTION_ALARM] ".GetMessage("SKGPSA_ALARM_EVENT_LOG_MSGVER_1")
 		);
 	}
 
@@ -1743,7 +1743,6 @@ class CAllSalePaySystemAction
 				'PAYMENT_YMPayment' => 'ASSIST_PAYMENT_YMPayment',
 				'PAYMENT_WebMoneyPayment' => 'ASSIST_PAYMENT_WebMoneyPayment',
 				'PAYMENT_QIWIPayment' => 'ASSIST_PAYMENT_QIWIPayment',
-				'PAYMENT_AssistIDCCPayment' => 'ASSIST_PAYMENT_AssistIDCCPayment',
 				'DELAY' => 'ASSIST_DELAY',
 				'DEMO' => 'PS_IS_TEST',
 				'AUTOPAY' => 'PS_CHANGE_STATUS_PAY',
@@ -1940,7 +1939,7 @@ class CAllSalePaySystemAction
 			)
 		);
 
-		$handlerAliases = $psAliases[ToLower($handler)];
+		$handlerAliases = $psAliases[mb_strtolower($handler)];
 		if (is_array($handlerAliases))
 			return array_merge($psAliases['general'], $handlerAliases);
 

@@ -147,7 +147,7 @@ elseif ($saleModulePermissions < "W")
 	$arFilter['ORDER.LID'] = $arAccessibleSites;
 }
 */
-/* WL Custom */
+/* WL Custom end */
 if (
 	!empty($currentFilter['filter_pay_system_id'])
 	&& $currentFilter['filter_pay_system_id'][0] !== 'NOT_REF'
@@ -159,37 +159,36 @@ if ($currentFilter['filter_company_id'] !== '' && $currentFilter['filter_company
 {
 	$arFilter['COMPANY_ID'] = $currentFilter['filter_company_id'];
 }
+if ($currentFilter['filter_account_num'] !== '')
+{
+	$arFilter['ORDER.ACCOUNT_NUMBER'] = $currentFilter['filter_account_num'];
+}
 
-/* WL Custom */
+
 $params = array(
 	'select' => array('ID', 'NAME')
 );
 $res = \Bitrix\Sale\Internals\CompanyTable::getList($params);
 $companies = $res->fetchAll();
 
-
+/* WL Custom */
 CModule::IncludeModule("wl.snailshop");
 
-if(!$USER->isAdmin() && WL\SnailShop::userIsStaff()) {
+if (!$USER->isAdmin() && WL\SnailShop::userIsStaff()) {
 	$userShopId = WL\SnailShop::getUserShopId();
 
-	if($userShopId) {
+	if ($userShopId) {
 		$filter_company_id = $userShopId;
 		$arFilter["COMPANY_ID"] = $userShopId;
 
-		foreach($companies as $key => $company) {
-			if($company['ID'] != $userShopId) {
+		foreach ($companies as $key => $company) {
+			if ($company['ID'] != $userShopId) {
 				unset($companies[$key]);
 			}
 		}
 	}
 }
 /* WL Custom end */
-
-if ($currentFilter['filter_account_num'] !== '')
-{
-	$arFilter['ORDER.ACCOUNT_NUMBER'] = $currentFilter['filter_account_num'];
-}
 
 if ($currentFilter['filter_currency'] !== '' && $currentFilter['filter_currency'] !== 'NOT_REF')
 {
@@ -237,8 +236,8 @@ if ($currentFilter['filter_date_paid_to'] !== '')
 	}
 }
 
-// $allowedStatusesView = \Bitrix\Sale\OrderStatus::getStatusesUserCanDoOperations($USER->GetID(), array('view'));
-// $allowedStatusesUpdate = \Bitrix\Sale\OrderStatus::getStatusesUserCanDoOperations($USER->GetID(), array('update'));
+$allowedStatusesView = \Bitrix\Sale\OrderStatus::getStatusesUserCanDoOperations($USER->GetID(), array('view'));
+$allowedStatusesUpdate = \Bitrix\Sale\OrderStatus::getStatusesUserCanDoOperations($USER->GetID(), array('update'));
 
 if($saleModulePermissions == "P")
 {
@@ -254,19 +253,19 @@ if($saleModulePermissions == "P")
 }
 
 
-// if($saleModulePermissions < "W")
-// {
-// 	$statusList = array();
-// 	if (!empty($allowedStatusesView) && is_array($allowedStatusesView))
-// 	{
-// 		$statusList = $allowedStatusesView;
-// 	}
-// 	if (!empty($allowedStatusesUpdate) && is_array($allowedStatusesUpdate))
-// 	{
-// 		$statusList = array_merge($statusList, $allowedStatusesUpdate);
-// 	}
-// 	$arFilter["=ORDER.STATUS_ID"] = array_unique($statusList);
-// }
+if($saleModulePermissions < "W")
+{
+	$statusList = array();
+	if (!empty($allowedStatusesView) && is_array($allowedStatusesView))
+	{
+		$statusList = $allowedStatusesView;
+	}
+	if (!empty($allowedStatusesUpdate) && is_array($allowedStatusesUpdate))
+	{
+		$statusList = array_merge($statusList, $allowedStatusesUpdate);
+	}
+	$arFilter["=ORDER.STATUS_ID"] = array_unique($statusList);
+}
 
 if (($ids = $lAdmin->GroupAction()) && !$bReadOnly)
 {
@@ -498,12 +497,10 @@ $arPaymentSumParams = $params;
 
 $paymentSum = 0;
 $Result = PaymentTable::getList($arPaymentSumParams);
-while($ob = $Result->Fetch()){
-    $paymentSum += $ob['SUM'];
+while ($ob = $Result->Fetch()) {
+	$paymentSum += $ob['SUM'];
 }
 echo '<script>document.getElementById("order_sum").innerHTML = "' . CurrencyFormat($paymentSum, "RUB") . '";</script>';
-
-
 /* WL custom end */
 
 $usePageNavigation = true;
@@ -659,21 +656,23 @@ $oFilter = new CAdminFilter(
 
 $oFilter->Begin();
 ?>
+<? /* WL Custom */ ?>
 <tr>
 	<td><?=GetMessage("SALE_ORDER_COMPANY_BY") ?>:</td>
 	<td>
 		<select name="filter_company_id">
 			<option value=""><?=GetMessage("PAYMENT_ORDER_PAID_ALL") ?></option>
 			<?foreach($companies as $company) { ?>
-				<option value="<?=$company['ID']?>"<?=$filter_company_id == $company['ID'] ? ' selected' : ''?>><?=$company['NAME']?></option>
+					<option value="<?=$company['ID']?>"<?=$filter_company_id == $company['ID'] ? ' selected' : ''?>><?=$company['NAME']?></option>
 			<? } ?>
 		</select>
 	</td>
 </tr>
+<? /* WL Custom end */ ?>
 <tr>
 	<td>ID:</td>
 	<td>
-		<script type="text/javascript">
+		<script>
 			function changeFilterPaymentIdFrom()
 			{
 				if (document.find_form.filter_payment_id_to.value.length<=0)
@@ -689,7 +688,7 @@ $oFilter->Begin();
 <tr>
 	<td><?=GetMessage("PAYMENT_ORDER_ID");?>:</td>
 	<td>
-		<script type="text/javascript">
+		<script>
 			function changeFilterOrderIdFrom()
 			{
 				if (document.find_form.filter_order_id_to.value.length<=0)
@@ -796,6 +795,16 @@ $oFilter->Begin();
 		</select>
 	</td>
 </tr>
+<?php
+	$params = [
+		'select' => [
+			'ID',
+			'NAME',
+		],
+	];
+	$res = \Bitrix\Sale\Internals\CompanyTable::getList($params);
+	$companies = $res->fetchAll();
+?>
 <tr>
 	<td><?=GetMessage("PAYMENT_ACCOUNT_NUM");?>:</td>
 	<td>
@@ -861,8 +870,8 @@ $oFilter->End();
 </form>
 <?php
 $lAdmin->DisplayList();
-
-/* WL Custom */
+?>
+<? /* WL Custom */
 echo BeginNote();
 ?>
     <div></div>
@@ -870,4 +879,4 @@ echo BeginNote();
 <?echo EndNote();?>
 <? /* WL custom end */?>
 
-<? require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/epilog_admin.php");
+<?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/epilog_admin.php"); ?>

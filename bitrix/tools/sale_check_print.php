@@ -22,7 +22,7 @@ global $CACHE_MANAGER, $APPLICATION;
 $startExecTime = time();
 $timeLimit = 60;
 $maxExecTime = intval(intval(ini_get("max_execution_time")) * 0.75);
-//$maxExecTime = ($maxExecTime === 0 || $maxExecTime > $timeLimit) ? $timeLimit : $maxExecTime;
+// $maxExecTime = ($maxExecTime === 0 || $maxExecTime > $timeLimit) ? $timeLimit : $maxExecTime;
 $maxExecTime = 1; //WL
 
 $request = Main\Application::getInstance()->getContext()->getRequest();
@@ -83,17 +83,15 @@ if (isset($data['kkm']) && count($data['kkm']) > 0)
 	else
 	{
 		$cashboxList = $cashboxHandler::getCashboxList($data);
-
-		foreach ($cashboxList as &$item)
-		{
-			//WL
-            $item['PRESENTLY_ENABLED'] = "Y";
+		foreach ($cashboxList as $item) {
+			/* WL custom */
+			$item['PRESENTLY_ENABLED'] = "Y";
 			$item['ENABLED'] = "Y";
-			
-			if((int)$item['ID'] > 0) {
+
+			if ((int)$item['ID'] > 0) {
 				$cashboxHandler::saveCashbox($item);
 			}
-			//WL end
+			/* WL custom end */
 		}
 
 		$enabledCashbox = array();
@@ -157,7 +155,6 @@ if (isset($data['kkm']) && count($data['kkm']) > 0)
 
 			if ($buildResult)
 			{
-				$buildResult = Main\Text\Encoding::convertEncoding($buildResult, LANG_CHARSET, 'UTF-8');
 				$result->print = $buildResult;
 			}
 		}

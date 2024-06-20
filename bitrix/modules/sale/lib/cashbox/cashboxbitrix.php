@@ -257,7 +257,9 @@ class CashboxBitrix extends Cashbox
 			{
 				if (in_array($item['NUMBER_KKM'], $factoryNum))
 				{
+					/* WL Custom */
 					$result[$item['ID']] = $item;
+					/* WL Custom end */
 				}
 			}
 
@@ -524,7 +526,7 @@ class CashboxBitrix extends Cashbox
 				{
 					$settings['PAYMENT_TYPE']['ITEMS'][$type] = array(
 						'TYPE' => 'STRING',
-						'LABEL' => Localization\Loc::getMessage('SALE_CASHBOX_BITRIX_SETTINGS_P_TYPE_LABEL_'.ToUpper($type)),
+						'LABEL' => Localization\Loc::getMessage('SALE_CASHBOX_BITRIX_SETTINGS_P_TYPE_LABEL_'.mb_strtoupper($type)),
 						'VALUE' => $value
 					);
 				}

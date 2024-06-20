@@ -11,7 +11,6 @@ use Bitrix\Main\Config\Option;
 use Bitrix\Main\Type;
 use Bitrix\Main\Engine\CurrentUser;
 use Bitrix\Main\UI\FileInput;
-use Bitrix\Main\Web\PostDecodeFilter;
 use Bitrix\Main\Web\Json;
 use Bitrix\Catalog;
 use Bitrix\Catalog\Access\AccessController;
@@ -66,7 +65,7 @@ function showStoreDocumentDate($field, string $name, bool $isNew, bool $readOnly
 	}
 
 	/* WL Custom */
-	if(!$readOnly && $name == "ITEMS_RECEIVED_DATE") {
+	if (!$readOnly && $name == "ITEMS_RECEIVED_DATE") {
 		$sourceDate = date(Type\Date::convertFormatToPhp(CSite::GetDateFormat('FULL')));
 	}
 	/* WL Custom end */
@@ -172,10 +171,6 @@ if ($publicMode)
 }
 
 $request = Context::getCurrent()->getRequest();
-if ($request->isAjaxRequest())
-{
-	$request->addFilter(new PostDecodeFilter);
-}
 
 $isAjaxDocumentRequest = $request->get('AJAX_MODE') === 'Y';
 
@@ -1155,6 +1150,7 @@ $isDisable = $bReadOnly ? " disabled" : "";
 $maxId = 0;
 if(is_array($arResult["ELEMENT"]))
 {
+
 	/* WL Custom */
 	if ($docType == 'A') {
 		$pricesRows = \Bitrix\Catalog\PriceTable::getList([
@@ -1172,7 +1168,6 @@ if(is_array($arResult["ELEMENT"]))
 	$i = 1;
 	/* WL Custom end */
 
-
 	foreach($arResult["ELEMENT"] as $code => $value)
 	{
 		$isMultiply = ('Y' == $value["IS_MULTIPLY_BARCODE"]);
@@ -1189,7 +1184,6 @@ if(is_array($arResult["ELEMENT"]))
 		$row->AddViewField("NUMBER", $i);
 		$i++;
 		/* end WL Custom */
-
 
 		$row->AddViewField("IMAGE", CFile::ShowImage($value['DETAIL_PICTURE'], 80, 80, "border=0", "", true));
 		if ($value['EDIT_PAGE_URL'])
@@ -1238,7 +1232,9 @@ if(is_array($arResult["ELEMENT"]))
 		}
 		if (isset($elementFields["NET_PRICE"]))
 		{
+			/* WL Custom */
 			$row->AddViewField("PURCHASING_PRICE", '<div> <input required class="adm-detail-required-field" name="PRODUCT['.$arRes['ID'].'][PURCHASING_PRICE]" onchange="recalculateRow('.$arRes['ID'].');" id="CAT_DOC_PURCHASING_PRICE_'.$arRes['ID'].'" value="'.$value['PURCHASING_PRICE'].'" type="text" size="10"'.$isDisable.'></div>');
+			/* WL Custom end */
 		}
 		if (isset($elementFields["TOTAL"]))
 		{
@@ -1860,7 +1856,7 @@ else
 
 $tabControl->End();
 ?></form>
-<script type="text/javascript">
+<script>
 BX.Currency.setCurrencies(<?= CUtil::PhpToJSObject($currencyList, false, true, true); ?>);
 if (typeof showTotalSum === 'undefined')
 {
@@ -2592,19 +2588,18 @@ unset($readyFunc);
 <?//WL custom ?>
 <script>
 	$(document).on('click', '.js-recalc-price', function () {
-
 		if(confirm('Обновить цены?')){
-			let val = $(this).parent().find('input').first().val();
-			let priceID = $(this).data('price');
-							let productID = $(this).data('product-id');
-			if(val > 0){
-				$.post('/local/ajax/change-price.php', {action: 'changePrice', price_id: priceID, product_id: productID, value: val}, function (response) {
+				let val = $(this).parent().find('input').first().val();
+				let priceID = $(this).data('price');
+				let productID = $(this).data('product-id');
 
-				}, 'json');
-			}
+				if(val > 0){
+					$.post('/local/ajax/change-price.php', {action: 'changePrice', price_id: priceID, product_id: productID, value: val}, function (response) {
+					}, 'json');
+				}
 		}
 		return false;
-	})
+	});
 </script>
 <?//WL custom end ?>
 
