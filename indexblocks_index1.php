@@ -73,7 +73,6 @@ CModule::IncludeModule("wl.snailshop");
 	<div class="move-to-catalog visible-xs visible-sm">
 		<a class="btn social-btn social-btn-vk" target="_blank" href="https://vk.com/clanbeauty">VK</a>
 		<a class="btn social-btn social-btn-tg" target="_blank" href="https://t.me/clanbeauty">TG</a>
-		<a class="btn social-btn social-btn-ig" target="_blank" href="https://instagram.com/clanbeauty.ru/">Inst</a>
 		<a class="btn social-btn social-btn-wa" target="_blank" href="https://api.whatsapp.com/send?phone=79202488898">WA</a>
 	</div>
 </div>
@@ -184,3 +183,11 @@ CModule::IncludeModule("wl.snailshop");
 	<? endif; ?>
 	<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_brands.php"); ?>
 </div>
+
+<? if (!$USER->isAuthorized() || ($USER->isAuthorized() && empty($USER->getEmail()))) { ?>
+	<div id="unisender-subscribe-form" data-url="https://cp.unisender.com/ru/v5/subscribe-form/view/6zai5bef64kyrfrfpuao75z1ewtrjpjidjxeqxqo" data-settings="6j1786swr54mjmsrpdbu6ueqjs7p8er48a7ejk15h8kjk65gf1wyo" style="display: none"></div>
+	<script src="https://sf2df4j6wzf.s3.eu-central-1.amazonaws.com/popups/popup.js"></script>
+	<script>
+		window.popupForSubscriptionsForm("https://apig.unisender.com");
+	</script>
+<? } ?>

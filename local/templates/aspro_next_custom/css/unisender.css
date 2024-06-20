@@ -1,0 +1,25 @@
+[class^=container-module_container_] {
+    min-width: unset !important;
+    max-width: 500px;
+    padding: 0 !important;
+    width: 90% !important;
+}
+
+[class^=container-module_container_] img {
+    max-width: unset !important;
+    max-height: unset !important;
+}
+
+[class^=container-module_container_] table {
+    max-width: unset !important;
+}
+
+[class^=container-module_container_] ul li::before{
+    content: unset;
+}
+
+[class^=container-module_container_] .container {
+    width: auto !important;
+    padding: 0;
+    margin: 0;
+}

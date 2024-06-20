@@ -56,6 +56,7 @@ $htmlClass = ($_REQUEST && isset($_REQUEST['print']) ? 'print' : false);
 	<? $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH . '/js/bootstrap.toast.js'); ?>
 	<? $APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH . '/js/owl.carousel.js'); ?>
 	<? $APPLICATION->SetAdditionalCSS(SITE_TEMPLATE_PATH . '/css/owl.carousel.css'); ?>
+	<? $APPLICATION->SetAdditionalCSS(SITE_TEMPLATE_PATH . '/css/unisender.css'); ?>
 	<? CNext::Start(SITE_ID); ?>
 </head>
 
