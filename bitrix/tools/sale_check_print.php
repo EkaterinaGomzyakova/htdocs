@@ -21,9 +21,7 @@ if (!Main\Loader::includeModule('sale'))
 global $CACHE_MANAGER, $APPLICATION;
 $startExecTime = time();
 $timeLimit = 60;
-$maxExecTime = intval(intval(ini_get("max_execution_time")) * 0.75);
-// $maxExecTime = ($maxExecTime === 0 || $maxExecTime > $timeLimit) ? $timeLimit : $maxExecTime;
-$maxExecTime = 1; //WL
+$maxExecTime = 1; //WL custom
 
 $request = Main\Application::getInstance()->getContext()->getRequest();
 $accessDenied = true;

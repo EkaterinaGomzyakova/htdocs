@@ -257,9 +257,7 @@ class CashboxBitrix extends Cashbox
 			{
 				if (in_array($item['NUMBER_KKM'], $factoryNum))
 				{
-					/* WL Custom */
-					$result[$item['ID']] = $item;
-					/* WL Custom end */
+					$result[$item['NUMBER_KKM']] = $item;
 				}
 			}
 
