@@ -172,7 +172,7 @@ if (!empty($arResult['OPEN_SECTION_MODE']))
 }
 else
 {
-    // список складов
+    // СЃРїРёСЃРѕРє СЃРєР»Р°РґРѕРІ
     $rsStore = StoreTable::getList([
         'filter' => ['ACTIVE'=>'Y'],
     ]);
@@ -181,9 +181,9 @@ else
         $arStores[$arStore['ID']] = $arStore;
     }
 
-    // список ID товаров на складах
+    // СЃРїРёСЃРѕРє ID С‚РѕРІР°СЂРѕРІ РЅР° СЃРєР»Р°РґР°С…
     $productIds = [array_keys($arResult['PRODUCTS'])];
-    // добавляем список ID SKU на складах
+    // РґРѕР±Р°РІР»СЏРµРј СЃРїРёСЃРѕРє ID SKU РЅР° СЃРєР»Р°РґР°С…
     foreach ($arResult['PRODUCTS'] as $arProduct) {
         if (isset($arProduct['SKU_ITEMS'])) {
             $productIds[] = $arProduct['SKU_ITEMS']['SKU_ELEMENTS_ID'];
