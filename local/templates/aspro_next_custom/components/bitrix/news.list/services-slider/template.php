@@ -15,7 +15,7 @@
 				$bAnimation = (bool)$slideshowSpeed;
 				?>
 				<div class="item-views partners front slider-items list list-type-block image_<?=$arParams["IMAGE_POSITION"];?>">
-					<div class="flexslider unstyled row front dark-nav" data-plugin-options='{"directionNav": true, "controlNav" :true, "animationLoop": true, "slideshow": false, <?=($slideshowSpeed >= 0 ? '"slideshowSpeed": '.$slideshowSpeed.',' : '')?> <?=($animationSpeed >= 0 ? '"animationSpeed": '.$animationSpeed.',' : '')?> "counts": [<?=$countmd?>, 1, 1]}'>
+					<div class="flexslider unstyled row front dark-nav" data-plugin-options='{"directionNav": true, "controlNav" :true, "animationLoop": true, "slideshow": false, <?=($slideshowSpeed >= 0 ? '"slideshowSpeed": '.$slideshowSpeed.',' : '')?> <?=($animationSpeed >= 0 ? '"animationSpeed": '.$animationSpeed.',' : '')?> "touch": true, "counts": [<?=$countmd?>, 1, 1]}'>
 						<ul class="slides items" data-slice="Y">
 							<?foreach($arResult['ITEMS'] as $i => $arItem):?>
 								<?

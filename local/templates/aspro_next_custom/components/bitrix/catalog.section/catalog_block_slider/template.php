@@ -6,7 +6,7 @@
 		<ul class="viewed_navigation slider_navigation top_big custom_flex border"></ul>
 		<div class="s_<?=$injectId;?> <?=($arParams["SHOW_UNABLE_SKU_PROPS"] != "N" ? "show_un_props" : "unshow_un_props");?>">
 			<div class="all_wrapp s_<?=$injectId;?>">
-				<div class="content_inner tab flexslider loading_state shadow border custom_flex top_right" data-plugin-options='{"animation": "slide", "animationSpeed": 600, "directionNav": true, "controlNav":true, "animationLoop": true, "slideshow": false, "controlsContainer": ".viewed_navigation", "counts": [4,3,3,2,1]}'>
+				<div class="content_inner tab flexslider loading_state shadow border custom_flex top_right" data-plugin-options='{"animation": "slide", "animationSpeed": 600, "directionNav": true, "controlNav":true, "animationLoop": true, "slideshow": false, "controlsContainer": ".viewed_navigation", "touch": true, "counts": [4,3,3,2,1]}'>
 					<ul class="tabs_slider slides">
 						<?
 						$elementEdit = CIBlock::GetArrayByID($arParams['IBLOCK_ID'], 'ELEMENT_EDIT');

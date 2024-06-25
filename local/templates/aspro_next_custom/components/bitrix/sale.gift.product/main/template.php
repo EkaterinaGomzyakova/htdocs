@@ -98,7 +98,7 @@ if (!empty($arResult['ITEMS'])){
 			<?}?>
 			<ul class="viewed_navigation slider_navigation top_big custom_flex border"></ul>
 			<div class="all_wrapp">
-				<div class="content_inner tab flexslider loading_state shadow border custom_flex top_right" data-plugin-options='{"animation": "slide", "animationSpeed": 600, "directionNav": true, "controlNav" :false, "animationLoop": true, "slideshow": false, "controlsContainer": ".viewed_navigation", "counts": [4,3,3,2,1]}'>
+				<div class="content_inner tab flexslider loading_state shadow border custom_flex top_right" data-plugin-options='{"animation": "slide", "animationSpeed": 600, "directionNav": true, "controlNav" :false, "animationLoop": true, "slideshow": false, "controlsContainer": ".viewed_navigation", "touch": true, "counts": [4,3,3,2,1]}'>
 					<ul class="tabs_slider slides">
 						<?
 						$elementEdit = CIBlock::GetArrayByID($arParams['IBLOCK_ID'], 'ELEMENT_EDIT');
