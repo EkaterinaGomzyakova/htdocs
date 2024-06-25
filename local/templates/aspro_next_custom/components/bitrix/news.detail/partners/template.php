@@ -86,7 +86,7 @@
 		<hr />
 		<h5><?=$arParams['T_GALLERY'];?></h5>
 		<div class="small-gallery-block">
-			<div class="flexslider unstyled front border custom_flex top_right color-controls" data-plugin-options='{"animation": "slide", "directionNav": true, "controlNav" :true, "animationLoop": true, "slideshow": false, "counts": [4, 3, 2, 1]}'>
+			<div class="flexslider unstyled front border custom_flex top_right color-controls" data-plugin-options='{"animation": "slide", "directionNav": true, "controlNav" :true, "animationLoop": true, "slideshow": false, "touch": true, "counts": [4, 3, 2, 1]}'>
 				<ul class="slides items">
 					<?foreach($arResult['GALLERY'] as $i => $arPhoto):?>
 						<li class="col-md-3 item">

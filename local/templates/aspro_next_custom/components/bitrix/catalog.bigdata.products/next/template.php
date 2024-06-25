@@ -54,7 +54,7 @@ if($arResult['ITEMS']){?>
 			</div>
 			<ul class="viewed_navigation slider_navigation top_big  custom_flex border"></ul>
 			<div class="all_wrapp basket">
-				<div class="content_inner tab flexslider loading_state shadow border custom_flex top_right" data-plugin-options='{"animation": "slide", "animationSpeed": 600, "directionNav": true, "controlNav" :false, "animationLoop": true, "slideshow": false, "controlsContainer": ".viewed_navigation", "counts": [5,4,3,2,1]}'>
+				<div class="content_inner tab flexslider loading_state shadow border custom_flex top_right" data-plugin-options='{"animation": "slide", "animationSpeed": 600, "directionNav": true, "controlNav" :false, "animationLoop": true, "slideshow": false, "controlsContainer": ".viewed_navigation", "touch": true, "counts": [5,4,3,2,1]}'>
 					<ul class="tabs_slider slides catalog_block">
 						<?foreach ($arResult['ITEMS'] as $key => $arItem){?>
 							<?$strMainID = $this->GetEditAreaId($arItem['ID'] . $key);?>

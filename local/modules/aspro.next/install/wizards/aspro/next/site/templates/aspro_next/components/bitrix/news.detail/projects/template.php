@@ -25,7 +25,7 @@
 			<?if($arResult['GALLERY']):?>
 				<div class="col-md-7 col-sm-7">
 					<div class="inner">
-						<div class="flexslider color-controls dark show-nav-controls bigs top_slider" data-slice="Y" data-plugin-options='{"animation": "slide", "directionNav": true, "controlNav" :true, "animationLoop": true, "slideshow": false}'>
+						<div class="flexslider color-controls dark show-nav-controls bigs top_slider" data-slice="Y" data-plugin-options='{"animation": "slide", "directionNav": true, "controlNav" :true, "animationLoop": true, "touch": true, "slideshow": false}'>
 							<ul class="slides items">
 								<?$countAll = count($arResult['GALLERY']);?>
 								<?foreach($arResult['GALLERY'] as $i => $arPhoto):?>
@@ -176,7 +176,7 @@
 		<hr />	
 		<?if($arParams['GALLERY_TYPE'] == 'small'):?>
 			<div class="small-gallery-block">
-				<div class="flexslider row front bigs dark small_slider color-controls" data-plugin-options='{"animation": "slide", "directionNav": false, "useCSS": true, "controlNav" :true, "animationLoop": true, "slideshow": false, "counts": [4, 3, 2, 1]}'>
+				<div class="flexslider row front bigs dark small_slider color-controls" data-plugin-options='{"animation": "slide", "directionNav": false, "useCSS": true, "controlNav" :true, "animationLoop": true, "slideshow": false, "touch": true, "counts": [4, 3, 2, 1]}'>
 					<ul class="slides items">
 						<?foreach($arResult['GALLERY_BIG'] as $i => $arPhoto):?>
 							<li class="col-md-3 item visible">
@@ -195,7 +195,7 @@
 					<div class="inner">
 						<?if(count($arResult["GALLERY_BIG"]) > 1):?>
 							<div class="small-gallery-wrapper">
-								<div class="thmb1 flexslider unstyled small-gallery center-nav" data-plugin-options='{"slideshow": false, "useCSS": true, "animation": "slide", "animationLoop": true, "itemWidth": 60, "itemMargin": 20, "minItems": 1, "maxItems": 9, "slide_counts": 1, "asNavFor": ".gallery-wrapper .bigs"}' id="carousel1">
+								<div class="thmb1 flexslider unstyled small-gallery center-nav" data-plugin-options='{"slideshow": false, "useCSS": true, "animation": "slide", "animationLoop": true, "itemWidth": 60, "itemMargin": 20, "minItems": 1, "maxItems": 9, "slide_counts": 1, "touch": true, "asNavFor": ".gallery-wrapper .bigs"}' id="carousel1">
 									<ul class="slides items">	
 										<?foreach($arResult["GALLERY_BIG"] as $arPhoto):?>
 											<li class="item">
@@ -206,7 +206,7 @@
 								</div>
 							</div>
 						<?endif;?>
-						<div class="flexslider dark bigs big_slider color-controls" id="slider" data-plugin-options='{"animation": "slide", "useCSS": true, "directionNav": true, "controlNav" :true, "animationLoop": true, "slideshow": false, "sync": ".gallery-wrapper .small-gallery", "counts": [1, 1, 1]}'>
+						<div class="flexslider dark bigs big_slider color-controls" id="slider" data-plugin-options='{"animation": "slide", "useCSS": true, "directionNav": true, "controlNav" :true, "animationLoop": true, "slideshow": false, "sync": ".gallery-wrapper .small-gallery", "touch": true, "counts": [1, 1, 1]}'>
 							<ul class="slides items">
 								<?foreach($arResult['GALLERY_BIG'] as $i => $arPhoto):?>
 									<li class="col-md-12 item">
