@@ -184,7 +184,7 @@ CModule::IncludeModule("wl.snailshop");
 	<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_brands.php"); ?>
 </div>
 
-<? if (!$USER->isAuthorized() || ($USER->isAuthorized() && empty($USER->getEmail()))) { ?>
+<? if (!$USER->isAuthorized() || ($USER->isAuthorized() && empty($USER->getEmail()) && !$USER->isAdmin())) { ?>
 	<div id="unisender-subscribe-form" data-url="https://cp.unisender.com/ru/v5/subscribe-form/view/6zai5bef64kyrfrfpuao75z1ewtrjpjidjxeqxqo" data-settings="6j1786swr54mjmsrpdbu6ueqjs7p8er48a7ejk15h8kjk65gf1wyo" style="display: none"></div>
 	<script src="https://sf2df4j6wzf.s3.eu-central-1.amazonaws.com/popups/popup.js"></script>
 	<script>
