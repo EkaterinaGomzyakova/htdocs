@@ -185,7 +185,7 @@
                                 </div>
                                 <div class="item_info <?= $arParams["TYPE_SKU"] ?>">
                                     <? if (is_array($arItem['DISPLAY_PROPERTIES']['BRAND']['LINK_ELEMENT_VALUE'])) { ?>
-                                        <div class="brand-title"><?= current($arItem['DISPLAY_PROPERTIES']['BRAND']['LINK_ELEMENT_VALUE'])['NAME'] ?></div>
+                                        <div class="brand-title hidden"><?= current($arItem['DISPLAY_PROPERTIES']['BRAND']['LINK_ELEMENT_VALUE'])['NAME'] ?></div>
                                     <? } ?>
                                     <div class="item-title">
                                         <a href="<?= $arItem["DETAIL_PAGE_URL"] ?>" class="dark_link">
@@ -335,7 +335,7 @@
                                     <? if (!$arItem["OFFERS"] || $arParams['TYPE_SKU'] !== 'TYPE_1') : ?>
                                         <div class="counter_wrapp <?= ($arItem["OFFERS"] && $arParams["TYPE_SKU"] == "TYPE_1" ? 'woffers' : '') ?>">
                                             <? if (($arAddToBasketData["OPTIONS"]["USE_PRODUCT_QUANTITY_LIST"] && $arAddToBasketData["ACTION"] == "ADD") && $arAddToBasketData["CAN_BUY"]) : ?>
-                                                <div class="counter_block" data-offers="<?= ($arItem["OFFERS"] ? "Y" : "N"); ?>" data-item="<?= $arItem["ID"]; ?>">
+                                                <div class="counter_block hidden" data-offers="<?= ($arItem["OFFERS"] ? "Y" : "N"); ?>" data-item="<?= $arItem["ID"]; ?>">
                                                     <span class="minus" id="<? echo $arItemIDs["ALL_ITEM_IDS"]['QUANTITY_DOWN']; ?>">-</span>
                                                     <input type="text" class="text" id="<? echo $arItemIDs["ALL_ITEM_IDS"]['QUANTITY']; ?>" name="<? echo $arParams["PRODUCT_QUANTITY_VARIABLE"]; ?>" value="<?= $arAddToBasketData["MIN_QUANTITY_BUY"] ?>" />
                                                     <span class="plus" id="<? echo $arItemIDs["ALL_ITEM_IDS"]['QUANTITY_UP']; ?>" <?= ($arAddToBasketData["MAX_QUANTITY_BUY"] ? "data-max='" . $arAddToBasketData["MAX_QUANTITY_BUY"] . "'" : "") ?>>+</span>

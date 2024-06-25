@@ -211,7 +211,18 @@
 .offers-detail-link {
     margin-bottom: 15px;
     display: inline-block;
-    font-weight: bold
+    font-weight: bold;
+    margin-top: 16px;
+    float: right;
+}
+
+.stickers div {
+    border-radius: 12px!important;
+}
+
+.item .catalog_item .item_info .item-title,
+.item .catalog_item .item_info .brand-title {
+    text-align: left;
 }
 
 .best_block.tab_slider_wrapp ul.tabs_content {
