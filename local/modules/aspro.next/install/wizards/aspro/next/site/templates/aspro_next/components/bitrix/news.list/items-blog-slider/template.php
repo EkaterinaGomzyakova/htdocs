@@ -6,7 +6,7 @@ $this->setFrameMode(true);?>
 		<?if($arParams['TITLE_BLOCK']):?>
 			<div class="title-block-big"><?=$arParams['TITLE_BLOCK'];?></div>
 		<?endif;?>
-		<div class="flexslider unstyled row front" data-plugin-options='{"animation": "slide", "directionNav": true, "controlNav" :true, "animationLoop": true, "slideshow": false, "itemMargin": 32, "counts": [3, 2, 1]}'>
+		<div class="flexslider unstyled row front" data-plugin-options='{"animation": "slide", "directionNav": true, "controlNav" :true, "animationLoop": true, "slideshow": false, "itemMargin": 32, "touch": true, "counts": [3, 2, 1]}'>
 			<ul class="slides items">
 				<?foreach($arResult["ITEMS"] as $arItem):?>
 					<?

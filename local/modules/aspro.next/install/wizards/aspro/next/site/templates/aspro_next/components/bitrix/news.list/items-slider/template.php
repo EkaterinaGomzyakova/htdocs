@@ -16,7 +16,7 @@
 				?>
 				<div class="item-views front staff-items table-type-block blocks <?=($isNormalBlock ? 'normal' : '');?>">
 					<h3 class="text-center"><?=($arParams["TITLE"] ? $arParams["TITLE"] : Loc::getMessage("TITLE"));?></h3>
-					<div class="flexslider unstyled row front dark-nav view-control navigation-vcenter" data-plugin-options='{"directionNav": true, "controlNav" :true, "animationLoop": true, "slideshow": false, <?=($slideshowSpeed >= 0 ? '"slideshowSpeed": '.$slideshowSpeed.',' : '')?> <?=($animationSpeed >= 0 ? '"animationSpeed": '.$animationSpeed.',' : '')?> <?=($isNormalBlock ? '"itemMargin": 32,' : '');?> "counts": [<?=$arParams['COUNT_IN_LINE']?>, <?=$arParams['COUNT_IN_LINE']-1?>, 1]}'>
+					<div class="flexslider unstyled row front dark-nav view-control navigation-vcenter" data-plugin-options='{"directionNav": true, "controlNav" :true, "animationLoop": true, "slideshow": false, "touch": true, <?=($slideshowSpeed >= 0 ? '"slideshowSpeed": '.$slideshowSpeed.',' : '')?> <?=($animationSpeed >= 0 ? '"animationSpeed": '.$animationSpeed.',' : '')?> <?=($isNormalBlock ? '"itemMargin": 32,' : '');?> "counts": [<?=$arParams['COUNT_IN_LINE']?>, <?=$arParams['COUNT_IN_LINE']-1?>, 1]}'>
 						<ul class="slides items" data-slice="Y">
 							<?foreach($arResult['ITEMS'] as $i => $arItem):?>
 								<?
