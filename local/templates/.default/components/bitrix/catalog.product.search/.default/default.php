@@ -15,6 +15,8 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true) die();
 
 global $APPLICATION;
 
+use Bitrix\Catalog\StoreProductTable;
+use Bitrix\Catalog\StoreTable;
 use Bitrix\Main;
 use Bitrix\Catalog;
 use Bitrix\Iblock;
@@ -170,6 +172,45 @@ if (!empty($arResult['OPEN_SECTION_MODE']))
 }
 else
 {
+    // список складов
+    $rsStore = StoreTable::getList([
+        'filter' => ['ACTIVE'=>'Y'],
+    ]);
+    $arStores = [];
+    while($arStore = $rsStore->fetch()) {
+        $arStores[$arStore['ID']] = $arStore;
+    }
+
+    // список ID товаров на складах
+    $productIds = [array_keys($arResult['PRODUCTS'])];
+    // добавляем список ID SKU на складах
+    foreach ($arResult['PRODUCTS'] as $arProduct) {
+        if (isset($arProduct['SKU_ITEMS'])) {
+            $productIds[] = $arProduct['SKU_ITEMS']['SKU_ELEMENTS_ID'];
+        }
+    }
+    $productIds = array_merge(...$productIds);
+    $rsStoreProduct = StoreProductTable::getList([
+        'filter' => ['PRODUCT_ID' => $productIds, 'STORE.ACTIVE' => 'Y'],
+        'order' => ['STORE_ID' => 'ASC'],
+    ]);
+    $arStoreProducts = [];
+    while($arStoreProduct = $rsStoreProduct->fetch()) {
+        if ((int) $arStoreProduct['AMOUNT'] > 0) {
+            $pid = (int) $arStoreProduct['PRODUCT_ID'];
+            $sid = (int) $arStoreProduct['STORE_ID'];
+            if (!isset($arStoreProducts[$pid])) {
+                $arStoreProducts[$pid] = [];
+            }
+            $arStoreProducts[$pid][$sid] = [
+                'ID' => (int) $arStoreProduct['ID'],
+                'STORE_ID' => $sid,
+                'AMOUNT' => (int) $arStoreProduct['AMOUNT'],
+                'RESERVED' => (int) $arStoreProduct['QUANTITY_RESERVED'],
+            ];
+        }
+    }
+
 	$arProps = $arResult['PROPS'];
 	$arSKUProps = $arResult['SKU_PROPS'];
 	$arFilter = $arResult['FILTER'];
@@ -241,7 +282,7 @@ else
 	}
 	foreach ($arResult['PRODUCTS'] as $arItems)
 	{
-		$isSection = $arItems['TYPE'] === 'S';
+        $isSection = $arItems['TYPE'] === 'S';
 		$icon = '';
 		$arCatalogProduct = [];
 		if (!$isSection)
@@ -334,8 +375,19 @@ else
 				}
 
 				$balance = (float)$val["BALANCE"];
+                if ($balance > 0 && isset($arStoreProducts[$val['ID']])) {
+                    $balance = array_map(static function ($e) use ($arStores) {
+                        $result = "<nobr><small style=\"color: gray;\">{$arStores[$e['STORE_ID']]['TITLE']}:</small> {$e['AMOUNT']}";
+                        if ($e['RESERVED']) {
+                            $result .= "<small>/{$e['RESERVED']}</small>";
+                        }
+                        $result .= "</nobr>";
+                        return $result;
+                    }, $arStoreProducts[$val['ID']]);
+                    $balance = implode('<br>', $balance);
+                }
 
-				$ratio = ($val['MEASURE_RATIO'] ?? 1);
+                $ratio = ($val['MEASURE_RATIO'] ?? 1);
 				$measure = (isset($val['MEASURE']['SYMBOL_RUS']) ? '&nbsp;'.$val['MEASURE']['SYMBOL_RUS'] : '');
 				$offerSelectData = [
 					'id' => $val["ID"],
@@ -401,7 +453,18 @@ else
 			$balance = '';
 			if (!$isSection)
 			{
-				$balance = isset($arCatalogProduct["STORE_AMOUNT"]) ? (float)$arCatalogProduct["QUANTITY"] . " / " . (float)$arCatalogProduct["STORE_AMOUNT"] : (float)$arCatalogProduct["QUANTITY"];
+                $balance = 0;
+                if ($arCatalogProduct['QUANTITY'] > 0 && isset($arStoreProducts[$arCatalogProduct['ID']])) {
+                    $balance = array_map(static function ($e) use ($arStores) {
+                        $result = "<nobr><small style=\"color: gray;\">{$arStores[$e['STORE_ID']]['TITLE']}:</small> {$e['AMOUNT']}";
+                        if ($e['RESERVED']) {
+                            $result .= "<small>/{$e['RESERVED']}</small>";
+                        }
+                        $result .= "</nobr>";
+                        return $result;
+                    }, $arStoreProducts[$arCatalogProduct['ID']]);
+                    $balance = implode('<br>', $balance);
+                }
 			}
 
 			$row->AddField("BALANCE", $balance);
