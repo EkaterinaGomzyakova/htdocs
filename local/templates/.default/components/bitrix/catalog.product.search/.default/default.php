@@ -379,7 +379,7 @@ else
                     $balance = array_map(static function ($e) use ($arStores) {
                         $result = "<nobr><small style=\"color: gray;\">{$arStores[$e['STORE_ID']]['TITLE']}:</small> {$e['AMOUNT']}";
                         if ($e['RESERVED']) {
-                            $result .= "<small>/{$e['RESERVED']}</small>";
+                            $result .= "<br><small>резерв: {$e['RESERVED']}</small>";
                         }
                         $result .= "</nobr>";
                         return $result;
@@ -458,7 +458,7 @@ else
                     $balance = array_map(static function ($e) use ($arStores) {
                         $result = "<nobr><small style=\"color: gray;\">{$arStores[$e['STORE_ID']]['TITLE']}:</small> {$e['AMOUNT']}";
                         if ($e['RESERVED']) {
-                            $result .= "<small>/{$e['RESERVED']}</small>";
+                            $result .= "<br><small>резерв: {$e['RESERVED']}</small>";
                         }
                         $result .= "</nobr>";
                         return $result;
