@@ -384,7 +384,7 @@ $without_tags = trim($without_tags);
             if (count($arResult["MORE_PHOTO"]) > 1):?>
                 <div class="wrapp_thumbs xzoom-thumbs">
                     <div class="thumbs flexslider"
-                         data-plugin-options='{"animation": "slide", "selector": ".slides_block > li", "directionNav": true, "itemMargin":10, "itemWidth": 54, "controlsContainer": ".thumbs_navigation", "controlNav" :false, "animationLoop": true, "slideshow": false}'
+                         data-plugin-options='{"animation": "slide", "selector": ".slides_block > li", "directionNav": true, "itemMargin":10, "itemWidth": 54, "controlsContainer": ".thumbs_navigation", "controlNav" :false, "animationLoop": true, "touch": true, "slideshow": false}'
                          style="max-width:<?= ceil(((count($arResult['MORE_PHOTO']) <= 4 ? count($arResult['MORE_PHOTO']) : 4) * 64) - 10) ?>px;">
                         <ul class="slides_block" id="thumbs">
                             <? foreach ($arResult["MORE_PHOTO"] as $i => $arImage) { ?>
@@ -447,7 +447,7 @@ $without_tags = trim($without_tags);
         <? /*mobile*/ ?>
         <? if (!$showCustomOffer || empty($arResult['OFFERS_PROP'])) { ?>
             <div class="item_slider color-controls flex flexslider"
-                 data-plugin-options='{"animation": "slide", "directionNav": false, "controlNav": true, "animationLoop": false, "slideshow": false, "slideshowSpeed": 10000, "animationSpeed": 600}'>
+                 data-plugin-options='{"animation": "slide", "directionNav": false, "controlNav": true, "animationLoop": false, "slideshow": false, "slideshowSpeed": 10000, "touch": true, "animationSpeed": 600}'>
                 <ul class="slides">
                     <? if ($arResult["MORE_PHOTO"]) {
                         foreach ($arResult["MORE_PHOTO"] as $i => $arImage) {
@@ -1588,7 +1588,7 @@ $without_tags = trim($without_tags);
                                         <? if ($arParams['ADDITIONAL_GALLERY_TYPE'] === 'SMALL'): ?>
                                             <div class="small-gallery-block">
                                                 <div class="flexslider unstyled front border small_slider custom_flex top_right color-controls"
-                                                     data-plugin-options='{"animation": "slide", "useCSS": true, "directionNav": true, "controlNav" :true, "animationLoop": true, "slideshow": false, "counts": [4, 3, 2, 1]}'>
+                                                     data-plugin-options='{"animation": "slide", "useCSS": true, "directionNav": true, "controlNav" :true, "animationLoop": true, "slideshow": false, "touch": true, "counts": [4, 3, 2, 1]}'>
                                                     <ul class="slides items">
                                                         <? if (!$arResult['OFFERS'] || 'TYPE_1' !== $arParams['TYPE_SKU']): ?>
                                                             <? foreach ($arResult['ADDITIONAL_GALLERY'] as $i => $arPhoto): ?>
@@ -1612,7 +1612,7 @@ $without_tags = trim($without_tags);
                                                         <? if (count($arResult['ADDITIONAL_GALLERY']) > 1 || ($arResult['OFFERS'] && 'TYPE_1' === $arParams['TYPE_SKU'])): ?>
                                                             <div class="small-gallery-wrapper">
                                                                 <div class="flexslider unstyled small-gallery center-nav ethumbs"
-                                                                     data-plugin-options='{"slideshow": false, "useCSS": true, "animation": "slide", "animationLoop": true, "itemWidth": 60, "itemMargin": 20, "minItems": 1, "maxItems": 9, "slide_counts": 1, "asNavFor": ".gallery-wrapper .bigs"}'
+                                                                     data-plugin-options='{"slideshow": false, "useCSS": true, "animation": "slide", "animationLoop": true, "itemWidth": 60, "itemMargin": 20, "minItems": 1, "maxItems": 9, "slide_counts": 1, "touch": true, "asNavFor": ".gallery-wrapper .bigs"}'
                                                                      id="carousel1">
                                                                     <ul class="slides items">
                                                                         <? if (!$arResult['OFFERS'] || 'TYPE_1' !== $arParams['TYPE_SKU']): ?>
@@ -1628,7 +1628,7 @@ $without_tags = trim($without_tags);
                                                             </div>
                                                         <? endif; ?>
                                                         <div class="flexslider big_slider dark bigs color-controls" id="slider"
-                                                             data-plugin-options='{"animation": "slide", "useCSS": true, "directionNav": true, "controlNav" :true, "animationLoop": true, "slideshow": false, "sync": "#carousel1"}'>
+                                                             data-plugin-options='{"animation": "slide", "useCSS": true, "directionNav": true, "controlNav" :true, "animationLoop": true, "slideshow": false, "touch": true, "sync": "#carousel1"}'>
                                                             <ul class="slides items">
                                                                 <? if (!$arResult['OFFERS'] || 'TYPE_1' !== $arParams['TYPE_SKU']): ?>
                                                                     <? foreach ($arResult['ADDITIONAL_GALLERY'] as $i => $arPhoto): ?>

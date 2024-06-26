@@ -29,10 +29,9 @@ CModule::IncludeModule("wl.snailshop");
 
 <div class="maxwidth-theme index-banner">
 	<? global $USER; ?>
-
 	<? $APPLICATION->IncludeComponent(
 		"aspro:com.banners.next",
-		"top_big_banners",
+		"top_big_banners_swiper",
 		array(
 			"IBLOCK_TYPE" => "aspro_next_adv",
 			"IBLOCK_ID" => "6",
@@ -49,19 +48,13 @@ CModule::IncludeModule("wl.snailshop");
 				1 => "TARGETS",
 				2 => "TEXTCOLOR",
 				3 => "URL_STRING",
-				4 => "BUTTON1TEXT",
-				5 => "BUTTON1LINK",
-				6 => "BUTTON2TEXT",
-				7 => "BUTTON2LINK",
-				8 => "",
 			),
 			"CHECK_DATES" => "Y",
 			"CACHE_GROUPS" => "N",
 			"CACHE_TYPE" => "A",
 			"CACHE_TIME" => "3600",
 			"BANNER_TYPE_THEME" => "TOP",
-			"BANNER_TYPE_THEME_CHILD" => "TOP_SMALL_BANNER",
-			"COMPONENT_TEMPLATE" => "top_big_banners",
+			"COMPONENT_TEMPLATE" => "top_big_banners_swiper",
 			"FILTER_NAME" => "arRegionLink",
 			"CATALOG" => "/catalog/"
 		),
@@ -184,7 +177,7 @@ CModule::IncludeModule("wl.snailshop");
 	<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_brands.php"); ?>
 </div>
 
-<? if (!$USER->isAuthorized() || ($USER->isAuthorized() && empty($USER->getEmail()))) { ?>
+<? if (!$USER->isAuthorized() || ($USER->isAuthorized() && empty($USER->getEmail()) && !$USER->isAdmin())) { ?>
 	<div id="unisender-subscribe-form" data-url="https://cp.unisender.com/ru/v5/subscribe-form/view/6zai5bef64kyrfrfpuao75z1ewtrjpjidjxeqxqo" data-settings="6j1786swr54mjmsrpdbu6ueqjs7p8er48a7ejk15h8kjk65gf1wyo" style="display: none"></div>
 	<script src="https://sf2df4j6wzf.s3.eu-central-1.amazonaws.com/popups/popup.js"></script>
 	<script>

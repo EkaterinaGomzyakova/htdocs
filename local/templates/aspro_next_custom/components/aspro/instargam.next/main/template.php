@@ -19,7 +19,7 @@ $this->setFrameMode(true);?>
 			</div>
 			<div class="instagram clearfix">
 				<?$iCountSlide = \Bitrix\Main\Config\Option::get("aspro.next", "INSTAGRAMM_ITEMS_VISIBLE", 4);?>
-				<div class="items row1 flexbox1 flexslider" data-plugin-options='{"animation": "slide", "move": 0, "directionNav": true, "itemMargin":0, "controlNav" :false, "animationLoop": true, "slideshow": false, "slideshowSpeed": 5000, "animationSpeed": 900, "counts": [<?=$iCountSlide;?>,4,3,2,1]}'>
+				<div class="items row1 flexbox1 flexslider" data-plugin-options='{"animation": "slide", "move": 0, "directionNav": true, "itemMargin":0, "controlNav" :false, "animationLoop": true, "slideshow": false, "slideshowSpeed": 5000, "animationSpeed": 900, "touch": true, "counts": [<?=$iCountSlide;?>,4,3,2,1]}'>
 					<ul class="slides row flexbox">
 						<?foreach ($arInstagramPosts['data'] as $arItem):?>
 							<li class="item col-<?=$iCountSlide;?>">

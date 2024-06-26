@@ -46,7 +46,7 @@ $injectId = 'bigdata_recommeded_products_'.rand();?>
 }
 if($arResult['ITEMS']){?>
 	<input type="hidden" name="bigdata_recommendation_id" value="<?=htmlspecialcharsbx($arResult['RID'])?>">
-	<span id="<?=$injectId?>_items" class="bigdata_recommended_products_items flexslider loading_state shadow border custom_flex top_right" data-plugin-options='{"animation": "slide", "animationSpeed": 600, "directionNav": true, "controlNav" :false, "animationLoop": true, "slideshow": false, "controlsContainer": ".tabs_slider_navigation.RECOMENDATION_nav", "counts": [4,3,3,2,1]}'>
+	<span id="<?=$injectId?>_items" class="bigdata_recommended_products_items flexslider loading_state shadow border custom_flex top_right" data-plugin-options='{"animation": "slide", "animationSpeed": 600, "directionNav": true, "controlNav" :false, "animationLoop": true, "slideshow": false, "controlsContainer": ".tabs_slider_navigation.RECOMENDATION_nav", "touch": true, "counts": [4,3,3,2,1]}'>
 		<ul class="tabs_slider RECOMENDATION_slides slides catalog_block">
 			<?foreach ($arResult['ITEMS'] as $key => $arItem){?>
 				<?$strMainID = $this->GetEditAreaId($arItem['ID'] . $key);?>

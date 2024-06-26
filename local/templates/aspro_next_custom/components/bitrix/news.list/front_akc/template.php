@@ -16,7 +16,7 @@
 		if ($arParams["LINE_ELEMENT_COUNT"] >= 3 && $arParams["LINE_ELEMENT_COUNT"] < 4)
 			$col = 3; ?>
 		<div class="news_wrapp">
-			<div class="flexslider loading_state shadow border custom_flex top_right" data-lg_count="3" data-plugin-options='{"animation": "slide", "directionNav": true, "itemMargin":30, "controlNav" :false, "animationLoop": true, "slideshow": false, "counts": [3,2,2,1,1]}'>
+			<div class="flexslider loading_state shadow border custom_flex top_right" data-lg_count="3" data-plugin-options='{"animation": "slide", "directionNav": true, "itemMargin":30, "controlNav" :false, "animationLoop": true, "slideshow": false, "touch": true, "counts": [3,2,2,1,1]}'>
 				<ul class="items slides">
 					<? foreach ($arResult["ITEMS"] as $arItem) {
 						$this->AddEditAction($arItem['ID'], $arItem['EDIT_LINK'], CIBlock::GetArrayByID($arItem["IBLOCK_ID"], "ELEMENT_EDIT"));
