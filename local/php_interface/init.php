@@ -102,18 +102,20 @@ EventManager::getInstance()->addEventHandler('catalog', 'Bitrix\Catalog\Model\Pr
 EventManager::getInstance()->addEventHandler('main', 'OnBeforeProlog', [WL\Handlers\Main::class, 'OnBeforeProlog']);
 EventManager::getInstance()->addEventHandler("main", "OnBeforeEventAdd", [WL\Handlers\Catalog::class, 'sendOnSubscribeSubmit']);
 
-function dump($data, $allUsers = false, $die = false)
-{
-    global $USER;
+if (!function_exists('dump')) {
+    function dump($data, $allUsers = false, $die = false)
+    {
+        global $USER;
 
-    if ($USER->IsAdmin() || $allUsers) {
-        echo '<pre style="padding: 10px; background: #fff; color: #000; border: 1px solid #777; border-radius: 4px; text-align: left;">';
-        print_r($data);
-        echo '</pre>';
-    }
+        if ($USER->IsAdmin() || $allUsers) {
+            echo '<pre style="padding: 10px; background: #fff; color: #000; border: 1px solid #777; border-radius: 4px; text-align: left;">';
+            print_r($data);
+            echo '</pre>';
+        }
 
-    if ($die) {
-        die();
+        if ($die) {
+            die();
+        }
     }
 }
 
