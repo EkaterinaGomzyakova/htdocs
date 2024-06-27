@@ -11,9 +11,4 @@ const bannerTopSwiper = new Swiper('.banner-top-swiper', {
 		nextEl: '.banner-top-swiper__button-next',
 		prevEl: '.banner-top-swiper__button-prev',
 	},
-
-	scrollbar: {
-		el: '.banner-top-swiper__scrollbar',
-		draggable: true,
-	},
 });
