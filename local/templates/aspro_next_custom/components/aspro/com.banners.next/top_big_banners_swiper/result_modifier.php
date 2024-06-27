@@ -13,7 +13,6 @@ if ($arResult['ITEMS']) {
             'IBLOCK_ID' => $arItem['IBLOCK_ID'],
             'EDIT_LINK' => $arItem['EDIT_LINK'],
             'DELETE_LINK' => $arItem['DELETE_LINK'],
-            'NAV_COLOR' => $arItem['PROPERTIES']['NAV_COLOR']['VALUE_XML_ID'] ?? '',
             'TITLE' => $arItem['NAME'],
             'TITLE_NOTAGS' => strip_tags($arItem['~NAME'], '<br><br/>'),
             'HIDE_TITLE' => ($arItem['PROPERTIES']['HIDE_TITLE']['VALUE_XML_ID'] ?? '') === 'Y',
