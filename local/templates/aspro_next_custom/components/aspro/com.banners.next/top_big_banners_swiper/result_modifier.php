@@ -15,12 +15,9 @@ if ($arResult['ITEMS']) {
             'DELETE_LINK' => $arItem['DELETE_LINK'],
             'TITLE' => $arItem['NAME'],
             'TITLE_NOTAGS' => strip_tags($arItem['~NAME'], '<br><br/>'),
-            'HIDE_TITLE' => ($arItem['PROPERTIES']['HIDE_TITLE']['VALUE_XML_ID'] ?? '') === 'Y',
             'URL' => trim($arItem['PROPERTIES']['URL_STRING']['VALUE'] ?? ''),
-            'TARGET' => $arItem['PROPERTIES']['TARGETS']['VALUE_XML_ID'] ?? '',
             'TEXT' => $strText ?: null,
             'TEXT_POSITION' => $arItem['PROPERTIES']['TEXT_POSITION']['VALUE_XML_ID'] ?? '',
-            'TEXT_COLOR' => $arItem['PROPERTIES']['TEXTCOLOR']['VALUE_XML_ID'] ?? '',
             'BUTTONS' => $strButtons,
             'PICTURES' => [
                 'MOBILE' => $arItem['PREVIEW_PICTURE']['SRC'],
