@@ -43,7 +43,6 @@ if ($arResult['ITEMS']) { ?>
         <div class="banner-top-swiper__pagination swiper-pagination"></div>
         <div class="banner-top-swiper__button-prev swiper-button-prev"></div>
         <div class="banner-top-swiper__button-next swiper-button-next"></div>
-        <div class="banner-top-swiper__scrollbar swiper-scrollbar"></div>
     </div>
     <?php
 }
