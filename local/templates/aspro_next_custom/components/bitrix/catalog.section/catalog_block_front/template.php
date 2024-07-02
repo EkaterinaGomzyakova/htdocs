@@ -3,9 +3,6 @@
 <? $this->setFrameMode(true); ?>
 <? if (count($arResult["ITEMS"]) >= 1) { ?>
     <div class="top_wrapper items_wrapper">
-        <? if (!empty($arResult['DETAIL_SECTION_URL'])) { ?>
-            <a href="<?= $arResult['DETAIL_SECTION_URL'] ?>" class="offers-detail-link btn btn-default">Показать все</a>
-        <? } ?>
         <div class="fast_view_params" data-params="<?= urlencode(serialize($arTransferParams)); ?>"></div>
         <div class="catalog_block items row margin0">
             <? foreach ($arResult["ITEMS"] as $arItem) { ?>
@@ -99,7 +96,7 @@
                             </div>
                             <div class="item_info">
                                 <? if (is_array($arItem['DISPLAY_PROPERTIES']['BRAND']['LINK_ELEMENT_VALUE'])) { ?>
-                                    <div class="brand-title"><?= current($arItem['DISPLAY_PROPERTIES']['BRAND']['LINK_ELEMENT_VALUE'])['NAME'] ?></div>
+                                    <div class="brand-title hidden"><?= current($arItem['DISPLAY_PROPERTIES']['BRAND']['LINK_ELEMENT_VALUE'])['NAME'] ?></div>
                                 <? } ?>
                                 <div class="item-title">
                                     <a href="<?= $arItem["DETAIL_PAGE_URL"] ?>" class="dark_link">
@@ -186,7 +183,7 @@
                                 <? if (!$arItem["OFFERS"] || ($arItem["OFFERS"] && !$arItem['OFFERS_PROP'])) : ?>
                                     <div class="counter_wrapp <?= ($arItem["OFFERS"] && $arParams["TYPE_SKU"] == "TYPE_1" ? 'woffers' : '') ?>">
                                         <? if (($arAddToBasketData["OPTIONS"]["USE_PRODUCT_QUANTITY_LIST"] && $arAddToBasketData["ACTION"] == "ADD") && $arAddToBasketData["CAN_BUY"]) : ?>
-                                            <div class="counter_block" data-offers="<?= ($arItem["OFFERS"] ? "Y" : "N"); ?>" data-item="<?= $arItem["ID"]; ?>">
+                                            <div class="counter_block hidden" data-offers="<?= ($arItem["OFFERS"] ? "Y" : "N"); ?>" data-item="<?= $arItem["ID"]; ?>">
                                                 <span class="minus">-</span>
                                                 <input type="text" class="text" name="<? echo $arParams["PRODUCT_QUANTITY_VARIABLE"]; ?>" value="<?= $arAddToBasketData["MIN_QUANTITY_BUY"] ?>" />
                                                 <span class="plus" <?= ($arAddToBasketData["MAX_QUANTITY_BUY"] ? "data-max='" . $arAddToBasketData["MAX_QUANTITY_BUY"] . "'" : "") ?>>+</span>
@@ -220,5 +217,8 @@
                 </div>
             <? } ?>
         </div>
+        <? if (!empty($arResult['DETAIL_SECTION_URL'])) { ?>
+            <a href="<?= $arResult['DETAIL_SECTION_URL'] ?>" class="offers-detail-link btn btn-default">Показать все</a>
+        <? } ?>
     </div>
 <? } ?>

@@ -3167,12 +3167,14 @@ class CNext{
 				$totalHTML = '<span class="null"></span>';
 			}
 
+            $justExists = false;
 			$isAvailableOnNotDefaultStore = false;
 			if($totalCount > 0){
 				if($totalCount === 1) {
 					$totalText = GetMessage("CUSTOM_EXPRESSION_FOR_LAST_ONE");
 				} else {
 					$totalText = $arQuantityOptions["EXPRESSION_FOR_EXISTS"];
+                    $justExists = true;
 				}
 			} else {
 				if($useStoreClick=="Y"){
@@ -3244,6 +3246,9 @@ class CNext{
 
             $totalHTMLs .= '<span class="icon '. $iconClass .'"></span><span class="value">'. $totalText .'</span>';
 			$totalHTMLs .='</div>';
+            if ($justExists) {
+                $totalHTMLs = '';
+            }
 		}
 
 		$arOptions = array("OPTIONS" => $arQuantityOptions, "RIGHTS" => $arQuantityRights, "TEXT" => $totalText, "HTML" => $totalHTMLs);
