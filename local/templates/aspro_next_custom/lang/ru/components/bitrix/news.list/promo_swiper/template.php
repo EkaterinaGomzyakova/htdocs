@@ -1,1 +1,2 @@
-<?$MESS['PROMO_SWIPER_DELETE_ENTRY_CONFIRM'] = 'Òî÷íî óäàëèòü àêöèþ?';
+<?php
+$MESS['PROMO_SWIPER_DELETE_ENTRY_CONFIRM'] = 'Ð¢Ð¾Ñ‡Ð½Ð¾ ÑƒÐ´Ð°Ð»Ð¸Ñ‚ÑŒ Ð°ÐºÑ†Ð¸ÑŽ?';
