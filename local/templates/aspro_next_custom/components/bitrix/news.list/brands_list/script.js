@@ -18,23 +18,6 @@ $(document).ready(function () {
         brandFilter.andKeys.push($(this).data('filter'));
     });
 
-
-/*    $('[data-partner-group]').each(function () {
-        brandFilter.objects.push($(this));
-        let index = brandFilter.objects.length - 1;
-        let group = $(this).data('partnerGroup');
-        if (!brandFilter.index[group]) {
-            brandFilter.index[group] = [];
-        }
-        brandFilter.index[group].push(index);
-        brandFilter.andKeys.forEach(group => {
-            if (!brandFilter.index[group]) {
-                brandFilter.index[group] = [];
-            }
-            brandFilter.index[group].push(index);
-        });
-    });*/
-
     $('.js-brands-start').on('click', function (e) {
         e.preventDefault();
         $('.js-brands-start').removeClass('active');
