@@ -60,36 +60,6 @@ CModule::IncludeModule("wl.snailshop");
 		false
 	); ?>
 </div>
-<?
-global $arShowPromoOnMainFilter;
-//TODO включить, если потребуется фильтрация по свойству SHOW_ON_INDEX_PAGE
-//$arShowPromoOnMainFilter = ['PROPERTY_SHOW_ON_INDEX_PAGE_VALUE' => 'Y'];
-$APPLICATION->IncludeComponent(
-    'bitrix:news.list',
-    'promo_swiper',
-    array(
-        'IBLOCK_TYPE' => "aspro_next_content",
-        'IBLOCK_ID' => 22,
-        'NEWS_COUNT' => '10',
-        'SORT_BY1' => "SORT",
-        'SORT_ORDER1' => 'ASC',
-        'SORT_BY2' => 'ID',
-        'SORT_ORDER2' => 'DESC',
-        "PROPERTY_CODE" => array(
-            0 => 'REDIRECT',
-            1 => 'SHOW_ON_INDEX_PAGE',
-        ),
-        'CHECK_DATES' => 'Y',
-        'ACTIVE' => 'Y',
-        'CACHE_GROUPS' => 'N',
-        'CACHE_TYPE' => 'A',
-        'CACHE_TIME' => '3600',
-        'COMPONENT_TEMPLATE' => 'promo_swiper',
-        'FILTER_NAME' => 'arShowPromoOnMainFilter',
-        'CATALOG' => '/promo/'
-    ),
-    false
-); ?>
 
 <div class="maxwidth-theme">
 	<div class="move-to-catalog visible-xs visible-sm">
@@ -166,6 +136,37 @@ $APPLICATION->IncludeComponent(
 		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/mainpage/comp_adv_middle.php"); ?>
 	</div>
 <? endif; ?>
+
+<?
+global $arShowPromoOnMainFilter;
+//TODO включить, если потребуется фильтрация по свойству SHOW_ON_INDEX_PAGE
+//$arShowPromoOnMainFilter = ['PROPERTY_SHOW_ON_INDEX_PAGE_VALUE' => 'Y'];
+$APPLICATION->IncludeComponent(
+    'bitrix:news.list',
+    'promo_swiper',
+    array(
+        'IBLOCK_TYPE' => "aspro_next_content",
+        'IBLOCK_ID' => 22,
+        'NEWS_COUNT' => '10',
+        'SORT_BY1' => "SORT",
+        'SORT_ORDER1' => 'ASC',
+        'SORT_BY2' => 'ID',
+        'SORT_ORDER2' => 'DESC',
+        "PROPERTY_CODE" => array(
+            0 => 'REDIRECT',
+            1 => 'SHOW_ON_INDEX_PAGE',
+        ),
+        'CHECK_DATES' => 'Y',
+        'ACTIVE' => 'Y',
+        'CACHE_GROUPS' => 'N',
+        'CACHE_TYPE' => 'A',
+        'CACHE_TIME' => '3600',
+        'COMPONENT_TEMPLATE' => 'promo_swiper',
+        'FILTER_NAME' => 'arShowPromoOnMainFilter',
+        'CATALOG' => '/promo/'
+    ),
+    false
+); ?>
 
 <? if ($isShowSale) : ?>
 	<div class="maxwidth-theme">
