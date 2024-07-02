@@ -17,7 +17,6 @@ $(document).ready(function () {
     $('.js-brands-nav-filter').each(function () {
         brandFilter.andKeys.push($(this).data('filter'));
     });
-    console.log(brandFilter);
 
     $('.js-brands-start').on('click', function (e) {
         e.preventDefault();
@@ -35,14 +34,15 @@ $(document).ready(function () {
     $('.js-brands-nav-filter').on('click', function (e) {
         e.preventDefault();
         let filter = $(this).data('filter');
+        let button = $(this).parents('.item');
         if (brandFilter.request.includes(filter)) {
-            $(this).removeClass('active');
+            button.removeClass('active');
             let index = brandFilter.request.indexOf(filter);
             if (index > -1) {
                 brandFilter.request.splice(index, 1);
             }
         } else {
-            $(this).addClass('active');
+            button.addClass('active');
             brandFilter.request.push(filter);
         }
         applyBrandsFilter();
@@ -77,6 +77,7 @@ $(document).ready(function () {
                 }
             });
         }
+        $('[data-partner-group]').hide();
         if (arIndex.length) {
             $('[data-brand-not-found]').hide();
             $('[data-brand-is-found]').show();
@@ -84,6 +85,7 @@ $(document).ready(function () {
                 let found = arIndex.indexOf(index);
                 if (found > -1) {
                     e.show();
+                    e.prevAll("[data-partner-group]:first").show();
                 } else {
                     e.hide();
                 }

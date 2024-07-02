@@ -5,19 +5,24 @@ $this->setFrameMode(true);
 /** @var array $arParams */
 /** @var array $arResult */
 ?>
-    <ul class="brands-first-char-list">
+    <div class="row margin0 brands-switch-list">
         <?php
         foreach ($arResult['FILTER'] as $key => $filter) {
             ?>
-            <li>
-                <a href="#" class="js-brands-nav-filter" data-filter="<?= $key ?>">
-                    <?= $filter['CAPTION'] ?><img class="brand-icon" src="<?= $filter['ICON'] ?>" alt="<?= $filter['CAPTION'] ?>"/>
-                </a>
-            </li>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="item">
+                    <div class="name">
+                        <a href="#" class="js-brands-nav-filter" data-filter="<?= $key ?>">
+                            <?= $filter['CAPTION'] ?><img class="brand-icon" src="<?= $filter['ICON'] ?>"
+                                                          alt="<?= $filter['CAPTION'] ?>"/>
+                        </a>
+                    </div>
+                </div>
+            </div>
             <?php
         }
         ?>
-    </ul>
+    </div>
     <ul class="brands-first-char-list">
         <?php
         foreach ($arResult['NAV_START_EN'] as $symb => $count) {
@@ -76,14 +81,19 @@ if ($arResult["ITEMS"]) {
             <?php
         }
         ?>
-        <div class="row margin0">
-            <div class="brands_list">
+        <div class="margin0">
+            <div class="brands_list brands_list--with-headers">
                 <?php
                 foreach ($arResult["ITEMS"] as $arItem) {
                     $this->AddEditAction($arItem['ID'], $arItem['EDIT_LINK'], CIBlock::GetArrayByID($arItem["IBLOCK_ID"], "ELEMENT_EDIT"));
                     $this->AddDeleteAction($arItem['ID'], $arItem['DELETE_LINK'], CIBlock::GetArrayByID($arItem["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BNL_ELEMENT_DELETE_CONFIRM')));
+                    if ($arItem['START_GROUP']) {
+                        ?>
+                            <h3 data-partner-group><?= $arItem['START_GROUP'] ?></h3>
+                        <?php
+                    }
                     ?>
-                    <div class="col-lg-2 col-md-3 col-sm-3 col-xs-4 item js-partner-item"
+                    <div class="item js-partner-item partner-item"
                          data-fiter-set="<?= $arItem['FILTER_DATA'] ?>">
                         <div id="<?= $this->GetEditAreaId($arItem['ID']) ?>">
                             <a href="<?= $arItem["DETAIL_PAGE_URL"] ?>">
@@ -91,12 +101,11 @@ if ($arResult["ITEMS"]) {
                                 foreach ($arItem['FILTER'] as $filter) {
                                     if ($arResult['FILTER'][$filter]) {
                                         ?><img class="brand-icon" src="<?= $arResult['FILTER'][$filter]['ICON'] ?>"
-                                             alt="<?= $arResult['FILTER'][$filter]['CAPTION'] ?>"/><?php
+                                               alt="<?= $arResult['FILTER'][$filter]['CAPTION'] ?>"/><?php
                                     }
                                 }
                                 ?>
                             </a>
-
                         </div>
                     </div>
                     <?php

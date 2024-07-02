@@ -32,6 +32,7 @@ foreach(mb_str_split('АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫ
 }
 
 $arSectionsIDs = [];
+$lastGroup = '';
 foreach($arResult['ITEMS'] as &$arItem) {
     $arItem['FILTER'] = $arItem['PROPERTIES']['FILTER']['VALUE_XML_ID'] ?? [];
     if($arItem['IBLOCK_SECTION_ID'] && $arItem['PREVIEW_PICTURE']){
@@ -40,6 +41,9 @@ foreach($arResult['ITEMS'] as &$arItem) {
     $filter = mb_strtoupper(mb_substr($arItem['NAME'], 0, 1));
     if (is_numeric($filter)) {
         $filter = $numericSymbols;
+    }
+    if ($lastGroup !== $filter) {
+        $arItem['START_GROUP'] = $lastGroup = $filter;
     }
     if(isset($arSymbolsEn[$filter])){
         $arSymbolsEn[$filter]++;
