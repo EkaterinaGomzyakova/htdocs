@@ -37,35 +37,23 @@ $href = 'tel:'.str_replace(array(' ', '-', '(', ')'), '', $phone);
                 </div>
             </div>
         <? } ?>
-        <? if ($USER->IsAuthorized()) {
-            ?>
-            <div class="pull-right">
+        <div class="pull-right">
+            <? if ($USER->IsAuthorized()) {
+                ?>
                 <div class="wrap_icon wrap_cabinet wrap_icon--favorites">
                     <? $APPLICATION->IncludeComponent('wl:wishlist', '', []) ?>
                 </div>
-                <div class="wrap_icon wrap_cabinet wrap_icon--phone">
-                    <a rel="nofollow" href="<?= $href ?>"><img
-                                class="wrap_icon__phone icon-phone"
-                                data-toggle="tooltip"
-                                data-placement="bottom"
-                                title=""
-                                data-original-title="<?= $phone ?>" src="/local/templates/aspro_next_custom/images/svg/Phone_black.svg"></a>
-                </div>
+            <? } ?>
+            <div class="wrap_icon wrap_cabinet wrap_icon--phone">
+                <a rel="nofollow" href="<?= $href ?>"><img
+                            class="wrap_icon__phone icon-phone"
+                            data-toggle="tooltip"
+                            data-placement="bottom"
+                            title=""
+                            data-original-title="<?= $phone ?>" src="/local/templates/aspro_next_custom/images/svg/Phone_black.svg"></a>
             </div>
-        <? } else {
-            ?>
-            <div class="pull-right">
-                <div class="wrap_icon wrap_cabinet wrap_icon--phone">
-                    <a rel="nofollow" href="<?= $href ?>"><img
-                                class="wrap_icon__phone icon-phone"
-                                data-toggle="tooltip"
-                                data-placement="bottom"
-                                title=""
-                                data-original-title="<?= $phone ?>" src="/local/templates/aspro_next_custom/images/svg/Phone_black.svg"></a>
-                </div>
-            </div>
-            <?
-        }
+        </div>
+        <?php
         if ($USER->IsAuthorized()): ?>
             <div class="pull-right">
                 <div class="wrap_icon">
