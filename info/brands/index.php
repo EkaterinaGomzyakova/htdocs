@@ -61,6 +61,7 @@ $APPLICATION->SetTitle("Бренды производителей космети
 			0 => "SITE",
 			1 => "PHONE",
 			2 => "BRAND",
+			3 => "FILTER",
 		),
 		"MESSAGE_404" => "",
 		"META_DESCRIPTION" => "-",
