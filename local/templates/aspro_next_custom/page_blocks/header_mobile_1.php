@@ -2,6 +2,10 @@
 global $arTheme, $arRegion;
 $logoClass = ($arTheme['COLORED_LOGO']['VALUE'] !== 'Y' ? '' : ' colored');
 global $USER;
+
+$arBackParametrs = CNext::GetBackParametrsValues(SITE_ID);
+$phone = $arBackParametrs['HEADER_PHONES_array_PHONE_VALUE_0'];
+$href = 'tel:'.str_replace(array(' ', '-', '(', ')'), '', $phone);
 ?>
 <div class="mobileheader-v1">
     <div class="burger pull-left">
@@ -33,14 +37,36 @@ global $USER;
                 </div>
             </div>
         <? } ?>
-        <? if ($USER->IsAuthorized()): ?>
+        <? if ($USER->IsAuthorized()) {
+            ?>
             <div class="pull-right">
-                <div class="wrap_icon wrap_cabinet">
+                <div class="wrap_icon wrap_cabinet wrap_icon--favorites">
                     <? $APPLICATION->IncludeComponent('wl:wishlist', '', []) ?>
                 </div>
+                <div class="wrap_icon wrap_cabinet wrap_icon--phone">
+                    <a rel="nofollow" href="<?= $href ?>"><img
+                                class="wrap_icon__phone icon-phone"
+                                data-toggle="tooltip"
+                                data-placement="bottom"
+                                title=""
+                                data-original-title="<?= $phone ?>" src="/local/templates/aspro_next_custom/images/svg/Phone_black.svg"></a>
+                </div>
             </div>
-        <? endif; ?>
-        <? if ($USER->IsAuthorized()): ?>
+        <? } else {
+            ?>
+            <div class="pull-right">
+                <div class="wrap_icon wrap_cabinet wrap_icon--phone">
+                    <a rel="nofollow" href="<?= $href ?>"><img
+                                class="wrap_icon__phone icon-phone"
+                                data-toggle="tooltip"
+                                data-placement="bottom"
+                                title=""
+                                data-original-title="<?= $phone ?>" src="/local/templates/aspro_next_custom/images/svg/Phone_black.svg"></a>
+                </div>
+            </div>
+            <?
+        }
+        if ($USER->IsAuthorized()): ?>
             <div class="pull-right">
                 <div class="wrap_icon">
                     <? $APPLICATION->IncludeComponent("bitrix:sale.personal.account", "header", array(), false); ?>

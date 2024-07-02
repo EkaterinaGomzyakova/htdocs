@@ -1107,3 +1107,24 @@
         margin: 10px auto;
     }
 }
+
+#mobileheader .wrap_icon.wrap_icon--favorites {
+    display: none;
+}
+#mobileheader .wrap_icon.wrap_icon--phone {
+    display: block;
+}
+#mobileheader .wrap_icon.wrap_icon--phone .icon-phone {
+    width: 18px;
+    height: 18px;
+    margin-bottom: 3px;
+}
+
+@media (min-width: 992px) {
+    #mobileheader .wrap_icon.wrap_icon--favorites {
+        display: block;
+    }
+    #mobileheader .wrap_icon.wrap_icon--phone {
+        display: none;
+    }
+}
