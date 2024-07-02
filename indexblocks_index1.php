@@ -20,16 +20,15 @@ CModule::IncludeModule("wl.snailshop");
 
 	<div class="move-to-catalog visible-xs visible-sm">
 		<a class="btn btn-lg btn-default" href="/catalog/">Каталог</a>
-		<a class="btn btn-lg btn-default" href="/promo/">Акции</a>
 		<?/*<a class="btn btn-lg btn-default new_year" href="/catalog/new_year/"><span class="fa fa-tree"></span> Новый год</a>*/ ?>
 		<a class="btn btn-lg btn-default" href="/info/brands/">Бренды</a>
-		<? /*<a class="btn btn-lg btn-default" href="/promo/">Акции</a> */ ?>
 	</div>
 </div>
 
 <div class="maxwidth-theme index-banner">
-	<? global $USER; ?>
-	<? $APPLICATION->IncludeComponent(
+	<? global $USER;
+
+    $APPLICATION->IncludeComponent(
 		"aspro:com.banners.next",
 		"top_big_banners_swiper",
 		array(
@@ -61,6 +60,36 @@ CModule::IncludeModule("wl.snailshop");
 		false
 	); ?>
 </div>
+<?
+global $arShowPromoOnMainFilter;
+//TODO включить, если потребуется фильтрация по свойству SHOW_ON_INDEX_PAGE
+//$arShowPromoOnMainFilter = ['PROPERTY_SHOW_ON_INDEX_PAGE_VALUE' => 'Y'];
+$APPLICATION->IncludeComponent(
+    'bitrix:news.list',
+    'promo_swiper',
+    array(
+        'IBLOCK_TYPE' => "aspro_next_content",
+        'IBLOCK_ID' => 22,
+        'NEWS_COUNT' => '10',
+        'SORT_BY1' => "SORT",
+        'SORT_ORDER1' => 'ASC',
+        'SORT_BY2' => 'ID',
+        'SORT_ORDER2' => 'DESC',
+        "PROPERTY_CODE" => array(
+            0 => 'REDIRECT',
+            1 => 'SHOW_ON_INDEX_PAGE',
+        ),
+        'CHECK_DATES' => 'Y',
+        'ACTIVE' => 'Y',
+        'CACHE_GROUPS' => 'N',
+        'CACHE_TYPE' => 'A',
+        'CACHE_TIME' => '3600',
+        'COMPONENT_TEMPLATE' => 'promo_swiper',
+        'FILTER_NAME' => 'arShowPromoOnMainFilter',
+        'CATALOG' => '/promo/'
+    ),
+    false
+); ?>
 
 <div class="maxwidth-theme">
 	<div class="move-to-catalog visible-xs visible-sm">
