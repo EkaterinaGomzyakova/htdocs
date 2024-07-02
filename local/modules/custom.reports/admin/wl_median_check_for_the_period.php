@@ -68,6 +68,19 @@ $arFilter['CANCELED'] = "N";
 $arFilter['PAYED'] = "Y";
 $arFilter['STATUS_ID'] = 'F';
 
+$arExcludedPaysystems = [];
+$dbExcludedPaysystem = \Bitrix\Sale\PaySystem\Manager::getList(
+	[
+		'filter' => ['XML_ID' => ['ad']],
+		'select' => ['ID']
+	]
+);
+while($arPaysystem = $dbExcludedPaysystem->fetch()) {
+	$arExcludedPaysystems[] = $arPaysystem['ID'];
+}
+$arFilter['!PAY_SYSTEM_ID'] = $arExcludedPaysystems;
+
+
 $arCompanies = \Bitrix\Sale\CompanyTable::getList([])->fetchAll();
 
 $arCompanies[] = [
