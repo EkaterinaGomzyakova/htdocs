@@ -102,8 +102,6 @@
     text-align: center;
     border: 1px solid #285B4D;
     border-radius: 50px;
-    margin-right: 5px;
-    margin-bottom: 5px;
     transition: all ease .2s;
 }
 
@@ -151,5 +149,3 @@
 .brands-switch-list .item.active .name a {
     color: #FFF !important;
 }
-
-

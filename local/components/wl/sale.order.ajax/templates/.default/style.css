@@ -2302,7 +2302,7 @@ div[class*="bx-sls"] .bx-ui-sls-clear:hover:before {
     right: auto;
     bottom: auto;
     left: auto;
-    background-position: left top 0px;
+    background-position: center;
     background-size: contain !important;
     background-repeat: no-repeat !important
 }
@@ -2381,7 +2381,7 @@ div[class*="bx-sls"] .bx-ui-sls-clear:hover:before {
 }
 
 #bx-soa-order .bx-soa-pp-desc-container .bx-soa-pp-company .bx-soa-pp-company-image {
-    margin: 5px 0 0;
+    margin: 5px 5px 0px 0px;
     background: transparent;
     cursor: default;
     border-radius: 0
@@ -3089,6 +3089,18 @@ div[class*="bx-sls"] .bx-ui-sls-clear:hover:before {
 
 #bx-soa-order input[type="text"], #bx-soa-order input[type="password"], #bx-soa-order input[type="email"], #bx-soa-order select, #bx-soa-order textarea {
     font-size: 14px
+}
+
+#boxberrySelectPvzWidget a {
+    display: flex;
+    font-weight: 400;
+    font-size: 14px;
+    padding: 10px;
+}
+
+#boxberrySelectPvzWidget a img {
+    height: 17px;
+    width: auto;
 }
 
 @media (max-width: 1174px) {

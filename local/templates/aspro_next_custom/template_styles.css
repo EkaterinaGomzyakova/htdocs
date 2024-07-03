@@ -17310,7 +17310,7 @@ div.item-title a span {
     margin: 0 -6px
 }
 
-body .catalog_section_list .item_block {
+.catalog_section_list .item_block {
     padding: 0;
     margin: 0 0 -1px -1px
 }
@@ -17324,8 +17324,10 @@ body .catalog_section_list .item_block {
     font-size: 12px;
     padding: 20px;
     vertical-align: top;
-    border: 1px solid #f2f2f2;
-    transition: box-shadow ease .2s, border ease-out .2s
+    transition: box-shadow ease .2s, border ease-out .2s;
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 5px;
 }
 
 .catalog_section_list .section_item:hover {
@@ -24894,7 +24896,8 @@ body .table-type-block.item-views .row>div .item {
 }
 
 .group_description_block.bottom {
-    padding: 20px 0
+    padding: 20px 0;
+    line-height: 1.5em;
 }
 
 ul.slider_navigation.top_big .flex-direction-nav {
