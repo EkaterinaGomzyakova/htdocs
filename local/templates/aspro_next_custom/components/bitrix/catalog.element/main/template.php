@@ -132,8 +132,12 @@ $storeItemAmountHtml = function (int $itemId) use ($arItemIDs, $arResult): strin
                 }
             }
             $quantityHtml = CNext::GetQuantityArray($amount, $useItemIds)['HTML'];
+
+            global $USER;
+
             $quantityHtml = '<div class="store-amount-details-title">'
                 . $arResult['AMOUNT']['STORES'][$storeKey]['TITLE']
+                . (($USER->IsAdmin()) ? " ($amount)" : '')
                 . '</div> <div class="store-amount-details-quantity">'
                 . $quantityHtml
                 . '</div>';
