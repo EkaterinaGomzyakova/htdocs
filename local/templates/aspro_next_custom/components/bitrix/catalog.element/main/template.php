@@ -3,6 +3,7 @@
 use Bitrix\Main\Context;
 use Bitrix\Main\Localization\Loc;
 use Bitrix\Main\Grid\Declension;
+use WL\SnailShop;
 
 if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
 
@@ -133,11 +134,11 @@ $storeItemAmountHtml = function (int $itemId) use ($arItemIDs, $arResult): strin
             }
             $quantityHtml = CNext::GetQuantityArray($amount, $useItemIds)['HTML'];
 
-            global $USER;
+            CModule::IncludeModule("snailshop");
 
             $quantityHtml = '<div class="store-amount-details-title">'
                 . $arResult['AMOUNT']['STORES'][$storeKey]['TITLE']
-                . (($USER->IsAdmin()) ? " ($amount)" : '')
+                . ((SnailShop::userIsStaff()) ? " ($amount)" : '')
                 . '</div> <div class="store-amount-details-quantity">'
                 . $quantityHtml
                 . '</div>';

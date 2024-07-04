@@ -1,4 +1,5 @@
 <?php
+
 namespace SnailShop\Controller;
 
 
@@ -18,10 +19,18 @@ class Goods extends Controller
                 new Csrf(),
                 new Authentication()
             ]],
+            'getGadgetProductInfo' => ['prefilters' => [
+                new Csrf(),
+                new Authentication()
+            ]],
+            'saveGadgetProductInfo' => ['prefilters' => [
+                new Csrf(),
+                new Authentication()
+            ]],
         ];
     }
 
-    function flushReserveAction(int $productId)
+    public function flushReserveAction(int $productId)
     {
         \CModule::IncludeModule("wl.snailshop");
 
@@ -40,9 +49,9 @@ class Goods extends Controller
         }
 
 
-        if($arProduct['TYPE'] == 3 ) {//has SKU
+        if ($arProduct['TYPE'] == 3) { //has SKU
             $dbChildProducts = \CIBlockElement::GetList([], ['PROPERTY_CML2_LINK' => $productId], false, false, ['ID', 'IBLOCK_ID']);
-            while($arChildProduct = $dbChildProducts->Fetch()) {
+            while ($arChildProduct = $dbChildProducts->Fetch()) {
                 $arProduct = Product::getList([
                     'filter' => ['ID' => $arChildProduct['ID']],
                     'select' => ['ID', 'QUANTITY', 'QUANTITY_RESERVED'],
@@ -55,7 +64,6 @@ class Goods extends Controller
                     'QUANTITY_RESERVED' => 0
                 ]);
             }
-
         } else {
             $quantity = (int)$arProduct['QUANTITY'];
             $quantityReserved = (int)$arProduct['QUANTITY_RESERVED'];
@@ -63,6 +71,50 @@ class Goods extends Controller
                 'QUANTITY' => $quantity + $quantityReserved,
                 'QUANTITY_RESERVED' => 0
             ]);
+        }
+    }
+
+    public function getGadgetProductInfoAction(int $productId)
+    {
+        if ($productId > 0) {
+            $arProductInfo = [];
+            $arProductInfo['BASE'] = \CCatalogProduct::GetByID($productId);
+
+            $arIblockElement = \CIBlockElement::GetByID($productId)->fetch();
+            $arProductInfo['BASE']['NAME'] = $arIblockElement['NAME'];
+
+            $dbStoreProduct = \CCatalogStoreProduct::GetList([], ['PRODUCT_ID' => $productId], false, false);
+            while ($arStoreProduct = $dbStoreProduct->Fetch()) {
+                $arProductInfo['STORES'][$arStoreProduct['STORE_ID']] = $arStoreProduct;
+            }
+
+            if (empty($arProductInfo['STORES'])) {
+                throw new \Exception('Не удалось получить остатки!');
+            }
+
+            return $arProductInfo;
+        } else {
+            throw new \Exception('Не задан ID товара');
+        }
+    }
+
+    public function saveGadgetProductInfoAction(int $productId, array $amount)
+    {
+        if ($productId > 0 && !empty($amount)) {
+            $totalQuantity = 0;
+            foreach ($amount as $storeId => $quantity) {
+                $totalQuantity += $quantity;
+                $arStoreProductRow = \CCatalogStoreProduct::GetList([], ['STORE_ID' => $storeId, 'PRODUCT_ID' => $productId], false, false, ['ID'])->Fetch();
+                if (empty($arStoreProductRow)) {
+                    throw new \Exception('Не записать остатки!');
+                }
+                \CCatalogStoreProduct::Update($arStoreProductRow['ID'], ['AMOUNT' => $quantity, 'QUANTITY_RESERVED' => 0]);
+            }
+
+            $availableFlag = ($amount > 0) ? 'Y' : 'N';
+            \CCatalogProduct::Update($productId, ['QUANTITY' => $totalQuantity, 'QUANTITY_RESERVED' => 0, 'AVAILABLE' => $availableFlag]);
+        } else {
+            throw new \Exception('Не задан ID товара или информация об остатках');
         }
     }
 }
