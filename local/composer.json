@@ -9,7 +9,10 @@
         "longman/telegram-bot": "^0.82.0",
         "setasign/tfpdf": "1.33",
         "setasign/fpdf": "^1.8",
-        "setasign/fpdi": "^2.6"
+        "setasign/fpdi": "^2.6",
+
+        "symfony/var-dumper": "^5.4",
+        "unisender/api-wrapper": "^1.6"
     },
     "replace": {
         "psr/log": "*",
