@@ -1,10 +1,25 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Каталог косметики");?>
+$APPLICATION->SetTitle("Каталог косметики");
 
-<? if(isset($_REQUEST['q'])) {
+if(isset($_REQUEST['q'])) {
 	$_REQUEST['q'] = '"' . $_REQUEST['q'] . '"';
 	$_REQUEST['q'] = str_replace('""', '"', $_REQUEST['q']); //replace double quotes
-} ?>
+}
+
+// контроль кеша, состояния на складах
+$rsStoreProduct = \Bitrix\Catalog\StoreProductTable::getList(array(
+    'order' => ['PRODUCT_ID' => 'asc', 'STORE_ID' => 'asc'],
+    'filter' => ['STORE.ACTIVE' => 'Y'],
+));
+$arProductInStores = [];
+while($arStoreProduct=$rsStoreProduct->fetch()) {
+    $data = $arStoreProduct['STORE_ID'] . ',' . $arStoreProduct['AMOUNT'] . ',' . $arStoreProduct['QUANTITY_RESERVED'] . ',';
+    if (!isset($arProductInStores[$arStoreProduct['PRODUCT_ID']]))
+        $arProductInStores[$arStoreProduct['PRODUCT_ID']] = $data;
+    else
+        $arProductInStores[$arStoreProduct['PRODUCT_ID']] .= $data;
+}
+?>
 
 <div class="visible-xs mobile-search">
 	<?if(!isset($_REQUEST['q'])) {?>
@@ -498,6 +513,7 @@ $APPLICATION->SetTitle("Каталог косметики");?>
 				"ACTION_CODE" => "action",
 			),
 		),
+        'CACHE_CONTROL_STORE_STATUS' => $arProductInStores
     ),
 	false
 );?><?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
