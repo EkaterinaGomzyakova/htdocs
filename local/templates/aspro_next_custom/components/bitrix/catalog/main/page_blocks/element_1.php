@@ -1,4 +1,46 @@
-<?$ElementID = $APPLICATION->IncludeComponent(
+<?php
+/** @var array $arParams */
+/** @var array $arResult */
+/** @var array $arRegion */
+/** @var array $arSection */
+/** @var array $arTheme */
+/** @var CBitrixComponent $component */
+
+global $APPLICATION;
+$ElementID = 0;
+// здесь нужно получить ID элемента, чтобы ниже установить контроль кеша в случае кеширования
+if ($arParams["CACHE_TYPE"] !== "N") {
+    ob_start();
+    $ElementID = $APPLICATION->IncludeComponent(
+        "bitrix:catalog.element",
+        "",
+        array(
+            "SEF_URL_TEMPLATES" => $arParams["SEF_URL_TEMPLATES"],
+            "IBLOCK_TYPE" => $arParams["IBLOCK_TYPE"],
+            "IBLOCK_ID" => $arParams["IBLOCK_ID"],
+            "ELEMENT_ID" => $arResult["VARIABLES"]["ELEMENT_ID"],
+            "ELEMENT_CODE" => $arResult["VARIABLES"]["ELEMENT_CODE"],
+            "SECTION_ID" => $arResult["VARIABLES"]["SECTION_ID"],
+            "SECTION_CODE" => $arResult["VARIABLES"]["SECTION_CODE"],
+            "SECTION_URL" => $arResult["FOLDER"] . $arResult["URL_TEMPLATES"]["section"],
+            "DETAIL_URL" => $arResult["FOLDER"] . $arResult["URL_TEMPLATES"]["element"],
+            "CACHE_TYPE" => $arParams["CACHE_TYPE"],
+            "CACHE_TIME" => $arParams["CACHE_TIME"],
+            "CACHE_GROUPS" => "N",
+            "SET_CANONICAL_URL" => "N",
+            "SET_LAST_MODIFIED" => "N",
+            "SET_META_KEYWORDS" => "N",
+            "SET_META_DESCRIPTION" => "N",
+            "SET_TITLE" => "N",
+            "SET_BROWSER_TITLE" => "N",
+            "SET_STATUS_404" => "N",
+        ),
+        $component
+    );
+    ob_end_clean();
+}
+
+$ElementID = $APPLICATION->IncludeComponent(
 	"bitrix:catalog.element",
 	"main",
 	Array(
@@ -175,6 +217,9 @@
 		"ADDITIONAL_GALLERY_PROPERTY_CODE" => $arParams["ADDITIONAL_GALLERY_PROPERTY_CODE"],
 		"ADDITIONAL_GALLERY_OFFERS_PROPERTY_CODE" => $arParams["ADDITIONAL_GALLERY_OFFERS_PROPERTY_CODE"],
 		"BLOCK_ADDITIONAL_GALLERY_NAME" => $arParams["BLOCK_ADDITIONAL_GALLERY_NAME"],
+
+        // контроль кеша, значение зависит от состояния на складах
+        "CACHE_CONTROL_STORE_REMAINDERS" => $arParams['CACHE_CONTROL_STORE_STATUS'][$ElementID],
 	),
 	$component
-);?>
+);
