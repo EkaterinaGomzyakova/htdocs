@@ -22,9 +22,6 @@ $result['BASKET_ITEM_RENDER_DATA'] = array();
 
 foreach ($this->basketItems as $row)
 {
-	// dump(CNext::GetTotalCount(['ID' => $row['PRODUCT_ID']], ['STORES' => 1]));
-	// dump([$row['PRODUCT_ID'], $row['QUANTITY'], $row['CHECK_MAX_QUANTITY']]);
-
 	$availableQuantity = CNext::GetTotalCount(['ID' => $row['PRODUCT_ID']], ['STORES' => \WL\SnailShop::getDefaultStore()['ID']]);
 	if(!$availableQuantity) {
 		$row['NOT_AVAILABLE'] = true;

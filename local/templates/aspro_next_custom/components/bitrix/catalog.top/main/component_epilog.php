@@ -5,15 +5,14 @@
 
 if (!empty($arResult['ITEMS_ID'])) {
     $wishIDs = \WL\WishList::getListID($arResult['ITEMS_ID']);
-//    dump($wishIDs);
 } ?>
 <script>
-    $(document).ready(function () {
-        <?if(!empty($wishIDs)):?>
-        <?foreach ($wishIDs as $itemID):?>
-        $('.wish_item_button .wish_item.to[data-item="<?=$itemID?>"]').hide();
-        $('.wish_item_button .wish_item.in[data-item="<?=$itemID?>"]').show();
-        <?endforeach;?>
-        <?endif;?>
+    $(document).ready(function() {
+        <? if (!empty($wishIDs)) : ?>
+            <? foreach ($wishIDs as $itemID) : ?>
+                $('.wish_item_button .wish_item.to[data-item="<?= $itemID ?>"]').hide();
+                $('.wish_item_button .wish_item.in[data-item="<?= $itemID ?>"]').show();
+            <? endforeach; ?>
+        <? endif; ?>
     });
 </script>

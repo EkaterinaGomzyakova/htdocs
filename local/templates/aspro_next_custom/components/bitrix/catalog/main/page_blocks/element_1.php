@@ -199,5 +199,3 @@ $ElementID = $APPLICATION->IncludeComponent(
 	),
 	$component
 );
-
-dump($arParams['ELEMENT_ID']);

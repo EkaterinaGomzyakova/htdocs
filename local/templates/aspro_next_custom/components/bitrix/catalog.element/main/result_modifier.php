@@ -47,9 +47,6 @@ if (empty($arResult['SKU_ID_TO_CODE'])) {
 	}
 }
 
-// dump($arResult['SKU_ID_TO_CODE']);
-// dump($arResult['OFFERS'][0]['DISPLAY_PROPERTIES']);
-
 $displayPreviewTextMode = array(
 	'H' => true,
 	'E' => true,
