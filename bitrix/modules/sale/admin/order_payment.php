@@ -361,6 +361,14 @@ $headers = array(
 		"sort"      => "ORDER.ACCOUNT_NUMBER",
 		"default"   => false
 	),
+	/* WL Custom */
+	array(
+		"id"        => "ORDER_USER_ID",
+		"content"   => "ID Покупателя",
+		"sort"      => "ORDER_USER_ID",
+		"default"   => true
+	),
+	/* end WL Custom */
 	array(
 		"id"        => "ORDER_USER_NAME",
 		"content"   => GetMessage("SALE_ORDER_USER_NAME"),
@@ -593,6 +601,9 @@ while ($payment = $dbResultList->Fetch())
 	$row->AddField("PAID", ($payment['PAID'] == 'Y') ? GetMessage("PAYMENT_ORDER_PAID_YES"): GetMessage("PAYMENT_ORDER_PAID_NO"));
 	$row->AddField("PAY_SYSTEM_NAME", "<a href='sale_pay_system_edit.php?ID=".$payment['PAY_SYSTEM_ID']."&lang=".$lang."'>".htmlspecialcharsbx($payment['PAY_SYSTEM_NAME'])."</a>");
 	$row->AddField("COMPANY_BY", "<a href='sale_pay_system_edit.php?ID=".$payment['COMPANY_ID']."&lang=".$lang."'>".htmlspecialcharsbx($payment['COMPANY_BY_NAME'])."</a>");
+	/* WL Custom */
+	$row->AddField("ORDER_USER_ID", $payment['ORDER_USER_ID']);
+	/* end WL Custom */
 	$row->AddField("ORDER_USER_NAME", "<a href='/bitrix/admin/user_edit.php?ID=".$payment['ORDER_USER_ID']."&lang=".$lang."'>".$userName."</a>");
 	$row->AddField("RESPONSIBLE_BY", "<a href=\"user_edit.php?ID=".$payment['RESPONSIBLE_ID']."\">".htmlspecialcharsbx($payment['RESPONSIBLE_BY_NAME'])." ".htmlspecialcharsbx($payment['RESPONSIBLE_BY_LAST_NAME'])."</a>");
 	$arActions = array();

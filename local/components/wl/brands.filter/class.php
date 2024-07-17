@@ -56,7 +56,7 @@ class BrandsFilterComponent extends CBitrixComponent
 
             $this->arResult['ITEMS'] = [];
             $rows = CIBlockSection::GetList(
-                ['NAME' => 'ASC'],
+                $this->arParams['SORT'],
                 ['IBLOCK_ID' => $this->arParams['CATALOG_IBLOCK_ID'], 'ID' => $sectionsIDs, 'ACTIVE' => 'Y'],
                 false,
                 ['ID', 'NAME']

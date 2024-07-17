@@ -43,7 +43,8 @@ $arElement = CNextCache::CIblockElement_GetList(array("CACHE" => array("TAG" => 
         'CATALOG_IBLOCK_ID' => GOODS_IBLOCK_ID,
         'CATALOG_PROPERTY_BRAND' => 'BRAND',
         'CACHE_TIME' => $arParams['CACHE_TIME'],
-        'FILTER_NAME' => 'arBrandFilter'
+        'FILTER_NAME' => 'arBrandFilter',
+		'SORT' => ['SORT' => 'ASC'],
     ], false);
     ?>
     <? include_once(__DIR__ . "/sort.php"); ?>
