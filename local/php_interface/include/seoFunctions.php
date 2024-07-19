@@ -50,13 +50,13 @@ $eventManager->addEventHandler("iblock", "OnTemplateGetFunctionClass","onStripTa
 function onStripTagsEventHandler(Bitrix\Main\Event $event) {
      $arParam = $event->getParameters();
      $functionClass = $arParam[0];
-     if (is_string($functionClass) && class_exists($functionClass) && $functionClass=='striptags'){
+     if (is_string($functionClass) && class_exists($functionClass) && $functionClass=='wlstriptags'){
         $result = new Bitrix\Main\EventResult(1, $functionClass);
         return $result;
      }
 }
 
-class striptags extends Bitrix\Iblock\Template\Functions\FunctionBase
+class wlstriptags extends Bitrix\Iblock\Template\Functions\FunctionBase
 {
     public function onPrepareParameters(\Bitrix\Iblock\Template\Entity\Base $entity, $parameters)
      {
