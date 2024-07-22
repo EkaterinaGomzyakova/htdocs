@@ -995,7 +995,7 @@
     position: fixed;
     right: 10px;
     z-index: 9999;
-    bottom: 15px;
+    bottom: 85px;
 }
 
 .fly-btn-feedback__item {
@@ -1010,9 +1010,8 @@
     background-color: #F5F4F9;
     cursor: pointer;
     padding: 12px;
-    margin-bottom: 20px;
     transition: all 0.2s ease-in;
-    bottom: 50px;
+    bottom: 0px;
 }
 
 .fly-btn-feedback__item:hover {
