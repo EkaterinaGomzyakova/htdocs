@@ -17,6 +17,6 @@ function shutdown_callback(){
         }
 
         AddMessage2Log(['type' => $errno, 'message' => $errstr, 'file' => $errfile, 'line' => $errline]);
-        mail('director@weblipka.ru', 'Clanbeauty PHP error', 'Смотри лог: https://clanbeauty.ru/dev_log.txt');
+        mail('director@weblipka.ru', 'Clanbeauty PHP error', 'РЎРјРѕС‚СЂРё Р»РѕРі: https://clanbeauty.ru/dev_log.txt');
     }
 }

@@ -12,10 +12,7 @@ if(strpos($_SERVER['REQUEST_URI'], '/bitrix/') === 0) {
 }
 
 // подключаемые файлы
-$requireFiles = [
-    '/local/vendor/autoload.php'
-];
-$requireFiles += array_map(
+$requireFiles = array_map(
     static fn($file) => '/local/php_interface/include/' . $file . '.php',
     [
         'const', 'CatalogActionDiscount', 'fillBarcodeProperty', 'paymentRestrictions',
@@ -24,6 +21,7 @@ $requireFiles += array_map(
 	    'seoFunctions', 'eventsLog', 'restrictMoreThanOneCoupon', 'onSdekSend', 'dump', 'shutdown', 'Unisender'
     ]
 );
+array_unshift($requireFiles, '/local/vendor/autoload.php');
 foreach ($requireFiles as $requireFile) {
 	if (file_exists($_SERVER["DOCUMENT_ROOT"] . $requireFile)) {
 		require_once $_SERVER['DOCUMENT_ROOT'] . $requireFile;
