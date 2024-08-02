@@ -1,7 +1,10 @@
-<?
+<?php
+global $APPLICATION;
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
-$APPLICATION->SetTitle("Плати частями");
-?><img alt="Плати частями" src="logo.svg" class="chastyami-logo">
+$APPLICATION->SetTitle("Плати частями в интернет-магазине ClanBeauty.ru");
+$APPLICATION->SetPageProperty('title', "Плати частями в интернет-магазине ClanBeauty.ru");
+?>
+<img alt="Плати частями" src="logo.svg" class="chastyami-logo">
 <p>
 	Плати частями — новый сервис, позволяющий разделить оплату за товар на 4 равные части. Первая часть списывается сразу, оставшиеся платежи через каждые 2 недели.
 </p>
@@ -46,4 +49,6 @@ $APPLICATION->SetTitle("Плати частями");
 		width: 250px;
 		margin-bottom: 20px;
 	}
-</style><? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/footer.php"); ?>
+</style>
+<?php
+require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/footer.php");
