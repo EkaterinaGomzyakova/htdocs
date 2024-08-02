@@ -1,7 +1,9 @@
-<?
+<?php
+global $APPLICATION;
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Бренды производителей косметики");
-?><?$APPLICATION->IncludeComponent(
+$APPLICATION->SetTitle("Бренды косметики в интернет-магазине ClanBeauty.ru");
+$APPLICATION->SetPageProperty('title', "Корейские и американские бренды косметики в интернет-магазине ClanBeauty.ru");
+$APPLICATION->IncludeComponent(
 	"bitrix:news", 
 	"brands", 
 	array(
@@ -143,4 +145,5 @@ $APPLICATION->SetTitle("Бренды производителей космети
 		"SORT_REGION_PRICE" => "BASE",
 	),
 	false
-);?><?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
+);
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");
