@@ -1,19 +1,27 @@
-<?
+<?php
+global $APPLICATION;
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
-$APPLICATION->SetTitle("Косметика со скидкой");
+$APPLICATION->SetTitle("Косметика со скидкой ClanBeauty.ru");
+$APPLICATION->SetPageProperty('title', "Косметика со скидкой в интернет-магазине ClanBeauty.ru");
 
 $GLOBALS['arFilter']['PROPERTY_HIT'] = 101;
 $GLOBALS['arFilter']['!SECTION_ID'] = 167; //Пробники
 
-$isAjax = "N";
-if (isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == "xmlhttprequest" && isset($_GET["ajax_get"]) && $_GET["ajax_get"] == "Y" || (isset($_GET["ajax_basket"]) && $_GET["ajax_basket"] == "Y")) {
-    $isAjax = "Y";
-}
-?>
-<? if ($isAjax == "N") { ?>
+$isAjax = (
+    isset($_SERVER["HTTP_X_REQUESTED_WITH"], $_GET["ajax_get"])
+    && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === "xmlhttprequest"
+    && $_GET["ajax_get"] === 'Y'
+) || (
+    isset($_GET["ajax_basket"])
+    && $_GET["ajax_basket"] === 'Y'
+) ? 'Y' : 'N';
+
+if ($isAjax === 'N') {
+    ?>
     <div class="ajax_load">
-<? } ?>
-<? $APPLICATION->IncludeComponent(
+    <?php
+}
+$APPLICATION->IncludeComponent(
     "bitrix:catalog.section",
     'catalog_block',
     array(
@@ -120,8 +128,10 @@ if (isset($_SERVER["HTTP_X_REQUESTED_WITH"]) && strtolower($_SERVER['HTTP_X_REQU
         "STORES" => ['1'],
         'COMPATIBLE_MODE' => 'Y',
     ), false
-); ?>
-<? if ($isAjax == "N") { ?>
+);
+if ($isAjax === 'N') {
+    ?>
     </div>
-<? } ?>
-<? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/footer.php"); ?>
+    <?php
+}
+require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/footer.php");
