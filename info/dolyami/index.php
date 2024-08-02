@@ -1,6 +1,8 @@
-<?
+<?php
+global $APPLICATION;
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Оплата Долями");
+$APPLICATION->SetTitle("Оплата Долями в интернет-магазине ClanBeauty.ru");
+$APPLICATION->SetPageProperty('title', "Оплата Долями в интернет-магазине ClanBeauty.ru");
 ?>
 <div class="dolyami-info">
 	<img src="logo.svg" class="logo">
@@ -64,4 +66,5 @@ $APPLICATION->SetTitle("Оплата Долями");
 		top: 4px;
 	}
 </style>
-<?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
+<?php
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");
