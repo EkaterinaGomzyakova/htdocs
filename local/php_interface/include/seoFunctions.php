@@ -20,24 +20,15 @@ function ifFilledSeoClass(Bitrix\Main\Event $event) {
 
 class iffilled extends Bitrix\Iblock\Template\Functions\FunctionBase
 {
-   public function onPrepareParameters(\Bitrix\Iblock\Template\Entity\Base $entity, $parameters)
-   {
-      $arguments = array();
-      /** @var \Bitrix\Iblock\Template\NodeBase $parameter */
-      foreach ($parameters as $parameter)
-      {
-         $arguments[] = $parameter->process($entity);
-      }
-      return $arguments;
-   }
-
-   public function calculate(array $parameters)
-   {
-      if(isset($parameters[0]) && $parameters[0] && isset($parameters[1])) {
-         return sprintf($parameters[1], $parameters[0]);
-      }
-      return "";
-   }
+    public function calculate(array $parameters)
+    {
+        if (count($parameters) < 2) {
+            return '';
+        }
+        $format = array_pop($parameters);
+        while (count($parameters) && empty($value = array_shift($parameters)));
+        return empty($value) ? '' : sprintf($format, $value);
+    }
 }
 
 /**
