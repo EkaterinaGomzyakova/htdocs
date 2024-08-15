@@ -32,6 +32,10 @@ p {
     color: #295C53;
 }
 
+.container {
+    margin: 0 15px;
+}
+
 body {
     background-size: cover;
     background-position: center top;
@@ -348,120 +352,6 @@ h1 {
     background-image: url(../img/8marta-2.png);
 }
 
-.davines-top {
-    background-image: url(../img/davines-bg.jpg);
-    padding: 40px 40px 80px 40px;
-    text-align: center;
-    margin-top: 60px;
-}
-
-.container {
-    margin: 0 15px;
-}
-
-.davines-top img {
-    max-width: 250px;
-    margin: 0 auto;
-    display: block;
-    margin-top: 40px;
-}
-
-.davines-logo {
-    display: block;
-    max-width: 320px;
-    height: 80px;
-    background-image: url('../img/davines-logo.svg');
-    background-repeat: no-repeat;
-    background-position: center;
-    margin: 0 auto;
-}
-
-.davines-top h2 {
-    color: #FFF3E6;
-    font-weight: 400;
-    text-transform: uppercase;
-    margin-bottom: 40px;
-    font-family: 'Cormorant', serif;
-}
-
-.davines-top .btn-white {
-    display: inline-block;
-    color: black;
-    border-color: black;
-    width: 250px;
-    font-size: 19px;
-}
-
-.davines-wrapper {
-    padding: 0px 15px;
-    padding-top: 50px;
-}
-
-.davines-wrapper h2 {
-    text-transform: uppercase;
-    font-family: 'Cormorant', serif;
-    font-size: 40px;
-    margin-top: 70px;
-}
-
-.davines-services {
-    padding-left: 0px;
-    counter-reset: item;
-    list-style-type: none;
-}
-
-.davines-services li::before {
-    content: "0"counter(item);
-    counter-increment: item;
-    font-weight: 600;
-}
-
-.davines-services li::after {
-    content: '';
-    width: calc(100% - 22px);
-    display: block;
-    border-top: 2px solid #295C52;
-    position: absolute;
-    right: 0;
-    top: 9px;
-}
-
-.davines-services li {
-    position: relative;
-    margin-bottom: 50px;
-}
-
-.davines-price {
-    background: #295C4F;
-    color: #FFF3E6;
-    padding: 45px 15px 50px 15px;
-    font-size: 15px;
-    margin: 0px -15px;
-}
-
-.davines-price table td {
-    padding: 10px 10px;
-    border-right: 1px solid #FFF3E6;
-    border-left: 1px solid #FFF3E6;
-}
-
-.davines-price table tr:first-child td {
-    border: 1px solid #FFF3E6;
-}
-
-.davines-price table tr:last-child td {
-    border-bottom: 1px solid #FFF3E6;
-}
-
-.davines-price table {
-    border-collapse: collapse;
-    margin-bottom: 50px;
-}
-
-.davines-price p {
-    text-align: center;
-}
-
 .icon.icon-price-arrow {
     background-image: url('../img/price-arrow.svg');
     width: 20px;
@@ -500,13 +390,6 @@ input[type=text], input[type=tel], select {
     border: unset;
     flex: 1 0;
     margin-left: 10px;
-}
-
-.davines_form_content {
-    padding: 20px 0px;
-    background: #295C4F;
-    color: #FFF3E6;
-    margin-top: 1px;
 }
 
 .form_footer a {
