@@ -47,6 +47,13 @@ $arFilter = [];
 if ($filter_deny_sms == "Y") {
 	$arFilter["UF_DENY_SMS"] = false;
 }
+$arDeliveries = [];
+$dbDeliveries = Bitrix\Sale\Delivery\Services\Table::getList([
+	'select' => ['ID', 'NAME']
+]);
+while ($arDelivery = $dbDeliveries->fetch()) {
+	$arDeliveries[$arDelivery['ID']] = $arDelivery;
+}
 
 $arResult = [];
 
@@ -92,7 +99,7 @@ while ($arUser = $dbUsers->fetch()) {
 		$arUsers[$arUser['ID']]['TOTAL_SUM'] = $arUserOrder['SUM_PAID'];
 	}
 
-	$dbLastOrder = CSaleOrder::GetList(['DATE_INSERT' => "DESC"], ["STATUS_ID" => "F", "PAYED" => "Y", "USER_ID" => $arUser['ID']], false, ["nPageSize" => 1], ["DATE_INSERT", "SUM_PAID"]);
+	$dbLastOrder = CSaleOrder::GetList(['DATE_INSERT' => "DESC"], ["STATUS_ID" => "F", "PAYED" => "Y", "USER_ID" => $arUser['ID']], false, ["nPageSize" => 1], ["ID", "DATE_INSERT"]);
 	if ($arLastOrder = $dbLastOrder->Fetch()) {
 		if ($_REQUEST['set_filter'] == "Y" && isset($_REQUEST["filter_insert_date_from"]) && isset($_REQUEST["filter_insert_date_to"])) {
 			if (strtotime($arLastOrder['DATE_INSERT']) > strtotime($_REQUEST['filter_insert_date_from'] . " 00:00:00") && strtotime($arLastOrder['DATE_INSERT']) < strtotime($_REQUEST['filter_insert_date_to'] . " 23:59:59")) {
@@ -103,11 +110,13 @@ while ($arUser = $dbUsers->fetch()) {
 		} else {
 			$arUsers[$arUser['ID']]['LAST_ORDER_DATE'] = $arLastOrder['DATE_INSERT'];
 		}
+		$d7order = \Bitrix\Sale\Order::load($arLastOrder['ID']);
+		$deliveryId = current($d7order->getDeliverySystemId());
+		$arUsers[$arUser['ID']]['DELIVERY_NAME'] = $arDeliveries[$deliveryId]['NAME'];
 	} else {
 		unset($arUsers[$arUser['ID']]);
 	}
 }
-
 
 
 global $by, $order;
@@ -140,6 +149,7 @@ $lAdmin->AddHeaders(array(
 	array("id" => "PHONE", "content" => "Телефон",  "sort" => "PHONE", "default" => true, "align" => "left"),
 	array("id" => "DISCOUNT", "content" => "Скидка",  "sort" => "DISCOUNT", "default" => true, "align" => "left"),
 	array("id" => "LAST_ORDER_DATE", "content" => "Последний заказ",  "sort" => "LAST_ORDER_DATE", "default" => true, "align" => "left"),
+	array("id" => "DELIVERY_NAME", "content" => "Последняя служба доставки",  "sort" => "DELIVERY_NAME", "default" => true, "align" => "left"),
 	array("id" => "TOTAL_SUM", "content" => "Сумма покупок",  "sort" => "TOTAL_SUM", "default" => true, "align" => "left"),
 	array("id" => "DENY_SMS", "content" => "Отказ от смс",  "sort" => "DENY_SMS", "default" => true, "align" => "left"),
 ));

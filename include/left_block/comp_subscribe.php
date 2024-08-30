@@ -1,10 +1,8 @@
-<?if(!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();?>
-
-
-<!—div class=‘subscribe_wrap'>
-	<?$APPLICATION->IncludeComponent(
-		"bitrix:subscribe.form", 
-		"main", 
+<? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die(); ?>
+<div class="subscribe_wrap">
+	<? $APPLICATION->IncludeComponent(
+		"bitrix:subscribe.form",
+		"main",
 		array(
 			"AJAX_MODE" => "N",
 			"SHOW_HIDDEN" => "N",
@@ -21,9 +19,9 @@
 			"LK" => "Y",
 			"COMPONENT_TEMPLATE" => "main",
 			"USE_PERSONALIZATION" => "Y",
-			"PAGE" => SITE_DIR."personal/subscribe/",
-			"URL_SUBSCRIBE" => SITE_DIR."personal/subscribe/"
+			"PAGE" => SITE_DIR . "personal/subscribe/",
+			"URL_SUBSCRIBE" => SITE_DIR . "personal/subscribe/"
 		),
 		false
-	);?>
-</div—>
+	); ?>
+</div>

@@ -166,7 +166,8 @@ foreach ($arCompanies as $company) {
 	if ($arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'] > 0) {
 		$arResult['ITEMS'][$company['ID']] = [
 			'MEDIAN_CHECK_SUM' => CurrencyFormat(round($arCompanyInfo[$company['ID']]['TOTAL_SUM'] / $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'], 2), "RUB"),
-			'MEDIAN_PRODUCT_COUNT' => round($arCompanyInfo[$company['ID']]['TOTAL_PRODUCT_COUNT'] / $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'], 2) . " шт",
+			'MEDIAN_PRODUCT_COUNT' => round($arCompanyInfo[$company['ID']]['TOTAL_PRODUCT_COUNT'] / $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'], 2),
+			'PRODUCT_COUNT' => $arCompanyInfo[$company['ID']]['TOTAL_PRODUCT_COUNT'],
 			'COMPANY' => $company['NAME'],
 			'ORDER_COUNT' => $arCompanyInfo[$company['ID']]['TOTAL_ORDER_COUNT'],
 			'SUM' => CurrencyFormat($arCompanyInfo[$company['ID']]['TOTAL_SUM'], 'RUB'),
@@ -179,6 +180,7 @@ $arHeaders = array(
 	array("id" => "COMPANY", "content" => "Магазин",  "sort" => "COMPANY", "default" => true, "align" => "left"),
 	array("id" => "MEDIAN_CHECK_SUM", "content" => "Средний чек", "sort" => "MEDIAN_CHECK_SUM", "default" => true),
 	array("id" => "MEDIAN_PRODUCT_COUNT", "content" => "Среднее кол-во товаров в чеке",  "sort" => "MEDIAN_PRODUCT_COUNT", "default" => true, "align" => "left"),
+	array("id" => "PRODUCT_COUNT", "content" => "Кол-во товаров",  "sort" => "PRODUCT_COUNT", "default" => true, "align" => "left"),
 	array("id" => "ORDER_COUNT", "content" => "Кол-во чеков",  "sort" => "ORDER_COUNT", "default" => true, "align" => "left"),
 	array("id" => "SUM", "content" => "Сумма",  "sort" => "SUM", "default" => true, "align" => "left"),
 

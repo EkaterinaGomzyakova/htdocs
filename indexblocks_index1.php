@@ -163,7 +163,8 @@ $APPLICATION->IncludeComponent(
         'CACHE_TIME' => '3600',
         'COMPONENT_TEMPLATE' => 'promo_swiper',
         'FILTER_NAME' => 'arShowPromoOnMainFilter',
-        'CATALOG' => '/promo/'
+        'CATALOG' => '/promo/',
+		'SET_TITLE' => 'N'
     ),
     false
 ); ?>
