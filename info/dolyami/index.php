@@ -1,8 +1,11 @@
-<?
+<?php
+global $APPLICATION;
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Оплата Долями");
-?><div class="dolyami-info">
- <img src="logo.svg" class="logo">
+$APPLICATION->SetTitle("Оплата Долями в интернет-магазине ClanBeauty.ru");
+$APPLICATION->SetPageProperty('title', "Оплата Долями в интернет-магазине ClanBeauty.ru");
+?>
+<div class="dolyami-info">
+	<img src="logo.svg" class="logo">
 	<h2>Оплатите с Долями только 25% стоимости покупки</h2>
 	<p>
 		 Оставшиеся три платежа спишутся автоматически с шагом в две недели
@@ -94,5 +97,6 @@ $APPLICATION->SetTitle("Оплата Долями");
 		left: 0px;
 		top: 4px;
 	}
-</style> <br>
- <br><?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
+</style>
+<?php
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");

@@ -1,33 +1,32 @@
-<? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
-<?
-global $isShowSale, $isShowCatalogSections, $isShowCatalogElements, $isShowMiddleAdvBottomBanner, $isShowBlog, $USER;
-CModule::IncludeModule("wl.snailshop");
-?>
+<?php
+if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
 
-<? $APPLICATION->IncludeComponent(
+global $APPLICATION, $isShowSale, $arRegion, $isShowCompany, $isShowCatalogSections, $arShowPromoOnMainFilter, $isShowCatalogElements, $isShowMiddleAdvBottomBanner, $isShowBlog, $USER;
+CModule::IncludeModule("wl.snailshop");
+
+$APPLICATION->IncludeComponent(
 	"wl:flashsale",
 	".default",
 	[
 		'XML_ID' => 'BANNER',
 	]
-); ?>
-
+);
+?>
 
 <div class="maxwidth-theme">
 	<div class="visible-xs mobile-search">
-		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/top_page/search.title.catalog.page.php"); ?>
+        <?php include($_SERVER['DOCUMENT_ROOT'] .  "/include/top_page/search.title.catalog.page.php"); ?>
 	</div>
 
 	<div class="move-to-catalog visible-xs visible-sm">
 		<a class="btn btn-lg btn-default" href="/catalog/">Каталог</a>
-		<?/*<a class="btn btn-lg btn-default new_year" href="/catalog/new_year/"><span class="fa fa-tree"></span> Новый год</a>*/ ?>
+        <?php /*<a class="btn btn-lg btn-default new_year" href="/catalog/new_year/"><span class="fa fa-tree"></span> Новый год</a>*/ ?>
 		<a class="btn btn-lg btn-default" href="/info/brands/">Бренды</a>
 	</div>
 </div>
 
 <div class="maxwidth-theme index-banner">
-	<? global $USER;
-
+    <?php
     $APPLICATION->IncludeComponent(
 		"aspro:com.banners.next",
 		"top_big_banners_swiper",
@@ -58,7 +57,8 @@ CModule::IncludeModule("wl.snailshop");
 			"CATALOG" => "/catalog/"
 		),
 		false
-	); ?>
+	);
+    ?>
 </div>
 
 <div class="maxwidth-theme">
@@ -70,7 +70,8 @@ CModule::IncludeModule("wl.snailshop");
 </div>
 
 
-<? $APPLICATION->IncludeComponent(
+<?php
+$APPLICATION->IncludeComponent(
 	"bitrix:news.list",
 	"skin-types",
 	array(
@@ -127,18 +128,20 @@ CModule::IncludeModule("wl.snailshop");
 		"AJAX_OPTION_HISTORY" => "N",
 		"AJAX_OPTION_ADDITIONAL" => ""
 	)
-); ?>
+);
 
-<? if ($isShowCatalogSections || $isShowCatalogElements || $isShowMiddleAdvBottomBanner) : ?>
-	<div class="maxwidth-theme">
-		<h1>Косметика</h1>
-		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/mainpage/comp_catalog_hit.php"); ?>
-		<? include($_SERVER['DOCUMENT_ROOT'] .  "/include/mainpage/comp_adv_middle.php"); ?>
-	</div>
-<? endif; ?>
+if ($isShowCatalogSections || $isShowCatalogElements || $isShowMiddleAdvBottomBanner) {
+    ?>
+    <div class="maxwidth-theme">
+        <h1>Интернет-магазин косметики ClanBeauty.ru</h1>
+        <?php
+        include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_catalog_hit.php");
+        include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_adv_middle.php");
+        ?>
+    </div>
+    <?php
+}
 
-<?
-global $arShowPromoOnMainFilter;
 //TODO включить, если потребуется фильтрация по свойству SHOW_ON_INDEX_PAGE
 //$arShowPromoOnMainFilter = ['PROPERTY_SHOW_ON_INDEX_PAGE_VALUE' => 'Y'];
 $APPLICATION->IncludeComponent(
@@ -161,57 +164,82 @@ $APPLICATION->IncludeComponent(
         'CACHE_GROUPS' => 'N',
         'CACHE_TYPE' => 'A',
         'CACHE_TIME' => '3600',
+        'SET_TITLE' => 'N',
+        'SET_BROWSER_TITLE' => 'N',
+        'SET_META_KEYWORDS' => 'N',
+        'SET_META_DESCRIPTION' => 'N',
+        'SET_LAST_MODIFIED' => 'N',
         'COMPONENT_TEMPLATE' => 'promo_swiper',
         'FILTER_NAME' => 'arShowPromoOnMainFilter',
         'CATALOG' => '/promo/',
 		'SET_TITLE' => 'N'
     ),
     false
-); ?>
+);
 
-<? if ($isShowSale) : ?>
-	<div class="maxwidth-theme">
-		<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_tizers.php"); ?>
+if ($isShowSale) { ?>
+    <div class="maxwidth-theme">
+        <?php
+        include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_tizers.php");
+        include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_catalog_sections.php");
+        include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_articles.php");
+        ?>
+    </div>
+    <?php
+}
 
-		<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_catalog_sections.php"); ?>
+if ($isShowBlog) {
+    ?>
+    <div class="maxwidth-theme">
+        <?php
+        include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_blog.php");
+        ?>
+    </div>
+    <?php
+}
 
-		<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_articles.php"); ?>
-	</div>
-<? endif; ?>
+include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_bottom_banners.php");
+?>
 
-<? if ($isShowBlog) : ?>
-	<div class="maxwidth-theme">
-		<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_blog.php"); ?>
-	</div>
-<? endif; ?>
+    <div class="maxwidth-theme">
+        <?php
+        if ($isShowCompany) {
 
-<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_bottom_banners.php"); ?>
+            ?>
+            <div class="company_bottom_block">
+                <div class="row wrap_md">
+                    <div class="col-md-2 col-sm-2 hidden-xs img">
+                        <?php
+                        include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/company/front_img.php");
+                        ?>
+                    </div>
+                    <div class="col-md-10 col-sm-10 big">
+                        <?php
+                        if ($arRegion) {
+                            echo $arRegion['DETAIL_TEXT'];
+                        } else {
+                            include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/company/front_info.php");
+                        }
+                        ?>
+                    </div>
+                </div>
+            </div>
+            <?php
+        }
+        include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_brands.php");
+        ?>
+    </div>
 
-<div class="maxwidth-theme">
-	<? global $arRegion, $isShowCompany; ?>
-	<? if ($isShowCompany) : ?>
-		<div class="company_bottom_block">
-			<div class="row wrap_md">
-				<div class="col-md-2 col-sm-2 hidden-xs img">
-					<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/company/front_img.php"); ?>
-				</div>
-				<div class="col-md-10 col-sm-10 big">
-					<? if ($arRegion) : ?>
-						<?= $arRegion['DETAIL_TEXT']; ?>
-					<? else : ?>
-						<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/company/front_info.php"); ?>
-					<? endif; ?>
-				</div>
-			</div>
-		</div>
-	<? endif; ?>
-	<? include($_SERVER['DOCUMENT_ROOT'] . "/include/mainpage/comp_brands.php"); ?>
-</div>
-
-<? if (!$USER->isAuthorized() || ($USER->isAuthorized() && empty($USER->getEmail()) && !$USER->isAdmin())) { ?>
-	<div id="unisender-subscribe-form" data-url="https://cp.unisender.com/ru/v5/subscribe-form/view/6zai5bef64kyrfrfpuao75z1ewtrjpjidjxeqxqo" data-settings="6j1786swr54mjmsrpdbu6ueqjs7p8er48a7ejk15h8kjk65gf1wyo" style="display: none"></div>
-	<script src="https://sf2df4j6wzf.s3.eu-central-1.amazonaws.com/popups/popup.js"></script>
-	<script>
-		window.popupForSubscriptionsForm("https://apig.unisender.com");
-	</script>
-<? } ?>
+<?php
+if (!$USER->isAuthorized() || ($USER->isAuthorized() && empty($USER->getEmail()) && !$USER->isAdmin())) {
+    ?>
+    <div id="unisender-subscribe-form"
+         data-url="https://cp.unisender.com/ru/v5/subscribe-form/view/6zai5bef64kyrfrfpuao75z1ewtrjpjidjxeqxqo"
+         data-settings="6j1786swr54mjmsrpdbu6ueqjs7p8er48a7ejk15h8kjk65gf1wyo" style="display: none"></div>
+    <script src="https://sf2df4j6wzf.s3.eu-central-1.amazonaws.com/popups/popup.js"></script>
+    <script>
+        window.popupForSubscriptionsForm("https://apig.unisender.com");
+    </script>
+    <?php
+}
+?>

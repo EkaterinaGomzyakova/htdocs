@@ -1,8 +1,8 @@
-<?
+<?php
+global $APPLICATION;
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Акции и промокоды");
-?>
-<?$APPLICATION->IncludeComponent(
+$APPLICATION->SetPageProperty('title', "Акции и промокоды в интернет-магазине ClanBeauty.ru");
+$APPLICATION->IncludeComponent(
 	"bitrix:news", 
 	"promo", 
 	array(
@@ -136,4 +136,5 @@ $APPLICATION->SetTitle("Акции и промокоды");
 		)
 	),
 	false
-);?><?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
+);
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");

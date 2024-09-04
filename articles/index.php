@@ -1,10 +1,10 @@
-<?
+<?php
+global $APPLICATION, $isMenu;
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Блог");
-global $isMenu;
+$APPLICATION->SetTitle("Интернет-магазин косметики ClanBeauty.ru");
+$APPLICATION->SetPageProperty('title', "Статьи и советы от интернет-магазина ClanBeauty.ru");
 $isMenu = true;
-?>
-<?$APPLICATION->IncludeComponent(
+$APPLICATION->IncludeComponent(
 	"bitrix:news", 
 	"news", 
 	array(
@@ -151,5 +151,5 @@ $isMenu = true;
 		)
 	),
 	false
-);?>
-<?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
+);
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");
