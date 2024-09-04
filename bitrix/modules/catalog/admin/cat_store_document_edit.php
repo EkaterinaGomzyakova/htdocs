@@ -1128,16 +1128,6 @@ if (isset($elementFields["BAR_CODE"]))
 	$visibleHeaderIds[] = "BARCODE";
 }
 
-/* WL Custom */
-if ($docType == 'A') {
-	$arHeaders[] = array(
-		"id" => "RETAIL_PRICE",
-		"content" => 'Розничная цена',
-	);
-	$visibleHeaderIds[] = "RETAIL_PRICE";
-}
-/* WL Custom end */
-
 $lAdmin->AddHeaders($arHeaders);
 if (!empty($visibleHeaderIds))
 {
@@ -1232,7 +1222,7 @@ if(is_array($arResult["ELEMENT"]))
 		}
 		if (isset($elementFields["NET_PRICE"]))
 		{
-			/* WL Custom */
+			/* WL Custom, added required */
 			$row->AddViewField("PURCHASING_PRICE", '<div> <input required class="adm-detail-required-field" name="PRODUCT['.$arRes['ID'].'][PURCHASING_PRICE]" onchange="recalculateRow('.$arRes['ID'].');" id="CAT_DOC_PURCHASING_PRICE_'.$arRes['ID'].'" value="'.$value['PURCHASING_PRICE'].'" type="text" size="10"'.$isDisable.'></div>');
 			/* WL Custom end */
 		}
@@ -1303,24 +1293,6 @@ if(is_array($arResult["ELEMENT"]))
 			}
 			$row->AddViewField("BARCODE", '<div id="CAT_BARCODE_DIV_BIND_'.$arRes['ID'].'" align="center">'.$inputBarcode.'</div>');
 		}
-
-		/* WL Custom */
-		if ($docType == 'A') {
-			$value['RETAIL_PRICE'] = $arResult['PRICES'][$value['ELEMENT_ID']]['PRICE'];
-			$html = '<div>';
-			$name = 'PRODUCT[' . $arRes['ID'] . '][RETAIL_PRICE]';
-			$id = 'CAT_DOC_RETAIL_PRICE_' . $arRes['ID'];
-			$html .= '<div class="change-retail-price">';
-			$html .= '<input name="' . $name . '" id="' . $id . '" value="' . $value['RETAIL_PRICE'] . '" type="text" size="10"' . $isDisable . '>';
-			$html .= '<button ' . $isDisable . 'data-product-id="' . $value['ELEMENT_ID'] . '" data-price="' . $arResult['PRICES'][$value['ELEMENT_ID']]['ID'] . '" class="adm-btn adm-btn-save js-recalc-price">Записать цену</button> <a target="_blank" class="adm-btn adm-btn-copy" href="/local/admin/generateStickers.php?ID%5B%5D=' . $value['ELEMENT_ID'] . '">Этикетки</a>';
-			$html .= '</div>';
-			$html .= '</div>';
-			$row->AddViewField(
-				"RETAIL_PRICE",
-				$html
-			);
-		}
-		/* WL Custom end */
 
 		$arActions = array();
 		if (!$bReadOnly)
@@ -2585,24 +2557,6 @@ if (!empty($readyFunc))
 unset($readyFunc);
 ?>
 </script>
-<?//WL custom ?>
-<script>
-	$(document).on('click', '.js-recalc-price', function () {
-		if(confirm('Обновить цены?')){
-				let val = $(this).parent().find('input').first().val();
-				let priceID = $(this).data('price');
-				let productID = $(this).data('product-id');
-
-				if(val > 0){
-					$.post('/local/ajax/change-price.php', {action: 'changePrice', price_id: priceID, product_id: productID, value: val}, function (response) {
-					}, 'json');
-				}
-		}
-		return false;
-	});
-</script>
-<?//WL custom end ?>
-
 <?php
 endif;
 if ($isAjaxDocumentRequest)

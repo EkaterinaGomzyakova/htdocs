@@ -74,7 +74,10 @@ $filterFields = [
 	'filter_pay_voucher_num',
 	'filter_user_id',
 	'filter_user_login',
-	'filter_user_email'
+	'filter_user_email',
+    /* WL Custom */
+    'filter_order_online'
+    /* WL Custom end */
 ];
 
 $currentFilter = $lAdmin->InitFilter($filterFields);
@@ -159,6 +162,20 @@ if ($currentFilter['filter_company_id'] !== '' && $currentFilter['filter_company
 {
 	$arFilter['COMPANY_ID'] = $currentFilter['filter_company_id'];
 }
+
+/* WL Custom */
+$arFilter['ORDER.PROPERTY.CODE'] = 'ORDER_CREATED_BY_BUYER';
+if ($currentFilter['filter_order_online'] !== '' && $currentFilter['filter_order_online'] !== 'NOT_REF')
+{
+    $filter_order_online = (int) $currentFilter['filter_order_online'];
+    $arFilter['ORDER.PROPERTY.VALUE'] = $filter_order_online ? 'Y' : 'N';
+    if ((int) $currentFilter['filter_order_online']) {
+        // Перед (или после отбора) связанных заказов следует игнорировать фильтр по COMPANY_ID, т.к. заказы оформленные на сайте всегда связаны с COMPANY_ID = 1
+        unset($arFilter['COMPANY_ID']);
+    }
+}
+/* WL Custom end */
+
 if ($currentFilter['filter_account_num'] !== '')
 {
 	$arFilter['ORDER.ACCOUNT_NUMBER'] = $currentFilter['filter_account_num'];
@@ -355,6 +372,14 @@ $headers = array(
 		"sort"      => "ORDER_ID",
 		"default"   => true
 	),
+    /* WL Custom */
+    array(
+        "id"        => "ORDER_ONLINE",
+        "content"   => GetMessage("SALE_ORDER_ONLINE"),
+        "sort"      => "ORDER_ONLINE",
+        "default"   => false
+    ),
+    /* WL Custom end */
 	array(
 		"id"        => "ACCOUNT_NUMBER",
 		"content"   => GetMessage("SALE_ACCOUNT_NUMBER"),
@@ -491,6 +516,7 @@ $select = array(
 	'ORDER_USER_LAST_NAME' => 'ORDER.USER.LAST_NAME',
 	'ORDER_USER_ID' => 'ORDER.USER_ID',
 	'ORDER_RESPONSIBLE_ID' => 'ORDER.RESPONSIBLE_ID',
+    'ORDER_ONLINE' => 'ORDER.PROPERTY.VALUE',
 );
 
 $params = [
@@ -603,6 +629,7 @@ while ($payment = $dbResultList->Fetch())
 	$row->AddField("COMPANY_BY", "<a href='sale_pay_system_edit.php?ID=".$payment['COMPANY_ID']."&lang=".$lang."'>".htmlspecialcharsbx($payment['COMPANY_BY_NAME'])."</a>");
 	/* WL Custom */
 	$row->AddField("ORDER_USER_ID", $payment['ORDER_USER_ID']);
+	$row->AddField("ORDER_ONLINE", $payment['ORDER_ONLINE'] === 'Y' ? GetMessage("SALE_ORDER_ONLINE_1") : GetMessage("SALE_ORDER_ONLINE_0"));
 	/* end WL Custom */
 	$row->AddField("ORDER_USER_NAME", "<a href='/bitrix/admin/user_edit.php?ID=".$payment['ORDER_USER_ID']."&lang=".$lang."'>".$userName."</a>");
 	$row->AddField("RESPONSIBLE_BY", "<a href=\"user_edit.php?ID=".$payment['RESPONSIBLE_ID']."\">".htmlspecialcharsbx($payment['RESPONSIBLE_BY_NAME'])." ".htmlspecialcharsbx($payment['RESPONSIBLE_BY_LAST_NAME'])."</a>");
@@ -675,6 +702,17 @@ $oFilter->Begin();
 			<option value=""><?=GetMessage("PAYMENT_ORDER_PAID_ALL") ?></option>
 			<?foreach($companies as $company) { ?>
 					<option value="<?=$company['ID']?>"<?=$filter_company_id == $company['ID'] ? ' selected' : ''?>><?=$company['NAME']?></option>
+			<? } ?>
+		</select>
+	</td>
+</tr>
+<tr>
+	<td><?=GetMessage("SALE_ORDER_ONLINE") ?>:</td>
+	<td>
+		<select name="filter_order_online">
+			<option value=""><?=GetMessage("SALE_ORDER_ONLINE_CLEAR") ?></option>
+			<?foreach([0, 1] as $key) { ?>
+					<option value="<?=$key?>"<?=$filter_order_online == $key ? ' selected' : ''?>><?=GetMessage("SALE_ORDER_ONLINE_" . $key) ?></option>
 			<? } ?>
 		</select>
 	</td>

@@ -7,7 +7,7 @@ use WL\SnailShop;
         $('.delivery-status').parents('.adm-bus-table-container').first().hide();
         $('.payment-status').parents('.adm-bus-table-container').first().hide();
 
-        var result = new BX.MaskedInput({
+        new BX.MaskedInput({
             mask: '99.99.9999',
             input: document.querySelector('input[name="PROPERTIES[25]"]'),
             stopChangeEvent: true
@@ -41,6 +41,18 @@ use WL\SnailShop;
                 location.href = '/bitrix/admin/sale_order.php';
             }
         }
+
+        // let requiredRadio = document.querySelector('#order_properties_container .fwb').nextElementSibling.querySelector('input[type=radio]');
+
+        // requiredRadio.required = true;
+
+        // document.querySelectorAll('.adm-detail-content-btns input').addEventListener('click', function(event){
+        //     if(!requiredRadio.value) {
+        //         event.preventDefault();
+        //         alert('Выберите источник покупателя');
+        //         return false;
+        //     }
+        // });
     });
 </script>
 

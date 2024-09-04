@@ -171,7 +171,8 @@ $APPLICATION->IncludeComponent(
         'SET_LAST_MODIFIED' => 'N',
         'COMPONENT_TEMPLATE' => 'promo_swiper',
         'FILTER_NAME' => 'arShowPromoOnMainFilter',
-        'CATALOG' => '/promo/'
+        'CATALOG' => '/promo/',
+		'SET_TITLE' => 'N'
     ),
     false
 );
