@@ -411,7 +411,7 @@ if (!empty($arResult['ITEMS']))
 					'QUANTITY_FLOAT' => is_double($arOffer['CATALOG_MEASURE_RATIO']),
 					'MEASURE' => $arOffer['~CATALOG_MEASURE_NAME'],
 					'CAN_BUY' => ($arAddToBasketData['CAN_BUY'] ? 'Y' : $arOffer['CAN_BUY']),
-					'AVAILIABLE' => CNext::GetQuantityArray($arOffer['CATALOG_QUANTITY']),
+					'AVAILABLE' => CNext::GetQuantityArray($arOffer['CATALOG_QUANTITY']),
 					'CATALOG_SUBSCRIBE' => $arOffer['CATALOG_SUBSCRIBE'],
 					'BUY_URL' => $arOffer['~BUY_URL'],
 					'ADD_URL' => $arOffer['~ADD_URL'],

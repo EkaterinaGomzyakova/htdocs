@@ -13,7 +13,7 @@ if (isset($templateData['TEMPLATE_LIBRARY']) && !empty($templateData['TEMPLATE_L
     if ($loadCurrency) {
         ?>
         <script type="text/javascript">
-            BX.Currency.setCurrencies(<? echo $templateData['CURRENCIES']; ?>);
+            BX.Currency.setCurrencies(<?= $templateData['CURRENCIES']; ?>);
         </script>
         <?
     }
@@ -24,6 +24,8 @@ if (!empty($arResult['ITEMS_ID'])) {
 }
 
 $APPLICATION->AddViewContent('section_color', $arResult['UF_BACKGROUND_COLOR']);
+
+$APPLICATION->SetTitle($arResult['UF_H1'] ?: $arResult['NAME']);
 ?>
 <script>
     $(document).ready(function () {

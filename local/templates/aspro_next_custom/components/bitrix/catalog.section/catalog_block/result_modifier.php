@@ -366,7 +366,7 @@ if (!empty($arResult['ITEMS'])) {
 						'MEASURE' => $arOffer['~CATALOG_MEASURE_NAME'],
 						'CAN_BUY' => ($arAddToBasketData['CAN_BUY'] ? 'Y' : $arOffer['CAN_BUY']),
 						'CATALOG_SUBSCRIBE' => $arOffer['CATALOG_SUBSCRIBE'],
-						'AVAILIABLE' => CNext::GetQuantityArray($totalCount),
+						'AVAILABLE' => CNext::GetQuantityArray($totalCount),
 						'URL' => $arOffer['DETAIL_PAGE_URL'],
 						'SHOW_MEASURE' => ($arParams["SHOW_MEASURE"] == "Y" ? "Y" : "N"),
 						'SHOW_ONE_CLICK_BUY' => "N",
@@ -622,5 +622,5 @@ if (!empty($arResult['ITEMS'])) {
 $cp = $this->__component;
 if (is_object($cp)) {
 	$cp->arResult['ITEMS_ID'] = array_column($arResult['ITEMS'], 'ID');
-	$cp->SetResultCacheKeys(['ITEMS_ID', 'UF_BACKGROUND_COLOR']);
+	$cp->SetResultCacheKeys(['ITEMS_ID', 'UF_BACKGROUND_COLOR', 'UF_H1']);
 }

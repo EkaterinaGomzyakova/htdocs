@@ -249,7 +249,7 @@ switch ($GLOBALS['arrFilterProp']['PROPERTY_HIT_VALUE'][0]) {
     case '14 февраля':
         $arResult['DETAIL_SECTION_URL'] = '/offers/february_14/';
         break;
-    case 'К лету':
+    case 'На осень':
         $arResult['DETAIL_SECTION_URL'] = '/offers/recommend/';
         break;
 }
