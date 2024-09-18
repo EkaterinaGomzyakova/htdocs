@@ -83,20 +83,29 @@ if (!empty($arResult['ITEMS'])) {
     $boolConvert = isset($arResult['CONVERT_CURRENCY']['CURRENCY_ID']);
 
     if ($arResult['MODULES']['catalog']) {
-        if (!$boolConvert)
+        if (!$boolConvert) {
             $strBaseCurrency = CCurrency::GetBaseCurrency();
-
+        }
     }
 
     $arNewItemsList = array();
     foreach ($arResult['ITEMS'] as $key => $arItem) {
+        $arItem['WL_PREVIEW_SLIDER'] = [];
+        if (is_array($arItem['PROPERTIES']['MORE_PHOTO']['VALUE'])) {
+            $arItem['WL_PREVIEW_SLIDER'][] = $arItem['PREVIEW_PICTURE']['SRC'];
+
+            foreach ($arItem['PROPERTIES']['MORE_PHOTO']['VALUE'] as $imageId) {
+                $arItem['WL_PREVIEW_SLIDER'][] = CFile::GetPath($imageId);
+            }
+        }
+
         $arItem['CHECK_QUANTITY'] = false;
         if (!isset($arItem['CATALOG_MEASURE_RATIO']))
             $arItem['CATALOG_MEASURE_RATIO'] = 1;
         if (!isset($arItem['CATALOG_QUANTITY']))
             $arItem['CATALOG_QUANTITY'] = 0;
         $arItem['CATALOG_QUANTITY'] = (
-        0 < $arItem['CATALOG_QUANTITY'] && is_float($arItem['CATALOG_MEASURE_RATIO'])
+            0 < $arItem['CATALOG_QUANTITY'] && is_float($arItem['CATALOG_MEASURE_RATIO'])
             ? floatval($arItem['CATALOG_QUANTITY'])
             : intval($arItem['CATALOG_QUANTITY'])
         );
@@ -192,7 +201,6 @@ if (!empty($arResult['ITEMS'])) {
             foreach ($arItem['DISPLAY_PROPERTIES'] as $propKey => $arDispProp) {
                 if ('F' == $arDispProp['PROPERTY_TYPE'])
                     unset($arItem['DISPLAY_PROPERTIES'][$propKey]);
-
             }
         }
 
@@ -201,7 +209,7 @@ if (!empty($arResult['ITEMS'])) {
 
         $arItem['LAST_ELEMENT'] = 'N';
 
-        $arItem['PREVIEW_PICTURE'] = CFile::ResizeImageGet(CFile::GetFileArray($arItem['PREVIEW_PICTURE']['ID']), array('width'=>340, 'height'=>340), BX_RESIZE_IMAGE_PROPORTIONAL_ALT);
+        $arItem['PREVIEW_PICTURE'] = CFile::ResizeImageGet(CFile::GetFileArray($arItem['PREVIEW_PICTURE']['ID']), array('width' => 340, 'height' => 340), BX_RESIZE_IMAGE_PROPORTIONAL_ALT);
         $arItem['PREVIEW_PICTURE'] = array_change_key_case($arItem['PREVIEW_PICTURE'], CASE_UPPER);
 
         $dbReviews = CIBlockElement::GetList([], ['IBLOCK_ID' => REVIEWS_IBLOCK_ID, 'PROPERTY_OBJECT' => $arItem['ID'], 'ACTIVE' => "Y"]);
@@ -211,7 +219,7 @@ if (!empty($arResult['ITEMS'])) {
     }
 
     $arNewItemsList[$key]['LAST_ELEMENT'] = 'Y';
-    
+
     $arResult['ITEMS'] = $arNewItemsList;
     $arResult['SKU_PROPS'] = $arSKUPropList;
     $arResult['DEFAULT_PICTURE'] = $arEmptyPreview;
@@ -259,4 +267,3 @@ if (is_object($cp)) {
     $cp->arResult['ITEMS_ID'] = array_column($arResult['ITEMS'], 'ID');
     $cp->SetResultCacheKeys(array('ITEMS_ID'));
 }
-?>

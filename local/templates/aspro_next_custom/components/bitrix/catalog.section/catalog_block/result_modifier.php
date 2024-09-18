@@ -117,6 +117,16 @@ if (!empty($arResult['ITEMS'])) {
 
 	$arNewItemsList = array();
 	foreach ($arResult['ITEMS'] as $key => $arItem) {
+
+		$arItem['WL_PREVIEW_SLIDER'] = [];
+		if (is_array($arItem['PROPERTIES']['MORE_PHOTO']['VALUE'])) {
+			$arItem['WL_PREVIEW_SLIDER'][] = $arItem['PREVIEW_PICTURE']['SRC'];
+
+			foreach ($arItem['PROPERTIES']['MORE_PHOTO']['VALUE'] as $imageId) {
+				$arItem['WL_PREVIEW_SLIDER'][] = CFile::GetPath($imageId);
+			}
+		}
+
 		$arItem['CHECK_QUANTITY'] = false;
 		if (!isset($arItem['CATALOG_MEASURE_RATIO']))
 			$arItem['CATALOG_MEASURE_RATIO'] = 1;

@@ -16,19 +16,19 @@ while($arBrand = $dbBrands->Fetch()) {
 }
 
 $arElements = [];
-$arHeaders = ['NAME' => 'NAME', 'ALT_NAME' => 'ALT_NAME', 'ID' => 'ID', 'BARCODE' => 'BARCODE', 'PRICE' => 'PRICE', 'OLD_PRICE' => 'OLD_PRICE', 'VOLUME' => 'VOLUME', 'DISCOUNT_PERCENT' => 'DISCOUNT_PERCENT'];
+$arHeaders = ['NAME' => 'NAME', 'ALT_NAME' => 'ALT_NAME', 'ID' => 'ID', 'BARCODE' => 'BARCODE', 'PRICE' => 'PRICE', 'DISCOUNT10PRICE' => 'DISCOUNT10PRICE', 'OLD_PRICE' => 'OLD_PRICE', 'VOLUME' => 'VOLUME', 'DISCOUNT_PERCENT' => 'DISCOUNT_PERCENT'];
 $arElements[] = $arHeaders;
 
 $dbElements = CIblockElement::GetList(
 	[],
 	[
 		'IBLOCK_ID' => GOODS_IBLOCK_ID,
-		//'ACITVE' => 'Y',
+		'ACITVE' => 'Y',
 		'CATALOG_AVAILABLE' =>'Y',
 		//'!SECTION_ID' => [188, 123],
-		//'GLOBAL_ACTIVE' => 'Y',
-		'PROPERTY_BRAND' => array_keys($arBrands),
-		//'ID' => [774,863,864, 872, 873, 1001, 1074, 1237, 1301, 1302, 1338, 1347, 1350, 1362, 1366, 1367, 1475, 1512, 1513, 2443, 2582, 2631, 2721, 2723, 2726, 2729, 2733, 2737, 2738, 2872, 2874, 3018, 3081, 3448, 3449, 3865, 3940, 3999, 4007, 4162, 4329, 4424, 4485, 4495, 4615, 5100, 5101, 5205, 5367, 5398, 6208, 6355, 6359, 6360, 6361, 6362, 6887, 6910, 6977, 7379, 7561, 8251, 8836, 8945, 8947, 9549, 9552, 9553, 9563, 9571, 9595, 10021, 10024, 10064, 10104, 10347, 10969, 10975, 11156, 11164, 13049, 13118, 13315, 13535, 13536, 13537, 13554, 13559, 13599, 13815, 14012, 14017, 14150, 14154, 14343, 14344, 14345,  14540, 14541, 14651, 16533, 17092, 17260, 17388, 17389, 17390, 17432, 18230, 18231, 19066, 19120, 19121, 19122, 19454, 20794, 21200, 21460, 22113, 22116, 22121, 22242, 22275, 22352, 23520, 22277, 22310, 22311, 22312, 22313, 22314, 22315, 22316, 22317, 22318, 22319, 22320, 23491, 23492, 23493, 23512, 23513, 23514, 23515, 23516, 23517]
+		'GLOBAL_ACTIVE' => 'Y',
+		//'PROPERTY_BRAND' => array_keys($arBrands),
+		'ID' => [3121, 4495, 20265, 22341, 1187, 1394, 12631, 12634, 22230, 3865, 3374, 21460, 3373, 1374, 13025, 6327, 6331, 7357, 14124, 639, 870, 868, 8880, 22274, 13315, 864, 5084, 866, 3515, 1301, 1300, 20994, 4323, 1168, 13821, 4184, 25971, 26914, 26344, 26345, 8182, 8181, 13546, 1000, 3018, 22121, 22122, 22120, 27522, 27523]
 	],
 	false,
 	false,
@@ -43,8 +43,10 @@ while($arElement = $dbElements->Fetch()) {
 	if($arDiscountPrice['RESULT_PRICE']['DISCOUNT'] > 0) {
 		$price  = $arDiscountPrice['RESULT_PRICE']['DISCOUNT_PRICE'];
 		$oldPrice = $arDiscountPrice['RESULT_PRICE']['BASE_PRICE'];
+		$discount10price = $price;
 	} else {
 		$price  = $arDiscountPrice['RESULT_PRICE']['DISCOUNT_PRICE'];
+		$discount10price = number_format(round($price - $price * 0.10, 2), 2, '.', '');
 	}
 
 	$arElements[] = [
@@ -53,6 +55,7 @@ while($arElement = $dbElements->Fetch()) {
 		'ID' => $arElement['ID'],
 		'BARCODE' => $arElement['PROPERTY_BARCODE_VALUE'],
 		'PRICE' => $price,
+		'DISCOUNT10PRICE' => $discount10price,
 		'OLD_PRICE' => $oldPrice,
 		'VOLUME' => $arElement['PROPERTY_VOLUME_VALUE'],
 		'DISCOUNT_PERCENT' => $arDiscountPrice['RESULT_PRICE']['PERCENT'],
@@ -70,6 +73,6 @@ foreach ($arElements as $element)
 
 	$csvFile->SaveFile($filePath, $row);
 }
-echo '<a class="adm-btn adm-btn-green" href="/upload/pricetags.csv" download>Скачать</a>';
+echo '<a class="adm-btn adm-btn-green" href="/upload/pricetags.csv" download>Скачать ' . count($arElements) .  ' товаров</a>';
 
 

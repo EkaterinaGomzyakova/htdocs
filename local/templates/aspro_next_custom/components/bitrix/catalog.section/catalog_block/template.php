@@ -12,13 +12,13 @@
                 $templateLibrary[] = 'currency';
                 $currencyList = CUtil::PhpToJSObject($arResult['CURRENCIES'], false, true, true);
             }
-            $templateData = array(
+            $templateData = [
                 'TEMPLATE_LIBRARY' => $templateLibrary,
                 'CURRENCIES' => $currencyList
-            );
+            ];
             unset($currencyList, $templateLibrary);
 
-            $arParams["BASKET_ITEMS"] = ($arParams["BASKET_ITEMS"] ? $arParams["BASKET_ITEMS"] : array());
+            $arParams["BASKET_ITEMS"] = ($arParams["BASKET_ITEMS"] ? $arParams["BASKET_ITEMS"] : []);
 
             if (is_array($arParams['OFFERS_CART_PROPERTIES'])) {
                 $arOfferProps = implode(';', $arParams['OFFERS_CART_PROPERTIES']);
@@ -75,9 +75,10 @@
                                                         }
                                                     } else {
                                                         ?>
-                                                        <select name="<? echo $arParams['PRODUCT_PROPS_VARIABLE']; ?>[<? echo $propID; ?>]"><?
-                                                                                                                                            foreach ($propInfo['VALUES'] as $valueID => $value) {
-                                                                                                                                            ?>
+                                                        <select name="<? echo $arParams['PRODUCT_PROPS_VARIABLE']; ?>[<? echo $propID; ?>]">
+                                                            <?
+                                                            foreach ($propInfo['VALUES'] as $valueID => $value) {
+                                                            ?>
                                                                 <option value="<? echo $valueID; ?>" <? echo ($valueID == $propInfo['SELECTED'] ? '"selected"' : ''); ?>><? echo $value; ?></option>
                                                             <? } ?>
                                                         </select>
@@ -91,7 +92,7 @@
                             } ?>
                         </div>
                         <? $this->AddEditAction($arItem['ID'], $arItem['EDIT_LINK'], CIBlock::GetArrayByID($arParams["IBLOCK_ID"], "ELEMENT_EDIT"));
-                        $this->AddDeleteAction($arItem['ID'], $arItem['DELETE_LINK'], CIBlock::GetArrayByID($arParams["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BCS_ELEMENT_DELETE_CONFIRM')));
+                        $this->AddDeleteAction($arItem['ID'], $arItem['DELETE_LINK'], CIBlock::GetArrayByID($arParams["IBLOCK_ID"], "ELEMENT_DELETE"), ["CONFIRM" => GetMessage('CT_BCS_ELEMENT_DELETE_CONFIRM')]);
 
                         $arItem["strMainID"] = $this->GetEditAreaId($arItem['ID']);
                         $arItemIDs = CNext::GetItemsIDs($arItem);
@@ -104,7 +105,7 @@
                         $arAddToBasketData;
                         if (!$arItem["OFFERS"] || $arParams['TYPE_SKU'] !== 'TYPE_1') {
                             if ($arParams["SHOW_MEASURE"] == "Y" && $arItem["CATALOG_MEASURE"]) {
-                                $arMeasure = CCatalogMeasure::getList(array(), array("ID" => $arItem["CATALOG_MEASURE"]), false, false, array())->GetNext();
+                                $arMeasure = CCatalogMeasure::getList([], ["ID" => $arItem["CATALOG_MEASURE"]], false, false, [])->GetNext();
                                 $strMeasure = $arMeasure["SYMBOL_RUS"];
                             }
                             $arAddToBasketData = CNext::GetAddToBasketArray($arItem, $totalCount, $arParams["DEFAULT_COUNT"], $arParams["BASKET_URL"], false, $arItemIDs["ALL_ITEM_IDS"], 'small', $arParams);
@@ -118,69 +119,82 @@
                                 <div class="image_wrapper_block">
                                     <div class="stickers">
                                         <? $prop = ($arParams["STIKERS_PROP"] ? $arParams["STIKERS_PROP"] : "HIT"); ?>
-                                        <? if (is_array($arItem["PROPERTIES"][$prop]["VALUE_XML_ID"])) : ?>
+                                        <? if (is_array($arItem["PROPERTIES"][$prop]["VALUE_XML_ID"])) { ?>
                                             <? foreach ($arItem["PROPERTIES"][$prop]["VALUE_XML_ID"] as $key => $class) { ?>
                                                 <div>
                                                     <div class="sticker_<?= CUtil::translit($arItem["PROPERTIES"][$prop]["VALUE"][$key], "ru"); ?>"><?= $arItem["PROPERTIES"][$prop]["VALUE"][$key] ?></div>
                                                 </div>
                                             <? } ?>
-                                        <? endif; ?>
+                                        <? } ?>
                                         <? if ($arParams["SALE_STIKER"] && $arItem["PROPERTIES"][$arParams["SALE_STIKER"]]["VALUE"]) { ?>
                                             <div>
                                                 <div class="sticker_sale_text"><?= $arItem["PROPERTIES"][$arParams["SALE_STIKER"]]["VALUE"]; ?></div>
                                             </div>
                                         <? } ?>
                                     </div>
-                                    <? if ($arParams["DISPLAY_WISH_BUTTONS"] != "N" || $arParams["DISPLAY_COMPARE"] == "Y") : ?>
+                                    <? if ($arParams["DISPLAY_WISH_BUTTONS"] != "N" || $arParams["DISPLAY_COMPARE"] == "Y") { ?>
                                         <div class="like_icons">
-                                            <? if ($arParams["DISPLAY_WISH_BUTTONS"] != "N") : ?>
-                                                <? if (!$arItem["OFFERS"]) : ?>
-                                                    <? if ($USER->IsAuthorized()) : ?>
+                                            <? if ($arParams["DISPLAY_WISH_BUTTONS"] != "N") { ?>
+                                                <? if (!$arItem["OFFERS"]) { ?>
+                                                    <? if ($USER->IsAuthorized()) { ?>
                                                         <div class="wish_item_button">
                                                             <span title="<?= GetMessage('CATALOG_WISH') ?>" class="wish_item to" data-item="<?= $arItem["ID"] ?>" data-iblock="<?= $arItem["IBLOCK_ID"] ?>"><i></i></span>
                                                             <span title="<?= GetMessage('CATALOG_WISH_OUT') ?>" class="wish_item in added" style="display: none;" data-item="<?= $arItem["ID"] ?>" data-iblock="<?= $arItem["IBLOCK_ID"] ?>"><i></i></span>
                                                         </div>
-                                                    <? else : ?>
+                                                    <? } else { ?>
                                                         <div class="wish_item_button">
                                                             <span class="wish_item to" data-toggle="tooltip" title="<?= GetMessage('TOOLTIP_WISHIST') ?>"><i></i></span>
 
                                                         </div>
-                                                    <? endif; ?>
-                                                <? elseif ($arItem["OFFERS"] && !empty($arItem['OFFERS_PROP'])) : ?>
+                                                    <? } ?>
+                                                <? } elseif ($arItem["OFFERS"] && !empty($arItem['OFFERS_PROP'])) { ?>
                                                     <div class="wish_item_button" style="display: none;">
                                                         <span title="<?= GetMessage('CATALOG_WISH') ?>" class="wish_item to <?= $arParams["TYPE_SKU"]; ?>" data-item="" data-iblock="<?= $arItem["IBLOCK_ID"] ?>" data-offers="Y" data-props="<?= $arOfferProps ?>"><i></i></span>
                                                         <span title="<?= GetMessage('CATALOG_WISH_OUT') ?>" class="wish_item in added <?= $arParams["TYPE_SKU"]; ?>" style="display: none;" data-item="" data-iblock="<?= $arOffer["IBLOCK_ID"] ?>"><i></i></span>
                                                     </div>
-                                                <? endif; ?>
-                                            <? endif; ?>
-                                            <? if ($arParams["DISPLAY_COMPARE"] == "Y") : ?>
-                                                <? if (!$arItem["OFFERS"] || $arParams["TYPE_SKU"] !== 'TYPE_1') : ?>
+                                                <? } ?>
+                                            <? } ?>
+                                            <? if ($arParams["DISPLAY_COMPARE"] == "Y") { ?>
+                                                <? if (!$arItem["OFFERS"] || $arParams["TYPE_SKU"] !== 'TYPE_1') { ?>
                                                     <div class="compare_item_button">
                                                         <span title="<?= GetMessage('CATALOG_COMPARE') ?>" class="compare_item to" data-iblock="<?= $arParams["IBLOCK_ID"] ?>" data-item="<?= $arItem["ID"] ?>"><i></i></span>
                                                         <span title="<?= GetMessage('CATALOG_COMPARE_OUT') ?>" class="compare_item in added" style="display: none;" data-iblock="<?= $arParams["IBLOCK_ID"] ?>" data-item="<?= $arItem["ID"] ?>"><i></i></span>
                                                     </div>
-                                                <? elseif ($arItem["OFFERS"]) : ?>
+                                                <? } elseif ($arItem["OFFERS"]) { ?>
                                                     <div class="compare_item_button">
                                                         <span title="<?= GetMessage('CATALOG_COMPARE') ?>" class="compare_item to <?= $arParams["TYPE_SKU"]; ?>" data-iblock="<?= $arParams["IBLOCK_ID"] ?>" data-item=""><i></i></span>
                                                         <span title="<?= GetMessage('CATALOG_COMPARE_OUT') ?>" class="compare_item in added <?= $arParams["TYPE_SKU"]; ?>" style="display: none;" data-iblock="<?= $arParams["IBLOCK_ID"] ?>" data-item=""><i></i></span>
                                                     </div>
-                                                <? endif; ?>
-                                            <? endif; ?>
+                                                <? } ?>
+                                            <? } ?>
                                         </div>
-                                    <? endif; ?>
+                                    <? } ?>
                                     <a href="<?= $arItem["DETAIL_PAGE_URL"] ?>" class="thumb shine" id="<? echo $arItemIDs["ALL_ITEM_IDS"]['PICT']; ?>">
                                         <?
                                         $a_alt = ($arItem["IPROPERTY_VALUES"]["ELEMENT_PREVIEW_PICTURE_FILE_ALT"] ? $arItem["IPROPERTY_VALUES"]["ELEMENT_PREVIEW_PICTURE_FILE_ALT"] : $arItem["NAME"]);
                                         $a_title = ($arItem["IPROPERTY_VALUES"]["ELEMENT_PREVIEW_PICTURE_FILE_TITLE"] ? $arItem["IPROPERTY_VALUES"]["ELEMENT_PREVIEW_PICTURE_FILE_TITLE"] : $arItem["NAME"]);
                                         ?>
-                                        <? if (!empty($arItem["PREVIEW_PICTURE"]["ID"])) : ?>
+                                        <? if (!empty($arItem['WL_PREVIEW_SLIDER'])) { ?>
+                                            <div class="catalog-section-carousel" id="catalog-section-carousel-<?= $arItem['ID'] ?>">
+                                                <div class="catalog-section-carousel-images">
+                                                    <? foreach ($arItem['WL_PREVIEW_SLIDER'] as $key => $path) { ?>
+                                                        <img loading="lazy" <?= ($key === 0) ? '' : 'style="display:none"'; ?> data-image="<?= $arItem['ID'] . "-" . $key ?>" src="<?= $path ?>" alt="<?= $a_alt; ?>" title="<?= $a_title; ?>" />
+                                                    <? } ?>
+                                                </div>
+                                                <div class="catalog-section-carousel-dots">
+                                                    <? foreach ($arItem['WL_PREVIEW_SLIDER'] as $key => $path) { ?>
+                                                        <div class="catalog-section-carousel-dot" data-key="<?= $arItem['ID'] . "-" . $key ?>" style="width: <?= floor(100 / count($arItem['WL_PREVIEW_SLIDER'])) ?>%;"></div>
+                                                    <? } ?>
+                                                </div>
+                                            </div>
+                                        <? } elseif (!empty($arItem["PREVIEW_PICTURE"]["ID"])) { ?>
                                             <img loading="lazy" src="<?= $arItem["PREVIEW_PICTURE"]["SRC"] ?>" alt="<?= $a_alt; ?>" title="<?= $a_title; ?>" />
-                                        <? elseif (!empty($arItem["DETAIL_PICTURE"]["ID"])) : ?>
-                                            <? $img = CFile::ResizeImageGet($arItem["DETAIL_PICTURE"]['ID'], array("width" => 500, "height" => 500), BX_RESIZE_IMAGE_PROPORTIONAL, true); ?>
+                                        <? } elseif (!empty($arItem["DETAIL_PICTURE"]["ID"])) { ?>
+                                            <? $img = CFile::ResizeImageGet($arItem["DETAIL_PICTURE"]['ID'], ["width" => 500, "height" => 500], BX_RESIZE_IMAGE_PROPORTIONAL, true); ?>
                                             <img loading="lazy" src="<?= $img["src"] ?>" alt="<?= $a_alt; ?>" title="<?= $a_title; ?>" />
-                                        <? else : ?>
+                                        <? } else { ?>
                                             <img loading="lazy" src="<?= SITE_TEMPLATE_PATH ?>/images/no_photo_medium.png" alt="<?= $a_alt; ?>" title="<?= $a_title; ?>" />
-                                        <? endif; ?>
+                                        <? } ?>
                                     </a>
                                 </div>
                                 <div class="item_info <?= $arParams["TYPE_SKU"] ?>">
@@ -194,26 +208,26 @@
                                         </a>
                                     </div>
 
-                                    <? if ($arParams["SHOW_RATING"] == "Y") : ?>
+                                    <? if ($arParams["SHOW_RATING"] == "Y") { ?>
                                         <div class="rating">
                                             <? $APPLICATION->IncludeComponent(
                                                 "bitrix:iblock.vote",
                                                 "element_rating_front",
-                                                array(
+                                                [
                                                     "IBLOCK_TYPE" => $arParams["IBLOCK_TYPE"],
                                                     "IBLOCK_ID" => $arItem["IBLOCK_ID"],
                                                     "ELEMENT_ID" => $arItem["ID"],
                                                     "MAX_VOTE" => 5,
-                                                    "VOTE_NAMES" => array(),
+                                                    "VOTE_NAMES" => [],
                                                     "CACHE_TYPE" => $arParams["CACHE_TYPE"],
                                                     "CACHE_TIME" => $arParams["CACHE_TIME"],
                                                     "DISPLAY_AS_RATING" => 'vote_avg'
-                                                ),
+                                                ],
                                                 $component,
-                                                array("HIDE_ICONS" => "Y")
+                                                ["HIDE_ICONS" => "Y"]
                                             ); ?>
                                         </div>
-                                    <? endif; ?>
+                                    <? } ?>
 
                                     <? if (!empty($arItem['DISPLAY_PROPERTIES']['VOLUME']['DISPLAY_VALUE'])) { ?>
                                         <div class="list-props-wrapper">
@@ -227,8 +241,6 @@
                                             <span><?= GetMessage("CATALOG_REVIEWS_COUNT"); ?>:</span> <span class="reviews-count"><?= $arItem['REVIEWS_COUNT'] ?></span>
                                         </div>
                                     <? } ?>
-
-
 
                                     <div class="sa_block">
                                         <?= $arQuantityData["HTML"]; ?>
@@ -259,17 +271,14 @@
                                         <? } else { ?>
                                             <?
                                             $item_id = $arItem["ID"];
-                                            if (isset($arItem['PRICE_MATRIX']) && $arItem['PRICE_MATRIX']) // USE_PRICE_COUNT
-                                            {
-                                            ?>
-                                                <? if ($arItem['ITEM_PRICE_MODE'] == 'Q' && count($arItem['PRICE_MATRIX']['ROWS']) > 1) : ?>
+                                            if (isset($arItem['PRICE_MATRIX']) && $arItem['PRICE_MATRIX']) { ?>
+                                                <? if ($arItem['ITEM_PRICE_MODE'] == 'Q' && count($arItem['PRICE_MATRIX']['ROWS']) > 1) { ?>
                                                     <?= CNext::showPriceRangeTop($arItem, $arParams, GetMessage("CATALOG_ECONOMY")); ?>
-                                                <? endif; ?>
+                                                <? } ?>
                                                 <?= CNext::showPriceMatrix($arItem, $arParams, $strMeasure, $arAddToBasketData); ?>
                                                 <? $arMatrixKey = array_keys($arItem['PRICE_MATRIX']['MATRIX']);
                                                 $min_price_id = current($arMatrixKey); ?>
-                                            <?
-                                            } else {
+                                            <? } else {
                                                 $arCountPricesCanAccess = 0;
                                                 $min_price_id = 0; ?>
                                                 <? \Aspro\Functions\CAsproItem::showItemPrices($arParams, $arItem["PRICES"], $strMeasure, $min_price_id, 'N'); ?>
@@ -278,12 +287,14 @@
                                     </div>
                                     <? if ($arParams["SHOW_DISCOUNT_TIME"] == "Y" && $arParams['SHOW_COUNTER_LIST'] != 'N') { ?>
                                         <? $arUserGroups = $USER->GetUserGroupArray(); ?>
-                                        <? if ($arParams['SHOW_DISCOUNT_TIME_EACH_SKU'] != 'Y' || ($arParams['SHOW_DISCOUNT_TIME_EACH_SKU'] == 'Y' && !$arItem['OFFERS'])) : ?>
+                                        <? if ($arParams['SHOW_DISCOUNT_TIME_EACH_SKU'] != 'Y' || ($arParams['SHOW_DISCOUNT_TIME_EACH_SKU'] == 'Y' && !$arItem['OFFERS'])) { ?>
                                             <? $arDiscounts = CCatalogDiscount::GetDiscountByProduct($item_id, $arUserGroups, "N", $min_price_id, SITE_ID);
                                             $arDiscount = [];
 
-                                            if ($arDiscounts)
+                                            if ($arDiscounts) {
                                                 $arDiscount = current($arDiscounts);
+                                            }
+
                                             if ($arDiscount["ACTIVE_TO"] && $arDiscount['USE_COUPONS'] != "Y") {
                                             ?>
                                                 <div class="view_sale_block <?= ($arQuantityData["HTML"] ? '' : 'wq'); ?>">
@@ -294,7 +305,7 @@
                                                     </div>
                                                 </div>
                                             <? } ?>
-                                        <? else : ?>
+                                        <? } else { ?>
                                             <? if ($arItem['JS_OFFERS']) {
                                                 foreach ($arItem['JS_OFFERS'] as $keyOffer => $arTmpOffer2) {
                                                     $active_to = '';
@@ -316,7 +327,7 @@
                                                     <div class="title"><?= GetMessage("UNTIL_AKC"); ?></div>
                                                     <span class="countdown countdown_<?= $arItem["ID"] ?> values"></span>
                                                 </div>
-                                                <? if ($arQuantityData["HTML"]) : ?>
+                                                <? if ($arQuantityData["HTML"]) { ?>
                                                     <div class="quantity_block">
                                                         <div class="title"><?= GetMessage("TITLE_QUANTITY_BLOCK"); ?></div>
                                                         <div class="values">
@@ -326,50 +337,46 @@
                                                             </span>
                                                         </div>
                                                     </div>
-                                                <? endif; ?>
+                                                <? } ?>
                                             </div>
-                                        <? endif; ?>
+                                        <? } ?>
                                     <? } ?>
                                 </div>
                                 <div class="footer_button">
-                                    <? if (!$arItem["OFFERS"] || $arParams['TYPE_SKU'] !== 'TYPE_1') : ?>
+                                    <? if (!$arItem["OFFERS"] || $arParams['TYPE_SKU'] !== 'TYPE_1') { ?>
                                         <div class="counter_wrapp <?= ($arItem["OFFERS"] && $arParams["TYPE_SKU"] == "TYPE_1" ? 'woffers' : '') ?>">
-                                            <? if (($arAddToBasketData["OPTIONS"]["USE_PRODUCT_QUANTITY_LIST"] && $arAddToBasketData["ACTION"] == "ADD") && $arAddToBasketData["CAN_BUY"]) : ?>
+                                            <? if (($arAddToBasketData["OPTIONS"]["USE_PRODUCT_QUANTITY_LIST"] && $arAddToBasketData["ACTION"] == "ADD") && $arAddToBasketData["CAN_BUY"]) { ?>
                                                 <div class="counter_block hidden" data-offers="<?= ($arItem["OFFERS"] ? "Y" : "N"); ?>" data-item="<?= $arItem["ID"]; ?>">
                                                     <span class="minus" id="<? echo $arItemIDs["ALL_ITEM_IDS"]['QUANTITY_DOWN']; ?>">-</span>
                                                     <input type="text" class="text" id="<? echo $arItemIDs["ALL_ITEM_IDS"]['QUANTITY']; ?>" name="<? echo $arParams["PRODUCT_QUANTITY_VARIABLE"]; ?>" value="<?= $arAddToBasketData["MIN_QUANTITY_BUY"] ?>" />
                                                     <span class="plus" id="<? echo $arItemIDs["ALL_ITEM_IDS"]['QUANTITY_UP']; ?>" <?= ($arAddToBasketData["MAX_QUANTITY_BUY"] ? "data-max='" . $arAddToBasketData["MAX_QUANTITY_BUY"] . "'" : "") ?>>+</span>
                                                 </div>
-                                            <? endif; ?>
+                                            <? } ?>
 
-                                            <div id="<?= $arItemIDs["ALL_ITEM_IDS"]['BASKET_ACTIONS']; ?>" class="button_block <?= (($arAddToBasketData["ACTION"] == "ORDER"/*&& !$arItem["CAN_BUY"]*/) || !$arAddToBasketData["CAN_BUY"] || !$arAddToBasketData["OPTIONS"]["USE_PRODUCT_QUANTITY_LIST"] || $arAddToBasketData["ACTION"] == "SUBSCRIBE" ? "wide" : ""); ?>">
+                                            <div id="<?= $arItemIDs["ALL_ITEM_IDS"]['BASKET_ACTIONS']; ?>" class="button_block <?= (($arAddToBasketData["ACTION"] == "ORDER") || !$arAddToBasketData["CAN_BUY"] || !$arAddToBasketData["OPTIONS"]["USE_PRODUCT_QUANTITY_LIST"] || $arAddToBasketData["ACTION"] == "SUBSCRIBE" ? "wide" : ""); ?>">
                                                 <!--noindex-->
                                                 <?= $arAddToBasketData["HTML"] ?>
                                                 <!--/noindex-->
-                                                <? if (!$arAddToBasketData["CAN_BUY"]) : ?>
+                                                <? if (!$arAddToBasketData["CAN_BUY"]) { ?>
                                                     <div class="email-subscribe-description"><?= GetMessage('NOT_AVAILABLE_SEND_EMAIL') ?></div>
-                                                <? endif; ?>
+                                                <? } ?>
                                             </div>
                                         </div>
-                                        <?
-                                        if (isset($arItem['PRICE_MATRIX']) && $arItem['PRICE_MATRIX']) // USE_PRICE_COUNT
-                                        {
-                                        ?>
-                                            <? if ($arItem['ITEM_PRICE_MODE'] == 'Q' && count($arItem['PRICE_MATRIX']['ROWS']) > 1) : ?>
-                                                <? $arOnlyItemJSParams = array(
+                                        <? if (isset($arItem['PRICE_MATRIX']) && $arItem['PRICE_MATRIX']) { ?>
+                                            <? if ($arItem['ITEM_PRICE_MODE'] == 'Q' && count($arItem['PRICE_MATRIX']['ROWS']) > 1) { ?>
+                                                <? $arOnlyItemJSParams = [
                                                     "ITEM_PRICES" => $arItem["ITEM_PRICES"],
                                                     "ITEM_PRICE_MODE" => $arItem["ITEM_PRICE_MODE"],
                                                     "ITEM_QUANTITY_RANGES" => $arItem["ITEM_QUANTITY_RANGES"],
                                                     "MIN_QUANTITY_BUY" => $arAddToBasketData["MIN_QUANTITY_BUY"],
                                                     "ID" => $arItemIDs["strMainID"],
-                                                ) ?>
+                                                ]; ?>
                                                 <script type="text/javascript">
                                                     var <? echo $arItemIDs["strObName"]; ?>el = new JCCatalogSectionOnlyElement(<? echo CUtil::PhpToJSObject($arOnlyItemJSParams, false, true); ?>);
                                                 </script>
-                                            <? endif;
-                                            ?>
+                                            <? } ?>
                                         <? } ?>
-                                    <? elseif ($arItem["OFFERS"]) : ?>
+                                    <? } elseif ($arItem["OFFERS"]) { ?>
                                         <? if (empty($arItem['OFFERS_PROP'])) { ?>
                                             <div class="offer_buy_block buys_wrapp woffers">
                                                 <?
@@ -384,7 +391,7 @@
                                                 <div class="counter_wrapp"></div>
                                             </div>
                                         <? } ?>
-                                    <? endif; ?>
+                                    <? } ?>
                                 </div>
                             </div>
                         </div>
@@ -408,22 +415,20 @@
     <? } ?>
 <? } else { ?>
     <script>
-        // $(document).ready(function(){
         $('.sort_header').animate({
             'opacity': '1'
         }, 500);
-        // })
     </script>
-    <? if ($APPLICATION->GetPageProperty('WISHLIST') == 'Y') : ?>
-        <? $APPLICATION->IncludeFile(SITE_DIR . "include/wishlist_no_products.php", array(), array("MODE" => "html", "NAME" => GetMessage('EMPTY_CATALOG_DESCR'))); ?>
-    <? else : ?>
+    <? if ($APPLICATION->GetPageProperty('WISHLIST') == 'Y') { ?>
+        <? $APPLICATION->IncludeFile(SITE_DIR . "include/wishlist_no_products.php", [], ["MODE" => "html", "NAME" => GetMessage('EMPTY_CATALOG_DESCR')]); ?>
+    <? } else { ?>
         <div class="no_goods catalog_block_view">
             <div class="no_products">
                 <div class="wrap_text_empty">
                     <? if ($_REQUEST["set_filter"]) { ?>
-                        <? $APPLICATION->IncludeFile(SITE_DIR . "include/section_no_products_filter.php", array(), array("MODE" => "html", "NAME" => GetMessage('EMPTY_CATALOG_DESCR'))); ?>
+                        <? $APPLICATION->IncludeFile(SITE_DIR . "include/section_no_products_filter.php", [], ["MODE" => "html", "NAME" => GetMessage('EMPTY_CATALOG_DESCR')]); ?>
                     <? } else { ?>
-                        <? $APPLICATION->IncludeFile(SITE_DIR . "include/section_no_products.php", array(), array("MODE" => "html", "NAME" => GetMessage('EMPTY_CATALOG_DESCR'))); ?>
+                        <? $APPLICATION->IncludeFile(SITE_DIR . "include/section_no_products.php", [], ["MODE" => "html", "NAME" => GetMessage('EMPTY_CATALOG_DESCR')]); ?>
                     <? } ?>
                 </div>
             </div>
@@ -431,7 +436,7 @@
                 <span class="button wide"><?= GetMessage('RESET_FILTERS'); ?></span>
             <? } ?>
         </div>
-    <? endif; ?>
+    <? } ?>
 <? } ?>
 
 <div itemscope itemtype="https://schema.org/Product" style="display:none;">

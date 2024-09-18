@@ -79,19 +79,32 @@
                                         <? endif; ?>
                                     </div>
                                 <? endif; ?>
-                                <a href="<?= $arItem["DETAIL_PAGE_URL"] ?>" class="thumb">
+                                <a href="<?= $arItem["DETAIL_PAGE_URL"] ?>" class="thumb shine">
                                     <?
                                     $a_alt = ($arItem["IPROPERTY_VALUES"]["ELEMENT_PREVIEW_PICTURE_FILE_ALT"] ? $arItem["IPROPERTY_VALUES"]["ELEMENT_PREVIEW_PICTURE_FILE_ALT"] : $arItem["NAME"]);
                                     $a_title = ($arItem["IPROPERTY_VALUES"]["ELEMENT_PREVIEW_PICTURE_FILE_TITLE"] ? $arItem["IPROPERTY_VALUES"]["ELEMENT_PREVIEW_PICTURE_FILE_TITLE"] : $arItem["NAME"]);
                                     ?>
-                                    <? if (!empty($arItem["PREVIEW_PICTURE"]["ID"])) : ?>
+                                    <? if (!empty($arItem['WL_PREVIEW_SLIDER'])) { ?>
+                                        <div class="catalog-section-carousel" id="catalog-section-carousel-<?= $arItem['ID'] ?>">
+                                            <div class="catalog-section-carousel-images">
+                                                <? foreach ($arItem['WL_PREVIEW_SLIDER'] as $key => $path) { ?>
+                                                    <img loading="lazy" <?= ($key === 0) ? '' : 'style="display:none"'; ?> data-image="<?= $arItem['ID'] . "-" . $key ?>" src="<?= $path ?>" alt="<?= $a_alt; ?>" title="<?= $a_title; ?>" />
+                                                <? } ?>
+                                            </div>
+                                            <div class="catalog-section-carousel-dots">
+                                                <? foreach ($arItem['WL_PREVIEW_SLIDER'] as $key => $path) { ?>
+                                                    <div class="catalog-section-carousel-dot" data-key="<?= $arItem['ID'] . "-" . $key ?>" style="width: <?= floor(100 / count($arItem['WL_PREVIEW_SLIDER'])) ?>%;"></div>
+                                                <? } ?>
+                                            </div>
+                                        </div>
+                                    <? } elseif (!empty($arItem["PREVIEW_PICTURE"]["ID"])) { ?>
                                         <img loading="lazy" src="<?= $arItem["PREVIEW_PICTURE"]["SRC"] ?>" alt="<?= $a_alt; ?>" title="<?= $a_title; ?>" />
-                                    <? elseif (!empty($arItem["DETAIL_PICTURE"]["ID"])) : ?>
+                                    <? } elseif (!empty($arItem["DETAIL_PICTURE"]["ID"])) { ?>
                                         <? $img = CFile::ResizeImageGet($arItem["DETAIL_PICTURE"]['ID'], array("width" => 500, "height" => 500), BX_RESIZE_IMAGE_PROPORTIONAL, true); ?>
                                         <img loading="lazy" src="<?= $img["src"] ?>" alt="<?= $a_alt; ?>" title="<?= $a_title; ?>" />
-                                    <? else : ?>
+                                    <? } else { ?>
                                         <img loading="lazy" src="<?= SITE_TEMPLATE_PATH ?>/images/no_photo_medium.png" alt="<?= $a_alt; ?>" title="<?= $a_title; ?>" />
-                                    <? endif; ?>
+                                    <? } ?>
                                 </a>
                             </div>
                             <div class="item_info">
