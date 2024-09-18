@@ -44,11 +44,28 @@ class Sale
         $propertyCollection = $order->getPropertyCollection();
         $userId = $order->getField('USER_ID');
 
+        //Не заполнено свойство Источник
+        if ($request->isAdminSection()) {
+            foreach ($propertyCollection as $property) {
+                if ($property->getField('CODE') == "BUYER_SOURCE") {
+                    if (!$property->getValue()) {
+                        return new \Bitrix\Main\EventResult(\Bitrix\Main\EventResult::ERROR, new \Bitrix\Sale\ResultError('Не заполнено свойство Источник'));
+                    }
+                }
+            }
+        }
+
 
         //Свойство $order IS_NEW недоступно в этом событии
         if ($order->getId() == 0) {
             if (!$request->isAdminSection()) {
                 $order->setField('RESPONSIBLE_ID', 1);
+                
+                foreach ($propertyCollection as $property) {
+                    if ($property->getField('CODE') == "BUYER_SOURCE") {
+                        $property->setValue('exist');
+                    }
+                }
             } elseif ($request->isAdminSection() && $userStoreId > 0) {
                 if (!$order->getField('RESPONSIBLE_ID')) {
                     $order->setField('RESPONSIBLE_ID', $USER->getId());
@@ -61,9 +78,9 @@ class Sale
                 'filter' => ['USER_ID' => $userId],
                 'limit' => 1
             ]);
-        
+
             $userTotalOrderCount = $dbBuyerStatistic->getCount();
-    
+
             if ($userTotalOrderCount == 0) {
                 foreach ($propertyCollection as $property) {
                     if ($property->getField('CODE') == "IS_FIRST_ORDER") {
@@ -97,7 +114,8 @@ class Sale
 
         $event->addResult(
             new \Bitrix\Main\EventResult(
-                \Bitrix\Main\EventResult::SUCCESS, $order
+                \Bitrix\Main\EventResult::SUCCESS,
+                $order
             )
         );
     }
