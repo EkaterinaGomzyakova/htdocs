@@ -42,12 +42,17 @@ class Check extends CBitrixComponent implements Controllerable
 	{
 		CModule::IncludeModule("iblock");
 		CModule::IncludeModule("catalog");
+		CModule::includeModule("highloadblock");
+
 
 		$this->arResult["ORDERS_WITHOUT_RECEIPTS"]["NAME"] = "Заказы без чеков";
 		$this->arResult["ORDERS_WITHOUT_RECEIPTS"]["VALUE"] = $this->checkOrdersWithoutReceipts();
 
 		$this->arResult["CHECKS_WITH_ERRORS"]["NAME"] = "Чеки с ошибками";
 		$this->arResult["CHECKS_WITH_ERRORS"]["VALUE"] = $this->checkReceiptsWithErrors();
+
+		$this->arResult["CHECKS_WITH_ERRORS"]["NAME"] = "Не установлена группа маркировки";
+		$this->arResult["CHECKS_WITH_ERRORS"]["VALUE"] = $this->markingCodeNotSet();
 
 		$this->arResult["ORDERS_UNSHIPPED_IN_TWO_DAYS"]["NAME"] = "Заказы не отгружены в течение двух дней после оплаты";
 		$this->arResult["ORDERS_UNSHIPPED_IN_TWO_DAYS"]["VALUE"] = $this->checkOrdersUnshippedInTwoDays();
@@ -131,6 +136,54 @@ class Check extends CBitrixComponent implements Controllerable
 		});
 
 		$this->includeComponentTemplate();
+	}
+
+	/**
+	 * У всех товаров раздела с UF_NEED_MARKING = 1 должна быть установлена группа товаров для маркировки
+	 * @return array
+	 */
+	public static function markingCodeNotSet()
+	{
+		$arProducts = [];
+		$arSectionsId = [];
+		$dbSections = CIBlockSection::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'UF_NEED_MARKING' => 1], false, ['ID', 'UF_NEED_MARKING']);
+		while ($arSection = $dbSections->Fetch()) {
+			$arSectionsId[] = $arSection['ID'];
+		}
+
+		if (!empty($arSectionsId)) {
+			$dbElements = \CIBlockElement::GetList([], ['IBLOCK_ID' => [GOODS_IBLOCK_ID], 'IBLOCK_SECTION_ID' => $arSectionsId], false, false, ['ID', 'NAME', 'IBLOCK_ID']);
+			while ($arElement = $dbElements->Fetch()) {
+				$arProducts[$arElement['ID']] = $arElement;
+
+				$userFieldManager = \Bitrix\Main\UserField\Internal\UserFieldHelper::getInstance()->getManager();
+				$ufFields = $userFieldManager->GetUserFields(
+					\Bitrix\Catalog\ProductTable::getUfId(),
+					$arElement['ID'],
+				);
+				foreach ($ufFields as $field) {
+					if (!$field['VALUE']) {
+						$arItems[] = ['name' => $arElement['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arElement['IBLOCK_ID'], $arElement['ID'])];
+					}
+				}
+			}
+
+			$result = [
+				'isSuccess' => empty($arItems),
+				'items' => $arItems,
+				'methodName' => __FUNCTION__,
+			];
+
+			return $result;
+		} else {
+			$result = [
+				'isSuccess' => true,
+				'items' => [],
+				'methodName' => __FUNCTION__,
+			];
+
+			return $result;
+		}
 	}
 
 	/**
@@ -568,7 +621,11 @@ class Check extends CBitrixComponent implements Controllerable
 
 		$arSelect = ["ID", "IBLOCK_ID", "NAME", 'DETAIL_PAGE_URL'];
 		$arFilter = [
-			"IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "GLOBAL_ACTIVE" => "Y", "PROPERTY_EXPANDABLES" => false, "PROPERTY_ASSOCIATED" => false,
+			"IBLOCK_ID" => GOODS_IBLOCK_ID,
+			"ACTIVE" => "Y",
+			"GLOBAL_ACTIVE" => "Y",
+			"PROPERTY_EXPANDABLES" => false,
+			"PROPERTY_ASSOCIATED" => false,
 			"!SECTION_ID" => [111, 167,]
 		];
 		$res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
