@@ -1,19 +1,6 @@
 <? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
 <?
 $this->setFrameMode(true);
-if ($arParams["DISPLAY_PICTURE"] != "N") {
-	$picture = ($arResult["FIELDS"]["DETAIL_PICTURE"] ? "DETAIL_PICTURE" : "PREVIEW_PICTURE");
-	CNext::getFieldImageData($arResult, array($picture));
-	$arPhoto = $arResult[$picture];
-	if ($arPhoto) {
-		$arImgs[] = array(
-			'DETAIL' => $arPhoto,
-			'PREVIEW' => CFile::ResizeImageGet($arPhoto["ID"], array('width' => 300, 'height' => 300), BX_RESIZE_IMAGE_PROPORTIONAL_ALT, true),
-			'TITLE' => (strlen($arPhoto['DESCRIPTION']) ? $arPhoto['DESCRIPTION'] : (strlen($arPhoto['TITLE']) ? $arPhoto['TITLE'] : $arResult['NAME'])),
-			'ALT' => (strlen($arPhoto['DESCRIPTION']) ? $arPhoto['DESCRIPTION'] : (strlen($arPhoto['ALT']) ? $arPhoto['ALT'] : $arResult['NAME'])),
-		);
-	}
-}
 ?>
 <div class="detail <?= ($templateName = $component->{"__parent"}->{"__template"}->{"__name"}) ?>">
 	<?

@@ -25,7 +25,7 @@ class MenuSectionsFromProperty extends CBitrixComponent
             $this->arResult = $cache->get($cacheId);
         } else {
 
-            $dbPropertyVariants = CIBlockPropertyEnum::GetList(['VALUE' => 'ASC'], ['CODE' => $propertyCode]);
+            $dbPropertyVariants = CIBlockPropertyEnum::GetList(['VALUE' => 'ASC'], ['CODE' => $propertyCode, $this->arParams['IBLOCK_ID']]);
             while ($arVariant = $dbPropertyVariants->Fetch()) {
                 $arPropVariants[$arVariant['ID']] = $arVariant;
             }

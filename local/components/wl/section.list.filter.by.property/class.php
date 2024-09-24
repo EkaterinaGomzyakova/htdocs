@@ -4,49 +4,23 @@ use Bitrix\Main\Application;
 
 if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
 
-class BrandsFilterComponent extends CBitrixComponent
+class SectionListFilterByPropertyComponent extends CBitrixComponent
 {
-    public function onPrepareComponentParams($arParams): array
-    {
-        if (empty($arParams['BRAND_CODE'])) {
-            $arParams['BRAND_CODE'] = 'BRAND';
-        }
-
-        return $arParams;
-    }
-
     public function executeComponent()
     {
         global $APPLICATION;
         $request = Application::getInstance()->getContext()->getRequest();
 
-        if (empty($this->arParams['BRAND_CODE'])) {
-            ShowError('Элемент не найден');
-            return false;
-        }
-
         $cache = Application::getInstance()->getManagedCache();
-        $cacheId = md5($this->getName() . serialize([$this->arParams['BRAND_IBLOCK_ID'], $this->arParams['BRAND_CODE']]));
+        $cacheId = md5($this->getName() . serialize([$this->arParams['PROPERTY_CODE'], $this->arParams['PROPERTY_VALUE']]));
 
         if ($cache->read($this->arParams['CACHE_TIME'], $cacheId)) {
             $this->arResult = $cache->get($cacheId);
         } else {
-            $brand = CIBlockElement::GetList(
-                [],
-                ['CODE' => $this->arParams['BRAND_CODE'], 'IBLOCK_ID' => $this->arParams['BRAND_IBLOCK_ID']],
-                false,
-                false,
-                ['ID', 'IBLOCK_ID']
-            )->fetch();
-            if (empty($brand)) {
-                ShowError('Элемент не найден');
-                return false;
-            }
-
             $sectionsIDs = [];
             $rows = CIBlockElement::GetList(
                 [],
-                ['IBLOCK_ID' => $this->arParams['CATALOG_IBLOCK_ID'], 'PROPERTY_' . $this->arParams['CATALOG_PROPERTY_BRAND'] => $brand['ID'], 'ACTIVE' => 'Y'],
+                ['IBLOCK_ID' => $this->arParams['CATALOG_IBLOCK_ID'], 'PROPERTY_' . $this->arParams['PROPERTY_CODE'] => $this->arParams['PROPERTY_VALUE'], 'ACTIVE' => 'Y'],
                 ['IBLOCK_SECTION_ID'],
             );
             while ($row = $rows->fetch()) {

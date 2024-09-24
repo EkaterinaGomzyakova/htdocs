@@ -1,6 +1,18 @@
 <? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
 <? $this->setFrameMode(true); ?>
-
+<?
+$arProperty = CIBlockPropertyEnum::GetList(['VALUE' => 'ASC'], ['CODE' => 'SCOPE', $this->arParams['IBLOCK_ID'], 'XML_ID' => $arResult['VARIABLES']['ELEMENT_CODE']])->Fetch();
+?>
+<?php
+$APPLICATION->IncludeComponent('wl:section.list.filter.by.property', '', [
+	'PROPERTY_CODE' => 'SCOPE',
+	'PROPERTY_VALUE' => $arProperty['ID'],
+	'CATALOG_IBLOCK_ID' => GOODS_IBLOCK_ID,
+	'CACHE_TIME' => $arParams['CACHE_TIME'],
+	'FILTER_NAME' => 'arScopeFilter',
+	'SORT' => ['SORT' => 'ASC'],
+], false);
+?>
 <?
 include_once(__DIR__ . "/sort.php");
 ?>
@@ -13,7 +25,7 @@ $this->setFrameMode(true);
 
 	$dbPropertyVariant = CIBlockPropertyEnum::GetList(['VALUE' => 'ASC'], ['CODE' => 'SCOPE', 'XML_ID' => $arResult['VARIABLES']['ELEMENT_CODE']]);
 	$arVariant = $dbPropertyVariant->Fetch();
-	$APPLICATION->SetTitle($arVariant['VALUE'] . '? Поберем косметику в ClanBeauty');
+	$APPLICATION->SetTitle($arVariant['VALUE']);
 	$APPLICATION->AddChainItem($arVariant['VALUE']);
 
 

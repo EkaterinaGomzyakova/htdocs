@@ -1,20 +1,6 @@
 <?
 $aMenuLinks = Array(
 	Array(
-		"SALE", 
-		"/offers/discount/", 
-		Array(), 
-		Array(), 
-		"" 
-	),
-	Array(
-		"Новинки", 
-		"/offers/novelty/", 
-		Array(), 
-		Array(), 
-		"" 
-	),
-	Array(
 		"Бренды", 
 		"/info/brands/", 
 		Array(), 
@@ -26,13 +12,6 @@ $aMenuLinks = Array(
 		"/info/scope/", 
 		Array(), 
 		Array(), 
-		"" 
-	),
-	Array(
-		"Акции", 
-		"/promo/", 
-		Array(), 
-		Array("CLASS"=>"fa fa-star"), 
 		"" 
 	),
 	// Array(
@@ -50,6 +29,13 @@ $aMenuLinks = Array(
 	// 	"" 
 	// ),
 	Array(
+		"Каталог товаров", 
+		"/catalog/", 
+		Array(), 
+		Array("NOT_VISIBLE"=>"Y", "CLASS"=>"catalog wide_menu"), 
+		"" 
+	),
+	Array(
 		"Подарочные сертификаты", 
 		"/catalog/gift-certificates/", 
 		Array(), 
@@ -57,10 +43,24 @@ $aMenuLinks = Array(
 		"" 
 	),
 	Array(
-		"Каталог товаров", 
-		"/catalog/", 
+		"SALE", 
+		"/offers/discount/", 
 		Array(), 
-		Array("NOT_VISIBLE"=>"Y", "CLASS"=>"catalog wide_menu"), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"Новинки", 
+		"/offers/novelty/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
+		"Акции", 
+		"/promo/", 
+		Array(), 
+		Array("CLASS"=>"fa fa-star"), 
 		"" 
 	),
 	Array(
