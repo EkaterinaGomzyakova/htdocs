@@ -128,6 +128,14 @@ $arUrlRewrite=array (
     'PATH' => '/info/brands/index.php',
     'SORT' => 100,
   ),
+  49 => 
+  array (
+    'CONDITION' => '#^/info/scope/#',
+    'RULE' => '',
+    'ID' => 'bitrix:news',
+    'PATH' => '/info/scope/index.php',
+    'SORT' => 100,
+  ),
   15 => 
   array (
     'CONDITION' => '#^/services/#',

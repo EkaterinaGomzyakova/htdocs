@@ -346,7 +346,7 @@
 						"HIDE_NOT_AVAILABLE" => $arParams["HIDE_NOT_AVAILABLE"],
 						'HIDE_NOT_AVAILABLE_OFFERS' => $arParams["HIDE_NOT_AVAILABLE_OFFERS"],
 						"DISPLAY_COMPARE" => $arParams["USE_COMPARE"],
-						"SET_TITLE" => "N",
+						"SET_TITLE" => "Y",
 						"SET_STATUS_404" => $arParams["SET_STATUS_404"],
 						"SHOW_404" => $arParams["SHOW_404"],
 						"MESSAGE_404" => $arParams["MESSAGE_404"],

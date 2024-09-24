@@ -16760,7 +16760,8 @@ div[id^="wait_comp"] {
 section.page-top {
     padding-top: 30px;
     min-height: 56px;
-    position: relative
+    position: relative;
+    padding: 0px 15px;
 }
 
 section.page-top.center {
@@ -19431,7 +19432,8 @@ div[id^="smartFilterDropDown"] .popup-window-top-row, div[id^="smartFilterDropDo
 
 .item .child_container .child_wrapp ul>li {
     position: relative;
-    display: block
+    display: block;
+    padding: 0;
 }
 
 .item.cur .child_container, .item.current .child_container {

@@ -15,6 +15,13 @@ $aMenuLinks = Array(
 		"" 
 	),
 	Array(
+		"Состояние кожи", 
+		"/info/scope/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
 		"Оплата \"Долями\"", 
 		"/info/dolyami/", 
 		Array(), 

@@ -1,15 +1,6 @@
 <?php
 if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
-use Bitrix\Main\Application;
-use Bitrix\Main\Loader;
-use Bitrix\Main\Web\Json;
-use CIBlockElement;
-use Exception;
 
-/**
- * пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
- * Class Flashsale
- */
 class Flashsale extends CBitrixComponent
 {
 
@@ -17,7 +8,7 @@ class Flashsale extends CBitrixComponent
     {
         $nowDate = date("d.m.Y H:i:s");
 
-        $dbProductDiscountBanner = CCatalogDiscount::GetList(
+        $dbProductDiscountBanner = \CCatalogDiscount::GetList(
             ['ID' => 'DESC'],
             [
                 'ACTIVE' => 'Y',
@@ -31,9 +22,9 @@ class Flashsale extends CBitrixComponent
         );
 
         if ($arProductDiscountBanner = $dbProductDiscountBanner->Fetch()) {
-            $dateTimeZone = new DateTimeZone('Europe/Moscow');
-            $date = new DateTime('', $dateTimeZone);
-            $offset = $dateTimeZone->getOffset($date)/60/60;
+            $dateTimeZone = new \DateTimeZone('Europe/Moscow');
+            $date = new \DateTime('', $dateTimeZone);
+            $offset = $dateTimeZone->getOffset($date) / 60 / 60;
             $offset = ($offset < 0 ? '-' : '+') . str_pad(abs($offset), 2, '0', STR_PAD_LEFT);
 
             $flashsale_date = DateTime::createFromFormat(
