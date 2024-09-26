@@ -21,7 +21,7 @@ use WL\HL;
 
 class GenerateCertificate extends Controller
 {
-//    const PATH_TO_TEMPLATE = ;
+    //    const PATH_TO_TEMPLATE = ;
 
     public function configureActions()
     {
@@ -40,10 +40,11 @@ class GenerateCertificate extends Controller
     public function certificateInfoAction(string $text): array
     {
         Loader::includeModule('catalog');
+        Loader::IncludeModule('sale');
         $isCertificate = false;
 
         $arResult['COUPON'] = \CCatalogDiscountCoupon::GetList([], ['=COUPON' => $text])->fetch();
-        if(!empty($arResult['COUPON'])) {
+        if (!empty($arResult['COUPON'])) {
             $arResult['COUPON']['SUM'] = ' ';
         }
 
@@ -51,7 +52,7 @@ class GenerateCertificate extends Controller
             Loader::includeModule('sale');
             $arResult['COUPON'] = \Bitrix\Sale\Internals\DiscountCouponTable::getList(['filter' => ['COUPON' => $text]])->fetch();
 
-            if(!empty($arResult['COUPON'])) {
+            if (!empty($arResult['COUPON'])) {
                 $arResult['COUPON']['SUM'] = 0;
                 $dateCreate = new \DateTime($arResult['COUPON']['DATE_CREATE']);
                 $arResult['COUPON']['DATE_CREATE'] = $dateCreate->format('d.m.Y H:i:s');
@@ -59,7 +60,27 @@ class GenerateCertificate extends Controller
                 $parentDiscount = \Bitrix\Sale\Internals\DiscountTable::getList(['filter' => ['ID' => $arResult['COUPON']['DISCOUNT_ID']]])->fetch();
                 $arResult['COUPON']['DISCOUNT_NAME'] = $parentDiscount['NAME'];
                 $arResult['COUPON']['SUM'] = $parentDiscount['SHORT_DESCRIPTION_STRUCTURE']['VALUE'];
-                $isCertificate = self::discountIsSertificate($parentDiscount);
+                $isCertificate = self::discountIsCertificate($parentDiscount);
+
+                $arBasketItemProp = \Bitrix\Sale\Internals\BasketPropertyTable::getList(
+                    [
+                        'filter' => ['CODE' => 'COUPON', 'VALUE' => $text],
+                        'select' => ['BASKET_ID'],
+                    ]
+                )->fetch();
+
+                if ($arBasketItemProp['BASKET_ID'] > 0) {
+                    $arBasket = \Bitrix\Sale\Basket::getList(
+                        [
+                            'filter' => ['ID' => $arBasketItemProp['BASKET_ID']],
+                            'select' => ['ORDER_ID']
+                        ]
+                    )->fetch();
+
+                    if ($arBasket['ORDER_ID'] > 0) {
+                        $arResult['COUPON']['ORDER_ID'] = $arBasket['ORDER_ID'];
+                    }
+                }
             } else {
                 throw new Exception('Купон не найден');
             }
@@ -75,6 +96,7 @@ class GenerateCertificate extends Controller
             'SUM' => $arResult['COUPON']['SUM'],
             'SUM_DISPLAY' => CurrencyFormat($arResult['COUPON']['SUM'], "RUB"),
             'IS_CERTIFICATE' => $isCertificate ? 'Y' : 'N',
+            'ORDER_ID' => $arResult['COUPON']['ORDER_ID'] ?: "Отсутствует",
         ];
     }
 
@@ -168,8 +190,8 @@ class GenerateCertificate extends Controller
                         }
                     }
                     unset($groupData);
+                } catch (exception $e) {
                 }
-                catch (exception $e) {}
             }
         } else {
             $imageData = \CFile::GetFileArray($defaultPictureId);
@@ -214,7 +236,7 @@ class GenerateCertificate extends Controller
      * @throws PdfTypeException
      * @throws PdfReaderException
      */
-    public static function makePdf (array $pdfTemplate): array
+    public static function makePdf(array $pdfTemplate): array
     {
         $pdf = new Tfpdf\Fpdi();
         $coupon = $pdfTemplate['TEXT']['COUPON']['VALUE'];
@@ -246,7 +268,7 @@ class GenerateCertificate extends Controller
         $pdf->Output('F', Application::getDocumentRoot() . $path);
         return [
             'link' => $path,
-            'file_name' => strtolower($coupon).'.pdf'
+            'file_name' => strtolower($coupon) . '.pdf'
         ];
     }
 
@@ -306,7 +328,8 @@ class GenerateCertificate extends Controller
      * @param array $arFields
      * @return bool
      */
-    private function discountIsSertificate (array $arFields) {
+    private function discountIsCertificate(array $arFields)
+    {
         if (serialize($arFields['CONDITIONS_LIST']) != 'a:3:{s:8:"CLASS_ID";s:9:"CondGroup";s:4:"DATA";a:2:{s:3:"All";s:3:"AND";s:4:"True";s:4:"True";}s:8:"CHILDREN";a:0:{}}') {
             return false;
         }

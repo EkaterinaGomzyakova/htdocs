@@ -47,6 +47,11 @@ class GenerateCertificate {
                             <input type="hidden" name="sum" value="${response.data.SUM}" />
                         </tr>
                         <tr>
+                            <td class="bx-gadget-gray">ID Заказа</td>
+                            <td>${response.data.ORDER_ID}</td>
+                            <input type="hidden" name="sum" value="${response.data.ORDER_ID}" />
+                        </tr>
+                        <tr>
                             <td class="bx-gadget-gray">Активность</td>
                             <td class="status ${response.data.ACTIVE == 'Y'?'success':'fail'}">${response.data.ACTIVE_DISPLAY}</td>
                         </tr>
