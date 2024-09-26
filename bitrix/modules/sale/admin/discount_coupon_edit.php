@@ -20,6 +20,8 @@ $listUrl = $adminSidePanelHelper->editUrlToPublicPage($listUrl);
 $subWindow = defined('BX_PUBLIC_MODE') && BX_PUBLIC_MODE == 1;
 $prefix = ($subWindow ? 'COUPON_' : '');
 
+$saleModulePermissions = $APPLICATION->GetGroupRight('sale');
+
 /* WL Custom */
 $readOnly = ($saleModulePermissions < 'U'); //  - W
 /* WL Custom end */
