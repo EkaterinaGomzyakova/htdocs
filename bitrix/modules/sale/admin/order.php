@@ -21,7 +21,7 @@ Main\UI\Extension::load('sale.admin_order_list');
 require_once($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/sale/general/admin_tool.php");
 
 $saleModulePermissions = $APPLICATION->GetGroupRight("sale");
-$isCanUsePersonalization = Sale\Configuration::isCanUsePersonalization();
+$isCanUsePersonalization = Sale\Configuration::isCanUsePersonalization() && Main\Analytics\Catalog::isOn();
 
 if($saleModulePermissions == "D")
 	$APPLICATION->AuthForm(Loc::getMessage("ACCESS_DENIED"));
@@ -661,7 +661,6 @@ while($row = $dbRes->fetch())
 	$companyListNames[$row['ID']] = htmlspecialcharsbx($row['NAME']);
 
 if(intval($filter_company_id)>0) $arFilter["COMPANY_ID"] = intval($filter_company_id);
-
 /* WL Custom */
 CModule::IncludeModule("wl.snailshop");
 if (!$USER->isAdmin() && WL\SnailShop::userIsStaff()) {
@@ -925,9 +924,9 @@ $arID = array();
 if(($arID = $lAdmin->GroupAction()) && $saleModulePermissions >= "P")
 {
 	$arAffectedOrders = array();
-	$forAll =($_REQUEST['action_target'] == 'selected');
+	$forAll = Main\Application::getInstance()->getContext()->getRequest()->get('action_target') === 'selected';
 
-	if($forAll)
+	if ($forAll)
 	{
 		$filter = $arFilterTmp;
 		$arID = array();
