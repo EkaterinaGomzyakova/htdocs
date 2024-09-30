@@ -4146,6 +4146,7 @@ $(document).ready(function () {
 						curLi.find('.catalog_block .catalog_item_wrapp .catalog_item:visible').sliceHeight({ classNull: '.footer_button', item: '.catalog_item:visible' });
 
 						initCountdown();
+						initCarouselDotsOnHover();
 					})
 					$(this).addClass('clicked');
 				}

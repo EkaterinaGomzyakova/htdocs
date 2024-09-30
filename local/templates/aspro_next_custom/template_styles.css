@@ -14035,6 +14035,10 @@ body .catalog_item .footer_button, body .catalog_item.hover .footer_button {
     box-sizing: border-box
 }
 
+.stickers .sticker_blogger, .stickers .sticker_sovet_ot_blogera {
+    background-color: #FDA3BD
+}
+
 .stickers .sticker_hit, .stickers .sticker_khit {
     background-color: #2992d9
 }

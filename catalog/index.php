@@ -10,6 +10,7 @@ if(isset($_REQUEST['q'])) {
 $rsStoreProduct = \Bitrix\Catalog\StoreProductTable::getList(array(
     'order' => ['PRODUCT_ID' => 'asc', 'STORE_ID' => 'asc'],
     'filter' => ['STORE.ACTIVE' => 'Y'],
+	'select' => ['STORE_ID', 'AMOUNT', 'QUANTITY_RESERVED', 'PRODUCT_ID']
 ));
 $arProductInStores = [];
 while($arStoreProduct=$rsStoreProduct->fetch()) {

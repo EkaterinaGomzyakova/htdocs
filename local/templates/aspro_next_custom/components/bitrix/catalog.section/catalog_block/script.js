@@ -1835,7 +1835,7 @@ BX.addCustomEvent(window, "onAjaxSuccess", function (eventdata) {
 
 	let dots = document.querySelectorAll('.catalog-section-carousel-dot');
 	if (dots) {
-		document.querySelectorAll('.catalog-section-carousel-dot').forEach((dot) => {
+		dots.forEach((dot) => {
 			dot.addEventListener('mouseenter', () => {
 				dot.parentElement.parentElement.querySelectorAll('.catalog-section-carousel-images img').forEach((image) => {
 					image.style.display = 'none';
