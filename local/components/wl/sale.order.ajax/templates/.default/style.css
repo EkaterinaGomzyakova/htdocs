@@ -2790,7 +2790,7 @@ div[class*="bx-sls"] .bx-ui-sls-clear:hover:before {
 }
 
 #bx-soa-order #bx-soa-properties .form-group {
-    margin: 0 0 30px
+    margin: 0 0 10px;
 }
 
 #bx-soa-order #bx-soa-properties.bx-selected .form-group label {
@@ -2832,7 +2832,7 @@ div[class*="bx-sls"] .bx-ui-sls-clear:hover:before {
     margin: 2px 0 0;
     padding: 0;
     font-size: 14px;
-    line-height: 20px;
+    line-height: 25px;
     color: #333;
     border: none
 }
@@ -3055,14 +3055,13 @@ div[class*="bx-sls"] .bx-ui-sls-clear:hover:before {
     position: relative;
     color: #333;
     border-bottom: 1px solid #eaebec;
-    margin: 0 -29px 43px;
-    padding: 2px 29px 31px
+    margin-bottom: 15px;
+    padding: 10px 10px 20px 10px;
+    display: flex;
+    justify-content: space-between;
 }
 
 #bx-soa-order .bx-soa-cart-total .change_basket .change_link {
-    position: absolute;
-    top: 3px;
-    right: 29px;
     font-size: 14px;
     font-weight: 400
 }

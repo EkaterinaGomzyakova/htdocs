@@ -4,8 +4,10 @@ use Bitrix\Main;
 use Bitrix\Main\Loader;
 use Bitrix\Main\Localization\Loc;
 use Bitrix\Sale;
+use Bitrix\Sale\Delivery;
 use Bitrix\Sale\Order;
 use Bitrix\Sale\PaySystem;
+use Bitrix\Sale\Shipment;
 
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
     die();
@@ -117,6 +119,79 @@ class WLSaleOrderAjax extends \SaleOrderAjax
         }
         return [$sumToSpend, $arPaySystemServices];
     }
+
+    protected function initDelivery(Shipment $shipment)
+	{
+		$deliveryId = intval($this->arUserResult['DELIVERY_ID']);
+		$this->initDeliveryServices($shipment);
+		/** @var Sale\ShipmentCollection $shipmentCollection */
+		$shipmentCollection = $shipment->getCollection();
+		$order = $shipmentCollection->getOrder();
+
+		if (!empty($this->arDeliveryServiceAll))
+		{
+			if (isset($this->arDeliveryServiceAll[$deliveryId]))
+			{
+				$deliveryObj = $this->arDeliveryServiceAll[$deliveryId];
+			}
+			else
+			{
+				$deliveryObj = reset($this->arDeliveryServiceAll);
+				$deliveryId = $deliveryObj->getId();
+			}
+
+			if ($deliveryObj->isProfile())
+			{
+				$name = $deliveryObj->getNameWithParent();
+			}
+			else
+			{
+				$name = $deliveryObj->getName();
+			}
+
+			$order->isStartField();
+
+			$shipment->setFields([
+				'DELIVERY_ID' => $deliveryId,
+				'DELIVERY_NAME' => $name,
+				'CURRENCY' => $order->getCurrency(),
+			]);
+			$this->arUserResult['DELIVERY_ID'] = $deliveryId;
+
+			$deliveryStoreList = Delivery\ExtraServices\Manager::getStoresList($deliveryId);
+			if (!empty($deliveryStoreList))
+			{
+				if ($this->arUserResult['BUYER_STORE'] <= 0 || !in_array($this->arUserResult['BUYER_STORE'], $deliveryStoreList))
+				{
+					$this->arUserResult['BUYER_STORE'] = current($deliveryStoreList);
+				}
+
+				$shipment->setStoreId($this->arUserResult['BUYER_STORE']);
+			}
+
+			$deliveryExtraServices = $this->arUserResult['DELIVERY_EXTRA_SERVICES'] ?? null;
+			if (!empty($deliveryExtraServices[$deliveryId]) && is_array($deliveryExtraServices))
+			{
+				$shipment->setExtraServices($deliveryExtraServices[$deliveryId]);
+				$deliveryObj->getExtraServices()->setValues($deliveryExtraServices[$deliveryId]);
+			}
+
+			$shipmentCollection->calculateDelivery();
+
+			$order->doFinalAction(true);
+		}
+		else
+		{
+			$service = Delivery\Services\Manager::getById(
+				Delivery\Services\EmptyDeliveryService::getEmptyDeliveryServiceId()
+			);
+			$shipment->setFields([
+				'DELIVERY_ID' => $service['ID'],
+				'DELIVERY_NAME' => $service['NAME'],
+				'CURRENCY' => $order->getCurrency(),
+			]);
+		}
+	}
 
     protected function obtainTotal() {
         parent::obtainTotal();
