@@ -198,6 +198,7 @@ class GenerateCertificate extends Controller
         }
         $result = array_merge($result, $mockData);
         $result['IMAGE'] = $imageData ? Application::getDocumentRoot() . $imageData['SRC'] : null;
+
         return $result;
     }
 
@@ -222,6 +223,7 @@ class GenerateCertificate extends Controller
         $pdfTemplate = GenerateCertificate::getCertificateTemplateData($design);
         $pdfTemplate['TEXT']['COUPON']['VALUE'] = $coupon;
         $pdfTemplate['TEXT']['SUM']['VALUE'] = $sum;
+
         return self::makePdf($pdfTemplate);
     }
 

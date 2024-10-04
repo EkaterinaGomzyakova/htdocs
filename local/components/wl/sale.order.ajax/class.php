@@ -209,4 +209,329 @@ class WLSaleOrderAjax extends \SaleOrderAjax
             }
         }
     }
+
+    /**
+	 * Initialization of inner/external payment objects with first/selected pay system services.
+	 *
+	 * @param Order $order
+	 * @throws Main\ObjectNotFoundException
+	 */
+	protected function initPayment(Order $order)
+	{
+		[$sumToSpend, $innerPaySystemList] = $this->getInnerPaySystemInfo($order);
+
+		if ($sumToSpend > 0)
+		{
+			$innerPayment = $this->getInnerPayment($order);
+			if (!empty($innerPayment))
+			{
+				if ($this->arUserResult['PAY_CURRENT_ACCOUNT'] === 'Y')
+				{
+					$innerPayment->setField('SUM', $sumToSpend);
+				}
+				else
+				{
+					$innerPayment->delete();
+					$innerPayment = null;
+				}
+
+				$this->arPaySystemServiceAll = $this->arActivePaySystems = $innerPaySystemList;
+			}
+		}
+
+		$innerPaySystemId = PaySystem\Manager::getInnerPaySystemId();
+		$extPaySystemId = (int)$this->arUserResult['PAY_SYSTEM_ID'];
+
+		$paymentCollection = $order->getPaymentCollection();
+		$remainingSum = $order->getPrice() - $paymentCollection->getSum();
+		if ($remainingSum > 0 || $order->getPrice() == 0)
+		{
+			$extPayment = $paymentCollection->createItem();
+			$extPayment->setField('SUM', $remainingSum);
+
+			$extPaySystemList = PaySystem\Manager::getListWithRestrictions($extPayment);
+
+			// we already checked restrictions for inner pay system (could be different by price restrictions)
+			if (empty($innerPaySystemList[$innerPaySystemId]))
+			{
+				unset($extPaySystemList[$innerPaySystemId]);
+			}
+			elseif (empty($extPaySystemList[$innerPaySystemId]))
+			{
+				$extPaySystemList[$innerPaySystemId] = $innerPaySystemList[$innerPaySystemId];
+			}
+
+			$this->arPaySystemServiceAll = $this->arActivePaySystems = $extPaySystemList;
+
+			if ($extPaySystemId !== 0 && array_key_exists($extPaySystemId, $this->arPaySystemServiceAll))
+			{
+				$selectedPaySystem = $this->arPaySystemServiceAll[$extPaySystemId];
+			}
+			else
+			{
+				reset($this->arPaySystemServiceAll);
+
+				if (key($this->arPaySystemServiceAll) == $innerPaySystemId)
+				{
+					if (count($this->arPaySystemServiceAll) > 1)
+					{
+						next($this->arPaySystemServiceAll);
+					}
+					elseif ($sumToSpend > 0)
+					{
+						$extPayment->delete();
+						$extPayment = null;
+
+						/** @var Payment $innerPayment */
+						$innerPayment = $this->getInnerPayment($order);
+						if (empty($innerPayment))
+						{
+							$innerPayment = $paymentCollection->getInnerPayment();
+							if (!$innerPayment)
+							{
+								$innerPayment = $paymentCollection->createInnerPayment();
+							}
+						}
+
+						$sumToPay = $remainingSum > $sumToSpend ? $sumToSpend : $remainingSum;
+						$innerPayment->setField('SUM', $sumToPay);
+					}
+					else
+					{
+						unset($this->arActivePaySystems[$innerPaySystemId]);
+						unset($this->arPaySystemServiceAll[$innerPaySystemId]);
+					}
+				}
+
+				$selectedPaySystem = current($this->arPaySystemServiceAll);
+			}
+
+			if (!empty($selectedPaySystem))
+			{
+				if ($selectedPaySystem['ID'] != $innerPaySystemId)
+				{
+					$extPayment->setFields([
+						'PAY_SYSTEM_ID' => $selectedPaySystem['ID'],
+						'PAY_SYSTEM_NAME' => $selectedPaySystem['NAME'],
+					]);
+
+					$this->arUserResult['PAY_SYSTEM_ID'] = $selectedPaySystem['ID'];
+				}
+			}
+			elseif (!empty($extPayment))
+			{
+				$extPayment->delete();
+				$extPayment = null;
+			}
+		}
+
+		if (empty($this->arPaySystemServiceAll))
+		{
+			$this->addError(Loc::getMessage('SOA_ERROR_PAY_SYSTEM'), self::PAY_SYSTEM_BLOCK);
+		}
+
+		if (!empty($this->arUserResult['PREPAYMENT_MODE']))
+		{
+			$this->showOnlyPrepaymentPs($this->arUserResult['PAY_SYSTEM_ID']);
+		}
+	}
+
+	/**
+	 * Recalculates payment prices which could change due to shipment/discounts.
+	 *
+	 * @param Order $order
+	 * @throws Main\ObjectNotFoundException
+	 */
+	protected function recalculatePayment(Order $order)
+	{
+		$res = $order->getShipmentCollection()->calculateDelivery();
+
+		if (!$res->isSuccess())
+		{
+			$shipment = $this->getCurrentShipment($order);
+
+			if (!empty($shipment))
+			{
+				$errMessages = '';
+				$errors = $res->getErrorMessages();
+
+				if (!empty($errors))
+				{
+					foreach ($errors as $message)
+					{
+						$errMessages .= $message.'<br />';
+					}
+				}
+				else
+				{
+					$errMessages = Loc::getMessage('SOA_DELIVERY_CALCULATE_ERROR');
+				}
+
+				$r = new Result();
+				$r->addError(new Sale\ResultWarning(
+					$errMessages,
+					'SALE_DELIVERY_CALCULATE_ERROR'
+				));
+
+				Sale\EntityMarker::addMarker($order, $shipment, $r);
+				$shipment->setField('MARKED', 'Y');
+			}
+		}
+
+		[$sumToSpend, $innerPaySystemList] = $this->getInnerPaySystemInfo($order, true);
+
+		$innerPayment = $this->getInnerPayment($order);
+		if (!empty($innerPayment))
+		{
+			if ($this->arUserResult['PAY_CURRENT_ACCOUNT'] === 'Y' && $sumToSpend > 0)
+			{
+				$innerPayment->setField('SUM', $sumToSpend);
+			}
+			else
+			{
+				$innerPayment->delete();
+				$innerPayment = null;
+			}
+
+			if ($sumToSpend > 0)
+			{
+				$this->arPaySystemServiceAll = $innerPaySystemList;
+				$this->arActivePaySystems += $innerPaySystemList;
+			}
+		}
+
+		/** @var Payment $innerPayment */
+		$innerPayment = $this->getInnerPayment($order);
+		/** @var Payment $extPayment */
+		$extPayment = $this->getExternalPayment($order);
+
+		$remainingSum = empty($innerPayment) ? $order->getPrice() : $order->getPrice() - $innerPayment->getSum();
+		if ($remainingSum > 0 || $order->getPrice() == 0)
+		{
+			$paymentCollection = $order->getPaymentCollection();
+			$innerPaySystemId = PaySystem\Manager::getInnerPaySystemId();
+			$extPaySystemId = (int)$this->arUserResult['PAY_SYSTEM_ID'];
+
+			if (empty($extPayment))
+			{
+				$extPayment = $paymentCollection->createItem();
+			}
+
+			$extPayment->setField('SUM', $remainingSum);
+
+			$extPaySystemList = PaySystem\Manager::getListWithRestrictions($extPayment);
+			// we already checked restrictions for inner pay system (could be different by price restrictions)
+			if (empty($innerPaySystemList[$innerPaySystemId]))
+			{
+				unset($extPaySystemList[$innerPaySystemId]);
+			}
+			elseif (empty($extPaySystemList[$innerPaySystemId]))
+			{
+				$extPaySystemList[$innerPaySystemId] = $innerPaySystemList[$innerPaySystemId];
+			}
+
+			$this->arPaySystemServiceAll = $extPaySystemList;
+			$this->arActivePaySystems += $extPaySystemList;
+
+			if ($extPaySystemId !== 0 && array_key_exists($extPaySystemId, $this->arPaySystemServiceAll))
+			{
+				$selectedPaySystem = $this->arPaySystemServiceAll[$extPaySystemId];
+			}
+			else
+			{
+				reset($this->arPaySystemServiceAll);
+
+				if (key($this->arPaySystemServiceAll) == $innerPaySystemId)
+				{
+					if (count($this->arPaySystemServiceAll) > 1)
+					{
+						next($this->arPaySystemServiceAll);
+					}
+					elseif ($sumToSpend > 0)
+					{
+						$extPayment->delete();
+						$extPayment = null;
+
+						/** @var Payment $innerPayment */
+						$innerPayment = $this->getInnerPayment($order);
+						if (empty($innerPayment))
+						{
+							$innerPayment = $paymentCollection->getInnerPayment();
+							if (!$innerPayment)
+							{
+								$innerPayment = $paymentCollection->createInnerPayment();
+							}
+						}
+
+						$sumToPay = $remainingSum > $sumToSpend ? $sumToSpend : $remainingSum;
+						$innerPayment->setField('SUM', $sumToPay);
+
+						if ($order->getPrice() - $paymentCollection->getSum() > 0)
+						{
+							$this->addWarning(Loc::getMessage('INNER_PAYMENT_BALANCE_ERROR'), self::PAY_SYSTEM_BLOCK);
+
+							$r = new Result();
+							$r->addError(new Sale\ResultWarning(
+								Loc::getMessage('INNER_PAYMENT_BALANCE_ERROR'),
+								'SALE_INNER_PAYMENT_BALANCE_ERROR'
+							));
+
+							Sale\EntityMarker::addMarker($order, $innerPayment, $r);
+							$innerPayment->setField('MARKED', 'Y');
+						}
+					}
+					else
+					{
+						unset($this->arActivePaySystems[$innerPaySystemId]);
+						unset($this->arPaySystemServiceAll[$innerPaySystemId]);
+					}
+				}
+
+				$selectedPaySystem = current($this->arPaySystemServiceAll);
+			}
+
+			if (!array_key_exists((int)$selectedPaySystem['ID'], $this->arPaySystemServiceAll))
+			{
+				$this->addError(Loc::getMessage('P2D_CALCULATE_ERROR'), self::PAY_SYSTEM_BLOCK);
+				$this->addError(Loc::getMessage('P2D_CALCULATE_ERROR'), self::DELIVERY_BLOCK);
+			}
+
+			if (!empty($selectedPaySystem))
+			{
+				if ($selectedPaySystem['ID'] != $innerPaySystemId)
+				{
+					$codSum = 0;
+					$service = PaySystem\Manager::getObjectById($selectedPaySystem['ID']);
+					if ($service !== null)
+					{
+						$codSum = $service->getPaymentPrice($extPayment);
+					}
+
+					$extPayment->setFields([
+						'PAY_SYSTEM_ID' => $selectedPaySystem['ID'],
+						'PAY_SYSTEM_NAME' => $selectedPaySystem['NAME'],
+						'PRICE_COD' => $codSum,
+					]);
+
+					$this->arUserResult['PAY_SYSTEM_ID'] = $selectedPaySystem['ID'];
+				}
+			}
+			elseif (!empty($extPayment))
+			{
+				$extPayment->delete();
+				$extPayment = null;
+			}
+
+			if (!empty($this->arUserResult['PREPAYMENT_MODE']))
+			{
+				$this->showOnlyPrepaymentPs($this->arUserResult['PAY_SYSTEM_ID']);
+			}
+		}
+
+		if (!empty($innerPayment) && !empty($extPayment) && $remainingSum == 0)
+		{
+			$extPayment->delete();
+			$extPayment = null;
+		}
+	}
 }

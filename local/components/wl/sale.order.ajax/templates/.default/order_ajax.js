@@ -692,58 +692,6 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
             }
         },
 
-        checkNotifications: function () {
-            var informer = this.mainErrorsNode.querySelector('[data-type="informer"]'),
-                success, sections, className, text, scrollTop, informerPos;
-
-            if (informer) {
-                if (this.firstLoad && this.result.IS_AUTHORIZED && typeof this.result.LAST_ORDER_DATA.FAIL === 'undefined') {
-                    sections = this.orderBlockNode.querySelectorAll('.bx-soa-section.bx-active');
-                    success = sections.length && sections[sections.length - 1].getAttribute('data-visited') == 'true';
-                    className = success ? 'success' : 'warning';
-                    text = (success ? this.params.MESS_SUCCESS_PRELOAD_TEXT : this.params.MESS_FAIL_PRELOAD_TEXT).split('#ORDER_BUTTON#').join(this.params.MESS_ORDER);
-
-                    informer.appendChild(
-                        BX.create('DIV', {
-                            props: { className: 'row' },
-                            children: [
-                                BX.create('DIV', {
-                                    props: { className: 'col-xs-12' },
-                                    children: [
-                                        BX.create('DIV', { html: text })
-                                    ]
-                                })
-                            ]
-                        })
-                    );
-                    BX.addClass(informer, 'alert alert-' + className);
-                    informer.style.display = '';
-                } else if (BX.hasClass(informer, 'alert')) {
-                    scrollTop = BX.GetWindowScrollPos().scrollTop;
-                    informerPos = BX.pos(informer);
-
-                    new BX.easing({
-                        duration: 300,
-                        start: { opacity: 100 },
-                        finish: { opacity: 0 },
-                        transition: BX.easing.transitions.linear,
-                        step: function (state) {
-                            informer.style.opacity = state.opacity / 100;
-                        },
-                        complete: function () {
-                            if (scrollTop > informerPos.top)
-                                window.scrollBy(0, -(informerPos.height + 20));
-
-                            informer.style.display = 'none';
-                            BX.cleanNode(informer);
-                            informer.removeAttribute('class');
-                            informer.removeAttribute('style');
-                        }
-                    }).animate();
-                }
-            }
-        },
-
         /**
          * Returns status of preloaded data from back-end for certain block
          */
@@ -1521,8 +1469,6 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
             } else if (!this.result.SHOW_AUTH) {
                 this.changeVisibleContent();
             }
-
-            this.checkNotifications();
 
             if (this.activeSectionId !== this.regionBlockNode.id)
                 this.editFadeRegionContent(this.regionBlockNode.querySelector('.bx-soa-section-content'));

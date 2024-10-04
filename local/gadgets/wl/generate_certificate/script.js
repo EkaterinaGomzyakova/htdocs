@@ -49,7 +49,7 @@ class GenerateCertificate {
                         <tr>
                             <td class="bx-gadget-gray">ID Заказа</td>
                             <td>${response.data.ORDER_ID}</td>
-                            <input type="hidden" name="sum" value="${response.data.ORDER_ID}" />
+                            <input type="hidden" value="${response.data.ORDER_ID}" />
                         </tr>
                         <tr>
                             <td class="bx-gadget-gray">Активность</td>
