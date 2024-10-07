@@ -13,6 +13,7 @@ use Bitrix\Main\Localization\Loc;
 use Bitrix\Main\Type;
 use Bitrix\Sale;
 use Bitrix\Sale\Result;
+use Exception;
 
 Loc::loadLanguageFile(__FILE__);
 
@@ -1046,39 +1047,64 @@ final class CheckManager
 				}
 			}
 		}
-		/*  WL custom
-
 		elseif ($entity instanceof Sale\Shipment)
 		{
 			if ($entity->getField('DEDUCTED') !== 'Y')
 				return $map;
 
-			$entities[] = $entity;
-			if ($order->isPaid())
-			{
-				if (Main\Config\Option::get('sale', 'check_type_on_pay', 'sell') === 'sell')
-				{
-					return $map;
-				}
+			/* WL Custom */
+			$checkNeedToBePrinted = false;
 
-				$paymentCollection = $order->getPaymentCollection();
-				foreach ($paymentCollection as $payment)
-				{
-					$relatedEntities[Check::PAYMENT_TYPE_ADVANCE][] = $payment;
-				}
+			// $shipmentItems = $entity->getShipmentItemCollection();
+			// foreach($shipmentItems as $shipmentItem) {
+			// 	$basketItem = $shipmentItem->getBasketItem();
+			// 	$markingCodeGroup = $basketItem->getField('MARKING_CODE_GROUP');
+			// 	if(strlen($markingCodeGroup) > 0) {
+			// 		$storeCollection = $shipmentItem->getShipmentItemStoreCollection();
 
-				$map[] = array("TYPE" => SellCheck::getType(), "ENTITIES" => $entities, "RELATED_ENTITIES" => $relatedEntities);
+			// 		if(count($storeCollection) == 0) {
+			// 			throw new Exception('Не указаны склады отгрузки товара ' . $basketItem->getField('NAME'));
+			// 		}
+			// 		foreach($storeCollection as $storeItem) {
+			// 		dump($storeItem);
+			// 			$markingCode = $storeItem->getField('MARKING_CODE');
+			// 			if(empty($markingCode)) {
+			// 				throw new Exception('Не указана маркировка товара ' . $basketItem->getField('NAME'));
+			// 			} else {
+			// 				$checkNeedToBePrinted = true;
+			// 			}
+			// 		}
+			// 	}
+			// }	
+			
+
+			if($checkNeedToBePrinted) {
+				$entities[] = $entity;
+				if ($order->isPaid())
+				{
+					if (Main\Config\Option::get('sale', 'check_type_on_pay', 'sell') === 'sell')
+					{
+						return $map;
+					}
+					$paymentCollection = $order->getPaymentCollection();
+					foreach ($paymentCollection as $payment)
+					{
+						$relatedEntities[Check::PAYMENT_TYPE_ADVANCE][] = $payment;
+					}
+
+					$map[] = array("TYPE" => SellCheck::getType(), "ENTITIES" => $entities, "RELATED_ENTITIES" => $relatedEntities);
+				}
+				else
+				{
+					$map[] = array("TYPE" => CreditCheck::getType(), "ENTITIES" => $entities, "RELATED_ENTITIES" => $relatedEntities);
+				}
 			}
-			else
-			{
-				$map[] = array("TYPE" => CreditCheck::getType(), "ENTITIES" => $entities, "RELATED_ENTITIES" => $relatedEntities);
-			}
+			/* WL Custom End*/
 		}
 		else
 		{
 			throw new Main\NotSupportedException();
 		}
-		WL custom end */
 		
 		return $map;
 	}
