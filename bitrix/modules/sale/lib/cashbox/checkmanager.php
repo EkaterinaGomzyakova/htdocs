@@ -1055,47 +1055,42 @@ final class CheckManager
 			/* WL Custom */
 			$checkNeedToBePrinted = false;
 
-			// $shipmentItems = $entity->getShipmentItemCollection();
-			// foreach($shipmentItems as $shipmentItem) {
-			// 	$basketItem = $shipmentItem->getBasketItem();
-			// 	$markingCodeGroup = $basketItem->getField('MARKING_CODE_GROUP');
-			// 	if(strlen($markingCodeGroup) > 0) {
-			// 		$storeCollection = $shipmentItem->getShipmentItemStoreCollection();
-
-			// 		if(count($storeCollection) == 0) {
-			// 			throw new Exception('Не указаны склады отгрузки товара ' . $basketItem->getField('NAME'));
-			// 		}
-			// 		foreach($storeCollection as $storeItem) {
-			// 		dump($storeItem);
-			// 			$markingCode = $storeItem->getField('MARKING_CODE');
-			// 			if(empty($markingCode)) {
-			// 				throw new Exception('Не указана маркировка товара ' . $basketItem->getField('NAME'));
-			// 			} else {
-			// 				$checkNeedToBePrinted = true;
-			// 			}
-			// 		}
-			// 	}
-			// }	
 			
+			$shipmentItems = $entity->getShipmentItemCollection();
+			foreach ($shipmentItems as $shipmentItem) {
+				$basketItem = $shipmentItem->getBasketItem();
+				$markingCodeGroup = $basketItem->getField('MARKING_CODE_GROUP');
+				if (strlen($markingCodeGroup) > 0) {
+					$storeCollection = $shipmentItem->getShipmentItemStoreCollection();
 
-			if($checkNeedToBePrinted) {
+					if (count($storeCollection) == 0) {
+						throw new Exception('Не указаны склады отгрузки товара ' . $basketItem->getField('NAME'));
+					}
+					foreach ($storeCollection as $storeItem) {
+						$markingCode = $storeItem->getField('MARKING_CODE');
+						if (empty($markingCode)) {
+							throw new Exception('Не указана маркировка товара ' . $basketItem->getField('NAME'));
+						} else {
+							$checkNeedToBePrinted = true;
+						}
+					}
+				}
+			}
+
+
+			if ($checkNeedToBePrinted) {
 				$entities[] = $entity;
-				if ($order->isPaid())
-				{
-					if (Main\Config\Option::get('sale', 'check_type_on_pay', 'sell') === 'sell')
-					{
+				if ($order->isPaid()) {
+					if (Main\Config\Option::get('sale', 'check_type_on_pay', 'sell') === 'sell') {
 						return $map;
 					}
 					$paymentCollection = $order->getPaymentCollection();
-					foreach ($paymentCollection as $payment)
-					{
+					foreach ($paymentCollection as $payment) {
 						$relatedEntities[Check::PAYMENT_TYPE_ADVANCE][] = $payment;
 					}
 
 					$map[] = array("TYPE" => SellCheck::getType(), "ENTITIES" => $entities, "RELATED_ENTITIES" => $relatedEntities);
-				}
-				else
-				{
+				} else {
 					$map[] = array("TYPE" => CreditCheck::getType(), "ENTITIES" => $entities, "RELATED_ENTITIES" => $relatedEntities);
 				}
 			}

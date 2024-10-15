@@ -51,6 +51,9 @@ class Check extends CBitrixComponent implements Controllerable
 		$this->arResult["CHECKS_WITH_ERRORS"]["NAME"] = "Чеки с ошибками";
 		$this->arResult["CHECKS_WITH_ERRORS"]["VALUE"] = $this->checkReceiptsWithErrors();
 
+		$this->arResult["CHECK_WITH_MARKING_NOT_ISSUED"]["NAME"] = "Не напечатан чек для отгрузки с маркировкой";
+		$this->arResult["CHECK_WITH_MARKING_NOT_ISSUED"]["VALUE"] = $this->checkReceiptsForMarkingCodeShipments();
+
 		$this->arResult["CHECKS_WITH_ERRORS"]["NAME"] = "Не установлена группа маркировки";
 		$this->arResult["CHECKS_WITH_ERRORS"]["VALUE"] = $this->markingCodeNotSet();
 
@@ -139,11 +142,59 @@ class Check extends CBitrixComponent implements Controllerable
 	}
 
 	/**
+	 * Проверить, что у для всех отгрузок, в которых есть товары с маркировкой, выпущен чек
+	 * @return array
+	 */
+	public static function checkReceiptsForMarkingCodeShipments()
+	{
+		$arItems = [];
+
+		$dbBaskets = \Bitrix\Sale\Basket::getList([
+			'filter' => [
+				'!MARKING_CODE_GROUP' => false,
+				'!ORDER_ID' => false
+			],
+		]);
+
+		while ($arBasket = $dbBaskets->fetch()) {
+			$arShipmentItem = \Bitrix\Sale\ShipmentItem::getList([
+				'filter' => ['BASKET_ID' => $arBasket['ID']],
+				'select' => ['ORDER_DELIVERY_ID']
+			])->fetch();
+
+			$arShipment = \Bitrix\Sale\Shipment::getList([
+				'filter' => ['ID' => $arShipmentItem['ORDER_DELIVERY_ID']],
+				'select' => ['ID', 'DEDUCTED', 'ORDER_ID']
+			])->fetch();
+
+			if ($arShipment['DEDUCTED'] == "Y") {
+				$arCheck = \Bitrix\Sale\Cashbox\Internals\CashboxCheckTable::getList([
+					'filter' => ['SHIPMENT_ID' => $arShipment['ID'], 'STATUS' => 'Y'],
+					'select' => ['ID', 'STATUS']
+				])->fetch();
+
+				if (!$arCheck) {
+					$arItems[] = ['name' => 'Отгрузка №' . $arShipment['ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $arShipment['ORDER_ID']];
+				}
+			}
+		}
+
+		$result = [
+			'isSuccess' => empty($arItems),
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
+		];
+
+		return $result;
+	}
+
+	/**
 	 * У всех товаров раздела с UF_NEED_MARKING = 1 должна быть установлена группа товаров для маркировки
 	 * @return array
 	 */
 	public static function markingCodeNotSet()
 	{
+		$arItems = [];
 		$arProducts = [];
 		$arSectionsId = [];
 		$dbSections = CIBlockSection::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'UF_NEED_MARKING' => 1], false, ['ID', 'UF_NEED_MARKING']);
@@ -162,7 +213,7 @@ class Check extends CBitrixComponent implements Controllerable
 					$arElement['ID'],
 				);
 				foreach ($ufFields as $field) {
-					if (!$field['VALUE']) {
+					if ($field['XML_ID'] == "MARKING_CODE_GROUP" && empty($field['VALUE'])) {
 						$arItems[] = ['name' => $arElement['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arElement['IBLOCK_ID'], $arElement['ID'])];
 					}
 				}
