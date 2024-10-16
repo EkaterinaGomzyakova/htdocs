@@ -587,15 +587,12 @@ if (
 			{
 				foreach ($arProducts as $key => $val)
 				{
-					$storeTo = $val["STORE_TO"];
-					$storeFrom = $val["STORE_FROM"];
-
 					$arAdditional = [
 						"AMOUNT" => $val["AMOUNT"],
 						"ELEMENT_ID" => $val["PRODUCT_ID"],
 						"PURCHASING_PRICE" => $val["PURCHASING_PRICE"],
-						"STORE_TO" => $storeTo,
-						"STORE_FROM" => $storeFrom,
+						"STORE_TO" => $val["STORE_TO"] ?? null,
+						"STORE_FROM" => $val["STORE_FROM"] ?? null,
 						"ENTRY_ID" => $key,
 						"DOC_ID" => $ID,
 					];
@@ -808,6 +805,7 @@ if ($ID > 0 || $isAjaxDocumentRequest)
 					$arElements[] = [
 						'PRODUCT_ID' => $row['id'],
 						'SELECTED_BARCODE' => $row['barcode'] ?? '',
+						'BARCODE' => $row['barcode'] ?? '',
 						'AMOUNT' => $row['quantity'] ?? 1,
 					];
 				}
@@ -859,7 +857,7 @@ if ($ID > 0 || $isAjaxDocumentRequest)
 						$arAjaxElement['IS_MULTIPLY_BARCODE'] = $arAjaxElementInfo[$elementId]['IS_MULTIPLY_BARCODE'];
 						$arAjaxElement['RESERVED'] = $arAjaxElementInfo[$elementId]['RESERVED'];
 						if (
-							(float)$arAjaxElement['PURCHASING_PRICE'] <= 0
+							(float)($arAjaxElement['PURCHASING_PRICE'] ?? 0) <= 0
 							&& (float)$arAjaxElementInfo[$elementId]['PURCHASING_PRICE'] > 0
 						)
 						{
@@ -1028,7 +1026,7 @@ $arHeaders = array(
 		"content" => "№",
 		"default" => true
 	),
-	/* end WL Custom */
+	/* WL Custom end */
 	array(
 		"id" => "IMAGE",
 		"content" => Loc::getMessage("CAT_DOC_PRODUCT_PICTURE"),
@@ -1138,9 +1136,8 @@ if (!empty($visibleHeaderIds))
 
 $isDisable = $bReadOnly ? " disabled" : "";
 $maxId = 0;
-if(is_array($arResult["ELEMENT"]))
+if (!empty($arResult['ELEMENT']) && is_array($arResult['ELEMENT']))
 {
-
 	/* WL Custom */
 	if ($docType == 'A') {
 		$pricesRows = \Bitrix\Catalog\PriceTable::getList([
@@ -1165,6 +1162,8 @@ if(is_array($arResult["ELEMENT"]))
 		if(is_array($arProductInfo))
 			$value = array_merge($value, $arProductInfo);
 
+		$value['PURCHASING_PRICE'] ??= 0;
+
 		$arRes['ID'] = (int)$code;
 		$maxId = ($arRes['ID'] > $maxId) ? $arRes['ID'] : $maxId;
 
@@ -1173,7 +1172,7 @@ if(is_array($arResult["ELEMENT"]))
 		/* WL Custom */
 		$row->AddViewField("NUMBER", $i);
 		$i++;
-		/* end WL Custom */
+		/* WL Custom end*/
 
 		$row->AddViewField("IMAGE", CFile::ShowImage($value['DETAIL_PICTURE'], 80, 80, "border=0", "", true));
 		if ($value['EDIT_PAGE_URL'])
@@ -1223,7 +1222,7 @@ if(is_array($arResult["ELEMENT"]))
 		if (isset($elementFields["NET_PRICE"]))
 		{
 			/* WL Custom, added required */
-			$row->AddViewField("PURCHASING_PRICE", '<div> <input required class="adm-detail-required-field" name="PRODUCT['.$arRes['ID'].'][PURCHASING_PRICE]" onchange="recalculateRow('.$arRes['ID'].');" id="CAT_DOC_PURCHASING_PRICE_'.$arRes['ID'].'" value="'.$value['PURCHASING_PRICE'].'" type="text" size="10"'.$isDisable.'></div>');
+			$row->AddViewField("PURCHASING_PRICE", '<div> <input required class="adm-detail-required-field" name="PRODUCT[' . $arRes['ID'] . '][PURCHASING_PRICE]" onchange="recalculateRow(' . $arRes['ID'] . ');" id="CAT_DOC_PURCHASING_PRICE_' . $arRes['ID'] . '" value="' . $value['PURCHASING_PRICE'] . '" type="text" size="10"' . $isDisable . '></div>');
 			/* WL Custom end */
 		}
 		if (isset($elementFields["TOTAL"]))
@@ -1237,7 +1236,7 @@ if(is_array($arResult["ELEMENT"]))
 				. ' id="CAT_DOC_STORE_FROM_' . $arRes['ID'] . '"'
 				. $isDisable . '>'
 				. getStoreListForControl(
-					$value['STORE_FROM'],
+					$value['STORE_FROM'] ?? 0,
 					$activeStores,
 					$allStores,
 					$defaultStoreId
@@ -1254,7 +1253,7 @@ if(is_array($arResult["ELEMENT"]))
 				. ' id="CAT_DOC_STORE_TO_' . $arRes['ID'] . '"'
 				. $isDisable . '>'
 				. getStoreListForControl(
-					$value['STORE_TO'],
+					$value['STORE_TO'] ?? 0,
 					$activeStores,
 					$allStores,
 					$defaultStoreId
@@ -1293,7 +1292,6 @@ if(is_array($arResult["ELEMENT"]))
 			}
 			$row->AddViewField("BARCODE", '<div id="CAT_BARCODE_DIV_BIND_'.$arRes['ID'].'" align="center">'.$inputBarcode.'</div>');
 		}
-
 		$arActions = array();
 		if (!$bReadOnly)
 		{
