@@ -33,9 +33,9 @@
 								?>
 								<? if ($img_source) { ?>
 									<div class="img shine">
-										<? $img = CFile::ResizeImageGet($img_source, array("width" => 400, "height" => 270), BX_RESIZE_IMAGE_PROPORTIONAL_ALT, true, false, false, 75); ?>
+										<? $img = CFile::ResizeImageGet($img_source, array("width" => 640, "height" => 800), BX_RESIZE_IMAGE_PROPORTIONAL_ALT, true, false, false, 75); ?>
 										<a href="<?= $arItem["DETAIL_PAGE_URL"] ?>">
-											<img src="<?= $img["src"] ?>" alt="<?= $arItem["NAME"]; ?>" loading="lazy"/>
+											<img src="<?= $img["src"] ?>" alt="<?= $arItem["NAME"]; ?>" loading="lazy" />
 										</a>
 									</div>
 								<? } ?>

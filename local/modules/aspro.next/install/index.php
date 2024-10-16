@@ -1,10 +1,11 @@
 <?
 global $MESS;
 $strPath2Lang = str_replace("\\", "/", __FILE__);
-$strPath2Lang = substr($strPath2Lang, 0, strlen($strPath2Lang)-strlen("/install/index.php"));
-include(GetLangFileName($strPath2Lang."/lang/", "/install/index.php"));
+$strPath2Lang = substr($strPath2Lang, 0, strlen($strPath2Lang) - strlen("/install/index.php"));
+include(GetLangFileName($strPath2Lang . "/lang/", "/install/index.php"));
 
-class aspro_next extends CModule {
+class aspro_next extends CModule
+{
 	const solutionName	= 'next';
 	const partnerName = 'aspro';
 	const moduleClass = 'CNext';
@@ -19,47 +20,47 @@ class aspro_next extends CModule {
 	var $MODULE_CSS;
 	var $MODULE_GROUP_RIGHTS = "Y";
 
-	function aspro_next(){
+	function __construct()
+	{
 		$arModuleVersion = array();
 
 		$path = str_replace("\\", "/", __FILE__);
 		$path = substr($path, 0, strlen($path) - strlen("/index.php"));
-		include($path."/version.php");
+		include($path . "/version.php");
 
 		$this->MODULE_VERSION = $arModuleVersion["VERSION"];
 		$this->MODULE_VERSION_DATE = $arModuleVersion["VERSION_DATE"];
-		$this->MODULE_NAME = GetMessage("ASPRO_NEXT_SCOM_INSTALL_NAME"); 
+		$this->MODULE_NAME = GetMessage("ASPRO_NEXT_SCOM_INSTALL_NAME");
 		$this->MODULE_DESCRIPTION = GetMessage("ASPRO_NEXT_SCOM_INSTALL_DESCRIPTION");
 		$this->PARTNER_NAME = GetMessage("ASPRO_NEXT_SPER_PARTNER");
 		$this->PARTNER_URI = GetMessage("ASPRO_NEXT_PARTNER_URI");
 	}
-	
-	function checkValid(){
+
+	function checkValid()
+	{
 		return true;
 	}
 
-	function InstallDB($install_wizard = true){
-		global $DB, $DBType, $APPLICATION;
-
-		if(preg_match ( '/.bitrixlabs.ru/' , $_SERVER["HTTP_HOST"])){
+	function InstallDB($install_wizard = true)
+	{
+		if (preg_match('/.bitrixlabs.ru/', $_SERVER["HTTP_HOST"])) {
 			RegisterModuleDependences("main", "OnBeforeProlog", $this->MODULE_ID, self::moduleClassEvents, "correctInstall");
 		}
 
-		RegisterModule($this->MODULE_ID); 
-		// RegisterModuleDependences("main", "OnBeforeProlog", $this->MODULE_ID, self::moduleClassEvents, "ShowPanel");
-		
+		RegisterModule($this->MODULE_ID);
+
 		return true;
 	}
 
-	function UnInstallDB($arParams = array()){
-		global $DB, $DBType, $APPLICATION;
-		
+	function UnInstallDB($arParams = array())
+	{
 		UnRegisterModule($this->MODULE_ID);
-		
+
 		return true;
 	}
 
-	function InstallEvents(){
+	function InstallEvents()
+	{
 		RegisterModuleDependences("iblock", "OnAfterIBlockAdd", $this->MODULE_ID, self::moduleClassCache, "ClearTagIBlock");
 		RegisterModuleDependences("iblock", "OnAfterIBlockUpdate", $this->MODULE_ID, self::moduleClassCache, "ClearTagIBlock");
 		RegisterModuleDependences("iblock", "OnBeforeIBlockDelete", $this->MODULE_ID, self::moduleClassCache, "ClearTagIBlockBeforeDelete");
@@ -78,7 +79,7 @@ class aspro_next extends CModule {
 		RegisterModuleDependences("main", "OnPageStart", $this->MODULE_ID, self::moduleClassEvents, "OnPageStartHandler");
 		RegisterModuleDependences("main", "OnBeforeUserRegister", $this->MODULE_ID, self::moduleClassEvents, "OnBeforeUserUpdateHandler");
 		RegisterModuleDependences("main", "OnBeforeUserAdd", $this->MODULE_ID, self::moduleClassEvents, "OnBeforeUserUpdateHandler");
-		RegisterModuleDependences("main", "OnBeforeUserUpdate", $this->MODULE_ID, self::moduleClassEvents,"OnBeforeUserUpdateHandler");
+		RegisterModuleDependences("main", "OnBeforeUserUpdate", $this->MODULE_ID, self::moduleClassEvents, "OnBeforeUserUpdateHandler");
 		RegisterModuleDependences("sale", "OnSaleComponentOrderOneStepComplete", $this->MODULE_ID, self::moduleClassEvents, "clearBasketCacheHandler");
 		RegisterModuleDependences("sale", "OnBasketAdd", $this->MODULE_ID, self::moduleClassEvents, "clearBasketCacheHandler");
 		RegisterModuleDependences("sale", "OnBeforeBasketUpdate", $this->MODULE_ID, self::moduleClassEvents, "OnBeforeBasketUpdateHandler");
@@ -104,15 +105,16 @@ class aspro_next extends CModule {
 		RegisterModuleDependences('form', 'onBeforeResultAdd', $this->MODULE_ID, self::moduleClassEvents, 'onBeforeResultAddHandler');
 		RegisterModuleDependences('subscribe', 'OnBeforeSubscriptionAdd', $this->MODULE_ID, self::moduleClassEvents, 'OnBeforeSubscriptionAddHandler');
 
-		if(class_exists('\Bitrix\Main\EventManager')){
+		if (class_exists('\Bitrix\Main\EventManager')) {
 			$eventManager = \Bitrix\Main\EventManager::getInstance();
 			$eventManager->registerEventHandler('sale', 'OnSaleOrderSaved', $this->MODULE_ID, self::moduleClassEvents, 'BeforeSendEvent', 10);
 		}
-		
+
 		return true;
 	}
 
-	function UnInstallEvents(){
+	function UnInstallEvents()
+	{
 		UnRegisterModuleDependences("iblock", "OnAfterIBlockAdd", $this->MODULE_ID, self::moduleClassCache, "ClearTagIBlock");
 		UnRegisterModuleDependences("iblock", "OnAfterIBlockUpdate", $this->MODULE_ID, self::moduleClassCache, "ClearTagIBlock");
 		UnRegisterModuleDependences("iblock", "OnBeforeIBlockDelete", $this->MODULE_ID, self::moduleClassCache, "ClearTagIBlockBeforeDelete");
@@ -131,7 +133,7 @@ class aspro_next extends CModule {
 		UnRegisterModuleDependences("main", "OnPageStart", $this->MODULE_ID, self::moduleClassEvents, "OnPageStartHandler");
 		UnRegisterModuleDependences("main", "OnBeforeUserRegister", $this->MODULE_ID, self::moduleClassEvents, "OnBeforeUserUpdateHandler");
 		UnRegisterModuleDependences("main", "OnBeforeUserAdd", $this->MODULE_ID, self::moduleClassEvents, "OnBeforeUserUpdateHandler");
-		UnRegisterModuleDependences("main", "OnBeforeUserUpdate", $this->MODULE_ID, self::moduleClassEvents,"OnBeforeUserUpdateHandler");
+		UnRegisterModuleDependences("main", "OnBeforeUserUpdate", $this->MODULE_ID, self::moduleClassEvents, "OnBeforeUserUpdateHandler");
 		UnRegisterModuleDependences("main", "OnBeforeProlog", $this->MODULE_ID, self::moduleClassEvents, "ShowPanel");
 		UnRegisterModuleDependences("sale", "OnSaleComponentOrderOneStepComplete", $this->MODULE_ID, self::moduleClassEvents, "clearBasketCacheHandler");
 		UnRegisterModuleDependences("sale", "OnSaleComponentOrderOneStepComplete", $this->MODULE_ID, self::moduleClassEvents, "OnSaleComponentOrderOneStepComplete");
@@ -157,87 +159,89 @@ class aspro_next extends CModule {
 		UnRegisterModuleDependences('form', 'onBeforeResultAdd', $this->MODULE_ID, self::moduleClassEvents, 'onBeforeResultAddHandler');
 		UnRegisterModuleDependences('subscribe', 'OnBeforeSubscriptionAdd', $this->MODULE_ID, self::moduleClassEvents, 'OnBeforeSubscriptionAddHandler');
 
-		if(class_exists('\Bitrix\Main\EventManager')){
+		if (class_exists('\Bitrix\Main\EventManager')) {
 			$eventManager = \Bitrix\Main\EventManager::getInstance();
 			$eventManager->unregisterEventHandler('sale', 'OnSaleOrderSaved', $this->MODULE_ID, self::moduleClassEvents, 'BeforeSendEvent', 10);
 		}
-		
+
 		return true;
 	}
-	
-	function removeDirectory($dir){
-		if($objs = glob($dir."/*")){
-			foreach($objs as $obj){
-				if(is_dir($obj)){
+
+	function removeDirectory($dir)
+	{
+		if ($objs = glob($dir . "/*")) {
+			foreach ($objs as $obj) {
+				if (is_dir($obj)) {
 					CNext::removeDirectory($obj);
-				}
-				else{
-					if(!unlink($obj)){
-						if(chmod($obj, 0777)){
+				} else {
+					if (!unlink($obj)) {
+						if (chmod($obj, 0777)) {
 							unlink($obj);
 						}
 					}
 				}
 			}
 		}
-		if(!rmdir($dir)){
-			if(chmod($dir, 0777)){
+		if (!rmdir($dir)) {
+			if (chmod($dir, 0777)) {
 				rmdir($dir);
 			}
 		}
 	}
 
-	function InstallFiles(){
-		CopyDirFiles(__DIR__.'/admin/', $_SERVER['DOCUMENT_ROOT'].'/bitrix/admin', true);
-		CopyDirFiles(__DIR__.'/css/', $_SERVER['DOCUMENT_ROOT'].'/bitrix/css/'.self::partnerName.'.'.self::solutionName, true, true);
-		CopyDirFiles(__DIR__.'/js/', $_SERVER['DOCUMENT_ROOT'].'/bitrix/js/'.self::partnerName.'.'.self::solutionName, true, true);
-		CopyDirFiles(__DIR__.'/images/', $_SERVER['DOCUMENT_ROOT'].'/bitrix/images/'.self::partnerName.'.'.self::solutionName, true, true);
-		CopyDirFiles(__DIR__.'/components/', $_SERVER['DOCUMENT_ROOT'].'/bitrix/components', true, true);
-		CopyDirFiles(__DIR__.'/wizards/', $_SERVER['DOCUMENT_ROOT'].'/bitrix/wizards', true, true);
+	function InstallFiles()
+	{
+		CopyDirFiles(__DIR__ . '/admin/', $_SERVER['DOCUMENT_ROOT'] . '/bitrix/admin', true);
+		CopyDirFiles(__DIR__ . '/css/', $_SERVER['DOCUMENT_ROOT'] . '/bitrix/css/' . self::partnerName . '.' . self::solutionName, true, true);
+		CopyDirFiles(__DIR__ . '/js/', $_SERVER['DOCUMENT_ROOT'] . '/bitrix/js/' . self::partnerName . '.' . self::solutionName, true, true);
+		CopyDirFiles(__DIR__ . '/images/', $_SERVER['DOCUMENT_ROOT'] . '/bitrix/images/' . self::partnerName . '.' . self::solutionName, true, true);
+		CopyDirFiles(__DIR__ . '/components/', $_SERVER['DOCUMENT_ROOT'] . '/bitrix/components', true, true);
+		CopyDirFiles(__DIR__ . '/wizards/', $_SERVER['DOCUMENT_ROOT'] . '/bitrix/wizards', true, true);
 
 		$this->InstallGadget();
 
-		if(preg_match('/.bitrixlabs.ru/', $_SERVER["HTTP_HOST"])){
+		if (preg_match('/.bitrixlabs.ru/', $_SERVER["HTTP_HOST"])) {
 			@set_time_limit(0);
-			require_once($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/fileman/include.php");
-			CFileMan::DeleteEx(array('s1', '/bitrix/modules/'.$this->MODULE_ID.'/install/wizards'));
-			CFileMan::DeleteEx(array('s1', '/bitrix/modules/'.$this->MODULE_ID.'/install/gadgets'));
+			require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/fileman/include.php");
+			CFileMan::DeleteEx(array('s1', '/bitrix/modules/' . $this->MODULE_ID . '/install/wizards'));
+			CFileMan::DeleteEx(array('s1', '/bitrix/modules/' . $this->MODULE_ID . '/install/gadgets'));
 		}
 
 		return true;
 	}
 
-	function InstallPublic(){
-	}
+	function InstallPublic() {}
 
-	function UnInstallFiles(){
-		DeleteDirFiles(__DIR__.'/admin/', $_SERVER['DOCUMENT_ROOT'].'/bitrix/admin');
-		DeleteDirFilesEx('/bitrix/css/'.self::partnerName.'.'.self::solutionName.'/');
-		DeleteDirFilesEx('/bitrix/js/'.self::partnerName.'.'.self::solutionName.'/');
-		DeleteDirFilesEx('/bitrix/images/'.self::partnerName.'.'.self::solutionName.'/');
-		DeleteDirFilesEx('/bitrix/wizards/'.self::partnerName.'/'.self::solutionName.'/');
+	function UnInstallFiles()
+	{
+		DeleteDirFiles(__DIR__ . '/admin/', $_SERVER['DOCUMENT_ROOT'] . '/bitrix/admin');
+		DeleteDirFilesEx('/bitrix/css/' . self::partnerName . '.' . self::solutionName . '/');
+		DeleteDirFilesEx('/bitrix/js/' . self::partnerName . '.' . self::solutionName . '/');
+		DeleteDirFilesEx('/bitrix/images/' . self::partnerName . '.' . self::solutionName . '/');
+		DeleteDirFilesEx('/bitrix/wizards/' . self::partnerName . '/' . self::solutionName . '/');
 
 		$this->UnInstallGadget();
 
 		return true;
 	}
 
-	function InstallGadget(){
-		CopyDirFiles(__DIR__.'/gadgets/', $_SERVER['DOCUMENT_ROOT'].'/bitrix/gadgets/', true, true);
+	function InstallGadget()
+	{
+		CopyDirFiles(__DIR__ . '/gadgets/', $_SERVER['DOCUMENT_ROOT'] . '/bitrix/gadgets/', true, true);
 
 		$gadget_id = strtoupper(self::solutionName);
-		$gdid = $gadget_id."@".rand();
-		if(class_exists('CUserOptions')){
+		$gdid = $gadget_id . "@" . rand();
+		if (class_exists('CUserOptions')) {
 			$arUserOptions = CUserOptions::GetOption('intranet', '~gadgets_admin_index', false, false);
-			if(is_array($arUserOptions) && isset($arUserOptions[0])){
-				foreach($arUserOptions[0]['GADGETS'] as $tempid => $tempgadget){
+			if (is_array($arUserOptions) && isset($arUserOptions[0])) {
+				foreach ($arUserOptions[0]['GADGETS'] as $tempid => $tempgadget) {
 					$p = strpos($tempid, '@');
 					$gadget_id_tmp = ($p === false ? $tempid : substr($tempid, 0, $p));
 
-					if($gadget_id_tmp == $gadget_id){
+					if ($gadget_id_tmp == $gadget_id) {
 						return false;
 					}
-					if($tempgadget['COLUMN'] == 0){
+					if ($tempgadget['COLUMN'] == 0) {
 						++$arUserOptions[0]['GADGETS'][$tempid]['ROW'];
 					}
 				}
@@ -249,16 +253,17 @@ class aspro_next extends CModule {
 		return true;
 	}
 
-	function UnInstallGadget(){
+	function UnInstallGadget()
+	{
 		$gadget_id = strtoupper(self::solutionName);
-		if(class_exists('CUserOptions')){
+		if (class_exists('CUserOptions')) {
 			$arUserOptions = CUserOptions::GetOption('intranet', '~gadgets_admin_index', false, false);
-			if(is_array($arUserOptions) && isset($arUserOptions[0])){
-				foreach($arUserOptions[0]['GADGETS'] as $tempid => $tempgadget){
+			if (is_array($arUserOptions) && isset($arUserOptions[0])) {
+				foreach ($arUserOptions[0]['GADGETS'] as $tempid => $tempgadget) {
 					$p = strpos($tempid, '@');
 					$gadget_id_tmp = ($p === false ? $tempid : substr($tempid, 0, $p));
 
-					if($gadget_id_tmp == $gadget_id){
+					if ($gadget_id_tmp == $gadget_id) {
 						unset($arUserOptions[0]['GADGETS'][$tempid]);
 					}
 				}
@@ -266,29 +271,30 @@ class aspro_next extends CModule {
 			}
 		}
 
-		DeleteDirFilesEx('/bitrix/gadgets/'.self::partnerName.'/'.self::solutionName.'/');
+		DeleteDirFilesEx('/bitrix/gadgets/' . self::partnerName . '/' . self::solutionName . '/');
 
 		return true;
 	}
 
-	function DoInstall(){
-		global $APPLICATION, $step;
+	function DoInstall()
+	{
+		global $APPLICATION;
 
 		$this->InstallFiles();
 		$this->InstallDB(false);
 		$this->InstallEvents();
 		$this->InstallPublic();
 
-		$APPLICATION->IncludeAdminFile(GetMessage("ASPRO_NEXT_SCOM_INSTALL_TITLE"), $_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/aspro.next/install/step.php");
+		$APPLICATION->IncludeAdminFile(GetMessage("ASPRO_NEXT_SCOM_INSTALL_TITLE"), $_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/aspro.next/install/step.php");
 	}
 
-	function DoUninstall(){
-		global $APPLICATION, $step;
+	function DoUninstall()
+	{
+		global $APPLICATION;
 
 		$this->UnInstallDB();
 		$this->UnInstallFiles();
 		$this->UnInstallEvents();
-		$APPLICATION->IncludeAdminFile(GetMessage("ASPRO_NEXT_SCOM_UNINSTALL_TITLE"), $_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/aspro.next/install/unstep.php");
+		$APPLICATION->IncludeAdminFile(GetMessage("ASPRO_NEXT_SCOM_UNINSTALL_TITLE"), $_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/aspro.next/install/unstep.php");
 	}
 }
-?>
