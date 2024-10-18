@@ -59,5 +59,7 @@ $bodyJson = \Bitrix\Main\Web\Json::encode($arProps);
     $APPLICATION->IncludeComponent('wl:phpconsole', '');
 } elseif($APPLICATION->GetCurPage() == "/bitrix/admin/cat_store_document_edit.php") {
     @require_once 'include/admin_header/cat_store_document_edit.php';
+} elseif($APPLICATION->GetCurPage() == "/bitrix/admin/sale_order_shipment_edit.php") {
+    @require_once 'include/admin_header/sale_order_shipment_edit.php';
 }
 
