@@ -445,7 +445,7 @@ BX.addCustomEvent(window, "onAjaxSuccess", function (eventdata) {
 		if (this.secondPict && !!this.visual.SECOND_PICT_ID) {
 			this.obSecondPict = BX(this.visual.SECOND_PICT_ID);
 		}
-		this.storeQuanity = BX(this.visual.STORE_QUANTITY);
+		this.storeQuantity = BX(this.visual.STORE_QUANTITY);
 		this.obPrice = BX(this.visual.PRICE_ID);
 		this.obPriceOld = BX(this.visual.PRICE_OLD_ID);
 		if (!this.obPrice) {
@@ -1080,7 +1080,7 @@ BX.addCustomEvent(window, "onAjaxSuccess", function (eventdata) {
 
 			$(this.obBasketActions).closest('.counter_wrapp').css('opacity', 0);
 
-			this.setQuantityStore(this.offers[index].MAX_QUANTITY, this.offers[index].AVAILIABLE.TEXT);
+			this.setQuantityStore(this.offers[index].MAX_QUANTITY, this.offers[index].AVAILABLE.TEXT);
 			this.offerNum = index;
 			this.QuantitySet(this.offerNum);
 
@@ -1601,11 +1601,11 @@ BX.addCustomEvent(window, "onAjaxSuccess", function (eventdata) {
 	/*set store quantity*/
 	window.JCCatalogSection.prototype.setQuantityStore = function (quantity, text) {
 		if (parseFloat(quantity) > 0) {
-			$(this.storeQuanity).find('.icon').removeClass('order').addClass('stock');
+			$(this.storeQuantity).find('.icon').removeClass('order').addClass('stock');
 		} else {
-			$(this.storeQuanity).find('.icon').removeClass('stock').addClass('order');
+			$(this.storeQuantity).find('.icon').removeClass('stock').addClass('order');
 		}
-		$(this.storeQuanity).find('.icon + span').html(text);
+		$(this.storeQuantity).find('.icon + span').html(text);
 	}
 
 	window.JCCatalogSection.prototype.Compare = function () {

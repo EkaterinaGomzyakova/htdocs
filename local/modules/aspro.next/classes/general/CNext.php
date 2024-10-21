@@ -3259,7 +3259,7 @@ class CNext{
 		return $arOptions;
 	}
 
-	public static function GetAvailiableStore($totalCount = 0, $arItemIDs=array(), $detail=false){
+	public static function GetAvailableStore($totalCount = 0, $arItemIDs=array(), $detail=false){
 		static $arQuantityOptions;
 		if($arQuantityOptions === NULL){
 			$arQuantityOptions = array(

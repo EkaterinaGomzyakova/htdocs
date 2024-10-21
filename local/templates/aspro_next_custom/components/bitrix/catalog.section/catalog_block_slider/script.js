@@ -1104,7 +1104,7 @@ window.JCCatalogSection.prototype.ChangeInfo = function()
 
 		var measure = this.offers[index].MEASURE && this.offers[index].SHOW_MEASURE=="Y" ? this.offers[index].MEASURE : '';
 
-		this.setQuantityStore(this.offers[index].MAX_QUANTITY, this.offers[index].AVAILIABLE.TEXT);
+		this.setQuantityStore(this.offers[index].MAX_QUANTITY, this.offers[index].AVAILABLE.TEXT);
 		this.offerNum = index;
 		this.QuantitySet(this.offerNum);
 

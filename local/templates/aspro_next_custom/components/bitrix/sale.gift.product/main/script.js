@@ -1247,7 +1247,7 @@ window.JCSaleGiftProduct.prototype.ChangeInfo = function()
 			}
 		}
 
-		this.setQuantityStore(this.offers[index].MAX_QUANTITY, this.offers[index].AVAILIABLE.TEXT);
+		this.setQuantityStore(this.offers[index].MAX_QUANTITY, this.offers[index].AVAILABLE.TEXT);
 
 		this.offerNum = index;
 		this.QuantitySet(this.offerNum);

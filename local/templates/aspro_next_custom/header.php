@@ -6,7 +6,7 @@ use WL\SnailShop;
 
 <?
 IncludeTemplateLangFile(__FILE__);
-global $APPLICATION, $arRegion, $arSite, $arTheme;
+global $APPLICATION, $arSite, $arTheme;
 $arSite = CSite::GetByID(SITE_ID)->Fetch();
 $htmlClass = ($_REQUEST && isset($_REQUEST['print']) ? 'print' : false);
 \Bitrix\Main\Loader::includeModule("aspro.next");
@@ -29,8 +29,8 @@ $htmlClass = ($_REQUEST && isset($_REQUEST['print']) ? 'print' : false);
 
 	<meta name="theme-color" content="#285b4d" />
 	<meta name="msapplication-navbutton-color" content="#285b4d">
-	<meta name="apple-mobile-web-app-capable" content="yes">
-	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="mobile-web-app-status-bar-style" content="black-translucent">
 
 	<link rel="apple-touch-icon" sizes="57x57" href="/favicons/apple-icon-57x57.png">
 	<link rel="apple-touch-icon" sizes="60x60" href="/favicons/apple-icon-60x60.png">
@@ -134,15 +134,7 @@ $htmlClass = ($_REQUEST && isset($_REQUEST['print']) ? 'print' : false);
 			</div>
 		</div>
 
-		<?/*filter for contacts*/
-		if ($arRegion) {
-			if ($arRegion['LIST_STORES'] && !in_array('component', $arRegion['LIST_STORES'])) {
-				if ($arTheme['STORES_SOURCE']['VALUE'] != 'IBLOCK')
-					$GLOBALS['arRegionality'] = array('ID' => $arRegion['LIST_STORES']);
-				else
-					$GLOBALS['arRegionality'] = array('PROPERTY_STORE_ID' => $arRegion['LIST_STORES']);
-			}
-		}
+		<?
 		if ($isIndex) {
 			$GLOBALS['arrPopularSections'] = array('UF_POPULAR' => 1);
 			$GLOBALS['arrFrontElements'] = array('PROPERTY_SHOW_ON_INDEX_PAGE_VALUE' => 'Y');

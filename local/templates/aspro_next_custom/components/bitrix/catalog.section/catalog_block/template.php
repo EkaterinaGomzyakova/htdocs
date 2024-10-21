@@ -43,7 +43,13 @@
             if ($arParams["LINE_ELEMENT_COUNT"] > 5)
                 $col = 5; ?>
             <? foreach ($arResult["ITEMS"] as $arItem) { ?>
-                <div class="item_block col-<?= $col; ?> col-md-<?= ceil(12 / $col); ?> col-sm-<?= ceil(12 / round($col / 2)) ?> col-xs-6">
+                <?
+                $mobileWidthClass = 'col-xs-6';
+                if($arItem['PROPERTIES']['DOUBLE_WIDTH']['VALUE'] == "Y") {
+                    $mobileWidthClass = 'col-xs-12 double-width-item';
+                }
+                ?>
+                <div class="item_block col-<?= $col; ?> col-md-<?= ceil(12 / $col); ?> col-sm-<?= ceil(12 / round($col / 2)) ?> <?= $mobileWidthClass?>">
                     <div class="catalog_item_wrapp item">
                         <div class="basket_props_block" id="bx_basket_div_<?= $arItem["ID"]; ?>" style="display: none;">
                             <? if (!empty($arItem['PRODUCT_PROPERTIES_FILL'])) {
@@ -455,8 +461,8 @@
 
 <script>
     BX.message({
-        QUANTITY_AVAILIABLE: '<? echo COption::GetOptionString("aspro.next", "EXPRESSION_FOR_EXISTS", GetMessage("EXPRESSION_FOR_EXISTS_DEFAULT"), SITE_ID); ?>',
-        QUANTITY_NOT_AVAILIABLE: '<? echo COption::GetOptionString("aspro.next", "EXPRESSION_FOR_NOTEXISTS", GetMessage("EXPRESSION_FOR_NOTEXISTS"), SITE_ID); ?>',
+        QUANTITY_AVAILABLE: '<? echo COption::GetOptionString("aspro.next", "EXPRESSION_FOR_EXISTS", GetMessage("EXPRESSION_FOR_EXISTS_DEFAULT"), SITE_ID); ?>',
+        QUANTITY_NOT_AVAILABLE: '<? echo COption::GetOptionString("aspro.next", "EXPRESSION_FOR_NOTEXISTS", GetMessage("EXPRESSION_FOR_NOTEXISTS"), SITE_ID); ?>',
         ADD_ERROR_BASKET: '<? echo GetMessage("ADD_ERROR_BASKET"); ?>',
         ADD_ERROR_COMPARE: '<? echo GetMessage("ADD_ERROR_COMPARE"); ?>',
     })
