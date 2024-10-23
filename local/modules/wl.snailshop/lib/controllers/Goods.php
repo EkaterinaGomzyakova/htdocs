@@ -27,6 +27,10 @@ class Goods extends Controller
                 new Csrf(),
                 new Authentication()
             ]],
+            'flushAllReserves' => ['prefilters' => [
+                new Csrf(),
+                new Authentication()
+            ]],
         ];
     }
 
@@ -76,6 +80,12 @@ class Goods extends Controller
 
     public function getGadgetProductInfoAction(int $productId)
     {
+        $currentUser = \Bitrix\Main\Engine\Controller::getCurrentUser();
+
+        if (!$currentUser->isAdmin()) {
+            throw new \Exception('Функция доступна только администраторам');
+        }
+
         if ($productId > 0) {
             $arProductInfo = [];
             $arProductInfo['BASE'] = \CCatalogProduct::GetByID($productId);
@@ -106,15 +116,34 @@ class Goods extends Controller
                 $totalQuantity += $quantity;
                 $arStoreProductRow = \CCatalogStoreProduct::GetList([], ['STORE_ID' => $storeId, 'PRODUCT_ID' => $productId], false, false, ['ID'])->Fetch();
                 if (empty($arStoreProductRow)) {
-                    throw new \Exception('Не записать остатки!');
+                    throw new \Exception('Не удалось записать остатки!');
                 }
                 \CCatalogStoreProduct::Update($arStoreProductRow['ID'], ['AMOUNT' => $quantity, 'QUANTITY_RESERVED' => 0]);
             }
 
             $availableFlag = ($amount > 0) ? 'Y' : 'N';
             \CCatalogProduct::Update($productId, ['QUANTITY' => $totalQuantity, 'QUANTITY_RESERVED' => 0, 'AVAILABLE' => $availableFlag]);
+
+            return true;
         } else {
-            throw new \Exception('Не задан ID товара или информация об остатках');
+            throw new \Exception('Не задан ID товара или информация об остатках!');
         }
+    }
+
+    public function flushAllReservesAction()
+    {
+        $currentUser = \Bitrix\Main\Engine\Controller::getCurrentUser();
+
+        if (!$currentUser->isAdmin()) {
+            throw new \Exception('Функция доступна только администраторам!');
+        }
+
+        \CModule::IncludeModule("catalog");
+        $dbProducts = \CCatalogProduct::GetList([], [">QUANTITY_RESERVED" => "0"], false, false, ["ID", "QUANTITY", "QUANTITY_RESERVED"]);
+        while ($arProduct = $dbProducts->Fetch()) {
+            \CCatalogProduct::Update($arProduct['ID'], ["QUANTITY" => $arProduct["QUANTITY_RESERVED"] + $arProduct["QUANTITY"], "QUANTITY_RESERVED" => "0"]);
+        }
+
+        return true;
     }
 }
