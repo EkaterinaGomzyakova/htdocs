@@ -6,13 +6,13 @@ use CIBlockElement;
 use CModule;
 use CCatalogProduct;
 use CSite;
-use CSaleOrder;
 use CIBlockSection;
 use CBitrixComponent;
 use CIBlock;
 use Bitrix\Main\Engine\Contract\Controllerable;
 use Bitrix\Main\Engine\ActionFilter\Authentication;
 use Bitrix\Main\Engine\ActionFilter\Csrf;
+use \Bitrix\Sale\Order;
 
 
 class Check extends CBitrixComponent implements Controllerable
@@ -35,6 +35,7 @@ class Check extends CBitrixComponent implements Controllerable
 		if (in_array($methodName, $availableMethods)) {
 			$result = self::{$methodName}();
 		}
+
 		return $result;
 	}
 
@@ -273,7 +274,6 @@ class Check extends CBitrixComponent implements Controllerable
 			}
 		}
 
-
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -299,6 +299,7 @@ class Check extends CBitrixComponent implements Controllerable
 		while ($arReceipt = $dbReceipts->fetch()) {
 			$arItems[] = ['name' => "Чек по заказу " . $arReceipt['ORDER_ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $arReceipt['ORDER_ID']];
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -336,13 +337,14 @@ class Check extends CBitrixComponent implements Controllerable
 
 		$arSelect = ["ID"];
 		$arFilter = ["DEDUCTED" => "N", '<=DATE_PAYED' => date('d.m.Y', strtotime('-2 days')), 'PAYED' => 'Y', 'DELIVERY_ID' => $arDeliveryServices];
-		$db_sales = \Bitrix\Sale\Order::getList([
+		$db_sales = Order::getList([
 			'filter' => $arFilter,
 			'select' => $arSelect,
 		]);
 		while ($ob = $db_sales->Fetch()) {
 			$arItems[] = ['name' => $ob['ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $ob['ID']];
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -368,6 +370,7 @@ class Check extends CBitrixComponent implements Controllerable
 				$arItems[] = ['name' => $arProduct['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
 			}
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -393,6 +396,7 @@ class Check extends CBitrixComponent implements Controllerable
 
 			$arItems[] = ['name' => $arComment['NAME'] . $productName, 'url' => CIBlock::GetAdminElementEditLink($arComment['IBLOCK_ID'], $arComment['ID'])];
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -443,6 +447,7 @@ class Check extends CBitrixComponent implements Controllerable
 				$arItems[] = ['name' => $arProduct['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
 			}
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -464,6 +469,7 @@ class Check extends CBitrixComponent implements Controllerable
 		while ($arBrand = $dbBrands->Fetch()) {
 			$arItems[] = ['name' => $arBrand['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arBrand['IBLOCK_ID'], $arBrand['ID'])];
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -485,6 +491,7 @@ class Check extends CBitrixComponent implements Controllerable
 		while ($arProduct = $dbProducts->Fetch()) {
 			$arItems[] = ['name' => $arProduct['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -513,6 +520,7 @@ class Check extends CBitrixComponent implements Controllerable
 				}
 			}
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -567,6 +575,7 @@ class Check extends CBitrixComponent implements Controllerable
 			$arFields = $ob->GetFields();
 			$arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -597,6 +606,7 @@ class Check extends CBitrixComponent implements Controllerable
 			}
 			$arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -629,6 +639,7 @@ class Check extends CBitrixComponent implements Controllerable
 
 			$arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -653,6 +664,7 @@ class Check extends CBitrixComponent implements Controllerable
 			$arFields = $ob->GetFields();
 			$arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -684,6 +696,7 @@ class Check extends CBitrixComponent implements Controllerable
 			$arFields = $ob->GetFields();
 			$arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -714,6 +727,7 @@ class Check extends CBitrixComponent implements Controllerable
 			}
 			$arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -744,6 +758,7 @@ class Check extends CBitrixComponent implements Controllerable
 			}
 			$arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -774,6 +789,7 @@ class Check extends CBitrixComponent implements Controllerable
 			}
 			$arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -804,6 +820,7 @@ class Check extends CBitrixComponent implements Controllerable
 			}
 			$arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -827,6 +844,7 @@ class Check extends CBitrixComponent implements Controllerable
 		while ($ob = $res->GetNextElement()) {
 			$arFields = $ob->GetFields();
 		}
+
 		$result = [
 			'isSuccess' => !empty($arFields),
 			'methodName' => __FUNCTION__,
@@ -844,12 +862,13 @@ class Check extends CBitrixComponent implements Controllerable
 	{
 		$arItems = [];
 
-		$arSelect = ["ID"];
 		$arFilter = ["PAYED" => "N", "STATUS_ID" => "F", '>DATE_INSERT' => date('d.m.Y', strtotime('-1 month'))];
-		$db_sales = CSaleOrder::GetList([], $arFilter, false, false, $arSelect);
-		while ($ob = $db_sales->Fetch()) {
-			$arItems[] = ['name' => $ob['ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $ob['ID']];
+		$arOrders = Order::loadByFilter(['filter' => $arFilter]);
+
+		foreach ($arOrders as $d7order) {
+			$arItems[] = ['name' => $d7order->getId(), 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $d7order->getId()];
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -868,12 +887,12 @@ class Check extends CBitrixComponent implements Controllerable
 	{
 		$arItems = [];
 
-		$arSelect = ["ID"];
 		$arFilter = ["DEDUCTED" => "N", "STATUS_ID" => "F", '>DATE_INSERT' => date('d.m.Y', strtotime('-1 month'))];
-		$db_sales = CSaleOrder::GetList([], $arFilter, false, false, $arSelect);
-		while ($ob = $db_sales->Fetch()) {
-			$arItems[] = ['name' => $ob['ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $ob['ID']];
+		$arOrders = Order::loadByFilter(['filter' => $arFilter]);
+		foreach ($arOrders as $d7order) {
+			$arItems[] = ['name' => $d7order->getId(), 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $d7order->getId()];
 		}
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -891,12 +910,12 @@ class Check extends CBitrixComponent implements Controllerable
 	{
 		$arItems = [];
 
-		$arSelect = ["ID"];
-		$arFilter = ["PAYED" => "N", "STATUS_ID" => "F", ">SUM_PAID" => 0, '>DATE_BILL' => date('d.m.Y', strtotime('-3 month'))];
-		$db_sales = CSaleOrder::GetList([], $arFilter, false, false, $arSelect);
-		while ($ob = $db_sales->Fetch()) {
-			$arItems[] = ['name' => $ob['ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $ob['ID']];
+		$arFilter = ["PAYED" => "N", "STATUS_ID" => "F", ">SUM_PAID" => 0, '>DATE_BILL' => date('d.m.Y', strtotime('-1 month'))];
+		$arOrders = Order::loadByFilter(['filter' => $arFilter]);
+		foreach ($arOrders as $d7order) {
+			$arItems[] = ['name' => $d7order->getId(), 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $d7order->getId()];
 		}
+		
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -923,6 +942,7 @@ class Check extends CBitrixComponent implements Controllerable
 				$arItems[] = ['name' => $arFields['NAME'], 'url' => '/bitrix/admin/iblock_section_edit.php?IBLOCK_ID=2&type=catalog&lang=ru&ID=' . $arFields['ID']];
 			}
 		}
+		
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
