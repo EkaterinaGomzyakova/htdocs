@@ -17,7 +17,6 @@ use \Bitrix\Sale\Order;
 
 class Check extends CBitrixComponent implements Controllerable
 {
-	// Обязательный метод
 	public function configureActions()
 	{
 		return [
@@ -247,7 +246,7 @@ class Check extends CBitrixComponent implements Controllerable
 		$arItems = [];
 		$arProducts = [];
 
-		$dbElements = \CIBlockElement::GetList([], ['ACTIVE' => 'Y', 'IBLOCK_ID' => [GOODS_IBLOCK_ID, SKU_IBLOCK_ID]], false, false, ['ID', 'NAME', 'IBLOCK_ID']);
+		$dbElements = \CIBlockElement::GetList([], ['ACTIVE' => 'Y', 'IBLOCK_ID' => [GOODS_IBLOCK_ID, SKU_IBLOCK_ID], "CATALOG_TYPE" => [1, 4]], false, false, ['ID', 'NAME', 'IBLOCK_ID']);
 		while ($arElement = $dbElements->Fetch()) {
 			$arProducts[$arElement['ID']] = $arElement;
 		}
@@ -411,7 +410,7 @@ class Check extends CBitrixComponent implements Controllerable
 		$arItems = [];
 
 		$arElements = [];
-		$dbElements = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, "ACTIVE" => "Y"], false, false, ['ID', 'IBLOCK_ID', 'NAME']);
+		$dbElements = CIBlockElement::GetList([], ['IBLOCK_ID' => [GOODS_IBLOCK_ID, SKU_IBLOCK_ID], "ACTIVE" => "Y", "CATALOG_TYPE" => [1, 4]], false, false, ['ID', 'IBLOCK_ID', 'NAME']);
 		while ($arElement = $dbElements->Fetch()) {
 			$arElements[$arElement['ID']] = $arElement;
 		}
@@ -915,7 +914,7 @@ class Check extends CBitrixComponent implements Controllerable
 		foreach ($arOrders as $d7order) {
 			$arItems[] = ['name' => $d7order->getId(), 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $d7order->getId()];
 		}
-		
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
@@ -942,7 +941,7 @@ class Check extends CBitrixComponent implements Controllerable
 				$arItems[] = ['name' => $arFields['NAME'], 'url' => '/bitrix/admin/iblock_section_edit.php?IBLOCK_ID=2&type=catalog&lang=ru&ID=' . $arFields['ID']];
 			}
 		}
-		
+
 		$result = [
 			'isSuccess' => empty($arItems),
 			'items' => $arItems,
