@@ -14,7 +14,9 @@ use Bitrix\Main\Engine\ActionFilter\Authentication;
 use Bitrix\Main\Engine\ActionFilter\Csrf;
 use \Bitrix\Sale\Order;
 
-
+/**
+ * @property array $arResult
+ */
 class Check extends CBitrixComponent implements Controllerable
 {
 	public function configureActions()
@@ -44,6 +46,7 @@ class Check extends CBitrixComponent implements Controllerable
 		CModule::IncludeModule("catalog");
 		CModule::includeModule("highloadblock");
 
+		$this->arResult = [];
 
 		$this->arResult["ORDERS_WITHOUT_RECEIPTS"]["NAME"] = "Заказы без чеков";
 		$this->arResult["ORDERS_WITHOUT_RECEIPTS"]["VALUE"] = $this->checkOrdersWithoutReceipts();
@@ -100,7 +103,7 @@ class Check extends CBitrixComponent implements Controllerable
 		$this->arResult["BRANDS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkBrandsWithEmptyDescription();
 
 		/*$this->arResult["GOODS_WITHOUT_MIN_REMAINS"]["NAME"] = "Активные товары без минимального остатка";
-		$this->arResult["GOODS_WITHOUT_MIN_REMAINS"]["VALUE"] = $this->checkGoodsWithoutMinRemains();*/
+						  $this->arResult["GOODS_WITHOUT_MIN_REMAINS"]["VALUE"] = $this->checkGoodsWithoutMinRemains();*/
 
 		$this->arResult["GOODS_WITHOUT_SIMILAR"]["NAME"] = "Активные товары без списка (с этим товаров рекомендуют) и (похожие товары)";
 		$this->arResult["GOODS_WITHOUT_SIMILAR"]["VALUE"] = $this->checkGoodsWithoutSimilar();
@@ -145,7 +148,7 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Проверить, что у для всех отгрузок, в которых есть товары с маркировкой, выпущен чек
 	 * @return array
 	 */
-	public static function checkReceiptsForMarkingCodeShipments()
+	public static function checkReceiptsForMarkingCodeShipments(): array
 	{
 		$arItems = [];
 
@@ -192,7 +195,7 @@ class Check extends CBitrixComponent implements Controllerable
 	 * У всех товаров раздела с UF_NEED_MARKING = 1 должна быть установлена группа товаров для маркировки
 	 * @return array
 	 */
-	public static function markingCodeNotSet()
+	public static function markingCodeNotSet(): array
 	{
 		$arItems = [];
 		$arProducts = [];
@@ -203,7 +206,7 @@ class Check extends CBitrixComponent implements Controllerable
 		}
 
 		if (!empty($arSectionsId)) {
-			$dbElements = \CIBlockElement::GetList([], ['IBLOCK_ID' => [GOODS_IBLOCK_ID], 'IBLOCK_SECTION_ID' => $arSectionsId], false, false, ['ID', 'NAME', 'IBLOCK_ID']);
+			$dbElements = CIBlockElement::GetList([], ['IBLOCK_ID' => [GOODS_IBLOCK_ID], 'IBLOCK_SECTION_ID' => $arSectionsId], false, false, ['ID', 'NAME', 'IBLOCK_ID']);
 			while ($arElement = $dbElements->Fetch()) {
 				$arProducts[$arElement['ID']] = $arElement;
 
@@ -241,17 +244,17 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Товары где QUANTITY отличается от суммы остакта товаров на складах
 	 * @return array
 	 */
-	public static function checkGoodsWithWrongStoreQuantity()
+	public static function checkGoodsWithWrongStoreQuantity(): array
 	{
 		$arItems = [];
 		$arProducts = [];
 
-		$dbElements = \CIBlockElement::GetList([], ['ACTIVE' => 'Y', 'IBLOCK_ID' => [GOODS_IBLOCK_ID, SKU_IBLOCK_ID], "CATALOG_TYPE" => [1, 4]], false, false, ['ID', 'NAME', 'IBLOCK_ID']);
+		$dbElements = CIBlockElement::GetList([], ['ACTIVE' => 'Y', 'IBLOCK_ID' => [GOODS_IBLOCK_ID, SKU_IBLOCK_ID], "CATALOG_TYPE" => [1, 4]], false, false, ['ID', 'NAME', 'IBLOCK_ID']);
 		while ($arElement = $dbElements->Fetch()) {
 			$arProducts[$arElement['ID']] = $arElement;
 		}
 
-		$dbProducts = \CCatalogProduct::GetList([], ['ID' => array_keys($arProducts)], false, false, ['ID', 'QUANTITY', 'QUANTITY_RESERVED', 'TYPE', 'AVAILABLE']);
+		$dbProducts = CCatalogProduct::GetList([], ['ID' => array_keys($arProducts)], false, false, ['ID', 'QUANTITY', 'QUANTITY_RESERVED', 'TYPE', 'AVAILABLE']);
 		while ($arProduct = $dbProducts->Fetch()) {
 			if (in_array($arProduct['TYPE'], [\Bitrix\Catalog\ProductTable::TYPE_PRODUCT, \Bitrix\Catalog\ProductTable::TYPE_OFFER])) {
 				$arProducts[$arProduct['ID']] = array_merge($arProducts[$arProduct['ID']], $arProduct);
@@ -286,7 +289,7 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Активные Товары без розничных цен
 	 * @return array
 	 */
-	public static function checkReceiptsWithErrors()
+	public static function checkReceiptsWithErrors(): array
 	{
 		$arItems = [];
 
@@ -313,7 +316,7 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Не отгруженные выполненные заказы
 	 * @return array
 	 */
-	public static function checkOrdersUnshippedInTwoDays()
+	public static function checkOrdersUnshippedInTwoDays(): array
 	{
 		$arItems = [];
 		$arDeliveryServices = [];
@@ -358,7 +361,7 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Активные Товары без розничных цен
 	 * @return array
 	 */
-	public static function checkGoodsWithWrongSymbolsInName()
+	public static function checkGoodsWithWrongSymbolsInName(): array
 	{
 		$arItems = [];
 
@@ -383,7 +386,7 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Получить неопублкиованные комментарии
 	 * @return array
 	 */
-	public static function checkUnpublishedComments()
+	public static function checkUnpublishedComments(): array
 	{
 		$arItems = [];
 		$dbComments = CIBlockElement::GetList(['DATE_CREATE' => 'ASC'], ['IBLOCK_ID' => REVIEWS_IBLOCK_ID, 'ACTIVE' => 'N'], false, false, ['ID', 'IBLOCK_ID', 'NAME', 'PROPERTY_OBJECT.NAME']);
@@ -405,7 +408,7 @@ class Check extends CBitrixComponent implements Controllerable
 		return $result;
 	}
 
-	public static function checkProductsWithoutPurchasingPrice()
+	public static function checkProductsWithoutPurchasingPrice(): array
 	{
 		$arItems = [];
 
@@ -434,7 +437,7 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Активные Товары без розничных цен
 	 * @return array
 	 */
-	public static function checkGoodsWithoutPrice()
+	public static function checkGoodsWithoutPrice(): array
 	{
 		$arItems = [];
 
@@ -460,7 +463,7 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Бренды с пустым описанием
 	 * @return array
 	 */
-	public static function checkBrandsWithEmptyDescription()
+	public static function checkBrandsWithEmptyDescription(): array
 	{
 		$arItems = [];
 
@@ -482,7 +485,7 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Товары с положительным остатком в разделе Архив
 	 * @return array
 	 */
-	public static function checkGoodsInStockInArchiveSection()
+	public static function checkGoodsInStockInArchiveSection(): array
 	{
 		$arItems = [];
 
@@ -504,17 +507,17 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Товары с дублирующимся свойством Объем в Наименовании
 	 * @return array
 	 */
-	public static function checkGoodsWithRepeatingVolumeInName()
+	public static function checkGoodsWithRepeatingVolumeInName(): array
 	{
 		$arItems = [];
 
-		$dbProducts = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, '!PROPERTY_VOLUME' => false, "PROPERTY_NOT_CHECK_VOLUME_IN_NAME" => false], false, false, ['ID', 'IBLOCK_ID', 'NAME', 'PROPERTY_VOLUME']);
+		$dbProducts = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, '!PROPERTY_VOLUME' => false, "PROPERTY_NOT_CHECK_VOLUME_IN_NAME" => false, 'ACTIVE' => 'Y', 'SECTION_GLOBAL_ACTIVE' => 'Y'], false, false, ['ID', 'IBLOCK_ID', 'NAME', 'PROPERTY_VOLUME']);
 		while ($arProduct = $dbProducts->Fetch()) {
 			if (intval($arProduct['PROPERTY_VOLUME_VALUE']) > 0) {
 
 				$ipropTemplates = new \Bitrix\Iblock\InheritedProperty\ElementTemplates(GOODS_IBLOCK_ID, $arProduct['ID']);
 				$arProduct['SEO_TEMPLATES'] = $ipropTemplates->findTemplates();
-				if (strpos($arProduct['NAME'], (string)intval($arProduct['PROPERTY_VOLUME_VALUE'])) && strpos($arProduct['SEO_TEMPLATES']['ELEMENT_META_TITLE']['TEMPLATE'], "this.property.VOLUME")) {
+				if (strpos($arProduct['NAME'], (string) intval($arProduct['PROPERTY_VOLUME_VALUE'])) && strpos($arProduct['SEO_TEMPLATES']['ELEMENT_META_TITLE']['TEMPLATE'], "this.property.VOLUME")) {
 					$arItems[] = ['name' => $arProduct['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
 				}
 			}
@@ -533,12 +536,12 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Имя товара без детального описания
 	 * @return array
 	 */
-	public static function checkGoodsWithoutDescription()
+	public static function checkGoodsWithoutDescription(): array
 	{
 		$arItems = [];
 
 		$arSelect = ["ID", "IBLOCK_ID", "NAME", 'DETAIL_PAGE_URL'];
-		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "DETAIL_TEXT" => false, "!SECTION_ID" => [167]];
+		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", 'SECTION_GLOBAL_ACTIVE' => 'Y', "DETAIL_TEXT" => false, "!SECTION_ID" => [167]];
 		$res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
 		while ($ob = $res->GetNextElement()) {
 			$arFields = $ob->GetFields();
@@ -557,7 +560,7 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Имя товара без картинок
 	 * @return array
 	 */
-	public static function checkGoodsWithoutPicture()
+	public static function checkGoodsWithoutPicture(): array
 	{
 		$arItems = [];
 
@@ -565,6 +568,7 @@ class Check extends CBitrixComponent implements Controllerable
 		$arFilter = [
 			"IBLOCK_ID" => GOODS_IBLOCK_ID,
 			"ACTIVE" => "Y",
+			'SECTION_GLOBAL_ACTIVE' => 'Y',
 			"DETAIL_PICTURE" => false,
 			"!IBLOCK_SECTION_ID" => [167],
 			"PROPERTY_NOT_CHECK_DETAIL_PICTURE" => false
@@ -588,12 +592,12 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Имя товара без штрихкода, кроме раздела Миниатюры
 	 * @return array
 	 */
-	public static function checkGoodsWithoutBarcode()
+	public static function checkGoodsWithoutBarcode(): array
 	{
 		$arItems = [];
 
 		$arSelect = ["ID", "IBLOCK_ID", "NAME", 'DETAIL_PAGE_URL'];
-		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_BARCODE" => false];
+		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", 'SECTION_GLOBAL_ACTIVE' => 'Y', "PROPERTY_BARCODE" => false];
 		$res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
 		while ($ob = $res->GetNextElement()) {
 			$arFields = $ob->GetFields();
@@ -619,12 +623,12 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Имя товара без объема
 	 * @return array
 	 */
-	public static function checkGoodsWithoutVolume()
+	public static function checkGoodsWithoutVolume(): array
 	{
 		$arItems = [];
 
 		$arSelect = ["ID", "IBLOCK_ID", "NAME", 'DETAIL_PAGE_URL'];
-		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_VOLUME" => false, "PROPERTY_NOT_CHECK_VOLUME" => false];
+		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", 'SECTION_GLOBAL_ACTIVE' => 'Y', "PROPERTY_VOLUME" => false, "PROPERTY_NOT_CHECK_VOLUME" => false];
 		$res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
 		while ($ob = $res->GetNextElement()) {
 			$arFields = $ob->GetFields();
@@ -652,12 +656,12 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Имя товара без минимального остатка
 	 * @return array
 	 */
-	public static function checkGoodsWithoutMinRemains()
+	public static function checkGoodsWithoutMinRemains(): array
 	{
 		$arItems = [];
 
 		$arSelect = ["ID", "IBLOCK_ID", "NAME", 'DETAIL_PAGE_URL'];
-		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_MIN_REMAINS" => false];
+		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", 'SECTION_GLOBAL_ACTIVE' => 'Y', "PROPERTY_MIN_REMAINS" => false];
 		$res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
 		while ($ob = $res->GetNextElement()) {
 			$arFields = $ob->GetFields();
@@ -677,7 +681,7 @@ class Check extends CBitrixComponent implements Controllerable
 	 *  Имя товара без списка "с этим товаров рекомендуют" и "похожие товары"
 	 * @return array
 	 */
-	public static function checkGoodsWithoutSimilar()
+	public static function checkGoodsWithoutSimilar(): array
 	{
 		$arItems = [];
 
@@ -685,7 +689,7 @@ class Check extends CBitrixComponent implements Controllerable
 		$arFilter = [
 			"IBLOCK_ID" => GOODS_IBLOCK_ID,
 			"ACTIVE" => "Y",
-			"GLOBAL_ACTIVE" => "Y",
+			"SECTION_GLOBAL_ACTIVE" => "Y",
 			"PROPERTY_EXPANDABLES" => false,
 			"PROPERTY_ASSOCIATED" => false,
 			"!SECTION_ID" => [111, 167,]
@@ -709,7 +713,7 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Имя товара, где не заполнен тип кожи для всех разделов кроме: Патчи, Архив, Подарочные сертификаты, Аксессуары, Для волос, Для тела
 	 * @return array
 	 */
-	public static function checkGoodsWithoutSkinTypes()
+	public static function checkGoodsWithoutSkinTypes(): array
 	{
 		$arItems = [];
 
@@ -740,12 +744,12 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Имя товара, где не заполнена область применения для всех разделов кроме: Патчи, Архив, Подарочные сертификаты, Аксессуары, Для волос, Для тела
 	 * @return array
 	 */
-	public static function checkGoodsWithoutScopeOffApplication()
+	public static function checkGoodsWithoutScopeOffApplication(): array
 	{
 		$arItems = [];
 
 		$arSelect = ["ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "NAME", 'DETAIL_PAGE_URL'];
-		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_SCOPE_VALUE" => false, "PROPERTY_NOT_CHECK_SCOPE" => false];
+		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "SECTION_GLOBAL_ACTIVE" => 'Y', "PROPERTY_SCOPE_VALUE" => false, "PROPERTY_NOT_CHECK_SCOPE" => false];
 		$res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
 		while ($ob = $res->GetNextElement()) {
 			$arFields = $ob->GetFields();
@@ -771,12 +775,12 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Имя товара, где не заполнены компоненты
 	 * @return array
 	 */
-	public static function checkGoodsWithoutComponent()
+	public static function checkGoodsWithoutComponent(): array
 	{
 		$arItems = [];
 
 		$arSelect = ["ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "NAME", 'DETAIL_PAGE_URL'];
-		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_COMPONENTS" => false, 'PROPERTY_NOT_CHECK_COMPONENTS' => false];
+		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "SECTION_GLOBAL_ACTIVE" => 'Y', "PROPERTY_COMPONENTS" => false, 'PROPERTY_NOT_CHECK_COMPONENTS' => false];
 		$res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
 		while ($ob = $res->GetNextElement()) {
 			$arFields = $ob->GetFields();
@@ -802,12 +806,12 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Имя товара, где не заполнен состав
 	 * @return array
 	 */
-	public static function checkGoodsWithoutContents()
+	public static function checkGoodsWithoutContents(): array
 	{
 		$arItems = [];
 
 		$arSelect = ["ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "NAME", 'DETAIL_PAGE_URL'];
-		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "PROPERTY_CONTENTS" => false, "PROPERTY_NOT_CHECK_CONTENTS" => false];
+		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "SECTION_GLOBAL_ACTIVE" => 'Y', "PROPERTY_CONTENTS" => false, "PROPERTY_NOT_CHECK_CONTENTS" => false];
 		$res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
 		while ($ob = $res->GetNextElement()) {
 			$arFields = $ob->GetFields();
@@ -833,7 +837,7 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Статьи, где дата последней публикации старше недели
 	 * @return array
 	 */
-	public static function checkArticlesLong()
+	public static function checkArticlesLong(): array
 	{
 		$dateLong = 7;
 		$arSelect = ["ID", "IBLOCK_ID", "NAME", "DETAIL_PAGE_URL", "DATE_CREATE"];
@@ -857,7 +861,7 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Не оплаченные выполненные заказы
 	 * @return array
 	 */
-	public static function checkOrdersCompletedUnpaid()
+	public static function checkOrdersCompletedUnpaid(): array
 	{
 		$arItems = [];
 
@@ -882,7 +886,7 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Не отгруженные выполненные заказы
 	 * @return array
 	 */
-	public static function checkOrdersCompletedUnloaded()
+	public static function checkOrdersCompletedUnloaded(): array
 	{
 		$arItems = [];
 
@@ -905,7 +909,7 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Заказы с неверными суммами оплат и отсутствующим флагом оплачено
 	 * @return array
 	 */
-	public static function checkOrdersIncorrectSum()
+	public static function checkOrdersIncorrectSum(): array
 	{
 		$arItems = [];
 
@@ -928,12 +932,12 @@ class Check extends CBitrixComponent implements Controllerable
 	 * У всех активных разделов первого и второго уровня есть описания
 	 * @return array
 	 */
-	public static function checkSectionsWithoutDescription()
+	public static function checkSectionsWithoutDescription(): array
 	{
 		$arItems = [];
 
 		$arSelect = [];
-		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "<=DEPTH_LEVEL" => 2, "DESCRIPTION" => false];
+		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "GLOBAL_ACTIVE" => 'Y', "<=DEPTH_LEVEL" => 2, "DESCRIPTION" => false];
 		$res_section = CIBlockSection::GetList([], $arFilter, false, $arSelect, false);
 		while ($ob = $res_section->GetNextElement()) {
 			$arFields = $ob->GetFields();
@@ -956,7 +960,7 @@ class Check extends CBitrixComponent implements Controllerable
 	 * Заказы без чеков
 	 * @return array
 	 */
-	public static function checkOrdersWithoutReceipts()
+	public static function checkOrdersWithoutReceipts(): array
 	{
 		$paySystemId = array_column(
 			\Bitrix\Sale\PaySystem\Manager::getList([
