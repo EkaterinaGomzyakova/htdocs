@@ -39,6 +39,7 @@ $arFilterFields = [
 	"filter_date_payed_from",
 	"filter_date_payed_to",
 	"filter_company_id",
+	"filter_brand_id",
 ];
 
 if ($lAdmin->IsDefaultFilter()) {
@@ -82,6 +83,13 @@ $arCompanies['eshop'] = [
 ];
 
 
+$arBrands = [];
+$dbBrands = CIBlockElement::GetList(['NAME' => 'ASC'], ['IBLOCK_ID' => BRANDS_IBLOCK_ID], false, false, ['ID', 'NAME']);
+while($arBrand = $dbBrands->Fetch()) {
+	$arBrands[$arBrand['ID']] = $arBrand['NAME'];
+}
+
+
 $giftCertificateIds = [
 	GIFT_CERTIFICATE_PRODUCT_ID,
 ];
@@ -98,7 +106,6 @@ $dbCertificateProducts = CIBLockElement::GetList(
 while ($arCertificateProduct = $dbCertificateProducts->Fetch()) {
 	$giftCertificateIds[] = $arCertificateProduct['ID'];
 }
-
 
 
 if (!empty($filter_company_id)) {
@@ -136,6 +143,15 @@ while ($arOrder = $dbOrders->Fetch()) {
 		if (in_array($productId, $giftCertificateIds)) {
 			continue;
 		}
+		
+
+		$arElement = CIBlockElement::GetList([], ['ID' => $productId], false, false, ['ID', 'IBLOCK_ID', 'PROPERTY_BRAND'])->GetNext();
+
+		if(!empty($filter_brand_id) && $filter_brand_id != $arElement['PROPERTY_BRAND_VALUE']) {
+			continue;
+		}
+
+		$arResult['ITEMS'][$productId]['BRAND_NAME'] = $arBrands[$arElement['PROPERTY_BRAND_VALUE']];
 
 		$productName = $basketItem->getField('NAME');
 		$arResult['ITEMS'][$productId]['QUANTITY'] += $basketItem->getQuantity();
@@ -183,6 +199,7 @@ $totalString = "Розница: " . CurrencyFormat($totalRetailSum, "RUB") . ",<
 
 $arHeaders = [
 	["id" => "NAME", "content" => "Товар", "sort" => "NAME", "default" => true],
+	["id" => "BRAND_NAME", "content" => "Бренд", "sort" => "BRAND_NAME", "default" => true],
 	["id" => "PRICE_RETAIL", "content" => "Розница",  "sort" => "PRICE_RETAIL", "default" => true, "align" => "left"],
 	["id" => "PRICE_PURCHASING", "content" => "Закупка",  "sort" => "PRICE_PURCHASING", "default" => true, "align" => "left"],
 	["id" => "MARGIN_BY_PIECE", "content" => "Наценка за шт.",  "sort" => "MARGIN_BY_PIECE", "default" => true, "align" => "left"],
@@ -208,6 +225,7 @@ $lAdmin->NavText($dbResult->GetNavPrint(""));
 while ($arResult = $dbResult->GetNext()) {
 	$row = &$lAdmin->AddRow($arResult["NAME"], $arResult);
 	if (!empty($dbResult->arResult)) {
+		$row->AddViewField("BRAND_NAME", $arResult['BRAND_NAME']);
 		$row->AddViewField("PRICE_RETAIL", CurrencyFormat($arResult['PRICE_RETAIL'], "RUB"));
 		$row->AddViewField("PRICE_PURCHASING", CurrencyFormat($arResult['PRICE_PURCHASING'], "RUB"));
 		$row->AddViewField("QUANTITY", $arResult['QUANTITY']);
@@ -258,6 +276,7 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 		[
 			"Дата оплаты",
 			"Офис",
+			"Бренд",
 		]
 	);
 
@@ -276,6 +295,17 @@ require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_a
 				<option value="">Не выбрано</option>
 				<? foreach ($arCompanies as $arCompany) { ?>
 					<option value="<?= $arCompany['ID'] ?>" <? if ($filter_company_id == $arCompany['ID']) { ?>selected<? } ?>><?= $arCompany['NAME'] ?></option>
+				<? } ?>
+			</select>
+		</td>
+	</tr>
+	<tr>
+		<td>Бренд:</td>
+		<td>
+			<select name="filter_brand_id">
+				<option value="">Не выбрано</option>
+				<? foreach ($arBrands as $id => $name) { ?>
+					<option value="<?= $id ?>" <? if ($filter_brand_id == $id) { ?>selected<? } ?>><?= $name ?></option>
 				<? } ?>
 			</select>
 		</td>
