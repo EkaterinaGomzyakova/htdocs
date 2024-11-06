@@ -728,7 +728,6 @@ if (!funcDefined('onLoadjqm')) {
 								}
 								$('.one_click_buy_result').show();
 								$('.one_click_buy_result_success').show();
-								purchaseCounter(data.message, arNextOptions["COUNTERS"]["TYPE"]["ONE_CLICK"]);
 							}
 							else {
 								$('.one_click_buy_result').show();
@@ -776,7 +775,6 @@ if (!funcDefined('onLoadjqm')) {
 								}
 								$('.one_click_buy_result').show();
 								$('.one_click_buy_result_success').show();
-								purchaseCounter(data.message, arNextOptions["COUNTERS"]["TYPE"]["QUICK_ORDER"]);
 							}
 							else {
 								$('.one_click_buy_result').show();
@@ -1175,226 +1173,6 @@ if (!funcDefined("InitTopMenuGummi")) {
 				catch (e) { }
 				finally {
 					ignoreResize.pop();
-				}
-			});
-		}
-	}
-}
-
-if (!funcDefined("checkCounters")) {
-	function checkCounters(name) {
-		if (typeof name !== "undefined") {
-			if (name == "google" && (arNextOptions["COUNTERS"]["GOOGLE_ECOMERCE"] == "Y" && arNextOptions["COUNTERS"]["GOOGLE_COUNTER"] > 0)) {
-				return true;
-			}
-			else if (name == "yandex" && (arNextOptions["COUNTERS"]["YANDEX_ECOMERCE"] == "Y" && arNextOptions["COUNTERS"]["YANDEX_COUNTER"] > 0)) {
-				return true;
-			}
-			else {
-				return false;
-			}
-		}
-		else if ((arNextOptions["COUNTERS"]["YANDEX_ECOMERCE"] == "Y" && arNextOptions["COUNTERS"]["YANDEX_COUNTER"] > 0) || (arNextOptions["COUNTERS"]["GOOGLE_ECOMERCE"] == "Y" && arNextOptions["COUNTERS"]["GOOGLE_COUNTER"] > 0)) {
-			return true;
-		}
-		else {
-			return false;
-		}
-	}
-}
-
-if (!funcDefined("addBasketCounter")) {
-	function addBasketCounter(id) {
-		if (arNextOptions['COUNTERS']['USE_BASKET_GOALS'] !== 'N') {
-			var eventdata = { goal: 'goal_basket_add', params: { id: id } };
-			BX.onCustomEvent('onCounterGoals', [eventdata]);
-		}
-		if (checkCounters()) {
-			$.ajax({
-				url: arNextOptions['SITE_DIR'] + "ajax/goals.php",
-				dataType: "json",
-				type: "POST",
-				data: { "ID": id },
-				success: function (item) {
-					if (!!item && !!item.ID) {
-						waitLayer(100, function () {
-							dataLayer.push({
-								"event": arNextOptions["COUNTERS"]['GOOGLE_EVENTS']['ADD2BASKET'],
-								"ecommerce": {
-									"currencyCode": item.CURRENCY,
-									"add": {
-										"products": [{
-											"id": item.ID,
-											"name": item.NAME,
-											"price": item.PRICE,
-											"brand": item.BRAND,
-											"category": item.CATEGORY,
-											"quantity": item.QUANTITY
-										}]
-									}
-								}
-							});
-						});
-					}
-				}
-			});
-		}
-	}
-}
-
-if (!funcDefined("purchaseCounter")) {
-	function purchaseCounter(order_id, type, callback) {
-		if (checkCounters()) {
-			$.ajax({
-				url: arNextOptions['SITE_DIR'] + "ajax/goals.php",
-				dataType: "json",
-				type: "POST",
-				data: { "ORDER_ID": order_id, "TYPE": type },
-				success: function (order) {
-					var products = [];
-					if (order.ITEMS) {
-						for (var i in order.ITEMS) {
-							products.push({
-								"id": order.ITEMS[i].ID,
-								"sku": order.ITEMS[i].ID,
-								"name": order.ITEMS[i].NAME,
-								"price": order.ITEMS[i].PRICE,
-								"brand": order.ITEMS[i].BRAND,
-								"category": order.ITEMS[i].CATEGORY,
-								"quantity": order.ITEMS[i].QUANTITY
-							});
-						}
-					}
-					if (order.ID) {
-						waitLayer(100, function () {
-							dataLayer.push({
-								"ecommerce": d = {
-									"purchase": {
-										"actionField": {
-											"id": order.ACCOUNT_NUMBER,
-											"shipping": order.PRICE_DELIVERY,
-											"tax": order.TAX_VALUE,
-											"list": type,
-											"revenue": order.PRICE
-										},
-										"products": products
-									}
-								}
-							});
-
-							if (typeof callback !== 'undefined') {
-								callback(d);
-							}
-						});
-					}
-				}
-			});
-		}
-	}
-}
-
-if (!funcDefined("viewItemCounter")) {
-	function viewItemCounter(id, price_id) {
-		if (checkCounters()) {
-			$.ajax({
-				url: arNextOptions['SITE_DIR'] + "ajax/goals.php",
-				dataType: "json",
-				type: "POST",
-				data: { "PRODUCT_ID": id, "PRICE_ID": price_id },
-				success: function (item) {
-					if (item.ID) {
-						waitLayer(100, function () {
-							dataLayer.push({
-								"ecommerce": {
-									"detail": {
-										"products": [{
-											"id": item.ID,
-											"name": item.NAME,
-											"price": item.PRICE,
-											"brand": item.BRAND,
-											"category": item.CATEGORY
-										}]
-									}
-								}
-							});
-						});
-					}
-				}
-			});
-		}
-	}
-}
-
-if (!funcDefined("checkoutCounter")) {
-	function checkoutCounter(step, option, callback) {
-		if (checkCounters('google')) {
-			$.ajax({
-				url: arNextOptions['SITE_DIR'] + "ajax/goals.php",
-				dataType: "json",
-				type: "POST",
-				data: { "BASKET": "Y" },
-				success: function (basket) {
-					var products = [];
-					if (basket.ITEMS) {
-						for (var i in basket.ITEMS) {
-							products.push({
-								"id": basket.ITEMS[i].ID,
-								"name": basket.ITEMS[i].NAME,
-								"price": basket.ITEMS[i].PRICE,
-								"brand": basket.ITEMS[i].BRAND,
-								"category": basket.ITEMS[i].CATEGORY,
-								"quantity": basket.ITEMS[i].QUANTITY
-							});
-						}
-					}
-					if (products) {
-						waitLayer(100, function () {
-							dataLayer.push({
-								"event": arNextOptions["COUNTERS"]['GOOGLE_EVENTS']['CHECKOUT_ORDER'],
-								"ecommerce": {
-									"actionField": {
-										"step": step,
-										"option": option
-									},
-									"products": products
-								},
-							});
-						});
-					}
-				}
-			});
-		}
-	}
-}
-
-if (!funcDefined("delFromBasketCounter")) {
-	function delFromBasketCounter(id, callback) {
-		if (checkCounters()) {
-			$.ajax({
-				url: arNextOptions['SITE_DIR'] + "ajax/goals.php",
-				dataType: "json",
-				type: "POST",
-				data: { "ID": id },
-				success: function (item) {
-					if (item.ID) {
-						waitLayer(100, function () {
-							dataLayer.push({
-								"event": arNextOptions["COUNTERS"]['GOOGLE_EVENTS']['REMOVE_BASKET'],
-								"ecommerce": {
-									"remove": {
-										"products": [{
-											"id": item.ID,
-											"name": item.NAME,
-											"category": item.CATEGORY
-										}]
-									}
-								}
-							});
-							if (typeof callback == 'function') {
-								callback();
-							}
-						});
-					}
 				}
 			});
 		}
@@ -2594,30 +2372,6 @@ $(document).ready(function () {
 	CheckSearchWidth();
 	MegaMenuFixed();
 
-	//ecommerce order
-	if (arNextOptions["PAGES"]["ORDER_PAGE"]) {
-		var arUrl = parseUrlQuery();
-		if ("ORDER_ID" in arUrl) {
-			var _id = arUrl["ORDER_ID"];
-			if (arNextOptions['COUNTERS']['USE_FULLORDER_GOALS'] !== 'N') {
-				var eventdata = { goal: 'goal_order_success', result: _id };
-				BX.onCustomEvent('onCounterGoals', [eventdata])
-			}
-			if (checkCounters()) {
-				if (typeof BX.localStorage !== 'undefined') {
-					var d = BX.localStorage.get('gtm_e_' + _id);
-					if (typeof d === 'object') {
-						window.dataLayer = window.dataLayer || [];
-						dataLayer.push({ "ecommerce": d });
-					}
-
-					if (typeof localStorage !== 'undefined') {
-						localStorage.removeItem('gtm_e_' + _id);
-					}
-				}
-			}
-		}
-	}
 	var bSafary = false;
 	if (typeof jQuery.browser == 'object')
 		bSafary = jQuery.browser.safari;
@@ -5046,52 +4800,6 @@ if (!funcDefined('orderActions')) {
 					// fix hide total block
 					BX.removeClass(BX.Sale.OrderAjaxComponent.totalInfoBlockNode, 'bx-soa-cart-total-fixed');
 					$(window).scroll();
-
-					if (checkCounters() && typeof (BX.Sale.OrderAjaxComponent.oldSaveOrder) === "undefined" && typeof (BX.Sale.OrderAjaxComponent.saveOrder) !== 'undefined') {
-						BX.Sale.OrderAjaxComponent.oldSaveOrder = BX.Sale.OrderAjaxComponent.saveOrder;
-						BX.Sale.OrderAjaxComponent.saveOrder = function (result) {
-							var res = BX.parseJSON(result);
-							if (res && res.order) {
-								if (!res.order.SHOW_AUTH) {
-									if (res.order.REDIRECT_URL && res.order.REDIRECT_URL.length && (!res.order.ERROR || BX.util.object_keys(res.order.ERROR).length < 1)) {
-										if ((arMatch = res.order.REDIRECT_URL.match(/ORDER_ID\=[^&=]*/g)) && arMatch.length && (_id = arMatch[0].replace(/ORDER_ID\=/g, '', arMatch[0]))) {
-											$.ajax({
-												url: arNextOptions['SITE_DIR'] + "ajax/check_order.php",
-												dataType: "json",
-												type: "POST",
-												data: { "ID": _id },
-												success: function (id) {
-													if (parseInt(id)) {
-														purchaseCounter(parseInt(id), BX.message('FULL_ORDER'), function (d) {
-															if (typeof BX.localStorage !== 'undefined') {
-																BX.localStorage.set('gtm_e_' + _id, d, 60);
-															}
-															BX.Sale.OrderAjaxComponent.oldSaveOrder(result);
-														});
-													}
-												},
-												error: function () {
-													BX.Sale.OrderAjaxComponent.oldSaveOrder(result);
-												}
-											})
-										}
-										else {
-											BX.Sale.OrderAjaxComponent.oldSaveOrder(result);
-										}
-									}
-									else {
-										BX.Sale.OrderAjaxComponent.oldSaveOrder(result);
-									}
-								}
-								else {
-									BX.Sale.OrderAjaxComponent.oldSaveOrder(result);
-								}
-							}
-							else {
-								BX.Sale.OrderAjaxComponent.oldSaveOrder(result);
-							}
-						}
-					}
 				}
 				$('.bx-ui-sls-quick-locations.quick-locations').on('click', function () {
 					$(this).siblings().removeClass('active');

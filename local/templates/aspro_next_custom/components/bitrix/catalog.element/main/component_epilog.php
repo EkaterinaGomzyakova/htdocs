@@ -91,7 +91,6 @@ use Bitrix\Main\ModuleManager;
         if (!$(".stores_tab").length) {
             $('.item-stock .store_view').removeClass('store_view');
         }
-        viewItemCounter('<?=$arResult["ID"];?>', '<?=current($arParams["PRICE_CODE"]);?>');
     </script>
 <? endif; ?>
 <? if (isset($templateData['TEMPLATE_LIBRARY']) && !empty($templateData['TEMPLATE_LIBRARY'])) {

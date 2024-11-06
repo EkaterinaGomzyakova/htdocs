@@ -1,1 +1,1 @@
-В стоимость заказа может быть включена <a href="/help/delivery/" target="_blank">цена доставки</a>
+В стоимость заказа может быть включена <a href="/delivery-and-payment/" target="_blank">цена доставки</a>
