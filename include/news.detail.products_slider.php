@@ -40,7 +40,7 @@ if($arRegion)
 		"CACHE_TIME" => "3600000",
 		"CACHE_GROUPS" => "N",
 		"CACHE_FILTER" => "Y",
-		"DISPLAY_COMPARE" => "Y",
+		"DISPLAY_COMPARE" => "N",
 		"PRICE_CODE" => $arParams["PRICE_CODE"],
 		"STORES" => [1],
 		"USE_REGION" => ($arRegion ? "Y" : "N"),

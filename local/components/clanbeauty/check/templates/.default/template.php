@@ -33,6 +33,7 @@
                     </div>
                 <? } ?>
             </div>
+            <div class="time">Время: <?= round($arCheck['TIME'], 2) ?></div>
         </li>
     <? } ?>
 </ul>

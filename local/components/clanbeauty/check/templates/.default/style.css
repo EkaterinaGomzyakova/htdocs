@@ -45,10 +45,6 @@
     border-radius: 4px;
 }
 
-.check-errors {
-    padding: 5px;
-}
-
 .check-errors a {
     color: dodgerblue;
     text-decoration: underline;
@@ -59,5 +55,11 @@
 .show-items {
     color: #aaa;
     margin-top: 10px;
+    font-size: 9pt;
+}
+
+.time {
+    color: #aaa;
+    margin-top: 5px;
     font-size: 9pt;
 }

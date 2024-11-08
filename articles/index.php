@@ -16,7 +16,7 @@ $APPLICATION->IncludeComponent(
 		"USE_RATING" => "N",
 		"USE_CATEGORIES" => "N",
 		"USE_FILTER" => "N",
-		"FILTER_NAME" => "arRegionLink",
+		"FILTER_NAME" => "",
 		"SORT_BY1" => "SORT",
 		"SORT_ORDER1" => "ASC",
 		"SORT_BY2" => "ID",

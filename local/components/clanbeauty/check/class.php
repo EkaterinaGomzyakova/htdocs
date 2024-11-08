@@ -48,89 +48,194 @@ class Check extends CBitrixComponent implements Controllerable
 
 		$this->arResult = [];
 
+		$timeStart = microtime(true);
 		$this->arResult["ORDERS_WITHOUT_RECEIPTS"]["NAME"] = "Заказы без чеков";
 		$this->arResult["ORDERS_WITHOUT_RECEIPTS"]["VALUE"] = $this->checkOrdersWithoutReceipts();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["ORDERS_WITHOUT_RECEIPTS"]["TIME"] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["CHECKS_WITH_ERRORS"]["NAME"] = "Чеки с ошибками";
 		$this->arResult["CHECKS_WITH_ERRORS"]["VALUE"] = $this->checkReceiptsWithErrors();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["CHECKS_WITH_ERRORS"]["TIME"] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["CHECK_WITH_MARKING_NOT_ISSUED"]["NAME"] = "Не напечатан чек для отгрузки с маркировкой";
 		$this->arResult["CHECK_WITH_MARKING_NOT_ISSUED"]["VALUE"] = $this->checkReceiptsForMarkingCodeShipments();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["CHECK_WITH_MARKING_NOT_ISSUED"]["TIME"] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["CHECKS_WITH_ERRORS"]["NAME"] = "Не установлена группа маркировки";
 		$this->arResult["CHECKS_WITH_ERRORS"]["VALUE"] = $this->markingCodeNotSet();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["CHECKS_WITH_ERRORS"]["TIME"] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["ORDERS_UNSHIPPED_IN_TWO_DAYS"]["NAME"] = "Заказы не отгружены в течение двух дней после оплаты";
 		$this->arResult["ORDERS_UNSHIPPED_IN_TWO_DAYS"]["VALUE"] = $this->checkOrdersUnshippedInTwoDays();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["ORDERS_UNSHIPPED_IN_TWO_DAYS"]["TIME"] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["UNPUBLISHED_COMMENTS"]["NAME"] = "Неопубликованные комментарии";
 		$this->arResult["UNPUBLISHED_COMMENTS"]["VALUE"] = $this->checkUnpublishedComments();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["UNPUBLISHED_COMMENTS"]["TIME"] = $time;
 
-		$this->arResult["UNPUBLISHED_COMMENTS"]["NAME"] = "Товары без закупочной цены";
-		$this->arResult["UNPUBLISHED_COMMENTS"]["VALUE"] = $this->checkProductsWithoutPurchasingPrice();
 
+		$timeStart = microtime(true);
+		$this->arResult["PRODUCTS_WITHOUT_PURCHASING_PRICE"]["NAME"] = "Товары без закупочной цены";
+		$this->arResult["PRODUCTS_WITHOUT_PURCHASING_PRICE"]["VALUE"] = $this->checkProductsWithoutPurchasingPrice();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["PRODUCTS_WITHOUT_PURCHASING_PRICE"]["TIME"] = $time;
+
+
+		$timeStart = microtime(true);
 		$this->arResult["ARTICLES_LATE_PUBLISHING"]["NAME"] = "Статьи не публиковались больше недели";
 		$this->arResult["ARTICLES_LATE_PUBLISHING"]["VALUE"] = $this->checkArticlesLong();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["ARTICLES_LATE_PUBLISHING"]['TIME'] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["ORDERS_COMPLETED_UNPAID"]["NAME"] = "Не оплаченные выполненные заказы";
 		$this->arResult["ORDERS_COMPLETED_UNPAID"]["VALUE"] = $this->checkOrdersCompletedUnpaid();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["ORDERS_COMPLETED_UNPAID"]["TIME"] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["ORDERS_COMPLETED_UNSHIPPED"]["NAME"] = "Не отгруженные выполненные заказы";
 		$this->arResult["ORDERS_COMPLETED_UNSHIPPED"]["VALUE"] = $this->checkOrdersCompletedUnloaded();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["ORDERS_COMPLETED_UNSHIPPED"]['TIME'] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["ORDERS_INCORRECT_SUM"]["NAME"] = "Заказы с неверными суммами оплат и отсутствующим флагом оплачено";
 		$this->arResult["ORDERS_INCORRECT_SUM"]["VALUE"] = $this->checkOrdersIncorrectSum();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["ORDERS_INCORRECT_SUM"]['TIME'] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["GOODS_WITHOUT_PRICE"]["NAME"] = "Активные товары без розничных цен";
 		$this->arResult["GOODS_WITHOUT_PRICE"]["VALUE"] = $this->checkGoodsWithoutPrice();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["GOODS_WITHOUT_PRICE"]['TIME'] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["GOODS_WITH_DUPLICATED_VOLUME"]["NAME"] = "Товары с дублирующимся объемом в наименовании";
 		$this->arResult["GOODS_WITH_DUPLICATED_VOLUME"]["VALUE"] = $this->checkGoodsWithRepeatingVolumeInName();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["GOODS_WITH_DUPLICATED_VOLUME"]['TIME'] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["GOODS_WITHOUT_DESCRIPTION"]["NAME"] = "Активные товары без детального описания";
 		$this->arResult["GOODS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkGoodsWithoutDescription();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["GOODS_WITHOUT_DESCRIPTION"]['TIME'] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["GOODS_WITHOUT_PICTURE"]["NAME"] = "Активные товары без картинок";
 		$this->arResult["GOODS_WITHOUT_PICTURE"]["VALUE"] = $this->checkGoodsWithoutPicture();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["GOODS_WITHOUT_PICTURE"]['TIME'] = $time;
+
 
 		// $this->arResult["GOODSWITHOUTBARCODE"]["NAME"] = "Активные товары без штрихкода";
 		// $this->arResult["GOODSWITHOUTBARCODE"]["VALUE"] = $this->checkGoodsWithoutBarcode();
 
+
+		$timeStart = microtime(true);
 		$this->arResult["GOODS_WITHOUT_VOLUME"]["NAME"] = "Активные товары без объема";
 		$this->arResult["GOODS_WITHOUT_VOLUME"]["VALUE"] = $this->checkGoodsWithoutVolume();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["GOODS_WITHOUT_VOLUME"]['TIME'] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["BRANDS_WITHOUT_DESCRIPTION"]["NAME"] = "Бренды с пустым описанием";
 		$this->arResult["BRANDS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkBrandsWithEmptyDescription();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["BRANDS_WITHOUT_DESCRIPTION"]['TIME'] = $time;
 
-		/*$this->arResult["GOODS_WITHOUT_MIN_REMAINS"]["NAME"] = "Активные товары без минимального остатка";
-						  $this->arResult["GOODS_WITHOUT_MIN_REMAINS"]["VALUE"] = $this->checkGoodsWithoutMinRemains();*/
 
+		// $this->arResult["GOODS_WITHOUT_MIN_REMAINS"]["NAME"] = "Активные товары без минимального остатка";
+		// $this->arResult["GOODS_WITHOUT_MIN_REMAINS"]["VALUE"] = $this->checkGoodsWithoutMinRemains();
+
+
+		$timeStart = microtime(true);
 		$this->arResult["GOODS_WITHOUT_SIMILAR"]["NAME"] = "Активные товары без списка (с этим товаров рекомендуют) и (похожие товары)";
 		$this->arResult["GOODS_WITHOUT_SIMILAR"]["VALUE"] = $this->checkGoodsWithoutSimilar();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["GOODS_WITHOUT_SIMILAR"]['TIME'] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["GOODS_IN_STOCK_IN_ARCHIVE_SECTION"]["NAME"] = "Товары в архиве с положительным остатком";
 		$this->arResult["GOODS_IN_STOCK_IN_ARCHIVE_SECTION"]["VALUE"] = $this->checkGoodsInStockInArchiveSection();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["GOODS_IN_STOCK_IN_ARCHIVE_SECTION"]['TIME'] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["GOODS_WITHOUT_SCOPE_OF_APPLICATION"]["NAME"] = "Активные товары, где не заполнена область применения";
 		$this->arResult["GOODS_WITHOUT_SCOPE_OF_APPLICATION"]["VALUE"] = $this->checkGoodsWithoutScopeOffApplication();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["GOODS_WITHOUT_SCOPE_OF_APPLICATION"]['TIME'] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["GOODS_WITHOUT_COMPONENTS"]["NAME"] = "Активные товары, где не заполнен компонент";
 		$this->arResult["GOODS_WITHOUT_COMPONENTS"]["VALUE"] = $this->checkGoodsWithoutComponent();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["GOODS_WITHOUT_COMPONENTS"]["TIME"] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["GOODS_WITHOUT_CONTENTS"]["NAME"] = "Активные товары, где не заполнен состав";
 		$this->arResult["GOODS_WITHOUT_CONTENTS"]["VALUE"] = $this->checkGoodsWithoutContents();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["GOODS_WITHOUT_CONTENTS"]['TIME'] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["GOODS_WITHOUT_SKIN_TYPES"]["NAME"] = "Активные товары, где не заполнен тип кожи";
 		$this->arResult["GOODS_WITHOUT_SKIN_TYPES"]["VALUE"] = $this->checkGoodsWithoutSkinTypes();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["GOODS_WITHOUT_SKIN_TYPES"]['TIME'] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["NAME"] = "У всех активных разделов первого и второго уровня есть описания";
 		$this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]["VALUE"] = $this->checkSectionsWithoutDescription();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["SECTIONS_WITHOUT_DESCRIPTION"]['TIME'] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["GOODS_WITH_WRONG_SYMBOLS_IN_NAME"]["NAME"] = "В названии товаров нет запрещенных символов";
 		$this->arResult["GOODS_WITH_WRONG_SYMBOLS_IN_NAME"]["VALUE"] = $this->checkGoodsWithWrongSymbolsInName();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["GOODS_WITH_WRONG_SYMBOLS_IN_NAME"]['TIME'] = $time;
 
+
+		$timeStart = microtime(true);
 		$this->arResult["GOODS_WITH_WRONG_STORE_QUANTITY"]["NAME"] = "Товары с неверным доступным количеством или лишним флагом доступности";
 		$this->arResult["GOODS_WITH_WRONG_STORE_QUANTITY"]["VALUE"] = $this->checkGoodsWithWrongStoreQuantity();
+		$time = microtime(true) - $timeStart;
+		$this->arResult["GOODS_WITH_WRONG_STORE_QUANTITY"]['TIME'] = $time;
 
 
 		usort($this->arResult, function ($a, $b) {
@@ -286,7 +391,7 @@ class Check extends CBitrixComponent implements Controllerable
 	}
 
 	/**
-	 * Активные Товары без розничных цен
+	 * Чеки с ошибками
 	 * @return array
 	 */
 	public static function checkReceiptsWithErrors(): array
@@ -358,7 +463,7 @@ class Check extends CBitrixComponent implements Controllerable
 
 
 	/**
-	 * Активные Товары без розничных цен
+	 * Товары с запрещенными символами в наименовании
 	 * @return array
 	 */
 	public static function checkGoodsWithWrongSymbolsInName(): array
@@ -441,13 +546,20 @@ class Check extends CBitrixComponent implements Controllerable
 	{
 		$arItems = [];
 
-		$dbProducts = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, "ACTIVE" => "Y", '!SECTION_ID' => [167]], false, false, ['ID', 'IBLOCK_ID', 'NAME']);
-		while ($arProduct = $dbProducts->Fetch()) {
-
-			$arPrice = CCatalogProduct::GetOptimalPrice($arProduct['ID']);
-			if ($arPrice['PRICE']['PRICE'] == 0.0 || empty($arPrice)) {
-				$arItems[] = ['name' => $arProduct['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
-			}
+		$dbElements = CIBlockElement::GetList(
+			[],
+			[
+				'IBLOCK_ID' => GOODS_IBLOCK_ID,
+				"ACTIVE" => "Y",
+				'!SECTION_ID' => [167],
+				'CATALOG_PRICE_1' => false
+			],
+			false,
+			false,
+			['ID', 'IBLOCK_ID', 'NAME', 'CATALOG_PRICE_1']
+		);
+		while ($arItem = $dbElements->Fetch()) {
+			$arItems[] = ['name' => $arItem['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arItem['IBLOCK_ID'], $arItem['ID'])];
 		}
 
 		$result = [
@@ -748,18 +860,53 @@ class Check extends CBitrixComponent implements Controllerable
 	{
 		$arItems = [];
 
-		$arSelect = ["ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "NAME", 'DETAIL_PAGE_URL'];
-		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "SECTION_GLOBAL_ACTIVE" => 'Y', "PROPERTY_SCOPE_VALUE" => false, "PROPERTY_NOT_CHECK_SCOPE" => false];
-		$res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
-		while ($ob = $res->GetNextElement()) {
-			$arFields = $ob->GetFields();
-			$dbSections = CIBlockElement::GetElementGroups($arFields['ID']);
-			while ($arSection = $dbSections->Fetch()) {
-				if (in_array($arSection['ID'], [106, 107, 108, 109, 110, 112, 113, 114, 115, 123, 136, 137, 138, 141, 142, 145, 146, 147, 148, 149, 150, 151, 152, 154, 167, 169])) {
-					continue 2;
-				}
-			}
-			$arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
+		$excludedSectionsWithChildren = [];
+
+		$arExcludeSectionCodes = [
+			'ukhod',
+			'dlya_ruk',
+			'dlya_polosti_rta',
+			'gigiena',
+			'molochko_dlya_tela',
+			'skraby',
+			'burlyashchie_shariki',
+			'aksessuary',
+			'arkhiv',
+			'avtozagar',
+			'dlya_gub',
+			'dlya_nog',
+			'dlya_tela',
+			'dlya_volos',
+			'geli_dlya_dusha',
+			'gidrofilnoe_maslo_balzam',
+			'gift-certificates',
+			'makiyazh',
+			'masla',
+			'ochishchayushchaya_voda',
+			'patchi',
+			'penki_geli_dlya_umyvaniya',
+			'probniki',
+			'sanskrin',
+			'skraby',
+			'sol_dlya_vann',
+			'universalnye_geli'
+		];
+
+		$dbExcludedSections = CIBlockSection::GetList([], ['CODE' => $arExcludeSectionCodes], false, ['ID']);
+		while ($arSection = $dbExcludedSections->Fetch()) {
+			$excludedSectionsWithChildren[] = $arSection['ID'];
+		}
+
+		$dbChildSection = CIBlockSection::GetTreeList(['SECTION_ID' => $excludedSectionsWithChildren], ['ID']);
+		while ($arSection = $dbChildSection->Fetch()) {
+			$excludedSectionsWithChildren[] = $arSection['ID'];
+		}
+
+		$arSelect = ["ID", "IBLOCK_ID", "NAME"];
+		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "SECTION_GLOBAL_ACTIVE" => 'Y', "PROPERTY_SCOPE_VALUE" => false, "PROPERTY_NOT_CHECK_SCOPE" => false, '!SECTION_ID' => $excludedSectionsWithChildren, '!IBLOCK_SECTION_ID' => $excludedSectionsWithChildren];
+		$dbElements = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
+		while ($arItem = $dbElements->Fetch()) {
+			$arItems[] = ['name' => $arItem['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arItem['IBLOCK_ID'], $arItem['ID'])];
 		}
 
 		$result = [
@@ -767,6 +914,7 @@ class Check extends CBitrixComponent implements Controllerable
 			'items' => $arItems,
 			'methodName' => __FUNCTION__,
 		];
+
 		return $result;
 	}
 

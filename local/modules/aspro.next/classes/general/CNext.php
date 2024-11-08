@@ -1050,6 +1050,9 @@ class CNext{
 		$optionController = isset($arControllerOption[$optionCode]) ? "title='".GetMessage("MAIN_ADMIN_SET_CONTROLLER_ALT")."'" : "";
 		$optionsSiteID = $arTab['SITE_ID'];
 		$isArrayItem = strpos($optionCode, '_array_') !== false;
+		static $bStores;
+		static $arUserGroups;
+
 		?>
 		<?if($optionType == 'dynamic_iblock'):?>
 			<?if(Loader::IncludeModule('iblock')):?>
@@ -1199,7 +1202,6 @@ class CNext{
 					{
 						if($arOption['TYPE_SELECT'] == 'STORES')
 						{
-							static $bStores;
 							if ($bStores === null){
 								$bStores = false;
 								if(\Bitrix\Main\Loader::includeModule('catalog')){
@@ -1231,7 +1233,6 @@ class CNext{
 						}
 						elseif($arOption['TYPE_SELECT'] == 'GROUP')
 						{
-							static $arUserGroups;
 							if($arUserGroups === null){
 								$DefaultGroupID = 0;
 								$rsGroups = CGroup::GetList($by = "id", $order = "asc", array("ACTIVE" => "Y"));
@@ -1274,7 +1275,7 @@ class CNext{
 					{
 						if($arOption['TYPE_SELECT'] == 'STORES')
 						{
-							static $bStores;
+							
 							if ($bStores === null){
 								$bStores = false;
 								if(\Bitrix\Main\Loader::includeModule('catalog')){
@@ -1321,7 +1322,6 @@ class CNext{
 						}
 						elseif($arOption['TYPE_SELECT'] == 'GROUP')
 						{
-							static $arUserGroups;
 							if($arUserGroups === null){
 								$DefaultGroupID = 0;
 								$rsGroups = CGroup::GetList($by = "id", $order = "asc", array("ACTIVE" => "Y"));
