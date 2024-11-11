@@ -14070,6 +14070,11 @@ body .catalog_item .footer_button, body .catalog_item.hover .footer_button {
     background-color: #ff7db8
 }
 
+.stickers .sticker_do_70 {
+    background-color: #ff4141;
+    color: white;
+}
+
 .item .stickers {
     left: 0
 }
