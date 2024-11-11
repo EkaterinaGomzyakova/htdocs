@@ -8,16 +8,16 @@ function showCalculator(data) {
          const newPrice = parseFloat(e.target.value);
          if (isNaN(newPrice)) return;
          price = newPrice;
-         const result = Math.max(0, price - amountPaid);
-         document.getElementById("amountDue").value = result.toLocaleString();
+         const result = (price - amountPaid) * -1;
+         document.getElementById("amountDue").value = BX.Currency.currencyFormat(result, 'RUB');
       };
 
       const recalculateFromAmountPaid = (e) => {
          const newAmountPaid = parseFloat(e.target.value);
          if (isNaN(newAmountPaid)) return;
          amountPaid = newAmountPaid;
-         const result = Math.max(0, price - amountPaid);
-         document.getElementById("amountDue").value = result.toLocaleString();
+         const result = (price - amountPaid) * -1;
+         document.getElementById("amountDue").value = BX.Currency.currencyFormat(result, 'RUB');
       };
 
       const Dialog = new BX.CDialog({
@@ -28,8 +28,8 @@ function showCalculator(data) {
              <input  id="orderSum" type="number" placeholder="Введите сумму заказа" value="${price}">
              <label for="amountPaid">Внесено:</label>
              <input  id="amountPaid" type="number" placeholder="Введите внесенную сумму" value="${amountPaid}">
-             <label for="amountDue">К оплате:</label>
-             <input  id="amountDue" placeholder="Сумма к оплате" readonly value="${priceLeft.toLocaleString()}">
+             <label for="amountDue">Сдача</label>
+             <input  id="amountDue" placeholder="Сумма к оплате" readonly value="${BX.Currency.currencyFormat(priceLeft, 'RUB')}">
          </div>`,
          icon: "head-block",
          resizable: true,

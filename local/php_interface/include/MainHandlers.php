@@ -27,13 +27,14 @@ class MainHandlers
             self::showRouleteButton($items);
         }
 
-        if ($strCurPage == '/bitrix/admin/iblock_element_edit.php'
+        if (
+            $strCurPage == '/bitrix/admin/iblock_element_edit.php'
             && in_array($request->get('IBLOCK_ID'), [
                 \WL\Iblock::getIblockIDByCode('cosmetics', 'catalog'),
                 \WL\Iblock::getIblockIDByCode('cosmetics_sku', 'catalog')
             ])
-            && $request->get('ID') > 0)
-        {
+            && $request->get('ID') > 0
+        ) {
             Asset::getInstance()->addJs("/local/admin/js/goods_flush_reserve.js");
             $items[] = [
                 'TEXT' => 'Сбросить резерв',
@@ -41,11 +42,21 @@ class MainHandlers
                 'LINK_PARAM' => 'onclick="goodsFlushReserve(' . $request->get('ID') . ')"',
             ];
         }
-        if ($strCurPage == '/bitrix/admin/sale_order_view.php') {
+        if (
+            $strCurPage == '/bitrix/admin/sale_order_view.php' ||
+            $strCurPage == '/bitrix/admin/sale_order_create.php' ||
+            $strCurPage == '/bitrix/admin/sale_order_edit.php'
+        ) {
             $orderId = $_REQUEST['ID'];
-            $order = \Bitrix\Sale\Order::load($orderId);
-            $price = $order->getPrice();
-            $priceLeft = $price - $order->getSumPaid();
+            if (!empty($orderId)) {
+                $order = \Bitrix\Sale\Order::load($orderId);
+                $price = $order->getPrice();
+                $priceLeft = $price - $order->getSumPaid();
+            } else {
+                $price = 0;
+                $priceLeft = 0;
+            }
+
             $params = json_encode(['price' => $price, 'priceLeft' => $priceLeft]);
             Extension::load('wl.modalChangeMoney');
 
@@ -53,7 +64,7 @@ class MainHandlers
                 'TEXT' => "Сдача",
                 'LINK' => "#",
                 'TITLE' => "рассчитать сдачу",
-                'LINK_PARAM' => "onclick='showCalculator(" . $params .")'"
+                'LINK_PARAM' => "onclick='showCalculator(" . $params . ")'"
             );
         }
     }
@@ -81,13 +92,13 @@ class MainHandlers
                 'select' => ['ID', 'UF_CONSENT_PROCESSING']
             ])->fetch();
 
-            if(!empty($user) && empty($user['UF_CONSENT_PROCESSING'])){
+            if (!empty($user) && empty($user['UF_CONSENT_PROCESSING'])) {
                 $userID = $user["ID"];
                 $items[] = array(
                     "TEXT" => "Согласие на обработку",
                     "LINK" => "javascript:showConsentProcesssingPersonalDataDialog($userID)",
                     "TITLE" => "Согласие на персданные",
-                    "LINK_PARAM" =>  'style="color: #bf4444;"'
+                    "LINK_PARAM" => 'style="color: #bf4444;"'
                 );
             }
         }
@@ -103,11 +114,11 @@ class MainHandlers
 
         $isRouleteActiveByOption = false;
         $rouleteActiveToDate = \COption::GetOptionString("wl.snailshop", "roulete_date_active_to", "01.01.2022");
-        if(strtotime(date('d.m.Y h:i:s')) < strtotime($rouleteActiveToDate . " 23:59:59")) {
+        if (strtotime(date('d.m.Y h:i:s')) < strtotime($rouleteActiveToDate . " 23:59:59")) {
             $isRouleteActiveByOption = true;
         }
 
-        if(($isRouleteActiveByOption || $USER->isAdmin()) && $isOrderPayed) {
+        if (($isRouleteActiveByOption || $USER->isAdmin()) && $isOrderPayed) {
             $items[] = array(
                 "TEXT" => "Рулетка",
                 "LINK" => "/roulete-retail/?USER_ID=" . $userId,
