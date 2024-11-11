@@ -6,11 +6,13 @@ use Bitrix\Main\Application;
 use Bitrix\Main\Loader;
 use Bitrix\Main\Page\Asset;
 use Bitrix\Main\UserTable;
+use \Bitrix\Main\UI\Extension;
+
 use CUtil;
 
 class MainHandlers
 {
-    public static function OnAdminContextMenuShow(&$items)
+    public static function OnAdminContextMenuShow(&$items): void
     {
         global $APPLICATION;
 
@@ -39,7 +41,24 @@ class MainHandlers
                 'LINK_PARAM' => 'onclick="goodsFlushReserve(' . $request->get('ID') . ')"',
             ];
         }
+        if ($strCurPage == '/bitrix/admin/sale_order_view.php') {
+            $orderId = $_REQUEST['ID'];
+            $order = \Bitrix\Sale\Order::load($orderId);
+            $price = $order->getPrice();
+            $priceLeft = $price - $order->getSumPaid();
+            $params = json_encode(['price' => $price, 'priceLeft' => $priceLeft]);
+            Extension::load('wl.modalChangeMoney');
+
+            $items[] = array(
+                'TEXT' => "Сдача",
+                'LINK' => "#",
+                'TITLE' => "рассчитать сдачу",
+                'LINK_PARAM' => "onclick='showCalculator(" . $params .")'"
+            );
+        }
     }
+
+
 
     public static function showMsgCourier(&$items)
     {
@@ -51,7 +70,7 @@ class MainHandlers
         );
     }
 
-    public static function showConsentProcessingPersonalData(&$items)
+    public static function showConsentProcessingPersonalData(&$items): void
     {
         if ($_REQUEST['ID'] > 0) {
             $orderID = $_REQUEST['ID'];
@@ -74,7 +93,8 @@ class MainHandlers
         }
     }
 
-    public static function showRouleteButton(&$items) {
+    public static function showRouleteButton(&$items): void
+    {
         global $USER;
         $orderId = $_REQUEST['ID'];
         $order = \Bitrix\Sale\Order::load($orderId);
