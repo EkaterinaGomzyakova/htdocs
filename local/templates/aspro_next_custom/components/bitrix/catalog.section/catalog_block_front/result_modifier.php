@@ -260,6 +260,9 @@ switch ($GLOBALS['arrFilterProp']['PROPERTY_HIT_VALUE'][0]) {
     case 'На осень':
         $arResult['DETAIL_SECTION_URL'] = '/offers/recommend/';
         break;
+    case 'До -70%':
+        $arResult['DETAIL_SECTION_URL'] = '/offers/to70discount/';
+        break;
 }
 
 $cp = $this->__component;

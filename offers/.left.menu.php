@@ -29,6 +29,13 @@ $aMenuLinks = Array(
 		"" 
 	),
 	Array(
+		"До -70%", 
+		SITE_DIR."/offers/to70discount/", 
+		Array(), 
+		Array(), 
+		"" 
+	),
+	Array(
 		"Топ 2024", 
 		SITE_DIR."/offers/top/", 
 		Array(), 
