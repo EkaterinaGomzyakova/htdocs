@@ -875,7 +875,7 @@ footer .info .email a:hover {
 }
 
 .like_icons .compare_item.added:hover i, .like_icons .wish_item.added:hover i {
-    background-color: #ff7ec2;
+    background-color: #5F806A;
 }
 
 .wrapper_middle_menu.wrap_menu.mobile:hover {
@@ -1363,7 +1363,6 @@ a .zoom {
 .personal_wrapper .orders_wrapper .sale-order-list-button:hover {
     background-color: #fff7ec;
     color: #5F806A;
-    /* font-weight: bold; */
     border: 1px solid #5F806A;
 }
 
