@@ -2019,41 +2019,6 @@ $without_tags = trim($without_tags);
         SITE_ID: '<? echo SITE_ID; ?>'
     })
 </script>
-<script data-skip-moving="true" type="application/ld+json">
-{
-	"@context": "https://schema.org/",
-	"@type": "Product",
-	"name": "<?=$arResult['NAME']?>",
-	"image": [ "<?='https://' . $_SERVER['HTTP_HOST'] . $arResult['DETAIL_PICTURE']['SAFE_SRC']?>"],
-	"description": "<?=$arResult['SEO_PROPERTIES']['SECTION_META_DESCRIPTION']?>",
-	"sku": "<?=$arResult['ID']?>",
-	"brand": {
-		"@type": "Brand",
-		"name": "<?=$arResult['BRAND_ITEM']['NAME']?>"
-	},
-	"offers": {
-		"@type": "Offer",
-		"url": "<?= $APPLICATION->GetCurPage()?>",
-		"priceCurrency": "RUB",
-		"price": "<?=$arItemPrices['VALUE']?>",
-		"itemCondition": "https://schema.org/NewCondition",
-		"availability": "https://schema.org/InStock",
-		"seller": {
-			"@type": "Organization",
-			"name": "ClanBeauty"
-		}
-	}
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ImageObject",
-  "contentUrl": "<?='https://' . $_SERVER['HTTP_HOST'] . $arResult['DETAIL_PICTURE']['SAFE_SRC']?>",
-  "name": "<?=$arResult['NAME']?>"
-}
-</script>
-
 <?php if (!empty($arResult['SKU_PROPS'])) {
     $skuPropId = $arResult['SKU_PROPS']['DESIGN']['ID'];
     $skuPropValueId = 0;

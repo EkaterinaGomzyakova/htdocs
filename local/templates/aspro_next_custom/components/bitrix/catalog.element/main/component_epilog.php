@@ -1,5 +1,6 @@
 <?
-if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
+if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true)
+    die();
 __IncludeLang($_SERVER["DOCUMENT_ROOT"] . $templateFolder . "/lang/" . LANGUAGE_ID . "/template.php");
 
 use Bitrix\Main\Loader;
@@ -8,10 +9,10 @@ use Bitrix\Main\ModuleManager;
 ?>
 <? if ($arResult["ID"]): ?>
     <div id="reviews_content">
-        <?$APPLICATION->IncludeComponent(
+        <? $APPLICATION->IncludeComponent(
             "khayr:main.comment",
             "clanbeauty",
-            Array(
+            array(
                 "OBJECT_ID" => $arResult["ID"],
                 "COUNT" => "50",
                 "MAX_DEPTH" => "2",
@@ -40,7 +41,7 @@ use Bitrix\Main\ModuleManager;
                 "PAGER_DESC_NUMBERING_CACHE_TIME" => "36000",
                 "PAGER_SHOW_ALL" => "N"
             )
-            );?>
+        ); ?>
     </div>
     <script>
         $("#reviews_content").appendTo($('#js-review-target'));
@@ -119,12 +120,12 @@ use Bitrix\Main\ModuleManager;
     BX.ready(
         BX.defer(function () {
             $('body').addClass('detail_page');
-            <?//if(!isset($templateData['JS_OBJ'])){?>
+            <?//if(!isset($templateData['JS_OBJ'])){ ?>
             BX.ajax.post(
                 viewedCounter.path,
                 viewedCounter.params
             );
-            <?//}?>
+            <?//} ?>
             if ($('.stores_tab').length) {
                 var objUrl = parseUrlQuery(),
                     add_url = '';
@@ -135,7 +136,7 @@ use Bitrix\Main\ModuleManager;
                 $.ajax({
                     type: "POST",
                     url: arNextOptions['SITE_DIR'] + "ajax/productStoreAmount.php" + add_url,
-                    data:<?=CUtil::PhpToJSObject($templateData["STORES"], false, true, true)?>,
+                    data: <?= CUtil::PhpToJSObject($templateData["STORES"], false, true, true) ?>,
                     success: function (data) {
                         var arSearch = parseUrlQuery();
                         $('.tab-content .tab-pane .stores_wrapp').html(data);
@@ -163,7 +164,7 @@ use Bitrix\Main\ModuleManager;
     <? if ($_GET["RID"]) { ?>
         <script>
             $(document).ready(function () {
-                $("<div class='rid_item' data-rid='<?=htmlspecialcharsbx($_GET["RID"]);?>'></div>").appendTo($('body'));
+                $("<div class='rid_item' data-rid='<?= htmlspecialcharsbx($_GET["RID"]); ?>'></div>").appendTo($('body'));
             });
         </script>
     <? } ?>
@@ -173,19 +174,19 @@ use Bitrix\Main\ModuleManager;
 ?>
 <script>
     $(document).ready(function () {
-        <?if(!empty($wishItem)):?>
+        <? if (!empty($wishItem)): ?>
             $('.catalog_detail .wish_item').addClass('added');
             $('.catalog_detail .wish_item .value').hide();
             $('.catalog_detail .wish_item .value.added').show();
-        <?endif;?>
+        <? endif; ?>
     });
 </script>
 
-<? if ($_GET['open_review'] == "Y") {?>
-	<script>
-		$('.product_reviews_tab>a').click();
+<? if ($_GET['open_review'] == "Y") { ?>
+    <script>
+        $('.product_reviews_tab>a').click();
         $('html, body').animate({
-            scrollTop:  $("#review").offset().top
+            scrollTop: $("#review").offset().top
         }, 600);
     </script>
 <? } ?>

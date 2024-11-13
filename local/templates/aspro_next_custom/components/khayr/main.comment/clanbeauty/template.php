@@ -9,8 +9,8 @@ function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult, $isChild = f
 {
 	global $APPLICATION;
 	?>
-	<div class="stock <?= ($isChild) ? 'stock-child': '';?>">
-		<div itemscope itemtype="https://schema.org/Review">
+	<div class="stock <?= $isChild ? 'stock-child': '';?>">
+		<div itemscope="" itemprop="review" itemtype="https://schema.org/Review">
 			<div class="userInfo" itemprop="author" itemscope itemtype="https://schema.org/Person">
 				<? if($isChild) { ?>
 					<span itemprop="name">CLANBEAUTY</span>
@@ -18,17 +18,10 @@ function KHAYR_MAIN_COMMENT_ShowTree($arItem, $arParams, $arResult, $isChild = f
 					<span itemprop="name"><?=GetMessage("KHAYR_COMMENT_ID")?><?=$arItem['ID']?></span>
 				<? } ?>
 			</div>
+			
 			<span itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating" style="display: none;">
 				<span itemprop="ratingValue">5</span>
 			</span>
-
-			<div style="display: none;" itemprop="itemReviewed" itemscope itemtype="http://schema.org/Product">
-				<meta itemprop="name" content="<?= $arResult['PRODUCT']['NAME']?>"/>
-				<span itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
-					<span itemprop="ratingValue">5</span>
-					<span itemprop="reviewCount"><?= count($arResult["ITEMS"])?></span>
-				</span>
-			</div>
 
 			<span itemprop="name" style="display: none;"><?= $arResult['PRODUCT']['NAME']?></span>
 			<span itemprop="datePublished" style="display: none;"><?= (new DateTime($arItem['DATE_CREATE']))->format('Y-m-d')?></span>
