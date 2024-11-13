@@ -8,7 +8,7 @@ $this->setFrameMode(true);
 
 if ($arResult['ITEMS']) { ?>
     <div class="swiper banner-top-swiper">
-        <div class=" banner-top-swiper-wrapper swiper-wrapper">
+        <div class="banner-top-swiper-wrapper swiper-wrapper">
             <?php
             foreach ($arResult["ITEMS"][$arParams["BANNER_TYPE_THEME"]] as $arItem) {
                 $blockText = '';

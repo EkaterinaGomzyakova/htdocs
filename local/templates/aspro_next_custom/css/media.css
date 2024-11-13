@@ -2614,10 +2614,6 @@ ul.tabs li.stretch {
 			padding-bottom: 20px;
 		}
 
-		#bx-composite-banner {
-			text-align: center;
-		}
-
 		#bx-composite-banner a.bx-composite-btn {
 			margin-bottom: 20px;
 		}
@@ -3378,10 +3374,11 @@ ul.tabs li.stretch {
 	}
 
 	body h1 {
-		font-size: 20px;
-		line-height: 20px;
-		padding-top: 24px;
-		padding-right: 0px;
+		font-size: 16px;
+		font-weight: 600;
+		line-height: 1.3em;
+		padding: 0;
+		margin-top: 10px;
 	}
 
 	body h1, body h2, body h3, body h4 {
@@ -3708,7 +3705,7 @@ ul.tabs li.stretch {
 	}
 
 	body .brands_slider_wrapp {
-		padding: 36px 0px 25px;
+		padding: 15px;
 	}
 
 	body .top-h-row .search #title-search-input {
@@ -5240,7 +5237,7 @@ ul.tabs li.stretch {
 	}
 
 	.wrapper_inner .specials_slider_wrapp ul.tabs>li span, .wrapper_inner .tab_slider_wrapp ul.tabs>li span {
-		font-size: 12px;
+		font-size: 14px;
 	}
 
 	.wrapper_inner .search-page-wrap .form-control {
@@ -5709,7 +5706,6 @@ ul.tabs li.stretch {
 		max-width: 295px;
 	}
 
-	/*ORDER*/
 	#bx-soa-order .bx-soa-pp-item-container .bx-soa-pp-company-graf-container {
 		display: inline-block;
 		margin: 0px;
@@ -5733,7 +5729,6 @@ ul.tabs li.stretch {
 		position: static;
 	}
 
-	/*personal*/
 	.personal_wrapper .orders_wrapper .sale-order-payment-change-pp-list .sale-order-payment-change-pp-company .sale-order-payment-change-pp-company-smalltitle {
 		font-size: 13px;
 	}
@@ -5747,7 +5742,6 @@ ul.tabs li.stretch {
 
 @media (max-width: 380px) {
 
-	/*.top-h-row .phone_wrap .icons, */
 	.top-h-row .h-user-block .have-user a.reg:before {
 		display: none;
 	}
@@ -5777,7 +5771,6 @@ ul.tabs li.stretch {
 		white-space: normal;
 	}
 
-	/* stat promo float banners */
 	.wrapper_inner .start_promo .wrap_tizer {
 		bottom: 8px;
 	}
@@ -5959,8 +5952,6 @@ ul.tabs li.stretch {
 		margin: 0px;
 		padding: 0px;
 	}
-
-	/* news slider front page */
 	.news_slider_wrapp {
 		margin: -13px -13px 0;
 		padding: 13px 13px 0;

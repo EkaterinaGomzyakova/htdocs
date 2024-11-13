@@ -1,6 +1,7 @@
 .promo-main-swiper-container {
-    width: calc(100vw - 26px);
+    width: 100%;
     overflow: hidden;
+    margin-bottom: 30px !important;
 }
 .promo-main-swiper {
     height: 300px;

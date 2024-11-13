@@ -3,7 +3,8 @@ const promoMainSwiper = new Swiper('.promo-main-swiper', {
 	centeredSlides: true,
 	slidesPerView: 2,
 	spaceBetween: 5,
-	loop: true,
+	dots: false,
+	loop: false,
 	breakpoints: {
 		630: {
 			slidesPerView: 3,
@@ -29,11 +30,6 @@ const promoMainSwiper = new Swiper('.promo-main-swiper', {
 			loop: false,
 			centerInsufficientSlides: true,
 		}
-	},
-
-	pagination: {
-		el: '.promo-main-swiper__pagination',
-		clickable: true,
 	},
 
 	navigation: {

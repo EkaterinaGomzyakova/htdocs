@@ -1,9 +1,9 @@
 .logo-block {
     text-align: center;
-    padding: 4px 0;
     height: 104px;
     position: relative;
     display: flex;
+    padding-right: 0;
 }
 
 .top-description strong {
@@ -25,7 +25,8 @@
 }
 
 .element_subtitle {
-    margin-bottom: 10px
+    margin-bottom: 10px;
+    font-weight: 600;
 }
 
 .top-block .top-block-item .basket-link.compare, #headerfixed .logo-row .basket-link.compare, #mobileheader .basket-link.compare {
@@ -1049,7 +1050,6 @@
 
 .index-banner {
     padding: 0;
-    margin-bottom: 30px;
 }
 
 @media (max-width: 1370px) {
@@ -1101,10 +1101,6 @@
 }
 
 @media (max-width: 600px) {
-    .index-banner {
-        padding: 0 !important;
-    }
-
     .sale-order-detail-order-item-td.sale-order-detail-order-item-properties {
         display: flex;
         justify-content: center;

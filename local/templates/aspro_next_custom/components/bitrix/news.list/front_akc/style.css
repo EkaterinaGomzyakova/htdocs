@@ -44,7 +44,7 @@
 }
 
 .news_akc_block .item .info {
-    padding: 15px 20px 22px;
+    padding: 15px;
     line-height: 18px
 }
 
@@ -59,11 +59,6 @@
     display: block;
     font-weight: 700;
     line-height: 20px
-}
-
-.news_akc_block .item {
-    box-shadow: 0 0 1px #ccc inset;
-    transition: box-shadow ease-out .2s, border ease-out .2s
 }
 
 .news_akc_block .item .previewtext {

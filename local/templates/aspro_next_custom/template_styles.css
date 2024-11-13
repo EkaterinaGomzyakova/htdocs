@@ -892,7 +892,7 @@ ul.tabs_content>li.cur, ul.tabs_content>li.current, .specials_slider_navigation.
 }
 
 ul.tabs li {
-    font-size: 13px;
+    font-size: 14px;
     margin: 5px 10px 0 0;
     padding: 0 25px 0 0;
     height: 28px;
@@ -4732,7 +4732,6 @@ a:hover, a:focus {
     margin: 0 38px 0 0;
     font-size: 18px;
     line-height: 30px;
-    font-weight: 700
 }
 
 .title_block.sm {
@@ -4997,7 +4996,7 @@ div.blog-comment-hidden .blog-comment-cont-white, div.blog-comment-hidden .blog-
 }
 
 .wrapper_inner, .maxwidth-theme {
-    padding: 0 30px;
+    padding: 0 15px;
     margin: 0 auto;
     float: none
 }
@@ -5638,7 +5637,7 @@ body .svg.svg-inline-wish.big {
 }
 
 .clearfix:after {
-    content: ".";
+    content: "";
     display: block;
     height: 0;
     clear: both;
@@ -5646,25 +5645,17 @@ body .svg.svg-inline-wish.big {
 }
 
 .top_block {
-    margin: 0 0 24px;
-    padding: 42px 0 0
+    margin-top: 15px;
+    margin-bottom: 15px;
 }
 
 .top_block a {
     text-decoration: underline;
 }
 
-#header {
-    margin: -1px 0 7px;
-    padding: 16px 0 18px;
-    z-index: 100;
-    right: 0;
-    left: 0
-}
-
 .header_wrap #header {
     padding: 0 !important;
-    margin: -1px 0 0 !important
+    margin: 0;
 }
 
 .basket_fly .header_wrap #header>.wrapper_inner {
@@ -7658,7 +7649,7 @@ body .top-block .info-text .search-block {
     line-height: 15px;
     color: #3a3a3a;
     text-align: left;
-    margin-left: 12px;
+    margin-left: 15px;
     flex: 0 1 auto;
     min-width: 120px;
 }
@@ -7695,7 +7686,7 @@ body .top-block .info-text .search-block {
 
 .logo_and_menu-row .wrap_icon {
     display: table-cell;
-    padding: 0 20px;
+    padding: 0 15px;
     height: 104px;
     vertical-align: middle
 }
@@ -8756,7 +8747,7 @@ ul.mobile_menu .search .search-input-div input {
 
 #mobileheader .logo-block {
     height: 100%;
-    padding: 0 5px 0 0
+    padding: 0 5px 0 0;
 }
 
 #mobileheader .logo {
@@ -10218,7 +10209,7 @@ body.fill_bg_y .header_wrap header .header-wrapper {
 
 .menu-row.bgcolored .menu-only {
     position: relative;
-    margin: 0 -30px
+    margin: 0 -15px;
 }
 
 .mega-menu {
@@ -11515,13 +11506,13 @@ body .logo_and_menu-row .wrap_icon.baskets {
 }
 
 body .logo_and_menu-row .wrap_icon.baskets:first-of-type {
-    padding-left: 20px;
+    padding-left: 15px;
     padding-right: 0
 }
 
 body .logo_and_menu-row .wrap_icon.baskets:last-of-type {
     padding-left: 0;
-    padding-right: 20px
+    padding-right: 15px;
 }
 
 body .header-v7 .logo_and_menu-row .wrap_icon.baskets:last-of-type {
@@ -13796,17 +13787,15 @@ body .flexslider li, body .flex-direction-nav li {
 
 .specials_slider_wrapp, .tab_slider_wrapp, .specials.tab_slider_wrapp {
     padding: 0;
-    clear: both
 }
 
 .tab_slider_wrapp {
     padding-top: 20px;
-    margin: 0 0 30px
+    margin: 0 0 15px;
 }
 
 .front.wide_page .tab_slider_wrapp {
     margin-bottom: 0;
-    padding-bottom: 30px
 }
 
 .front.wide_page .maxwidth-theme+.maxwidth-theme .tab_slider_wrapp {
@@ -13818,7 +13807,7 @@ body .flexslider li, body .flex-direction-nav li {
 }
 
 .specials_slider_wrapp ul.tabs>li, .tab_slider_wrapp ul.tabs>li {
-    margin: 0 29px 0 0;
+    margin: 0 15px 0 0;
     border-radius: 0;
     height: auto;
     padding-left: 0
@@ -14813,7 +14802,7 @@ body .wrapper .catalog_item .item_info .buttons_block {
 
 .front.wide_page .company_bottom_block {
     margin-bottom: 0;
-    padding-bottom: 53px
+    padding-bottom: 15px;
 }
 
 .brands_slider.slides * {
@@ -15286,10 +15275,6 @@ body .wrapper .catalog_item .item_info .buttons_block {
 
 .viewed_product_block.fill>.wrapper_inner {
     border-bottom: 1px solid #eee
-}
-
-.viewed_product_block .viewed_block {
-    padding: 0 0 19px
 }
 
 footer .copy {
@@ -15943,7 +15928,6 @@ footer .footer-grey.ext_view .bottom-under {
 }
 
 #footer .copyright {
-    padding: 0 0 21px;
     font-size: 13px;
 }
 

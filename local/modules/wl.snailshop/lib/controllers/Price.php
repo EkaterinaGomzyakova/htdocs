@@ -24,7 +24,7 @@ class Price extends Controller
         ];
     }
 
-    function updatePriceAction(int $price_id, float $value, int $product_id)
+    function updatePriceAction(float $value, int $product_id)
     {
         if (!SnailShop::userIsStaff()) {
             throw new Exception('Доступ запрещен');
@@ -32,17 +32,21 @@ class Price extends Controller
 
         $price = PriceTable::getList([
             'filter' => [
-                'ID' => $price_id,
+                'PRODUCT_ID' => $product_id,
                 'CATALOG_GROUP_ID' => 1
             ],
             'select' => ['PRODUCT_ID', 'PRICE', 'ID']
         ])->fetch();
 
+
         if (empty($price)) {
-            \Bitrix\Catalog\Model\Price::add(["PRODUCT_ID" => $product_id, "CATALOG_GROUP_ID" => 1, "PRICE" => $value, "CURRENCY" => "RUB", "PRICE_SCALE" => $value]);
+            $result = \Bitrix\Catalog\Model\Price::add(["PRODUCT_ID" => $product_id, "CATALOG_GROUP_ID" => 1, "PRICE" => $value, "CURRENCY" => "RUB"]);
         } else {
-            \Bitrix\Catalog\Model\Price::update($price_id, ['PRICE' => $value]);
+            $result = \Bitrix\Catalog\Model\Price::update($price['ID'], ['PRICE' => $value]);
         }
+        
+        dump($result); die();
+
         return null;
     }
 }

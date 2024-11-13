@@ -113,8 +113,8 @@ if (WL\SnailShop::userIsShopAdmin()) {
             ],
             12 => [
                 'sort'        => 120,
-                'text'        => "Установка розничных цен",
-                'title'       => "Установка розничных цен",
+                'text'        => "Наценки и Установка розничных цен",
+                'title'       => "Наценки и Установка розничных цен",
                 'url'         => 'wl_purchase_price.php',
                 'module_id'      => 'wl.snailshop',
             ],

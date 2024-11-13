@@ -802,6 +802,7 @@ footer .info .email a:hover {
 #mobileheader .logo.colored img {
     background-color: transparent;
     height: 50px;
+    min-width: 85px;
 }
 
 .logo-row .top-callback .phone .fa, .logo-row .top-callback .email .fa {

@@ -1050,8 +1050,8 @@
 }
 
 .catalog_detail .item_main_info .stickers {
-    top: 40px;
-    left: 37px
+    top: 0;
+    left: 0;
 }
 
 .catalog_detail .main_item_wrapper div.total_summ {

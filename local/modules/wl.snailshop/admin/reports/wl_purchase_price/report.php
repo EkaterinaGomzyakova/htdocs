@@ -1,6 +1,4 @@
 <?
-
-use Bitrix\Catalog\PriceTable;
 use Bitrix\Main\Grid\Options;
 use Bitrix\Main\Loader;
 use Bitrix\Main\Page\Asset;
@@ -9,8 +7,10 @@ use Bitrix\Main\UI\PageNavigation;
 require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_before.php");
 require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_after.php");
 Asset::getInstance()->addJs('/local/modules/wl.snailshop/admin/reports/wl_purchase_price/script.js');
-$APPLICATION->SetTitle("Установка розничных цен");
-try{
+
+$APPLICATION->SetTitle("Наценки и Установка розничных цен");
+
+try {
     Loader::includeModule('iblock');
     Loader::IncludeModule("wl.snailshop");
     if (!\WL\SnailShop::userIsStaff()) {
@@ -48,46 +48,17 @@ try{
     if ($filterData['BRAND']) {
         $filter['PROPERTY_BRAND'] = array_keys($brands);
     }
-    $rows = CIBlockElement::GetList(['NAME' => 'ASC'], $filter, false, ['nPageSize' => $maxCount, 'iNumPage' => $nav->getCurrentPage()], ['ID', 'NAME', 'PROPERTY_BRAND', 'ACTIVE']);
+    $rows = CIBlockElement::GetList(['NAME' => 'ASC'], $filter, false, ['nPageSize' => $maxCount, 'iNumPage' => $nav->getCurrentPage()], ['ID', 'NAME', 'PROPERTY_BRAND', 'ACTIVE', 'PURCHASING_PRICE', 'CATALOG_GROUP_1']);
     $rows->NavStart();
     $nav->setRecordCount($rows->NavRecordCount);
 
     while ($row = $rows->fetch()) {
         $row['BRAND'] = $brands[$row['PROPERTY_BRAND_VALUE']];
-        $elements[$row['ID']] = $row;
-        $elementsID[] = $row['ID'];
-    }
-
-    //Список документов закупки
-    $catalogDocsElement = [];
-    $rows = CCatalogStoreDocsElement::getList(['ID' => 'DESC'], ['ELEMENT_ID' => $elementsID], false, false, ['ID', 'ELEMENT_ID', 'PURCHASING_PRICE', 'DOC_ID']);
-    while ($row = $rows->fetch()) {
-        $catalogDocsElement[$row['ID']] = $row;
-    }
-
-    //Список проведенных документов
-    $catalogStoreDocs = [];
-    $rows = CCatalogDocs::getList([], ['ID' => array_column($catalogDocsElement, 'DOC_ID'), 'DOC_TYPE' => 'A', 'STATUS' => 'Y'], false, false, ['ID']);
-    while ($row = $rows->fetch()) {
-        $catalogStoreDocs[$row['ID']] = $row;
-    }
-
-    //Заполняем закупочные цены
-    foreach ($catalogDocsElement as $element) {
-        if (isset($catalogStoreDocs[$element['DOC_ID']])) {
-            if (isset($elements[$element['ELEMENT_ID']])) {
-                $elements[$element['ELEMENT_ID']]['PURCHASING_PRICE'][] = $element;
-            }
+        if ($row['PURCHASING_PRICE'] > 0 && $row['CATALOG_PRICE_1'] > 0) {
+            $row['MARGIN_RUB'] = $row['CATALOG_PRICE_1'] - $row['PURCHASING_PRICE'];
+            $row['MARGIN_PERCENT'] = round(($row['CATALOG_PRICE_1'] - $row['PURCHASING_PRICE']) / $row['PURCHASING_PRICE'] * 100);
         }
-    }
-
-    //Розничные цены
-    $rows = PriceTable::getList([
-        'filter' => ['PRODUCT_ID' => $elementsID],
-        'select' => ['ID', 'PRICE', 'PRODUCT_ID']
-    ]);
-    while ($row = $rows->fetch()) {
-        $elements[$row['PRODUCT_ID']]['PRICE'] = $row;
+        $elements[$row['ID']] = $row;
     }
 
     $arResult = [];
@@ -98,10 +69,11 @@ try{
             'ACTIVE' => $element['ACTIVE'] == 'Y' ? 'Да' : 'Нет',
             'BRAND' => $element['BRAND']['NAME'],
             'NAME' => $element['NAME'],
-            'OLD_PURCHASING_PRICE' => CCurrencyLang::CurrencyFormat($element['PURCHASING_PRICE'][1]['PURCHASING_PRICE'], 'RUB'),
-            'PURCHASING_PRICE' => CCurrencyLang::CurrencyFormat($element['PURCHASING_PRICE'][0]['PURCHASING_PRICE'], 'RUB'),
-            'PRICE' => '<div><b>' . $element['PRICE']['PRICE'] . '</b></div>',
-            'DISPLAY_PRICE' => '<div class="main-grid-editor-container report-purchasing-price js-price-block" data-product-id="' . intval($element['ID']) . '" data-price-id="' . intval($element['PRICE']['ID']) . '"><input type="number" value="' . $element['PRICE']['PRICE'] . '" class="js-price main-grid-editor main-grid-editor-text" ><button class="main-grid-buttons save js-price-save" type="button" >OK</button></div>',
+            'PURCHASING_PRICE' => CCurrencyLang::CurrencyFormat($element['PURCHASING_PRICE'], 'RUB'),
+            'PRICE' => CCurrencyLang::CurrencyFormat($element['CATALOG_PRICE_1'], "RUB"),
+            'MARGIN' => CCurrencyLang::CurrencyFormat($element['MARGIN_RUB'], "RUB"),
+            'MARGIN_PERCENT' => $element['MARGIN_PERCENT'] . '%',
+            'DISPLAY_PRICE' => '<div class="report-purchasing-price js-price-block" data-product-id="' . intval($element['ID']) . '" data-price-id="' . intval($element['CATALOG_PRICE_1']) . '"><input type="number" value="' . $element['CATALOG_PRICE_1'] . '" class="js-price main-grid-editor main-grid-editor-text" ><button class="main-grid-buttons save js-price-save" type="button" >OK</button></div>',
         ];
         $arResult['ITEMS'][] = $item;
     }
@@ -118,23 +90,32 @@ try{
         ["id" => "BRAND", "name" => "Бренд", "sort" => false, "default" => true, "align" => "left"],
         ["id" => "ACTIVE", "name" => "Активность", "sort" => false, "default" => true, "align" => "left"],
         ["id" => "NAME", "name" => "Наименование", "sort" => false, "default" => true, "align" => "left"],
-        ["id" => "OLD_PURCHASING_PRICE", "name" => "Предыдущая закупочная цена", "sort" => false, "default" => true, "align" => "right"],
-        ["id" => "PURCHASING_PRICE", "name" => "Закупочная цена", "sort" => false, "default" => true, "align" => "right"],
-        ["id" => "DISPLAY_PRICE", "name" => "Розничная цена", "sort" => false, "default" => true, "align" => "right"],
+        ["id" => "PURCHASING_PRICE", "name" => "Закупочная цена", "sort" => false, "default" => true, "align" => "left"],
+        ["id" => "PRICE", "name" => "Розничная цена", "sort" => false, "default" => true, "align" => "left"],
+        ["id" => "MARGIN", "name" => "Нацненка", "sort" => false, "default" => true, "align" => "left"],
+        ["id" => "MARGIN_PERCENT", "name" => "%", "sort" => false, "default" => true, "align" => "left"],
+        ["id" => "DISPLAY_PRICE", "name" => "Изменить", "sort" => false, "default" => true, "align" => "right"],
     );
     ?>
     <link rel="stylesheet" type="text/css" href="/local/modules/wl.snailshop/admin/reports/wl_purchase_price/style.css">
-    <? $APPLICATION->IncludeComponent(
-        'bitrix:main.ui.filter',
-        '',
-        [
-            'FILTER_ID' => $gridID,
-            'GRID_ID' => $gridID,
-            'FILTER' => $filter,
-            'ENABLE_LIVE_SEARCH' => false,
-            'ENABLE_LABEL' => true,
-        ]
-    ); ?>
+    <div style="display: flex; align-items: center; justify-content: space-between">
+        <? $APPLICATION->IncludeComponent(
+            'bitrix:main.ui.filter',
+            '',
+            [
+                'FILTER_ID' => $gridID,
+                'GRID_ID' => $gridID,
+                'FILTER' => $filter,
+                'ENABLE_LIVE_SEARCH' => false,
+                'ENABLE_LABEL' => true,
+            ]
+        ); ?>
+        <div class="ui-btn-primary">
+            <a class="ui-btn-main" style="color: white" download="wl_purchasing_price.xls"
+                href="?export_excel=Y&grid_id=<?= $gridID ?>">Выгрузить</a>
+        </div>
+    </div>
+
     <?
     $list = [];
     foreach ($arResult['ITEMS'] as $item) {
@@ -142,6 +123,28 @@ try{
             'data' => $item
         ];
     }
+
+    $xlsColumns = [
+        ["id" => "BRAND", "name" => "Бренд", "sort" => false, "default" => true, "align" => "left"],
+        ["id" => "ACTIVE", "name" => "Активность", "sort" => false, "default" => true, "align" => "left"],
+        ["id" => "NAME", "name" => "Наименование", "sort" => false, "default" => true, "align" => "left"],
+        ["id" => "PURCHASING_PRICE", "name" => "Закупочная цена", "sort" => false, "default" => true, "align" => "left"],
+        ["id" => "PRICE", "name" => "Розничная цена", "sort" => false, "default" => true, "align" => "left"],
+        ["id" => "MARGIN", "name" => "Нацненка", "sort" => false, "default" => true, "align" => "left"],
+        ["id" => "MARGIN_PERCENT", "name" => "%", "sort" => false, "default" => true, "align" => "left"],
+    ];
+
+    if (isset($_REQUEST['export_excel']) && $_REQUEST['grid_id'] == $gridID) {
+        $APPLICATION->RestartBuffer();
+        Header("Content-Type: application/force-download");
+        Header("Content-Type: application/octet-stream");
+        Header("Content-Type: application/download");
+        Header("Content-Disposition: attachment;filename=most_view_products.xls");
+        Header("Content-Transfer-Encoding: binary");
+        require_once 'export_table.php';
+        exit();
+    }
+
     ?>
     <div id="report_ajax">
         <? $APPLICATION->IncludeComponent('bitrix:main.ui.grid', '', [
@@ -172,7 +175,7 @@ try{
         ]); ?>
     </div>
     <?
-}catch (Exception $exception){
+} catch (Exception $exception) {
     ShowError($exception->getMessage());
 }
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/epilog_admin.php");

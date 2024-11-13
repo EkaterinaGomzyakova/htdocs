@@ -7,7 +7,6 @@ document.addEventListener('DOMContentLoaded', function () {
             {
                 data: {
                     value: $block.find('.js-price').val(),
-                    price_id: $block.data('price-id'),
                     product_id: $block.data('product-id')
                 }
             }

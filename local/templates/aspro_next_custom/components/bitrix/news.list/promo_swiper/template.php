@@ -16,7 +16,7 @@ if ($arResult['ITEMS']) { ?>
             <a href="<?= $arParams['CATALOG'] ?>">Все акции</a>
         </div>
     </div>
-    <div class="maxwidth-theme index-banner promo-main-swiper-container">
+    <div class="maxwidth-theme promo-main-swiper-container">
         <div class="swiper promo-main-swiper">
             <div class="promo-main-swiper-wrapper swiper-wrapper">
                 <?php
