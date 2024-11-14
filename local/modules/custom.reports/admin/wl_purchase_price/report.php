@@ -25,6 +25,10 @@ try {
     $currentOptions = $grid_options->getCurrentOptions();
     $sort = $grid_options->getSorting();
     $maxCount = (empty($currentOptions['page_size'])) ? 20 : $currentOptions['page_size'];
+    if (isset($_REQUEST['export_excel']) && $_REQUEST['grid_id'] == $gridID) {
+        $maxCount = 99999;
+    }
+
     //Список брендов
     $brands = [];
     $filter = ['IBLOCK_ID' => BRANDS_IBLOCK_ID, 'ACTIVE' => 'Y'];
