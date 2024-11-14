@@ -1627,6 +1627,7 @@ class CBitrixBasketComponent extends CBitrixComponent
 				CModule::IncludeModule("aspro.next");
 				$availableQuantity = CNext::GetTotalCount(['ID' => $item->getProductId()], ['STORES' => \WL\SnailShop::getDefaultStore()['ID']]);
 				if(!$availableQuantity) {
+					$this->errorCollection->add([new Error("\n Товар <a href='" . $item->getField('DETAIL_PAGE_URL') . "'><strong>" . $item->getField('NAME') . "</strong></a> закончился и был удален из корзины.")]);
 					$item->delete();
 					$fullBasket->save();
 					continue;
