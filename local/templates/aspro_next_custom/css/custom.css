@@ -218,7 +218,7 @@
 }
 
 .stickers div {
-    border-radius: 12px!important;
+    border-radius: 12px !important;
 }
 
 .item .catalog_item .item_info .item-title,
@@ -1122,19 +1122,30 @@
 #mobileheader .wrap_icon.wrap_icon--favorites {
     display: none;
 }
+
 #mobileheader .wrap_icon.wrap_icon--phone {
     display: block;
 }
+
 #mobileheader .wrap_icon.wrap_icon--phone .icon-phone {
     width: 18px;
     height: 18px;
     margin-bottom: 3px;
 }
 
+.tinkoff-id-login__or {
+    padding: 10px 0px;
+    color: gray;
+    font-size: 13px;
+    border-top: 1px solid #e3e3e3;
+    margin-top: 20px;
+}
+
 @media (min-width: 992px) {
     #mobileheader .wrap_icon.wrap_icon--favorites {
         display: block;
     }
+
     #mobileheader .wrap_icon.wrap_icon--phone {
         display: none;
     }

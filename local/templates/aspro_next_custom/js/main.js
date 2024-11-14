@@ -3521,8 +3521,6 @@ $(document).ready(function () {
 						th.closest('.button_block').addClass('wide');
 						th.parent().find('.in-cart').show();
 
-						addBasketCounter(item);
-
 						if ($("#ajax_basket").length)
 							reloadTopBasket('add', $('#ajax_basket'), 200, 5000, 'Y');
 
@@ -3623,8 +3621,6 @@ $(document).ready(function () {
 									th.closest('.button_block').addClass('wide');
 									th.parent().find('.in-cart').show();
 
-									addBasketCounter(item);
-
 									if ($("#ajax_basket").length)
 										reloadTopBasket('add', $('#ajax_basket'), 200, 5000, 'Y');
 
@@ -3651,8 +3647,6 @@ $(document).ready(function () {
 							th.parents('tr').find('.counter_block_wr .counter_block').hide();
 							th.closest('.button_block').addClass('wide');
 							th.parent().find('.in-cart').show();
-
-							addBasketCounter(item);
 
 							if ($("#ajax_basket").length)
 								reloadTopBasket('add', $('#ajax_basket'), 200, 5000, 'Y');
