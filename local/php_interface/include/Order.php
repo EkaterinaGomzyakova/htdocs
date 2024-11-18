@@ -223,7 +223,7 @@ class Order
                 if (!isset($props['COUPON'])) {
                     for ($n = 0; $n < $quantity; $n++) {
                         $coupon = DiscountCouponTable::generateCoupon(true);
-                        $addDb = DiscountCouponTable::add(array(
+                        $couponFields = [
                             'DISCOUNT_ID' => $product['PROPERTY_GIFT_CERTIFICATE_VALUE'],
                             'COUPON' => $coupon,
                             'TYPE' => DiscountCouponTable::TYPE_ONE_ORDER,
@@ -231,21 +231,27 @@ class Order
                             'ACTIVE_TO' => '',
                             'MAX_USE' => 1,
                             'USER_ID' => '',
-                            'DESCRIPTION' => ''
-                        ));
+                            'DESCRIPTION' => 'К заказу ' . $order->getId(),
+                        ];
+                        $addDb = DiscountCouponTable::add($couponFields);
+
                         if ($addDb->isSuccess()) {
                             $coupons[] = $coupon;
+                        } else {
+                            AddMessage2Log(["Ошибка добавления купона", $couponFields]);
+                            throw new \SystemException('Не удалось получить код сертификата. Сожалеем, что так получилось. Обратитесь в магазин, указав номер заказа '  . $order->getId() . '.');
                         }
                     }
+                    
                     if (count($coupons)) {
-                        $basketPropertyCollection->setProperty(array(
-                            array(
+                        $basketPropertyCollection->setProperty([
+                            [
                                 'NAME' => 'Купон',
                                 'CODE' => 'COUPON',
                                 'VALUE' => implode(' ', $coupons),
                                 'SORT' => 100,
-                            ),
-                        ));
+                            ],
+                        ]);
                         $basketPropertyCollection->save();
                     }
                 } else {
