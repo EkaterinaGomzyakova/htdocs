@@ -40,3 +40,12 @@
     display: block;
     font-weight: 600;
 }
+
+.wl-delivery-modal .bx-soa-custom-label {
+    font-weight: 600;
+    color: black;
+}
+
+.wl-delivery-modal .bx-soa-customer-input {
+    background: lightyellow;
+}
