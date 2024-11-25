@@ -119,6 +119,7 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
                 }
             }
         }
+        // dump([$isRouleteActiveByDate, $this->arParams['USER_ID'] > 0, $isPrizesEnough]);
 
         return ($isRouleteActiveByDate && $this->arParams['USER_ID'] > 0 && $isPrizesEnough);
     }
