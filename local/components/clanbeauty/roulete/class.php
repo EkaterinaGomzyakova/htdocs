@@ -169,10 +169,31 @@ class Roulete extends CBitrixComponent implements \Bitrix\Main\Engine\Contract\C
     private function getAvailableOrder($arOrdersByUsers, $arTotalWinnersOrdersList)
     {
         $arAvaliableUserOrder = [];
-        foreach ($arOrdersByUsers as $userOrderId) {
+        $arPaySystems = [];
+        $dbPaySystems = \Bitrix\Sale\PaySystem\Manager::getList(array(
+            'filter'  => ['ACTIVE' => 'Y'],
+            'select' => ['ID', 'XML_ID'],
+        ));
+        while($arPaySystem = $dbPaySystems->fetch()) {
+            $arPaySystems[$arPaySystem['ID']] = $arPaySystem;
+        }
 
+        foreach ($arOrdersByUsers as $userOrderId) {
             $order = \Bitrix\Sale\Order::load($userOrderId);
-            $orderSum = $order->getSumPaid();
+            $orderSum = 0.0;
+            $paymentCollection = $order->getPaymentCollection();
+            foreach ($paymentCollection as $payment) {
+                if(!$payment->isPaid()) {
+                    continue;
+                }
+
+                $paysystemId = $payment->getField('PAY_SYSTEM_ID');
+                if($arPaySystems[$paysystemId]['XML_ID'] == "certificate" && $payment->getSum() < 3500) {
+                    continue;
+                }
+
+                $orderSum += $payment->getSum();
+            }
 
             // = (Количество возможных игр по конкретному заказу) - (количество сыгранных игр по конкретному заказу)
             $gamesCountAvailable = floor($orderSum / $this->sumFrom) - count(array_keys($arTotalWinnersOrdersList, $userOrderId));
