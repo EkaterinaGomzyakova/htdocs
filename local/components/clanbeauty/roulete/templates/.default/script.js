@@ -116,7 +116,7 @@ class Roulete {
 
 				el.html = `<p style="color:${el.dataItem.dataContext.text_color};">${el.dataItem.dataContext.name}</p><img src='${el.dataItem.dataContext.image}'/>`;
 			});
-			roulete.pieSeries.reinit();
+			this.pieSeries.reinit();
 			document.querySelector('.roulete-container').style = "display: block";
 		});
 
