@@ -916,7 +916,7 @@ abstract class DiscountBase
 			$this->orderData['ORDER_PRICE'] = $order->getBasePrice();
 			$this->orderData['PERSON_TYPE_ID'] = $order->getPersonTypeId();
 			$this->orderData['RECURRING_ID'] = $order->getField('RECURRING_ID');
-			$this->orderData['ORDER_PRICE_DELIVERY'] = $order->getField('getDeliveryPrice'); //WL Custom Поле для правила корзины "Стоимость доставки"
+			$this->orderData['ORDER_PRICE_DELIVERY'] = $order->getDeliveryPrice(); //WL Custom Поле для правила корзины "Стоимость доставки"
 
 			/** @var \Bitrix\Sale\PropertyValueCollection $propertyCollection */
 			$propertyCollection = $order->getPropertyCollection();

@@ -15,8 +15,10 @@
 .banner-top-slide-image {
     width: 100%;
     height: 300px;
-    background-size: cover;
+    background-size: contain;
+    background-repeat: no-repeat;
     background-position: center;
+    background-color: #f9ebe1;
 }
 
 .banner-top-slide-text {
@@ -160,5 +162,9 @@
     .swiper-button-next.banner-top-swiper__button-next
     {
         display: none;
+    }
+
+    .banner-top-slide-image {
+        background-color: transparent;
     }
 }

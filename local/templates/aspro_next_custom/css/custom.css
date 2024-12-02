@@ -1000,7 +1000,7 @@
 .fly-btn-feedback {
     position: fixed;
     right: 10px;
-    z-index: 9999;
+    z-index: 4;
     bottom: 85px;
 }
 
