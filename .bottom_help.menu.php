@@ -1,18 +1,19 @@
 <?
 $aMenuLinks = Array(
 	Array(
-		"Вопрос-ответ", 
-		"/info/faq/", 
+		"Документы", 
+		"#", 
 		Array(), 
 		Array(), 
 		"" 
 	),
-	Array(
-		"Статьи", 
-		"/articles/", 
-		Array(), 
-		Array(), 
-		"" 
+	array(
+		"Обработка данных",
+		"/include/licenses_detail.php",
+		array(),
+		array(),
+		""
 	)
+
 );
 ?>

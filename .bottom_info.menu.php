@@ -1,32 +1,32 @@
 <?
-$aMenuLinks = Array(
-	Array(
-		"Доставка и оплата", 
-		"/delivery-and-payment/", 
-		Array(), 
-		Array(), 
-		"" 
+$aMenuLinks = array(
+	array(
+		"Информация",
+		"#",
+		array(),
+		array(),
+		""
 	),
-	Array(
+	array(
+		"Доставка и оплата",
+		"/delivery-and-payment/",
+		array(),
+		array(),
+		""
+	),
+	array(
 		"Оплата \"Долями\"",
 		"/info/dolyami/",
-		Array(), 
-		Array(), 
-		"" 
+		array(),
+		array(),
+		""
 	),
-	Array(
+	array(
 		"Сервис \"Плати частями\"",
 		"/info/plati-chastyami/",
-		Array(), 
-		Array(), 
-		"" 
+		array(),
+		array(),
+		""
 	),
-	Array(
-		"Правовая информация", 
-		"/include/licenses_detail.php", 
-		Array(), 
-		Array(), 
-		"" 
-	)
 );
 ?>

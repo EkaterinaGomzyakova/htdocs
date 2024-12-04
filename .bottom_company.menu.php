@@ -1,18 +1,32 @@
 <?
-$aMenuLinks = Array(
-	Array(
-		"Бренды", 
-		"/info/brands/", 
-		Array(), 
-		Array(), 
-		"" 
+$aMenuLinks = array(
+	array(
+		"Контент",
+		"#",
+		array(),
+		array(),
+		""
 	),
-		Array(
-		"Контакты",
-		"/contacts/",
-		Array(), 
-		Array(), 
-		"" 
+	array(
+		"Бренды",
+		"/info/brands/",
+		array(),
+		array(),
+		""
+	),
+	array(
+		"Статьи",
+		"/articles/",
+		array(),
+		array(),
+		""
+	),
+	array(
+		"Вопрос-ответ",
+		"/info/faq/",
+		array(),
+		array(),
+		""
 	),
 );
 ?>
