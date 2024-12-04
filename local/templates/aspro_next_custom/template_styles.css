@@ -8706,8 +8706,8 @@ ul.mobile_menu .search .search-input-div input {
 
 #mobileheader .wrap_icon {
     display: table-cell;
-    padding-right: 5px;
-    padding-left: 5px;
+    padding-right: 6px;
+    padding-left: 6px;
     vertical-align: middle;
     line-height: 63px;
 }
@@ -13994,6 +13994,10 @@ body .catalog_item .footer_button, body .catalog_item.hover .footer_button {
 
 .stickers .sticker_top, .stickers .sticker_top_2023 {
     background-color: #ff7db8
+}
+
+.stickers .sticker_recomend, .stickers .sticker_top_2024 {
+    background-color: #ff0019
 }
 
 .stickers .sticker_do_70 {
