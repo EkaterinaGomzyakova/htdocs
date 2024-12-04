@@ -107,10 +107,14 @@
     padding-right: 20px;
 }
 
-.nca-cookiesaccept-line > div > div {
+.nca-cookiesaccept-line>div>div {
     padding: 0px 10px;
     line-height: 1.3em;
     font-size: 13px;
+}
+
+.nca-cookiesaccept-line>div {
+    justify-content: center;
 }
 
 @media (max-width:767px) {

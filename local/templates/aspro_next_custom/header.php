@@ -23,6 +23,7 @@ $htmlClass = ($_REQUEST && isset($_REQUEST['print']) ? 'print' : false);
 
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+	<link rel="preconnect" href="https://cp.unisender.com" crossorigin />
 
 
 	<link rel="icon" type="image/x-icon" href="/favicon.svg" />

@@ -66,16 +66,9 @@ if($APPLICATION->GetCurPage() === "/" || strpos($APPLICATION->GetCurPage(), '/ca
 
 <div id="toast-container"></div>
 
-<!-- Put this script tag to the <head> of your page -->
-<script type="text/javascript" src="https://vk.com/js/api/openapi.js?168"></script>
 
-<!-- Put this div tag to the place, where the Community messages block will be -->
 <div class="fly-btn-feedback" id="fly-btn-feedback-container">
-    <div id="vk_community_messages"></div>
     <a rel="nofollow" target="_blank" href="https://api.whatsapp.com/send?phone=79202488898" class="fly-btn-feedback__item fly-btn-feedback__item--whatsapp"></a>
-    <script type="text/javascript">
-        VK.Widgets.CommunityMessages("vk_community_messages", 163586237, {tooltipButtonText: "Подберем уход?", expanded: 0});
-    </script>
 </div>
 
 </body>
