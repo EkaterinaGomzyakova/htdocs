@@ -751,6 +751,10 @@ div.sale-order-detail-payment-options-methods-template {
 	left: 1000px;
 }
 
+.personal_wrapper .sale-paysystem-close {
+    top: 16px
+}
+
 .inactive-button {
 	background: #dff0d8;
 }
@@ -1256,6 +1260,796 @@ div.sale-order-detail-payment-options-methods-template {
 .sale-order-detail-general {
 	background: white;
 	border-radius: 10px;
+}
+
+.personal_wrapper .sale-order-detail-total-payment-list-left-item, .personal_wrapper .sale-order-detail-total-payment-list-right-item {
+    color: #777;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px
+}
+
+.personal_wrapper .sale-order-detail-total-payment-list-left-item:last-of-type, .personal_wrapper .sale-order-detail-total-payment-list-right-item:last-of-type {
+    color: #333;
+    font-size: 16px;
+    font-weight: 700
+}
+
+.personal_wrapper .sale-paysystem-close {
+    top: 24px
+}
+
+.personal_wrapper .orders_wrapper div.sale-order-detail-payment-options-methods-template {
+    position: static;
+    opacity: 1;
+    display: none
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-inner-container>.row:first-child div.sale-order-detail-payment-options-shipment {
+    border: none
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-inner-container .sale-order-detail-payment-options-shipment-container {
+    padding: 0 15px;
+}
+
+.sale-order-detail-payment-options-shipment>div>div {
+    vertical-align: top
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-shipment .sale-order-detail-payment-options-shipment-image-container {
+    width: 16.66666667%
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-shipment .sale-order-detail-payment-options-methods-shipment-list {
+    width: 66.66666667%
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-methods-shipment-list-item-link {
+    padding-top: 0
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-shipment-composition-map {
+    width: 83.33333333%
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-shipment-composition-map>.row {
+    margin: 0 -1px 0 -7px
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-shipment-composition-container {
+    border: 1px solid #f2f2f2
+}
+
+.sale-order-detail-order-item-td .sale-order-detail-order-item-block .sale-order-detail-order-item-img-block {
+    padding-right: 30px;
+    margin: 0px 15px;
+}
+
+.sale-order-detail-order-item-td .sale-order-detail-order-item-block .sale-order-detail-order-item-img-block+.sale-order-detail-order-item-content {
+    padding: 10px 0 0;
+    margin: 0px 15px;
+}
+
+.sale-order-detail-order-item-td .sale-order-detail-order-item-imgcontainer {
+    border: none
+}
+
+.sale-order-detail-order-item-td .sale-order-detail-order-item-block {
+    padding: 0 0 0 22px
+}
+
+.sale-order-detail-payment-options-shipment-composition-container .sale-order-detail-order-item-td .sale-order-detail-order-item-td-text, .sale-order-detail-payment-options-shipment-composition-container .sale-order-detail-order-item-properties, .sale-order-detail-payment-options-order-content .sale-order-detail-order-item-tr .sale-order-detail-order-item-properties:nth-child(3), .sale-order-detail-payment-options-order-content .sale-order-detail-order-item-tr .sale-order-detail-order-item-properties:nth-child(5) {
+    text-align: center
+}
+
+.sale-order-detail-total-payment ul {
+    margin-bottom: 0
+}
+
+
+.personal_wrapper .sale-order-detail-order-section {
+    border: none
+}
+
+.personal_wrapper .sale-order-detail-order-section-content.container-fluid {
+    padding: 0
+}
+
+.personal_wrapper .sale-order-detail-order-item-td {
+    padding-top: 6px;
+    padding-bottom: 3px;
+    vertical-align: middle
+}
+
+.personal_wrapper .sale-order-detail-order-item-td-title {
+    color: #999;
+    padding-bottom: 4px
+}
+
+.personal_wrapper .sale-order-detail-order-item-td:first-child .sale-order-detail-order-item-td-title {
+    padding-left: 21px
+}
+
+.personal_wrapper .sale-order-detail-order-item-properties {
+    padding-top: 6px
+}
+
+.personal_wrapper .sale-paysystem-close {
+    top: 24px
+}
+
+.personal_wrapper .orders_wrapper div.sale-order-detail-payment-options-methods-template {
+    position: static;
+    opacity: 1;
+    display: none
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-inner-container>.row:first-child div.sale-order-detail-payment-options-shipment {
+    border: none
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-inner-container .sale-order-detail-payment-options-shipment-container {
+    padding: 0 22px
+}
+
+.sale-order-detail-payment-options-shipment>div>div {
+    vertical-align: top
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-shipment .sale-order-detail-payment-options-shipment-image-container {
+    width: 16.66666667%
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-shipment .sale-order-detail-payment-options-methods-shipment-list {
+    width: 66.66666667%
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-methods-shipment-list-item-link {
+    padding-top: 0
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-shipment-composition-map {
+    width: 83.33333333%
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-shipment-composition-map>.row {
+    margin: 0 -1px 0 -7px
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-shipment-composition-container {
+    border: 1px solid #f2f2f2
+}
+
+
+.personal_wrapper .orders_wrapper .row.col-md-12.col-sm-12 {
+    border: 1px solid #f2f2f2;
+    padding: 22px 22px 4px;
+    margin: 0 0 20px
+}
+
+.personal_wrapper .orders_wrapper .row.col-md-12.col-sm-12>a {
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: underline
+}
+
+.personal_wrapper .orders_wrapper .row.col-md-12.col-sm-12>a:hover {
+    color: #333
+}
+
+body .sale-order-link, body .sale-order-history-link {
+    margin-bottom: 18px
+}
+
+.personal_wrapper .orders_wrapper .sale-order-title {
+    font-weight: 700;
+    font-size: 20px;
+    color: #383838;
+    line-height: 24px;
+    margin: 14px 0 25px;
+    clear: both
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-container {
+    border: 1px solid #f2f2f2
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-accomplished-title-container, .personal_wrapper .orders_wrapper .sale-order-list-title-container {
+    background: white;
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-container .sale-order-list-accomplished-title, .personal_wrapper .orders_wrapper .sale-order-list-container .sale-order-list-title, .personal_wrapper .orders_wrapper .sale-order-detail-general-item {
+    font-weight: 700;
+    font-family: Ubuntu, Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    color: #383838;
+    margin: 20px 0 22px 7px
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-container .sale-order-list-inner-accomplished {
+    border: none;
+    border-top: 1px solid #f2f2f2
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-accomplished-title-container .row>div {
+    vertical-align: middle
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-accomplished-date, .personal_wrapper .orders_wrapper .sale-order-list-accomplished-date-number {
+    margin: 0;
+    font-size: 14px;
+    color: #777;
+    font-weight: 400;
+    display: none
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-accomplished-date-number {
+    margin: 0 5px 0 0
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-inner-row {
+    padding: 0 15px 5px;
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-inner-accomplished .sale-order-list-inner-row {
+    padding-top: 21px
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-inner-row>div {
+    width: auto;
+    flex-grow: 0;
+    flex-shrink: 0;
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-inner-row .sale-order-list-inner-row-body>div {
+    vertical-align: top
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-inner-title-line {
+    border-top: 1px solid #f2f2f2;
+    padding: 15px 15px 8px;
+    margin: 10px 0 0
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-inner-title-line:first-child {
+    margin: 0
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-inner-title-line-item {
+    color: #777;
+    font-size: 14px;
+    font-weight: 400;
+    font-family: Ubuntu, Arial, Helvetica, sans-serif;
+    text-transform: none
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-inner-title-line-border {
+    display: none
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-payment-title, .personal_wrapper .orders_wrapper .sale-order-list-shipment-title {
+    color: #383838;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: Ubuntu, Arial, Helvetica, sans-serif;
+    text-transform: none
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-status-alert, .personal_wrapper .orders_wrapper .sale-order-list-status-success, .personal_wrapper .orders_wrapper .sale-order-list-shipment-status-block, .sale-order-detail-payment-options-methods-info-title-status-alert, .sale-order-detail-payment-options-methods-info-title-status-success, .sale-order-payment-change-status-alert, .sale-order-payment-change-status-success {
+    margin: 3px 0 3px 20px;
+    padding-left: 10px;
+    padding-right: 11px
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-status-alert, .sale-order-detail-payment-options-methods-info-title-status-alert, .sale-order-payment-change-status-alert {
+    color: #e62222;
+    border-color: #f7bcbc;
+    background: #fdeeee
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-status-success, .sale-order-detail-payment-options-methods-info-title-status-success, .sale-order-payment-change-status-success {
+    color: #4b8c03;
+    border-color: #c9dcb3;
+    background: #f1f6eb
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-shipment-status-block {
+    padding-left: 10px;
+    padding-right: 11px
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-payment-price .sale-order-list-payment-number, .personal_wrapper .orders_wrapper .sale-order-payment-change-payment-number {
+    color: #333
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-change-payment {
+    text-decoration: none;
+    font-size: 13px;
+    position: relative;
+    display: inline-block;
+    padding: 0 25px 0 0
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-change-payment:before {
+    content: "";
+    position: absolute;
+    right: 5px;
+    top: 4px;
+    width: 10px;
+    height: 6px;
+    background: url(images/arrows.png) 0 -161px no-repeat;
+    z-index: 2
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-change-payment:hover {
+    color: #333
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-about-order, .personal_wrapper .orders_wrapper .sale-order-detail-payment-options {
+    margin-top: 0
+}
+
+.personal_wrapper .orders_wrapper div.sale-order-detail-about-order-inner-container {
+    padding-top: 15px;
+    padding-bottom: 11px;
+    border: none
+}
+
+.personal_wrapper .orders_wrapper div.sale-order-detail-payment-options-info {
+    padding-bottom: 22px
+}
+
+.personal_wrapper .orders_wrapper div.sale-order-detail-payment-options-methods, .personal_wrapper .orders_wrapper div.sale-order-detail-payment-options-shipment {
+    padding: 25px 0 26px
+}
+
+.personal_wrapper .orders_wrapper .row ul li:before {
+    display: none
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-top-border {
+    margin: 15px 23px 22px;
+    background: #f2f2f2
+}
+
+.sale-order-list-inner-row.buttons-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-inner-row:last-of-type .sale-order-list-top-border {
+    margin-left: -14px;
+    margin-right: -14px
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-inner-row .sale-order-list-cancel-container {
+    float: right
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-inner-row:last-of-type>div:last-of-type a {
+    background: #fff;
+    color: #ddd !important;
+    border: 1px solid #ddd
+}
+
+.personal_wrapper .orders_wrapper .sale-order-payment-change-pp-list {
+    padding: 19px 0 0
+}
+
+.personal_wrapper .orders_wrapper .sale-order-payment-change-pp-list .sale-order-payment-change-pp-company {
+    display: inline-block;
+    vertical-align: top;
+    width: 50%;
+    padding: 2px 10px 15px 0;
+    box-sizing: border-box
+}
+
+.personal_wrapper .orders_wrapper .sale-order-payment-change-pp-list .sale-order-payment-change-pp-company .sale-order-payment-change-pp-company-graf-container {
+    position: relative;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    height: auto;
+    cursor: pointer
+}
+
+.personal_wrapper .orders_wrapper .sale-order-payment-change-pp-list .sale-order-payment-change-pp-company .sale-order-payment-change-pp-company-smalltitle {
+    display: block;
+    vertical-align: middle;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 20px;
+    color: #777;
+    text-align: left
+}
+
+.personal_wrapper .orders_wrapper .sale-order-payment-change-pp-list .sale-order-payment-change-pp-company .sale-order-payment-change-pp-company-image+.sale-order-payment-change-pp-company-smalltitle {
+    display: table-cell;
+    padding: 0 0 0 20px
+}
+
+.personal_wrapper .orders_wrapper .sale-order-payment-change-pp-list .sale-order-payment-change-pp-company .sale-order-payment-change-pp-company-image {
+    position: relative;
+    display: table-cell;
+    border: 1px solid #f2f2f2;
+    width: 118px;
+    height: 70px;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    background-position: center center !important;
+    background-size: auto !important;
+    background-repeat: no-repeat !important;
+    background-color: #fbfbfb
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-inner-row>div>a.sale-order-list-cancel-payment {
+    background: none;
+    color: #ddd !important;
+    padding-left: 0
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-inner-row>div>a.sale-order-list-cancel-payment:hover {
+    color: #333 !important;
+    background: none
+}
+
+.bx_my_order_cancel {
+    font-size: 13px
+}
+
+.bx_my_order_cancel a:hover {
+    color: #333
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-back-to-list-link-up, .personal_wrapper .orders_wrapper .sale-order-detail-back-to-list-link-down {
+    font-weight: 700
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-about-order-container .sale-order-detail-about-order-title {
+    color: #333;
+    font-size: 16px;
+    font-weight: 700
+}
+
+.sale-order-detail-about-order-title-element, .sale-order-detail-payment-options-title-element, .sale-order-detail-payment-options-shipment-composition-title-element, .sale-order-detail-payment-options-order-content-title-element, .sale-order-detail-general-item {
+    color: #333;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: Ubuntu, Arial, Helvetica, sans-serif;
+    margin-top: 10px;
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-about-order-inner-container-name-title, .sale-order-detail-about-order-inner-container-status-title, .sale-order-detail-about-order-inner-container-price-title {
+    font-size: 14px;
+    color: #888;
+    font-family: Ubuntu, Arial, Helvetica, sans-serif
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-about-order-inner-container-name-detail, .sale-order-detail-about-order-inner-container-status-detail, .sale-order-detail-about-order-inner-container-price-detail {
+    font-size: 15px;
+    color: #333;
+    font-weight: 400;
+    font-family: Ubuntu, Arial, Helvetica, sans-serif
+}
+
+.sale-order-detail-about-order-inner-container-price-detail {
+    font-weight: 700
+}
+
+.sale-order-detail-about-order-inner-container-name-read-more, .sale-order-detail-about-order-inner-container-name-read-less {
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    position: relative;
+    padding: 0 25px 0 0;
+    border: none
+}
+
+.sale-order-detail-about-order-inner-container-name-read-more:after, .sale-order-detail-about-order-inner-container-name-read-less:after {
+    position: absolute;
+    right: 5px;
+    top: 7px;
+    width: 10px;
+    height: 6px;
+    background: url(images/arrows.png) 0 -161px no-repeat;
+    z-index: 2
+}
+
+.sale-order-detail-about-order-inner-container-name-read-more:hover:after, .sale-order-detail-show-link:hover:after {
+    background-position: 0 -161px
+}
+
+.sale-order-detail-about-order-inner-container-name-read-less:after, .sale-order-detail-about-order-inner-container-name-read-less:hover:after {
+    background-position: -35px -161px
+}
+
+.sale-order-detail-about-order-inner-container-details-title {
+    color: #777;
+    font-weight: 700;
+    font-family: Ubuntu, Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    border: none;
+    border-top: 1px solid #f2f2f2;
+    padding: 24px 0 5px;
+    margin-bottom: 0
+}
+
+.personal_wrapper .row div.sale-order-detail-about-order-inner-container-details {
+    padding: 9px 0 0
+}
+
+.personal_wrapper .sale-order-detail-about-order-inner-container-details-list {
+    margin: 0 0 24px
+}
+
+.sale-order-detail-about-order-inner-container-list-item, .sale-order-detail-about-order-inner-container-list-item-element, .sale-order-detail-about-order-inner-container-name-titile, .sale-order-detail-about-order-inner-container-status-title, .sale-order-detail-about-order-inner-container-price-title, .sale-order-detail-payment-options-shipment-composition-item-title, .sale-order-detail-payment-options-order-content-item-title {
+    font-family: Ubuntu, Arial, Helvetica, sans-serif
+}
+
+.sale-order-detail-about-order-inner-container-list-item {
+    color: #888;
+    display: inline-block;
+    margin-right: 20px !important
+}
+
+.sale-order-detail-about-order-inner-container-list-item .sale-order-detail-about-order-inner-container-list-item-element {
+    color: #333;
+    font-size: 15px;
+    font-weight: 400
+}
+
+.sale-order-detail-about-order-inner-container-list-item-link {
+    font-family: Ubuntu, Arial, Helvetica, sans-serif;
+    font-weight: 400
+}
+
+.sale-order-detail-about-order-inner-container-list-item-link:hover {
+    color: #333
+}
+
+.sale-order-detail-payment-options-inner-container {
+    border: none
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-info .sale-order-detail-payment-options-info-image {
+    display: none
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-info .sale-order-detail-payment-options-info-container {
+    width: 100%;
+    padding: 15px 15px 0 !important;
+}
+
+.sale-order-detail-payment-options-info-order-number, .sale-order-detail-payment-options-info-total-price {
+    font-family: Ubuntu, Arial, Helvetica, sans-serif;
+    color: #383838;
+    font-weight: 700
+}
+
+.sale-order-detail-payment-options-info-total-price {
+    color: #777;
+    font-weight: 400
+}
+
+.sale-order-detail-payment-options-info-total-price span {
+    color: #383838
+}
+
+.sale-order-detail-order-item-tr {
+    display: table-row !important
+}
+
+.personal_wrapper div.payment-options-methods-row {
+    padding: 0 7px 0 22px
+}
+
+.sale-order-detail-payment-options-methods-container:before, div.payment-options-methods-row:before, div.payment-options-methods-row:last-child:after {
+    display: none
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-payment-options-methods-info.opened {
+    width: 83.33333333%
+}
+
+.sale-order-detail-payment-options-methods-image-element, .sale-order-detail-payment-options-shipment-image-element {
+    background-size: auto;
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-about-order-inner-container-status {
+    width: 30.3%
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-about-order-inner-container-repeat {
+    width: 19.66666667%
+}
+
+.personal_wrapper .sale-order-detail-payment-options-methods-info-title, .personal_wrapper .sale-order-detail-payment-options-methods-shipment-list-item-title, .personal_wrapper .sale-order-payment-change-payment-title {
+    font-weight: 700;
+    color: #383838;
+    font-size: 15px
+}
+
+.sale-order-detail-payment-options-methods-info-total-price {
+    font-family: Ubuntu, Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    font-size: 13px
+}
+
+.sale-order-detail-payment-options-methods-info-total-price .sale-order-detail-sum-number {
+    color: #383838
+}
+
+.sale-order-detail-show-link, .sale-order-detail-hide-link, .sale-order-detail-payment-options-methods-info-change-link {
+    border: none;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    position: relative;
+    padding: 3px 25px 0 0;
+    display: inline-block;
+    margin: 6px 0 0
+}
+
+.sale-order-detail-hide-link:after, .sale-order-detail-show-link:after, .sale-order-detail-payment-options-methods-info-change-link:after {
+    position: absolute;
+    right: 5px;
+    top: 7px;
+    width: 10px;
+    height: 6px;
+    background: url(images/arrows.png) 0 -161px no-repeat;
+    z-index: 2
+}
+
+.sale-order-detail-hide-link {
+    display: none
+}
+
+.sale-order-detail-hide-link:after, .sale-order-detail-hide-link:hover:after {
+    background-position: -35px -161px
+}
+
+.sale-order-detail-payment-options-shipment-composition-title {
+    border: none;
+    border-bottom: 1px solid #f2f2f2;
+    background: #fbfbfb
+}
+
+.sale-order-detail-payment-options-shipment-composition-title .sale-order-detail-payment-options-shipment-composition-title-element {
+    font-size: 15px;
+    margin-top: 13px;
+    margin-bottom: 14px
+}
+
+
+.personal_wrapper .row>span {
+    font-size: 13px
+}
+
+.personal_wrapper .row>div[class*="col-md-"], .personal_wrapper .row>ul[class*="col-md-"] {
+    box-sizing: border-box;
+    display: inline-block;
+    font-size: 12px;
+    vertical-align: top;
+}
+
+.sale-order-detail-general-head {
+    background: transparent;
+}
+
+.personal_wrapper .sale-order-list-container, .personal_wrapper div[class*="col-md-"] {
+    padding: 0 15px;
+    box-sizing: border-box;
+    display: inline-block
+}
+
+.personal_wrapper .row div.sale-order-list-inner-row-template, .personal_wrapper .row div.sale-order-detail-payment-inner-row-template {
+    display: none;
+    text-align: left;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    font-size: 13px
+}
+
+.personal_wrapper .row div.sale-order-detail-payment-inner-row-template {
+    margin-left: 16.66666667%;
+    padding-left: 5px
+}
+
+.personal_wrapper .row.sale-order-list-inner-row div.sale-order-list-inner-row-template {
+    padding: 0 23px
+}
+
+.personal_wrapper .row div.sale-order-detail-about-order-inner-container-details, .personal_wrapper .row div.sale-order-detail-payment-options-shipment-composition-map {
+    display: none
+}
+
+.orders_wrapper .visible-xs, .orders_wrapper .visible-sm, .orders_wrapper .visible-md, .orders_wrapper .visible-lg {
+    display: none !important
+}
+
+.orders_wrapper .container-fluid {
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto
+}
+
+.orders_wrapper .container-fluid.sale-order-detail {
+    padding-right: 0;
+    padding-left: 0
+}
+
+.orders_wrapper .row .sale-order-payment-change-pp-list .sale-order-payment-change-pp-company {
+    padding: 7px
+}
+
+.orders_wrapper .row div.sale-order-list-repeat-container {
+    padding: 0
+}
+
+.orders_wrapper .row div.sale-order-list-inner-container {
+    padding: 0;
+    border: none
+}
+
+
+.personal_wrapper .orders_wrapper .sale-order-list-inner-row>div>a {
+    border-radius: 2px;
+    margin: 0 0 16px;
+    cursor: pointer;
+    text-transform: none;
+    padding: 7px 18px 9px;
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 400;
+    color: #fff !important;
+    text-shadow: none;
+    border: 1px solid transparent;
+    transition: all .1s ease-in-out;
+    text-decoration: none;
+    display: block
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-inner-row>div>a:before {
+    display: none
+}
+
+.personal_wrapper .orders_wrapper .sale-order-list-button, .personal_wrapper .orders_wrapper .sale-order-detail-about-order-inner-container-repeat>a, .sale-order-detail-payment-options-methods-button-element, .sale-order-detail-payment-options-methods-button-element-new-window {
+    border-radius: 2px;
+    margin: 0 0 16px;
+    padding: 7px 12px 8px;
+    font-size: 14px;
+    line-height: 16px;
+    font-weight: 400;
+    height: auto;
+    text-shadow: none;
+    border: 1px solid transparent;
+    transition: all .1s ease-in-out;
+    text-transform: none;
+    text-decoration: none;
+    display: inline-block;
+    float: right
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-active-event .sale-order-detail-payment-options-methods-template {
+	position: relative;
+	left: 0;
+	opacity: 1;
+	display: block
+}
+
+.personal_wrapper .orders_wrapper .sale-order-detail-active-event .sale-order-detail-payment-options-methods-template .sale-paysystem-wrapper {
+	border-width: 0;
+	padding-left: 0;
+	padding-bottom: 0;
+	padding-top: 10px
 }
 
 /* Media */
