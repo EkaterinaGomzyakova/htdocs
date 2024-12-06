@@ -4731,66 +4731,7 @@ if (!funcDefined('orderActions')) {
 							}
 						}
 					}
-					if ($('.bx-soa-cart-total-line-total').length && !$('.licence_block.filter').length && arNextOptions["THEME"]["SHOW_LICENCE"] == "Y") {
-						if (typeof (e) === 'undefined')
-							BX.Sale.OrderAjaxComponent.state_licence = (arNextOptions['THEME']['LICENCE_CHECKED'] == 'Y' ? 'checked' : '');
-						$('<div class="form"><div class="licence_block filter label_block"><label data-for="licenses_order" class="hidden error">' + BX.message('JS_REQUIRED_LICENSES') + '</label><input type="checkbox" name="licenses_order" required ' + BX.Sale.OrderAjaxComponent.state_licence + ' value="Y"><label data-for="licenses_order" class="license">' + BX.message('LICENSES_TEXT') + '</label></div></div>').insertBefore($('#bx-soa-orderSave'));
-						$('#bx-soa-orderSave, .bx-soa-cart-total-button-container').addClass('lic_condition');
-
-						if (typeof (BX.Sale.OrderAjaxComponent.oldClickOrderSaveAction) === "undefined" && typeof (BX.Sale.OrderAjaxComponent.clickOrderSaveAction) !== 'undefined') {
-							BX.Sale.OrderAjaxComponent.oldClickOrderSaveAction = BX.Sale.OrderAjaxComponent.clickOrderSaveAction;
-							BX.Sale.OrderAjaxComponent.clickOrderSaveAction = function (event) {
-								if ($('input[name="licenses_order"]').prop('checked')) {
-									$('.bx-soa .licence_block label.error').addClass('hidden');
-
-									if (BX.Sale.OrderAjaxComponent.isValidForm()) {
-										if (typeof BX.Sale.OrderAjaxComponent.allowOrderSave == 'function')
-											BX.Sale.OrderAjaxComponent.allowOrderSave();
-										if (typeof BX.Sale.OrderAjaxComponent.doSaveAction == 'function')
-											BX.Sale.OrderAjaxComponent.doSaveAction();
-										else
-											BX.Sale.OrderAjaxComponent.oldClickOrderSaveAction(event);
-									}
-								}
-								else {
-									$('.bx-soa .licence_block label.error').removeClass('hidden');
-								}
-							}
-							if (BX.Sale.OrderAjaxComponent.orderSaveBlockNode.querySelector('.checkbox')) {
-								if (typeof browser == 'object') {
-									if ('msie' in browser && browser.msie)
-										$(BX.Sale.OrderAjaxComponent.orderSaveBlockNode.querySelector('.checkbox')).remove();
-									else
-										BX.Sale.OrderAjaxComponent.orderSaveBlockNode.querySelector('.checkbox').remove();
-								}
-							}
-							BX.unbindAll(BX.Sale.OrderAjaxComponent.totalInfoBlockNode.querySelector('a.btn-order-save'));
-							BX.unbindAll(BX.Sale.OrderAjaxComponent.mobileTotalBlockNode.querySelector('a.btn-order-save'));
-							BX.unbindAll(BX.Sale.OrderAjaxComponent.orderSaveBlockNode.querySelector('a'));
-							BX.bind(BX.Sale.OrderAjaxComponent.totalInfoBlockNode.querySelector('a.btn-order-save'), 'click', BX.proxy(BX.Sale.OrderAjaxComponent.clickOrderSaveAction, BX.Sale.OrderAjaxComponent));
-							BX.bind(BX.Sale.OrderAjaxComponent.mobileTotalBlockNode.querySelector('a.btn-order-save'), 'click', BX.proxy(BX.Sale.OrderAjaxComponent.clickOrderSaveAction, BX.Sale.OrderAjaxComponent));
-							BX.bind(BX.Sale.OrderAjaxComponent.orderSaveBlockNode.querySelector('a'), 'click', BX.proxy(BX.Sale.OrderAjaxComponent.clickOrderSaveAction, BX.Sale.OrderAjaxComponent));
-						}
-						$('.bx-soa .licence_block label.license').on('click', function () {
-							var id = $(this).data('for');
-							$('.bx-soa .licence_block label.error').addClass('hidden');
-							if (!$('input[name=' + id + ']').prop('checked')) {
-								$('input[name=' + id + ']').prop('checked', 'checked');
-								BX.Sale.OrderAjaxComponent.state_licence = 'checked';
-							}
-							else {
-								$('input[name=' + id + ']').prop('checked', '');
-								BX.Sale.OrderAjaxComponent.state_licence = '';
-							}
-						})
-						$('.lic_condition a').on('click', function () {
-							var iCountErrors = BX.Sale.OrderAjaxComponent.isValidPropertiesBlock().length;
-							if (!BX.Sale.OrderAjaxComponent.activeSectionId || !iCountErrors) {
-								BX.Sale.OrderAjaxComponent.animateScrollTo($('.licence_block')[0], 800, 50);
-							}
-						})
-					}
-
+					
 					// fix hide total block
 					BX.removeClass(BX.Sale.OrderAjaxComponent.totalInfoBlockNode, 'bx-soa-cart-total-fixed');
 					$(window).scroll();

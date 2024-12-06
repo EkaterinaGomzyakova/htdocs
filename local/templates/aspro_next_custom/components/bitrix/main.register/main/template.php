@@ -141,14 +141,16 @@
 
 										<? switch ($FIELD) {
 											case "PASSWORD": ?>
-												<input size="30" type="password" id="input_<?= $FIELD; ?>" name="REGISTER[<?= $FIELD ?>]"
-													required value="<?= $arResult["VALUES"][$FIELD] ?>" autocomplete="off"
+												<input size="30" type="password" id="input_<?= $FIELD; ?>"
+													name="REGISTER[<?= $FIELD ?>]" required value="<?= $arResult["VALUES"][$FIELD] ?>"
+													autocomplete="off"
 													class="password <?= (array_key_exists($FIELD, $arResult["ERRORS"])) ? 'error' : '' ?>" />
 
 												<? break;
 											case "CONFIRM_PASSWORD": ?>
-												<input size="30" type="password" id="input_<?= $FIELD; ?>" name="REGISTER[<?= $FIELD ?>]"
-													required value="<?= $arResult["VALUES"][$FIELD] ?>" autocomplete="off"
+												<input size="30" type="password" id="input_<?= $FIELD; ?>"
+													name="REGISTER[<?= $FIELD ?>]" required value="<?= $arResult["VALUES"][$FIELD] ?>"
+													autocomplete="off"
 													class="confirm_password <?= (array_key_exists($FIELD, $arResult["ERRORS"])) ? 'error' : '' ?>" />
 
 												<? break;
@@ -202,8 +204,7 @@
 												<input required type="date" id="input_<?= $FIELD; ?>" name="REGISTER[<?= $FIELD ?>]"
 													value="<?= $arResult["VALUES"][$FIELD] ?>" />
 												<? break; ?>
-												<? break;
-											default: ?>
+											<? default: ?>
 												<?// hide login ?>
 												<input size="30" id="input_<?= $FIELD; ?>" <?= (($FIELD == "LOGIN" && $arTheme["LOGIN_EQUAL_EMAIL"]["VALUE"] == "Y") ? 'type="hidden" value="1"' : 'type="hidden" value="1"'); ?> name="REGISTER[<?= $FIELD ?>]"
 													value="<?= $arResult["VALUES"][$FIELD] ?>" />
@@ -220,17 +221,14 @@
 						<? endforeach ?>
 						<? if ($arUFields) { ?>
 							<? foreach ($arUFields as $arUField) { ?>
-								<div class="r">
-									<label><?= $arUField["EDIT_FORM_LABEL"]; ?>:<? if ($arUField["MANDATORY"] == "Y"): ?><span
-												class="star">*</span><? endif; ?></label>
-									<? $APPLICATION->IncludeComponent(
-										"bitrix:system.field.edit",
-										$arUField["USER_TYPE"]["USER_TYPE_ID"],
-										array("bVarsFromForm" => $arResult["bVarsFromForm"], "arUserField" => $arUField, "form_name" => "regform"),
-										null,
-										array("HIDE_ICONS" => "Y")
-									); ?>
-								</div>
+								<? if ($arUField['FIELD_NAME'] == "UF_DENY_SMS") { ?>
+									<label>
+										<input type="checkbox" value="1" name="<?= $arUField['FIELD_NAME'] ?>">
+										<small>Я не даю согласие на получение рекламных материалов и не утверждаю документ <a
+												href="/upload/marketing_agreement.pdf" target="_blank">согласие на получение
+												рассылок</a></small>
+									</label>
+								<? } ?>
 							<? } ?>
 						<? } ?>
 						<? if ($arResult["USE_CAPTCHA"] == "Y") { ?>
@@ -253,19 +251,12 @@
 							</div>
 						<? } ?>
 						<div class="but-r">
-							<? if ($arTheme["SHOW_LICENCE"]["VALUE"] == "Y"): ?>
-								<div class="wrap_md">
-									<div class="iblock label_block">
-										<div class="licence_block filter label_block">
-											<input type="checkbox" id="licenses_register"
-												<?= ($arTheme["SHOW_LICENCE"]["DEPENDENT_PARAMS"]["LICENCE_CHECKED"]["VALUE"] == "Y" ? "checked" : ""); ?> name="licenses_register" required value="Y">
-											<label for="licenses_register">
-												<? $APPLICATION->IncludeFile(SITE_DIR . "include/licenses_text.php", array(), array("MODE" => "html", "NAME" => "LICENSES")); ?>
-											</label>
-										</div>
-									</div>
-								</div>
-							<? endif; ?>
+							<p class="register-legals-agreement">Нажимая кнопку "Зарегистрироваться", Вы даете соглашение с
+								<a href="/include/licenses_detail.php" target="_blank">политикой обработки персональных
+									данных</a> и <a href="/upload/user_agreement.pdf" target="_blank">пользовательским
+									соглашением</a>.
+							</p>
+
 							<button class="btn btn-default short" type="submit" name="register_submit_button1"
 								value="<?= GetMessage("AUTH_REGISTER") ?>">
 								<?= GetMessage("REGISTER_REGISTER") ?>

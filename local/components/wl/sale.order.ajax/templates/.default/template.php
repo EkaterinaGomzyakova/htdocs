@@ -468,6 +468,8 @@ else
 				<!--	DUPLICATE MOBILE ORDER SAVE BLOCK	-->
 				<div id="bx-soa-total-mobile" style="margin-bottom: 6px;"></div>
 
+				<p class="bx-soa-legals-agreement">Нажимая на кнопку "Оформить заказ", вы даете соглашение с <a href="/upload/oferta.pdf" target="_blank">Договором-офертой</a> и <a href="/include/licenses_detail.php" target="_blank">Политикой обработки персональных данных</a>.</p>
+
 				<!--	ORDER SAVE BLOCK	-->
 				<div id="bx-soa-orderSave">
 					<div class="checkbox">

@@ -103,3 +103,13 @@ div.bx-auth-reg div.bx-auth-secure-unlock {
     margin-bottom: 29px;
     max-width: 100%
 }
+
+.registraion-page .register-legals-agreement {
+    font-size: 12px;
+    line-height: 1.5em;
+    margin-bottom: 15px;
+}
+
+.registraion-page label {
+    font-weight: 400;
+}

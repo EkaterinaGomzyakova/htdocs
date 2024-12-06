@@ -3103,6 +3103,10 @@ div[class*="bx-sls"] .bx-ui-sls-clear:hover:before {
     width: auto;
 }
 
+.bx-soa-legals-agreement {
+    margin-bottom: 0px;
+}
+
 @media (max-width: 1174px) {
 	#bx-soa-order .bx-soa-pp-desc-container .bx-soa-pp-company-graf-container {
 		float: none;
