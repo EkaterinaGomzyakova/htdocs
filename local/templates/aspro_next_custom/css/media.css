@@ -2472,10 +2472,6 @@ ul.tabs li.stretch {
 			padding-left: 0px;
 		}
 
-		.wrapper_inner .registraion-page .form-block {
-			padding: 0px 15px;
-		}
-
 		.wrapper_inner .registraion-page .main_info {
 			width: 69%;
 		}
@@ -3630,10 +3626,6 @@ ul.tabs li.stretch {
 		margin: 20px auto;
 		text-align: center;
 		float: none;
-	}
-
-	.registraion-page .form-block {
-		padding: 0px 20px;
 	}
 
 	.registraion-page .social_block {

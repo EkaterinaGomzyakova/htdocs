@@ -5878,6 +5878,7 @@ form .star, .order-checkout .sof-req, form .required-star {
 .form-control {
     position: relative;
     margin-bottom: 15px;
+    max-width: 1100px;
 }
 
 .form-control label {
@@ -16532,7 +16533,8 @@ div[id^="wait_comp"] {
 
 .breadcrumbs {
     margin: -7px 0 0;
-    padding: 0 0 11px
+    padding: 0 0 11px;
+    text-align: left;
 }
 
 .breadcrumbs .breadcrumbs {

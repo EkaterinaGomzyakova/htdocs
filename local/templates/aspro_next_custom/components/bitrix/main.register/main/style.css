@@ -42,7 +42,7 @@ div.bx-auth-reg div.bx-auth-secure-unlock {
 }
 
 .registraion-page .main_info {
-    padding: 20px 0;
+    padding: 0px 0;
     width: 100%
 }
 
@@ -112,4 +112,9 @@ div.bx-auth-reg div.bx-auth-secure-unlock {
 
 .registraion-page label {
     font-weight: 400;
+}
+
+.registraion-page a {
+    text-decoration: underline;
+    text-decoration-color: #bccbbc;
 }
