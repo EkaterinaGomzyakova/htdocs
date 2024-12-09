@@ -1,6 +1,6 @@
 <? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true)
 	die(); ?>
-<?/*<link rel="stylesheet" type="text/css" href="/bitrix/js/socialservices/css/ss.css">*/ ?>
+
 <? if ($arResult["FORM_TYPE"] == "login") { ?>
 	<div id="ajax_auth">
 		<div class="auth_wrapp form-block">
@@ -132,17 +132,16 @@
 							</div>
 						</form>
 						<hr style="margin-top:15px; margin-bottom: 15px;">
-						<? /* <? $APPLICATION->IncludeComponent("sberbank:sberbank.id", "", [], false); ?>
+						<? $APPLICATION->IncludeComponent("sberbank:sberbank.id", "", [], false); ?>
 						<script>
 							var script = document.createElement('script');
 							script.src = 'https://id.sber.ru/sdk/web/sberid-sdk.production.js';
 							script.async = true; // чтобы гарантировать порядок
-							script.onload = function() {sberIdInit();};
+							script.onload = function () { sberIdInit(); };
 							document.head.appendChild(script);
 						</script>
-						
-						<? $APPLICATION->IncludeComponent("tinkoff:id.button", "", [], false); ?>
-						*/ ?>
+
+						<? /* $APPLICATION->IncludeComponent("tinkoff:id.button", "", [], false); */ ?>
 					</div>
 				</div>
 			</div>
