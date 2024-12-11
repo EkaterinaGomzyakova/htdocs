@@ -51,6 +51,7 @@ $eventManager->addEventHandler('sale', 'OnSaleOrderPaid', [WL\Handlers\Sale::cla
 $eventManager->addEventHandler('sale', 'OnSaleStatusOrder', [WL\Handlers\Sale::class, 'OnSaleStatusOrder']);
 $eventManager->addEventHandler('sale', 'OnSaleOrderBeforeSaved', [WL\Handlers\Sale::class, 'OnSaleOrderBeforeSaved']);
 $eventManager->addEventHandler('sale', 'OnSaleOrderSaved', [WL\Handlers\Sale::class, 'OnSaleOrderSaved']);
+$eventManager->addEventHandler('sale', 'OnOrderAddHandler', [WL\Handlers\Sale::class, 'OnOrderAddHandler']);
 
 // модуль catalog
 $eventManager->addEventHandler('catalog', 'Bitrix\Catalog\Price::OnAfterAdd', [WL\Handlers\Catalog::class, 'onPriceUpdate']);

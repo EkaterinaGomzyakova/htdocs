@@ -208,6 +208,10 @@ class Sale
         }
     }
 
+    public static function OnOrderAddHandler($orderID, $arFields) {
+        self::OnSaleStatusOrder($orderID, $arFields['STATUS_ID']);
+    }
+
     public static function OnSaleStatusOrder($orderID, $statusID)
     {
         if ($statusID == "F") {
@@ -229,6 +233,9 @@ class Sale
                 if ($arResultBasketRule = $dbResultBasketRules->Fetch()) {
                     $idReferalBasketRule = $arResultBasketRule["ID"];
                 }
+
+                AddMessage2Log([$idReferalBasketRule, $referalActive]);
+
                 if ($idReferalBasketRule > 0) {
                     $order = BitrixSale\Order::load($orderID);
                     $orderPaidSum = $order->getSumPaid();
@@ -244,7 +251,7 @@ class Sale
                                 $couponPrefix = '';
                                 $userId = 0;
                                 list($couponPrefix, $userId) = explode("-", $coupon['DATA']['COUPON']);
-                                if ($couponPrefix == "REF" && intval($userId) > 0) {
+                                if ($couponPrefix == "REF" && intval($userId) > 0 && $userId != $order->getUserId()) {
                                     CSaleUserAccount::UpdateAccount(
                                         $userId,
                                         $referalNumberPoints,
