@@ -181,8 +181,8 @@ foreach ($paymentCollection as $payment) {
 		<div class="right-block">
 			<h1>Заказ №<?= $_GET['ORDER_ID'] ?> от <?= explode(' ', $arOrder['DATE_INSERT'])[0] ?></h1>
 			<ul class="header-contacts">
-				<li>Instagram: @<?= \COption::GetOptionString("askaron.settings", "UF_INSTAGRAM_NAME"); ?></li>
 				<li>г. Липецк, пр. Победы, 61Б</li>
+				<li>г. Липецк, ул. Зегеля, 2</li>
 				<li><?= $_SERVER['HTTP_HOST'] ?></li>
 			</ul>
 		</div>

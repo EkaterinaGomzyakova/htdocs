@@ -73,9 +73,6 @@
                                                                                                                         <tbody>
                                                                                                                             <tr>
                                                                                                                                 <td align="center" valign="middle" width="50" class="mcnFollowIconContent">
-                                                                                                                                    <a href="https://www.instagram.com/clanbeauty.ru/" target="_blank"><img src="https://clanbeauty.ru/upload/emails/instagram-footer-icon.png" alt="Instagram" style="display:block; padding: 0px 20px" height="24" width="24" class=""></a>
-                                                                                                                                </td>
-                                                                                                                                <td align="center" valign="middle" width="50" class="mcnFollowIconContent">
                                                                                                                                     <a href="https://www.youtube.com/channel/UCwndUKFcc1AvHld6IgCILQA" target="_blank"><img src="https://clanbeauty.ru/upload/emails/yt-footer-icon.png" alt="YouTube" style="display:block; padding: 0px 20px" height="24" width="24" class=""></a>
                                                                                                                                 </td>
                                                                                                                                 <td align="center" valign="middle" width="50" class="mcnFollowIconContent">
