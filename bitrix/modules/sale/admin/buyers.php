@@ -479,18 +479,21 @@ $arCurrentPageUsers = [];
 while($arBuyers = $resultUsersList->Fetch()) {
 	$arCurrentPageUsers[] = $arBuyers['USER_ID'];
 }
+
+$arFusers = [];
+$dbFusers = \Bitrix\Sale\Internals\FuserTable::getList(['filter' => ['USER_ID' => $arCurrentPageUsers], 'select' => ['ID', 'USER_ID']]);
+while($Fuser = $dbFusers->fetch()) {
+	$arFusers[$Fuser['ID']]['USER_ID'] = $Fuser['USER_ID'];
+}
+
 $resultUsersList->NavStart();
 
 $arProductQuantityByUser = [];
-$arOrders = \Bitrix\Sale\Order::loadByFilter(['filter' => ['USER_ID' => $arCurrentPageUsers]]);
-foreach($arOrders as $order) {
-	$quantityTotal = 0;
-	$basketCollection = $order->getBasket();
-	foreach($basketCollection as $basketItem) {
-		$quantityTotal += $basketItem->getQuantity();
-	}
 
-	$arProductQuantityByUser[$order->getUserId()]['PRODUCT_QUANTITY'] += $quantityTotal;
+$dbBaskets = \Bitrix\Sale\Internals\BasketTable::getList(['filter' => ['FUSER_ID' => array_keys($arFusers), '!ORDER_ID' => false], 'select' => ['QUANTITY', 'FUSER_ID']]);
+while($arBasketRow = $dbBaskets->fetch()) {
+	$userId = $arFusers[$arBasketRow['FUSER_ID']]['USER_ID'];
+	$arProductQuantityByUser[$userId]['PRODUCT_QUANTITY'] += $arBasketRow['QUANTITY'];
 }
 /* WL custom end */
 
