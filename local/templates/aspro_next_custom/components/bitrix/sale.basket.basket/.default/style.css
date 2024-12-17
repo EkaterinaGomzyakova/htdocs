@@ -2096,11 +2096,15 @@ h2.basket-item-info-name {
 }
 
 .bx-sbb-empty-cart-image {
-	width: 131px;
-	height: 116px;
-	margin: 50px auto 42px;
-	background: url(images/empty_cart.svg) no-repeat center;
-	background-size: contain;
+	height: 250px;
+	margin-bottom: 10px;
+}
+
+.bx-sbb-empty-cart-image img {
+	max-width: 100%;
+	max-height: 100%;
+	margin: 0 auto;
+	display: block;
 }
 
 .bx-sbb-empty-cart-text {

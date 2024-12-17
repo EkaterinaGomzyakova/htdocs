@@ -2,10 +2,9 @@
 
 use Bitrix\Main\Localization\Loc;
 ?>
-
 <div class="bx-sbb-empty-cart-container">
 	<div class="bx-sbb-empty-cart-image">
-		<img src="" alt="">
+		<img src="<?= $this->__folder?>/images/empty_cart.svg" alt="Empty cart">
 	</div>
 	<div class="bx-sbb-empty-cart-text"><?=Loc::getMessage("SBB_EMPTY_BASKET_TITLE")?></div>
 	<?
