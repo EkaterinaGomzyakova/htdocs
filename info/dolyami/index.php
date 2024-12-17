@@ -3,9 +3,8 @@ global $APPLICATION;
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Оплата Долями в интернет-магазине ClanBeauty.ru");
 $APPLICATION->SetPageProperty('title', "Оплата Долями в интернет-магазине ClanBeauty.ru");
-?>
-<div class="dolyami-info">
-	<img src="logo.svg" class="logo">
+?><div class="dolyami-info">
+ <img src="logo.svg" class="logo">
 	<h2>Оплатите с Долями только 25% стоимости покупки</h2>
 	<p>
 		 Оставшиеся три платежа спишутся автоматически с шагом в две недели
@@ -43,7 +42,7 @@ $APPLICATION->SetPageProperty('title', "Оплата Долями в интер�
  <br>
 </p>
 <ul>
-	<li>&nbsp;Сервисный сбор мог появиться, чтобы повысить шансы одобрения вашего заказа. Если&nbsp;бы сервисного сбора не&nbsp;было, скорее всего, в&nbsp;покупке Долями вам&nbsp;бы отказали.</li>
+	<li>Сервисный сбор мог появиться, чтобы повысить шансы одобрения вашего заказа. Если&nbsp;бы сервисного сбора не&nbsp;было, скорее всего, в&nbsp;покупке Долями вам&nbsp;бы отказали.</li>
 	<li>Решение о&nbsp;наличии сервисного сбора принимается&nbsp;системой "Долями" автоматически. Ни&nbsp;клиент, ни&nbsp;сотрудники поддержки повлиять на&nbsp;решение системы не&nbsp;могут.</li>
 	<li>Отказаться от&nbsp;сервисного сбора или&nbsp;отменить его в&nbsp;оплаченном заказе не&nbsp;получится.</li>
 	<li>При отмене заказа сервисный сбор возвращается, но для возврата необходимо обратиться в службу поддержки сервиса.</li>
@@ -98,5 +97,3 @@ $APPLICATION->SetPageProperty('title', "Оплата Долями в интер�
 		top: 4px;
 	}
 </style>
-<?php
-require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");
