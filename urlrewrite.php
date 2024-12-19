@@ -248,4 +248,12 @@ $arUrlRewrite=array (
     'PATH' => '/news/index.php',
     'SORT' => 100,
   ),
+  100 => 
+  array (
+    'CONDITION' => '#^/bloger-articles/#',
+    'RULE' => '',
+    'ID' => 'bitrix:news',
+    'PATH' => '/bloger-articles/index.php',
+    'SORT' => 100,
+  ),
 );

@@ -28,5 +28,12 @@ $aMenuLinks = array(
 		array(),
 		""
 	),
+	array(
+		"Вакансии",
+		"/vacancy/",
+		array(),
+		array(),
+		""
+	),
 );
 ?>

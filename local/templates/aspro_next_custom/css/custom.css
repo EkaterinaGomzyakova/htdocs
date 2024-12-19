@@ -1141,6 +1141,14 @@
     margin-top: 20px;
 }
 
+#unisender-subscribe-form img {
+    max-width: 100% !important;
+}
+
+#unisender-subscribe-form td {
+    background-color: #fff5e9;
+}
+
 @media (min-width: 992px) {
     #mobileheader .wrap_icon.wrap_icon--favorites {
         display: block;

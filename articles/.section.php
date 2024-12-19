@@ -1,5 +1,5 @@
 <?php
-$sSectionName = "Статьи";
+$sSectionName = "Интернет-магазин косметики ClanBeauty.ru";
 $arDirProperties = Array(
 	"HIDE_LEFT_BLOCK" => "Y",
 	"description" => "Все статьи про косметику в одном месте. Лучшие советы и лайфхаки по косметике от интернет-магазина ClanBeauty.ru",

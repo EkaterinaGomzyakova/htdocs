@@ -15,6 +15,13 @@ $aMenuLinks = array(
 		""
 	),
 	array(
+		" Блогеры рекомендуют",
+		"/bloger-articles/",
+		array(),
+		array(),
+		""
+	),
+	array(
 		"Статьи",
 		"/articles/",
 		array(),
