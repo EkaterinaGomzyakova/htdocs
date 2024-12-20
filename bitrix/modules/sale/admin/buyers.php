@@ -233,6 +233,7 @@ $arHeaders = array(
 	array("id"=>"BUYER","content"=>GetMessage("BUYER_ROW_BUYER"), "sort"=>"NAME", "default"=>true),
 	array("id"=>"LOGIN","content"=>GetMessage("BUYER_ROW_LOGIN"), "sort"=>"LOGIN"),
 	array("id"=>"LAST_NAME","content"=>GetMessage("BUYER_ROW_LAST"), "sort"=>"LAST_NAME"),
+	array("id"=>"PERSONAL_BIRTHDAY","content"=> "День рождения", "sort"=>"PERSONAL_BIRTHDAY"), //WL_CUSTOM
 	array("id"=>"NAME","content"=>GetMessage("BUYER_ROW_NAME"), "sort"=>"NAME"),
 	array("id"=>"SECOND_NAME","content"=>GetMessage("BUYER_ROW_SECOND"), "sort"=>"SECOND_NAME"),
 	array("id"=>"EMAIL","content"=>GetMessage("BUYER_ROW_MAIL"), "sort"=>"EMAIL", "default"=>true),
@@ -240,8 +241,8 @@ $arHeaders = array(
 	array("id"=>"LAST_LOGIN","content"=>GetMessage('BUYER_ROW_LAST_LOGIN'), "sort"=>"LAST_LOGIN", "default"=>false),
 	array("id"=>"DATE_REGISTER","content"=>GetMessage('BUYER_ROW_DATE_REGISTER'), "sort"=>"DATE_REGISTER", "default"=>true),
 	array("id"=>"LAST_ORDER_DATE","content"=>GetMessage('BUYER_ROW_LAST_ORDER_DATE'), "sort"=>"LAST_ORDER_DATE", "default"=>false),
-	array("id"=>"LID","content"=>GetMessage('BUYER_ROW_LID'), "default"=>true), //WL Custom
-	array("id"=>"PRODUCT_QUANTITY","content"=>"Кол-во товаров", "sort"=>"PRODUCT_QUANTITY", "default"=>true, "align" => "right"),
+	array("id"=>"LID","content"=>GetMessage('BUYER_ROW_LID'), "default"=>true),
+	array("id"=>"PRODUCT_QUANTITY","content"=>"Кол-во товаров", "sort"=>"PRODUCT_QUANTITY", "default"=>true, "align" => "right"), //WL Custom
 	array("id"=>"COUNT_FULL_PAID_ORDER","content"=>GetMessage('BUYER_ROW_COUNT_FULL_PAID_ORDER'), "sort"=>"COUNT_FULL_PAID_ORDER", "default"=>true, "align" => "right"),
 	array("id"=>"COUNT_PART_PAID_ORDER","content"=>GetMessage('BUYER_ROW_COUNT_PART_PAID_ORDER'), "sort"=>"COUNT_PART_PAID_ORDER", "default"=>true, "align" => "right"),
 	array("id"=>"SUM_PAID","content"=>GetMessage('BUYER_ROW_SUM_PAID'), "sort"=>"SUM_PAID", "default"=>true, "align" => "right"),
@@ -412,6 +413,7 @@ else
 			$buyersFilter['select']['NAME'] = "USER.NAME";
 			$buyersFilter['select']['LAST_NAME'] = "USER.LAST_NAME";
 			$buyersFilter['select']['EMAIL'] = "USER.EMAIL";
+			$buyersFilter['select']['PERSONAL_BIRTHDAY'] = "USER.PERSONAL_BIRTHDAY";
 		}
 		elseif (in_array($column, $userFields))
 		{
@@ -422,7 +424,7 @@ else
 		{
 			$buyersFilter['select'][] = 'COUNT_FULL_PAID_ORDER';
 		}
-		elseif (!in_array($column, ['GROUPS_ID', 'PRODUCT_QUANTITY'])) //WL Custom
+		elseif (!in_array($column, ['GROUPS_ID', 'PRODUCT_QUANTITY', 'BIRTHDAY'])) //WL Custom
 		{
 			$buyersFilter['select'][] = $column;
 		}
