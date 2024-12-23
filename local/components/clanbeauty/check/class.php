@@ -72,13 +72,6 @@ class Check extends CBitrixComponent implements Controllerable
 
 
 		$timeStart = microtime(true);
-		$this->arResult['TEST']["CHECKS_WITH_ERRORS"]["NAME"] = "Не установлена группа маркировки";
-		$this->arResult['TEST']["CHECKS_WITH_ERRORS"]["VALUE"] = $this->markingCodeNotSet();
-		$time = microtime(true) - $timeStart;
-		$this->arResult['TEST']["CHECKS_WITH_ERRORS"]["TIME"] = $time;
-
-
-		$timeStart = microtime(true);
 		$this->arResult['TEST']["ORDERS_UNSHIPPED_IN_TWO_DAYS"]["NAME"] = "Заказы не отгружены в течение двух дней после оплаты";
 		$this->arResult['TEST']["ORDERS_UNSHIPPED_IN_TWO_DAYS"]["VALUE"] = $this->checkOrdersUnshippedInTwoDays();
 		$time = microtime(true) - $timeStart;
@@ -299,55 +292,6 @@ class Check extends CBitrixComponent implements Controllerable
 		];
 
 		return $result;
-	}
-
-	/**
-	 * У всех товаров раздела с UF_NEED_MARKING = 1 должна быть установлена группа товаров для маркировки
-	 * @return array
-	 */
-	public static function markingCodeNotSet(): array
-	{
-		$arItems = [];
-		$arProducts = [];
-		$arSectionsId = [];
-		$dbSections = CIBlockSection::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'UF_NEED_MARKING' => 1], false, ['ID', 'UF_NEED_MARKING']);
-		while ($arSection = $dbSections->Fetch()) {
-			$arSectionsId[] = $arSection['ID'];
-		}
-
-		if (!empty($arSectionsId)) {
-			$dbElements = CIBlockElement::GetList([], ['IBLOCK_ID' => [GOODS_IBLOCK_ID], 'IBLOCK_SECTION_ID' => $arSectionsId], false, false, ['ID', 'NAME', 'IBLOCK_ID']);
-			while ($arElement = $dbElements->Fetch()) {
-				$arProducts[$arElement['ID']] = $arElement;
-
-				$userFieldManager = \Bitrix\Main\UserField\Internal\UserFieldHelper::getInstance()->getManager();
-				$ufFields = $userFieldManager->GetUserFields(
-					\Bitrix\Catalog\ProductTable::getUfId(),
-					$arElement['ID'],
-				);
-				foreach ($ufFields as $field) {
-					if ($field['XML_ID'] == "MARKING_CODE_GROUP" && empty($field['VALUE'])) {
-						$arItems[] = ['name' => $arElement['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arElement['IBLOCK_ID'], $arElement['ID'])];
-					}
-				}
-			}
-
-			$result = [
-				'isSuccess' => empty($arItems),
-				'items' => $arItems,
-				'methodName' => __FUNCTION__,
-			];
-
-			return $result;
-		} else {
-			$result = [
-				'isSuccess' => true,
-				'items' => [],
-				'methodName' => __FUNCTION__,
-			];
-
-			return $result;
-		}
 	}
 
 	/**

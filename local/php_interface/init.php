@@ -6,11 +6,6 @@ Loader::includeModule('wl.snailshop');
 Loader::includeModule('wl.delivery_area');
 Loader::includeModule('shestpa.lastmodified');
 
-// disable webp optimize for admin panel
-if(strpos($_SERVER['REQUEST_URI'], '/bitrix/') === 0) {
-    $_SERVER['HTTP_ACCEPT'] = str_replace('image/webp', '', $_SERVER['HTTP_ACCEPT']);
-}
-
 // подключаемые файлы
 $requireFiles = array_map(
     static fn($file) => '/local/php_interface/include/' . $file . '.php',

@@ -234,8 +234,6 @@ class Sale
                     $idReferalBasketRule = $arResultBasketRule["ID"];
                 }
 
-                AddMessage2Log([$idReferalBasketRule, $referalActive]);
-
                 if ($idReferalBasketRule > 0) {
                     $order = BitrixSale\Order::load($orderID);
                     $orderPaidSum = $order->getSumPaid();

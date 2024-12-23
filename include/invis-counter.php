@@ -28,9 +28,3 @@ document.addEventListener('DOMContentLoaded', () => {
 	}, 4000); 
 });
 </script>
-
-<div id="unisender-subscribe-form" data-url="https://cp.unisender.com/ru/v5/subscribe-form/view/69zrdu95xk7mpfestxh9rnxtc8fgnfuerkruo3ea" data-settings="6qumwqsf5mqnqtsrpdbu6ueqjs7e18m7mqen8bzkuh4i6jyddurjy" style="display: none"></div>
-<script src="https://sf2df4j6wzf.s3.eu-central-1.amazonaws.com/popups/popup.js"></script>
-<script>
-  window.popupForSubscriptionsForm("https://apig.unisender.com");
-</script>
