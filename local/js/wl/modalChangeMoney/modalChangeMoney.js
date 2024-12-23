@@ -39,10 +39,10 @@ function showCalculator(data) {
       });
 
       document
-        .getElementById("orderSum")
+        .querySelector("#modalChangeMoney #orderSum")
         .addEventListener("input", recalculateFromOrderSum);
       document
-        .getElementById("amountPaid")
+        .querySelector("#modalChangeMoney #amountPaid")
         .addEventListener("input", recalculateFromAmountPaid);
 
       Dialog.SetButtons([

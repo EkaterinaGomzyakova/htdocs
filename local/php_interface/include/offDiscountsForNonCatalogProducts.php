@@ -19,13 +19,35 @@ class DisableCumulativeDiscounts
         }
 
         if (self::$productID > 0) {
-            $product = \CIBlockElement::GetList(
-                [],
-                ['ID' => self::$productID, 'IBLOCK_ID' => self::$iblockID],
-                false,
-                false,
-                ['ID', 'PROPERTY_GIFT_CERTIFICATE', 'IBLOCK_SECTION_ID', 'PROPERTY_DISABLE_CUMULATIVE_DISCOUNT', 'PROPERTY_BRAND']
-            )->fetch();
+            $arProduct = CCatalogProduct::GetById(self::$productID);
+
+            if ($arProduct['TYPE'] == \Bitrix\Catalog\ProductTable::TYPE_OFFER) {
+                $skuProduct = \CIBlockElement::GetList(
+                    [],
+                    ['ID' => self::$productID, 'IBLOCK_ID' => self::$iblockID],
+                    false,
+                    false,
+                    ['ID', 'IBLOCK_ID', 'PROPERTY_CML2_LINK']
+                )->fetch();
+
+                $product = \CIBlockElement::GetList(
+                    [],
+                    ['ID' => $skuProduct['PROPERTY_CML2_LINK_VALUE'], GOODS_IBLOCK_ID],
+                    false,
+                    false,
+                    ['ID', 'IBLOCK_ID', 'PROPERTY_GIFT_CERTIFICATE', 'IBLOCK_SECTION_ID', 'PROPERTY_DISABLE_CUMULATIVE_DISCOUNT', 'PROPERTY_BRAND']
+                )->fetch();
+            } else {
+                $product = \CIBlockElement::GetList(
+                    [],
+                    ['ID' => self::$productID, 'IBLOCK_ID' => self::$iblockID],
+                    false,
+                    false,
+                    ['ID', 'IBLOCK_ID', 'PROPERTY_GIFT_CERTIFICATE', 'IBLOCK_SECTION_ID', 'PROPERTY_DISABLE_CUMULATIVE_DISCOUNT', 'PROPERTY_BRAND']
+                )->fetch();
+            }
+
+
 
             if ($product['PROPERTY_GIFT_CERTIFICATE_VALUE'] > 0 || $product['PROPERTY_DISABLE_CUMULATIVE_DISCOUNT_VALUE'] == "Y") {
                 foreach ($arResult as $key => $arDiscount) {
