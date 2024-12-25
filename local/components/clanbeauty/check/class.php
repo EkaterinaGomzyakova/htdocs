@@ -316,10 +316,6 @@ class Check extends CBitrixComponent implements Controllerable
 		foreach ($arProducts as $arProduct) {
 			if (!empty($arProduct['STORES']) && $arProduct['QUANTITY'] + $arProduct['QUANTITY_RESERVED'] != \array_sum($arProduct['STORES'])) {
 				$arItems[] = ['name' => 'Товар с ID = ' . $arProduct['ID'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
-			} elseif ($arProduct['QUANTITY'] > 0 && $arProduct['AVAILABLE'] != 'Y') {
-				$arItems[] = ['name' => 'Товар с ID = ' . $arProduct['ID'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
-			} elseif ($arProduct['QUANTITY'] == 0 && $arProduct['AVAILABLE'] == 'Y') {
-				$arItems[] = ['name' => 'Товар с ID = ' . $arProduct['ID'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
 			}
 		}
 
