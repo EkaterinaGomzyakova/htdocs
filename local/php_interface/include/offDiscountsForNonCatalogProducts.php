@@ -27,7 +27,7 @@ class DisableCumulativeDiscounts
                     ['ID' => self::$productID, 'IBLOCK_ID' => self::$iblockID],
                     false,
                     false,
-                    ['ID', 'IBLOCK_ID', 'PROPERTY_CML2_LINK']
+                    ['ID', 'IBLOCK_ID', 'PROPERTY_CML2_LINK', 'PROPERTY_GIFT_CERTIFICATE']
                 )->fetch();
 
                 $product = \CIBlockElement::GetList(
@@ -47,9 +47,7 @@ class DisableCumulativeDiscounts
                 )->fetch();
             }
 
-
-
-            if ($product['PROPERTY_GIFT_CERTIFICATE_VALUE'] > 0 || $product['PROPERTY_DISABLE_CUMULATIVE_DISCOUNT_VALUE'] == "Y") {
+            if ($product['PROPERTY_GIFT_CERTIFICATE_VALUE'] > 0 || $product['PROPERTY_DISABLE_CUMULATIVE_DISCOUNT_VALUE'] == "Y" || $skuProduct['PROPERTY_GIFT_CERTIFICATE_VALUE'] > 0) {
                 foreach ($arResult as $key => $arDiscount) {
                     unset($arResult[$key]);
                 }
