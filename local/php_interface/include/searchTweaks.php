@@ -14,9 +14,14 @@ class SearchTweaks
                 }
             }
 
-            $arItem = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'ID' => $arFields['ITEM_ID']], false, false, ['ID', 'IBLOCK_ID', 'PROPERTY_VOLUME', 'PROPERTY_BRAND'])->Fetch();
+            $arItem = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'ID' => $arFields['ITEM_ID']], false, false, ['ID', 'IBLOCK_ID', 'PROPERTY_VOLUME', 'PROPERTY_BRAND', 'PROPERTY_ALT_NAME'])->Fetch();
             if (!empty($arItem['PROPERTY_VOLUME_VALUE'])) {
                 $arFields['TITLE'] .= ' ' . $arItem['PROPERTY_VOLUME_VALUE'];
+            }
+            
+            if (!empty($arItem['PROPERTY_ALT_NAME_VALUE'])) {
+                $arFields['TITLE'] .= ' ' . $arItem['PROPERTY_ALT_NAME_VALUE'];
+                $arFields['BODY'] .= "\n " . $arItem['PROPERTY_ALT_NAME_VALUE'];
             }
 
             if(!empty($arItem['PROPERTY_BRAND_VALUE'])) {
