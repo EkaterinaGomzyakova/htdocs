@@ -2,7 +2,8 @@
 
 use Bitrix\Main\Localization\Loc;
 
-if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
+if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true)
+    die();
 
 $this->setFrameMode(true);
 
@@ -29,17 +30,16 @@ if ($arResult['ITEMS']) { ?>
                         if ($arItem['PICTURE']) {
                             if ($arItem['URL']) { ?>
                                 <a href="<?= $arItem['URL'] ?>" target="<?= $arItem['TARGET'] ?>">
-                                <?php
+                                    <?php
                             }
                             ?>
-                            <div class="promo-main-slide-image promo-main-slide-image"
-                                 style="background-image:url(<?= $arItem['PICTURE'] ?>)"
-                            ></div>
-                            <?php
-                            if ($arItem['URL']) { ?>
+                                <img class="promo-main-slide-image promo-main-slide-image" loading="lazy"
+                                    src="<?= $arItem['PICTURE'] ?>" alt="<?= $arItem['NAME'] ?>">
+                                <?php
+                                if ($arItem['URL']) { ?>
                                 </a>
                                 <?php
-                            }
+                                }
                         }
                         ?>
                     </div>

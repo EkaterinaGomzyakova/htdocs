@@ -6,7 +6,7 @@
 			<div class="left_block">
 				<div class="copyright">
 					<? include($_SERVER['DOCUMENT_ROOT'] . "/include/footer/copy/copyright.php"); ?>
-					<img class="yandex-rating" src="https://avatars.mds.yandex.net/get-altay/474904/badge_rating_light_4.8/orig" alt="rating"><br>
+					<img loading="lazy" class="yandex-rating" src="https://avatars.mds.yandex.net/get-altay/474904/badge_rating_light_4.8/orig" alt="rating"><br>
 				</div>
 				<div id="bx-composite-banner"></div>
 			</div>
