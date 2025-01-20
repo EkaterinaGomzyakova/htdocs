@@ -1,8 +1,10 @@
 $(function () {
-    const bannerTopSwiper = new Swiper('.banner-top-swiper', {
+    new Swiper('.banner-top-swiper', {
         direction: 'horizontal',
         loop: true,
-
+        autoplay: {
+            delay: 4000,
+        },
         pagination: {
             el: '.banner-top-swiper__pagination',
             clickable: true,
