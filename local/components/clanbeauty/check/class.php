@@ -1062,13 +1062,13 @@ class Check extends CBitrixComponent implements Controllerable
 
 		$arItems = [];
 		while ($arPayment = $dbPayments->fetch()) {
-			$arCheck = \Bitrix\Sale\Cashbox\Internals\CashboxCheckTable::getList([
+			$dbChecks = \Bitrix\Sale\Cashbox\Internals\CashboxCheckTable::getList([
 				'select' => ['ID'],
 				'filter' => ['ORDER_ID' => $arPayment['ORDER_ID']],
 				'count_total' => true,
 			]);
 
-			if ($arCheck->getCount() == 0) {
+			if ($dbChecks->getCount() == 0) {
 				$arItems[] = [
 					'name' => $arPayment['ORDER_ID'],
 					'url' => '/bitrix/admin/sale_order_view.php?ID=' . $arPayment['ORDER_ID'],
