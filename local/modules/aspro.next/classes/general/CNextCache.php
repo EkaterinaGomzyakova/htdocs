@@ -574,7 +574,7 @@ if(!class_exists("CNextCache")){
 		}
 
 		public static function GetIBlockCacheTag($IBLOCK_ID){
-			if(!$IBLOCK_ID){
+			if(!$IBLOCK_ID || is_array($IBLOCK_ID)){
 				return false;
 			}
 			else{
