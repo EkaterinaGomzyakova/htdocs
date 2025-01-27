@@ -1,4 +1,5 @@
-<? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die(); ?>
+<? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true)
+	die(); ?>
 <?
 $this->setFrameMode(true);
 ?>
@@ -118,4 +119,7 @@ $this->setFrameMode(true);
 			"HIDE_ICONS" => "N"
 		)
 	); ?>
+	<? if ($arResult['DETAIL_TEXT']) { ?>
+		<p><?= $arResult['DETAIL_TEXT'] ?></p>
+	<? } ?>
 </div>
