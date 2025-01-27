@@ -20,154 +20,161 @@ if (WL\SnailShop::userIsShopAdmin()) {
         'items_id'    => 'menu_wl',
         'module_id'      => 'custom.reports',
         'items'       => [
-            0 => [
+            [
+                'sort'        => 100,
+                'text'        => "Купоны - сводная таблица",
+                'title'       => "Купоны - сводная таблица",
+                'url'         => 'wl_order_coupons_summary.php' . $order_coupons_filter,
+                'module_id'      => 'custom.reports',
+            ],
+            [
                 'sort'        => 100,
                 'text'        => "Купоны, примененные в заказах",
                 'title'       => "Купоны, примененные в заказах",
-                'url'         => 'wl_order_coupons.php?lang=' . $order_coupons_filter,
+                'url'         => 'wl_order_coupons.php' . $order_coupons_filter,
                 'module_id'      => 'custom.reports',
             ],
-            1 => [
+            [
                 'sort'        => 100,
                 'text'        => "История складских остатков",
                 'title'       => "История складских остатков",
                 'url'         => 'wl_products_quantity.php',
                 'module_id'      => 'custom.reports',
             ],
-            2 => [
+            [
                 'sort'        => 100,
                 'text'        => "Сравнение отгрузок и заказов",
                 'title'       => "Сравнение отгрузок и заказов",
                 'url'         => 'wl_shipments.php' . $shipments_filter,
                 'module_id'      => 'custom.reports',
             ],
-            3 => [
+            [
                 'sort'        => 100,
                 'text'        => "Продажи сотрудников за период",
                 'title'       => "Продажи сотрудников за период",
                 'url'         => 'wl_orders_salary.php' . $salary_filter,
                 'module_id'      => 'custom.reports',
             ],
-            3 => [
+            [
                 'sort'        => 100,
                 'text'        => "Продажи сотрудников в розницу",
                 'title'       => "Продажи сотрудников в розницу",
                 'url'         => 'wl_orders_salary_retail.php' . $salary_filter,
                 'module_id'      => 'custom.reports',
             ],
-            4 => [
+            [
                 'sort'        => 100,
                 'text'        => "Продажи сотрудников за период (2023)",
                 'title'       => "Продажи сотрудников за период (2023)",
                 'url'         => 'wl_orders_salary_2023.php' . $salary_filter,
                 'module_id'      => 'custom.reports',
             ],
-            5 => [
+            [
                 'sort'        => 100,
                 'text'        => "Способы оплаты за период",
                 'title'       => "Способы оплаты за период",
                 'url'         => 'wl_payments.php' . $payment_filter,
                 'module_id'      => 'custom.reports',
             ],
-            6 => [
+            [
                 'sort'        => 100,
                 'text'        => "Способы доставки за период",
                 'title'       => "Способы доставки за период",
                 'url'         => 'wl_deliveries.php' . $payment_filter,
                 'module_id'      => 'custom.reports',
             ],
-            7 => [
+            [
                 'sort'        => 100,
                 'text'        => "Инвентаризация",
                 'title'       => "Инвентаризация",
                 'url'         => 'wl_inventorisation.php',
                 'module_id'      => 'custom.reports',
             ],
-            8 => [
+            [
                 'sort'        => 100,
                 'text'        => "Отчет по предельному количеству товара",
                 'title'       => "Отчет по предельному количеству товара",
                 'url'         => 'wl_maximum_quantity_goods.php',
                 'module_id'      => 'custom.reports',
             ],
-            9 => [
+            [
                 'sort'        => 100,
                 'text'        => "Накопительные скидки покупателей",
                 'title'       => "Накопительные скидки покупателей",
                 'url'         => 'wl_user_cumulative_discounts.php',
                 'module_id'      => 'custom.reports',
             ],
-            10 => [
+            [
                 'sort'        => 100,
                 'text'        => "Самые комментируемые товары",
                 'title'       => "Самые комментируемые товары",
                 'url'         => 'wl_most_commented_products.php',
                 'module_id'      => 'custom.reports',
             ],
-            11 => [
+            [
                 'sort'        => 110,
                 'text'        => "История цен",
                 'title'       => "История цен",
                 'url'         => 'wl_history_price.php',
                 'module_id'      => 'wl.snailshop',
             ],
-            12 => [
+            [
                 'sort'        => 120,
                 'text'        => "Наценки и Установка розничных цен",
                 'title'       => "Наценки и Установка розничных цен",
                 'url'         => 'wl_purchase_price.php',
                 'module_id'      => 'wl.snailshop',
             ],
-            13 => [
+            [
                 'sort'        => 120,
                 'text'        => "Продажи за период",
                 'title'       => "Продажи за период",
                 'url'         => 'wl_sales_for_the_period.php',
                 'module_id'      => 'wl.snailshop',
             ],
-            14 => [
+            [
                 'sort'        => 120,
                 'text'        => "[Рулетка] Список победителей",
                 'title'       => "[Рулетка] Список победителей",
                 'url'         => 'wl_roulete_winners.php',
                 'module_id'      => 'wl.snailshop',
             ],
-            15 => [
+            [
                 'sort'        => 120,
                 'text'        => "Средний чек и кол-во товара за период",
                 'title'       => "Продажи за период",
                 'url'         => 'wl_median_check_for_the_period.php',
                 'module_id'      => 'wl.snailshop',
             ],
-            16 => [
+            [
                 'sort'        => 130,
                 'text'        => "Дисбаланс товаров на складах",
                 'title'       => "Дисбаланс товаров на складах",
                 'url'         => 'wl_store_products_disbalance.php',
                 'module_id'      => 'custom.reports',
             ],
-            17 => [
+            [
                 'sort'        => 130,
                 'text'        => "Товары, которые давно не продавались",
                 'title'       => "Товары, которые давно не продавались",
                 'url'         => 'wl_not_selling_products.php',
                 'module_id'      => 'custom.reports',
             ],
-            18 => [
+            [
                 'sort'        => 135,
                 'text'        => "Подписки покупателей на складах",
                 'title'       => "Подписки покупателей на складах",
                 'url'         => 'wl_buyer_products_subscription.php',
                 'module_id'      => 'custom.reports',
             ],
-            19 => [
+            [
                 'sort'        => 100,
                 'text'        => "Доходность по товарам за период",
                 'title'       => "Доходность по товарам за период",
                 'url'         => 'wl_profit_by_goods.php' . $profit_filter,
                 'module_id'      => 'custom.reports',
             ],
-            20 => [
+            [
                 'sort'        => 100,
                 'text'        => "Источники покупателей",
                 'title'       => "Источники покупателей",
