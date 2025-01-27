@@ -22,10 +22,33 @@ class Sale
     protected static $handlerDisallow = false;
 
     protected static $shipmentNeedToBeDeducted;
+
+
+    /**
+     * Событие перед удалением заказа
+     * @param Event $event
+     * @return void|\Bitrix\Main\EventResult
+     * @throws Exception
+     */
+    public static function OnSaleBeforeOrderDelete(Event $event) {
+        $order = $event->getParameter("ENTITY");
+        $orderId = $order->getId();
+        
+        $dbChecks = \Bitrix\Sale\Cashbox\Internals\CashboxCheckTable::getList([
+            'select' => ['ID'],
+            'filter' => ['ORDER_ID' => $orderId],
+            'count_total' => true,
+        ]);
+
+        if ($dbChecks->getCount() > 0) {
+            return new \Bitrix\Main\EventResult(\Bitrix\Main\EventResult::ERROR, new \Bitrix\Sale\ResultError('У заказа есть чеки, удаление невозможно'));
+        }
+    }    
+    
     /**
      * Происходит в самом начале процесса сохранения.
      * @param Event $event
-     * @return void
+     * @return void|\Bitrix\Main\EventResult
      * @throws Exception
      */
     public static function OnSaleOrderBeforeSaved(Event $event)
@@ -120,7 +143,12 @@ class Sale
         );
     }
 
-
+    /**
+     * Происходит после сохранения заказа
+     * @param Event $event
+     * @return void|\Bitrix\Main\EventResult
+     * @throws Exception
+     */
     public static function OnSaleOrderSaved(Event $event)
     {
         if (self::$handlerDisallow) {
@@ -183,7 +211,7 @@ class Sale
     }
 
     /**
-     * Происходит в конце сохранения, когда заказ и все связанные сущности уже сохранены.
+     * Происходит после оплаты заказа
      * @param Event $event
      * @return void
      * @throws Exception

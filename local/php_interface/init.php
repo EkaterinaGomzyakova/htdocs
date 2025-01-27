@@ -45,6 +45,7 @@ $eventManager->addEventHandler('iblock', 'OnAfterIBlockElementAdd', [Clanbeauty\
 $eventManager->addEventHandler('sale', 'OnSaleOrderPaid', [WL\Handlers\Sale::class, 'OnSaleOrderPaid']);
 $eventManager->addEventHandler('sale', 'OnSaleStatusOrder', [WL\Handlers\Sale::class, 'OnSaleStatusOrder']);
 $eventManager->addEventHandler('sale', 'OnSaleOrderBeforeSaved', [WL\Handlers\Sale::class, 'OnSaleOrderBeforeSaved']);
+$eventManager->addEventHandler('sale', 'OnSaleBeforeOrderDelete', [WL\Handlers\Sale::class, 'OnSaleBeforeOrderDelete']);
 $eventManager->addEventHandler('sale', 'OnSaleOrderSaved', [WL\Handlers\Sale::class, 'OnSaleOrderSaved']);
 $eventManager->addEventHandler('sale', 'OnOrderAddHandler', [WL\Handlers\Sale::class, 'OnOrderAddHandler']);
 
