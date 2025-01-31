@@ -15,6 +15,7 @@ $APPLICATION->IncludeComponent(
 		"AJAX_OPTION_JUMP" => "N",
 		"AJAX_OPTION_STYLE" => "Y",
 		"BROWSER_TITLE" => "-",
+		"FILTER_NAME" => "brandFilter",
 		"CACHE_FILTER" => "Y",
 		"CACHE_GROUPS" => "N",
 		"CACHE_TIME" => "3600",

@@ -57,19 +57,19 @@ if (strlen($filter_coupon) > 0) {
 }
 
 if (strlen($filter_status_date_from) > 0) {
-	$arFilter["DATE_STATUS_FROM"] = Trim($filter_status_date_from);
+	$arFilter[">DATE_STATUS"] = Trim($filter_status_date_from);
 }
 
 if (strlen($filter_insert_date_from) > 0) {
-	$arFilter["DATE_INSERT_FROM"] = Trim($filter_insert_date_from);
+	$arFilter[">DATE_INSERT"] = Trim($filter_insert_date_from);
 }
 
 if (strlen($filter_status_date_to) > 0) {
-	$arFilter["DATE_STATUS_TO"] = Trim($filter_status_date_to);
+	$arFilter["<DATE_STATUS"] = Trim($filter_status_date_to) . ' 23:59:59';
 }
 
 if (strlen($filter_insert_date_to) > 0) {
-	$arFilter["DATE_INSERT_TO"] = Trim($filter_insert_date_to);
+	$arFilter["<DATE_INSERT"] = Trim($filter_insert_date_to) . ' 23:59:59';
 }
 
 if (strlen($filter_id_from) > 0) {

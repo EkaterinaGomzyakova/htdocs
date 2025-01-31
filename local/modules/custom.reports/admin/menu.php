@@ -7,6 +7,7 @@ if (WL\SnailShop::userIsShopAdmin()) {
     $salary_filter = '?set_filter=Y&filter_status_date_from_FILTER_PERIOD=month&filter_status_date_from_FILTER_DIRECTION=current&filter_status_date_from=' . date('01.m.Y');
     $order_coupons_filter = '?set_filter=Y&filter_status_date_from_FILTER_PERIOD=month&filter_status_date_from_FILTER_DIRECTION=current&filter_status_date_from=' . date('01.m.Y') . '&by=DATE_INSERT&order=desc';
     $profit_filter = '?set_filter=Y&filter_date_payed_from=' . date('01.m.Y');
+    $daily_report_filter = '?set_filter=Y&adm_filter_applied=0&filter_insert_date_from_FILTER_PERIOD=day&filter_insert_date_from_FILTER_DIRECTION=previous&filter_insert_date_from=' . date('d.m.Y') . '&filter_insert_date_to=' . date('d.m.Y');
     $shipments_filter = $salary_filter;
     $payment_filter = $salary_filter;
 
@@ -20,6 +21,13 @@ if (WL\SnailShop::userIsShopAdmin()) {
         'items_id'    => 'menu_wl',
         'module_id'      => 'custom.reports',
         'items'       => [
+            [
+                'sort'        => 100,
+                'text'        => "Ежедневный отчет",
+                'title'       => "Ежедневный отчет",
+                'url'         => 'wl_daily_report.php' . $daily_report_filter,
+                'module_id'      => 'custom.reports',
+            ],
             [
                 'sort'        => 100,
                 'text'        => "Купоны - сводная таблица",
