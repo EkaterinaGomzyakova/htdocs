@@ -6,6 +6,7 @@
     gap: 5px;
     width: 100%;
     flex-wrap: wrap;
+    margin-bottom: 0px !important;!i;!;
 }
 
 .brands-first-char-list a{
@@ -149,4 +150,8 @@
 
 .brands-switch-list .item.active .name a {
     color: #FFF !important;
+}
+
+.brand_wrapper .group {
+    margin-top: 10px;
 }

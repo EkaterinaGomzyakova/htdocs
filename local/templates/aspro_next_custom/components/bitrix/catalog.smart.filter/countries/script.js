@@ -42,11 +42,6 @@ $(document).ready(function(){
 			$('.bx_filter .hint.active').removeClass("active").find(".tooltip").slideUp(200);
 		}
 	});
-	$('.bx_filter_param_label').on('click', function() {
-		setTimeout(() => {
-			$('#set_filter').click();
-		}, 100);
-	});
 })
 
 function JCSmartFilter(ajaxURL, viewMode, params)
@@ -90,6 +85,10 @@ JCSmartFilter.prototype.click = function(checkbox)
 	this.timer = setTimeout(BX.delegate(function(){
 		this.reload(checkbox);
 	}, this), 500);
+
+	setTimeout(() => {
+		$('#set_filter').click();
+	}, 100);
 };
 
 JCSmartFilter.prototype.reload = function(input)
