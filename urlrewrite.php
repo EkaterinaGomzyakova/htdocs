@@ -96,6 +96,14 @@ $arUrlRewrite=array (
     'PATH' => '/contacts/stores/index.php',
     'SORT' => 100,
   ),
+  100 => 
+  array (
+    'CONDITION' => '#^/bloger-articles/#',
+    'RULE' => '',
+    'ID' => 'bitrix:news',
+    'PATH' => '/bloger-articles/index.php',
+    'SORT' => 100,
+  ),
   10 => 
   array (
     'CONDITION' => '#^/personal/order/#',
@@ -246,14 +254,6 @@ $arUrlRewrite=array (
     'RULE' => '',
     'ID' => 'bitrix:news',
     'PATH' => '/news/index.php',
-    'SORT' => 100,
-  ),
-  100 => 
-  array (
-    'CONDITION' => '#^/bloger-articles/#',
-    'RULE' => '',
-    'ID' => 'bitrix:news',
-    'PATH' => '/bloger-articles/index.php',
     'SORT' => 100,
   ),
 );
