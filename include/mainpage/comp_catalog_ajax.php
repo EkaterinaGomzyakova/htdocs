@@ -7,7 +7,7 @@ if($bAjaxMode)
 <?if((isset($arParams["IBLOCK_ID"]) && $arParams["IBLOCK_ID"]) || $bAjaxMode):?>
 	<?
 	$arIncludeParams = ($bAjaxMode ? $_POST["AJAX_PARAMS"] : $arParamsTmp);
-	$arGlobalFilter = ($bAjaxMode ? json_decode(urldecode($_POST["GLOBAL_FILTER"])) : array());
+	$arGlobalFilter = ($bAjaxMode ? unserialize(urldecode($_POST["GLOBAL_FILTER"]), ['allowed_classes' => false]) : array());
 
 	if($bAjaxMode) {
 		$arComponentParams = $arIncludeParams;
