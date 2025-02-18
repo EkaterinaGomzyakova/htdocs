@@ -206,7 +206,7 @@
 }
 
 .sale-order-title {
-	margin-top: 40px;
+	margin-top: 0;
 	font: 20px "Open Sans", "Helvetica Neue", Arial, Helvetica, sans-serif;
 	color: #262626;
 }
@@ -218,6 +218,7 @@
 
 .sale-order-list-title-container {
 	background: rgba(194, 243, 136, .5);
+	border-radius: 4px;
 }
 
 .sale-order-list-title,
@@ -225,6 +226,7 @@
 	margin-top: 10px;
 	font: bold 15px "Helvetica Neue", Helvetica, Arial, sans-serif;
 	color: #2f3435;
+	margin-bottom: 10px;
 }
 
 .sale-order-list-container {
@@ -238,14 +240,13 @@
 .sale-order-list-inner-title-line {
 	display: flex;
 	padding: 18px 0 14px 0;
-	text-transform: uppercase;
 }
 
 .sale-order-list-inner-title-line-item {
 	display: inline-block;
 	margin: 0 5px 0 0;
 	vertical-align: middle;
-	font: bold 10px "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font: 500 14px "Helvetica Neue", Helvetica, Arial, sans-serif;
 	color: #9b9b9b;
 }
 
@@ -349,7 +350,7 @@ div.sale-order-list-repeat-container {
 	border: 1px solid #eab3b9;
 	border-radius: 2px;
 	background: #ffe5e8;
-	font: bold 12px "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font: normal 12px "Helvetica Neue", Helvetica, Arial, sans-serif;
 	color: #d0021b;
 }
 

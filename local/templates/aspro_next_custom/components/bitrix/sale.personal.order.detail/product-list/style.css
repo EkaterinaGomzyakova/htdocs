@@ -1066,7 +1066,7 @@ div.sale-order-detail-payment-options-methods-template {
 .sale-order-detail-order-item-td {
 	display: table-cell;
 	vertical-align: top;
-	padding-top: 10px;
+	padding-top: 15px;
 	padding-bottom: 10px;
 	border-top: 1px solid #e5e5e5;
 }
@@ -1229,7 +1229,7 @@ div.sale-order-detail-payment-options-methods-template {
 }
 
 .sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-img-block {
-	min-width: 150px;
+	min-width: 100px;
 }
 
 .sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-title {
@@ -1469,10 +1469,6 @@ div.sale-order-detail-payment-options-methods-template {
 		text-align: left;
 		vertical-align: middle;
 		font-size: 13px;
-	}
-
-	.sale-order-detail-order-item-properties {
-		padding: 3px 0;
 	}
 }
 

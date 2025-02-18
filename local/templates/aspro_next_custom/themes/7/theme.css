@@ -1333,20 +1333,13 @@ a .zoom {
     color: #5F806A !important;
 }
 
-.personal_wrapper input[type=submit]:hover:last-of-type, .personal_wrapper .orders_wrapper .sale-order-list-inner-row:last-of-type>div:last-of-type a:hover, .personal_wrapper .orders_wrapper .sale-order-detail-about-order-inner-container-repeat .sale-order-detail-about-order-inner-container-repeat-cancel:hover {
+.personal_wrapper input[type=submit]:hover:last-of-type, .personal_wrapper .orders_wrapper .sale-order-list-inner-row:last-of-type>div a:hover, .personal_wrapper .orders_wrapper .sale-order-detail-about-order-inner-container-repeat .sale-order-detail-about-order-inner-container-repeat-cancel:hover {
     background: #5F806A;
     color: #fff !important;
 }
 
 .personal_wrapper .orders_wrapper .row.col-md-12.col-sm-12>a, .sale-order-detail-about-order-inner-container-list-item-link {
     color: #5F806A;
-}
-
-.personal_wrapper .orders_wrapper .sale-order-list-inner-row>div>a:hover {
-    background: #fff7ec;
-    border-color: transparent;
-    color: #5F806A !important;
-    border: 1px solid #5F806A;
 }
 
 .personal_wrapper .orders_wrapper .sale-order-list-change-payment {
