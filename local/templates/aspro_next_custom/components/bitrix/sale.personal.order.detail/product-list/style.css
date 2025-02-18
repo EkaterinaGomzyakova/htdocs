@@ -1015,7 +1015,12 @@ div.sale-order-detail-payment-options-methods-template {
 /* sale personal order ajax styles */
 .sale-order-detail-order-section {
 	transition: border-color .3s ease;
-	border: 1px solid #e8e9eb;
+	background: white;
+	border-radius: 10px;
+}
+
+.sale-order-detail-total-payment {
+	padding-top: 10px;
 }
 
 .sale-order-detail-order-section.bx-step-completed {
@@ -1081,7 +1086,6 @@ div.sale-order-detail-payment-options-methods-template {
 }
 
 .sale-order-detail-order-item-imgcontainer {
-	border: 1px solid #c0cfd9;
 	padding-top: 100%;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -1230,6 +1234,7 @@ div.sale-order-detail-payment-options-methods-template {
 
 .sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-title {
 	text-align: left;
+	padding-left: 10px;
 }
 
 .sale-order-detail-order-item-tr .sale-order-detail-order-item-td .sale-order-detail-order-item-color {

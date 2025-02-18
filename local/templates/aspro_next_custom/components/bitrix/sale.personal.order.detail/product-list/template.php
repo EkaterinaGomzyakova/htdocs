@@ -40,40 +40,6 @@ if (!empty($arResult['ERRORS']['FATAL'])) {
 						<div class="sale-order-detail-order-table-fade sale-order-detail-order-table-fade-right">
 							<div style="width: 100%; overflow-x: auto; overflow-y: hidden;">
 								<div class="sale-order-detail-order-item-table">
-									<div class="sale-order-detail-order-item-tr hidden-sm hidden-xs">
-										<div class="sale-order-detail-order-item-td" style="padding-bottom: 5px;">
-											<div class="sale-order-detail-order-item-td-title">
-												<?= Loc::getMessage('SPOD_NAME') ?>
-											</div>
-										</div>
-										<div class="sale-order-detail-order-item-td sale-order-detail-order-item-properties bx-text-right" style="padding-bottom: 5px;">
-											<div class="sale-order-detail-order-item-td-title">
-												<?= Loc::getMessage('SPOD_PRICE') ?>
-											</div>
-										</div>
-										<?
-										if ($arResult["SHOW_DISCOUNT_TAB"] <> '') {
-										?>
-											<div class="sale-order-detail-order-item-td sale-order-detail-order-item-properties bx-text-right" style="padding-bottom: 5px;">
-												<div class="sale-order-detail-order-item-td-title">
-													<?= Loc::getMessage('SPOD_DISCOUNT') ?>
-												</div>
-											</div>
-										<?
-										}
-										?>
-										<div class="sale-order-detail-order-item-nth-4p1"></div>
-										<div class="sale-order-detail-order-item-td sale-order-detail-order-item-properties bx-text-right" style="padding-bottom: 5px;">
-											<div class="sale-order-detail-order-item-td-title">
-												<?= Loc::getMessage('SPOD_QUANTITY') ?>
-											</div>
-										</div>
-										<div class="sale-order-detail-order-item-td sale-order-detail-order-item-properties bx-text-right" style="padding-bottom: 5px;">
-											<div class="sale-order-detail-order-item-td-title">
-												<?= Loc::getMessage('SPOD_ORDER_PRICE') ?>
-											</div>
-										</div>
-									</div>
 									<?
 									foreach ($arResult['BASKET'] as $basketItem) {
 									?>

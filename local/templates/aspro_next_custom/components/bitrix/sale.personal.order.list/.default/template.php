@@ -323,11 +323,11 @@ if (!empty($arResult['ERRORS']['FATAL'])) {
                             ); ?>
 
                             <div class="sale-order-list-about-container">
-                                <a class="sale-order-list-about-link"
+                                <a class="btn"
                                    href="<?= htmlspecialcharsbx($order["ORDER"]["URL_TO_DETAIL"]) ?>"><?= Loc::getMessage('SPOL_TPL_MORE_ON_ORDER') ?></a>
                             </div>
                             <div class="sale-order-list-repeat-container">
-                                <a class="sale-order-list-repeat-link"
+                                <a class="btn"
                                    href="<?= htmlspecialcharsbx($order["ORDER"]["URL_TO_COPY"]) ?>"><?= Loc::getMessage('SPOL_TPL_REPEAT_ORDER') ?></a>
                             </div>
                             <?

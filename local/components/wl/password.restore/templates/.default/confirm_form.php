@@ -13,7 +13,7 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
                 <?endif;?>
                 <div class="form-control">
                     <label>Код из смс <span class="star">*</span></label>
-                    <input type="text" name="CODE" required="required" maxlength="255" value="<?=$arResult['VALUES']['CODE']?>"/>
+                    <input type="text" name="CODE" required="required" autocomplete="one-time-code" maxlength="255" value="<?=$arResult['VALUES']['CODE']?>"/>
                 </div>
                 <div class="form-control">
                     <label>Пароль <span class="star">*</span></label>

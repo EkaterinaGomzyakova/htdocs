@@ -89,7 +89,7 @@
 												class="required-star">*</span></label>
 										<div class="input">
 											<input type="text" name="CODE" id="LOGIN_CONFIRM_CODE"
-												class="form-control required" maxlength="50" autocomplete="off" />
+												class="form-control required" maxlength="50" autocomplete="one-time-code" />
 										</div>
 									</div>
 								</div>
