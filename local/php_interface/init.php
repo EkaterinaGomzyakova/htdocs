@@ -56,3 +56,5 @@ $eventManager->addEventHandler('catalog', 'Bitrix\Catalog\Model\Product::OnAfter
 $eventManager->addEventHandler('catalog', 'Bitrix\Catalog\Model\Product::OnAfterUpdate', [WL\Handlers\Catalog::class, 'onProductUpdate']);
 
 register_shutdown_function('shutdown_callback');
+set_exception_handler('shutdown_callback');
+restore_exception_handler();
