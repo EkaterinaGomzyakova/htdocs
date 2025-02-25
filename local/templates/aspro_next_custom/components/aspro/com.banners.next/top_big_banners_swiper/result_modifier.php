@@ -8,6 +8,9 @@ if ($arResult['ITEMS']) {
     $arTmpItems = [];
     foreach ($arResult['ITEMS'] as $key => $arItem) {
         [$strText, $strButtons] = preg_split('~\s*<!--\s*BUTTONS\s*-->\s*~i', $arItem['PREVIEW_TEXT'] ?? '');
+
+        $arDesktopPicture = CFile::ResizeImageGet($arItem['DETAIL_PICTURE']['ID'], ['width' => 1500, 'height' => 350], BX_RESIZE_IMAGE_PROPORTIONAL_ALT);
+
         $arTmpItems[$arItem['TYPE_BANNER']][] = [
             'ID' => $arItem['ID'],
             'IBLOCK_ID' => $arItem['IBLOCK_ID'],
@@ -21,7 +24,7 @@ if ($arResult['ITEMS']) {
             'BUTTONS' => $strButtons,
             'PICTURES' => [
                 'MOBILE' => $arItem['PREVIEW_PICTURE']['SRC'],
-                'DESKTOP' => $arItem['DETAIL_PICTURE']['SRC'],
+                'DESKTOP' => $arDesktopPicture['src'],
             ]
         ];
     }
