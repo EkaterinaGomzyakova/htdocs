@@ -1,24 +1,8 @@
 <?php
+function exception_callback(Throwable $exception){
 
-function shutdown_callback(){
-    $error = error_get_last();
+    AddMessage2Log(['message' => $exception->getMessage(), 'file' => $exception->getFile(), 'line' => $exception->getLine(), 'request' => $_REQUEST]);
+    mail('director@weblipka.ru', 'Clanbeauty PHP error', 'Смотри лог: https://clanbeauty.ru/dev_log.txt');
 
-    if($error !== NULL) {
-        $errno   = $error["type"];
-        $errfile = $error["file"];
-        $errline = $error["line"];
-        $errstr  = $error["message"];
-
-        switch($errno){
-            case E_WARNING:
-            case E_NOTICE:
-            case E_DEPRECATED:
-                return;
-        }
-
-        AddMessage2Log(['type' => $errno, 'message' => $errstr, 'file' => $errfile, 'line' => $errline, 'request' => $_REQUEST]);
-        mail('director@weblipka.ru', 'Clanbeauty PHP error', 'Смотри лог: https://clanbeauty.ru/dev_log.txt');
-
-        return null;
-    }
+    return null;
 }
