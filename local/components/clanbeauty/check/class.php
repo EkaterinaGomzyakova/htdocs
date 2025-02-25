@@ -411,7 +411,7 @@ class Check extends CBitrixComponent implements Controllerable
 		$dbProducts = CIBlockElement::GetList([], ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'ACTIVE' => 'Y'], false, false, ['ID', 'IBLOCK_ID', 'NAME']);
 		while ($arProduct = $dbProducts->Fetch()) {
 
-			if (!preg_match("/^[\w\p{N}&\'\’\-\,:\.\+\№\(\)\%\*\/\[\]\"\#\! а-яА-Я]+$/iu", $arProduct['NAME'])) {
+			if (!preg_match("/^[\w\p{N}&\'\’\-\,:\.\+\№\(\)\%\*\/\[\]\"\#\!\»\« а-яА-Я]+$/iu", $arProduct['NAME'])) {
 				$arItems[] = ['name' => $arProduct['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
 			}
 		}
