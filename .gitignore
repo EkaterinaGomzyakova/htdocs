@@ -12,6 +12,7 @@ dev_log.txt
 .htpasswd
 .idea/
 /local/log.txt
+/local/logs
 /awstats
 urlrewrite.php
 /robots.txt
