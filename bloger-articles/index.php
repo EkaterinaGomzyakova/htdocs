@@ -12,7 +12,7 @@ $APPLICATION->IncludeComponent(
 		"IBLOCK_ID" => "38",
 		"NEWS_COUNT" => "18",
 		"USE_SEARCH" => "N",
-		"USE_RSS" => "Y",
+		"USE_RSS" => "N",
 		"USE_RATING" => "N",
 		"USE_CATEGORIES" => "N",
 		"USE_FILTER" => "N",
