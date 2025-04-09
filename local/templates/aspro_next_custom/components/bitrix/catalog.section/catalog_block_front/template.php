@@ -47,7 +47,7 @@
                                     <? if (is_array($arItem["PROPERTIES"][$prop]["VALUE_XML_ID"])) : ?>
                                         <? foreach ($arItem["PROPERTIES"][$prop]["VALUE_XML_ID"] as $key => $class) { ?>
                                             <div>
-                                                <div class="sticker_<?= CUtil::translit($arItem["PROPERTIES"][$prop]["VALUE"][$key], "ru"); ?>"><?= $arItem["PROPERTIES"][$prop]["VALUE"][$key] ?></div>
+                                                <div class="sticker_<?= strtolower($class); ?>"><?= $arItem["PROPERTIES"][$prop]["VALUE"][$key] ?></div>
                                             </div>
                                         <? } ?>
                                     <? endif; ?>

@@ -229,40 +229,21 @@ if (!empty($arResult['ITEMS'])) {
     $arResult['CURRENCIES'] = array();
 }
 
-switch ($GLOBALS['arrFilterProp']['PROPERTY_HIT_VALUE'][0]) {
-    case 'Хит':
-        $arResult['DETAIL_SECTION_URL'] = '/offers/hits/';
-        break;
-    case 'Новинка':
-        $arResult['DETAIL_SECTION_URL'] = '/offers/novelty/';
-        break;
-    case 'Скидка -50%':
-        $arResult['DETAIL_SECTION_URL'] = '/offers/discount20/';
-        break;
-    case 'Скидка':
-        $arResult['DETAIL_SECTION_URL'] = '/offers/discount/';
-        break;
-    case 'Скидка -20%':
-        $arResult['DETAIL_SECTION_URL'] = '/offers/discount20/';
-        break;
-    case 'Советуем':
-        $arResult['DETAIL_SECTION_URL'] = '/offers/recommend/';
-        break;
-    case 'Топ ' . date('Y'):
-        $arResult['DETAIL_SECTION_URL'] = '/offers/top/';
-        break;
-    case 'Для него':
-        $arResult['DETAIL_SECTION_URL'] = '/offers/for_him/';
-        break;
-    case '14 февраля':
-        $arResult['DETAIL_SECTION_URL'] = '/offers/february_14/';
-        break;
-    case 'На осень':
-        $arResult['DETAIL_SECTION_URL'] = '/offers/recommend/';
-        break;
-    case 'До -70%':
-        $arResult['DETAIL_SECTION_URL'] = '/offers/to70discount/';
-        break;
+CModule::IncludeModule('wl.snailshop');
+
+$arLinks = $APPLICATION->IncludeComponent(
+	"wl:sticker.colors",
+	"",
+	Array(
+		"IBLOCK_ID" => WL\IBlock::getIblockIDByCode('sticker_colors'),
+	)
+);
+
+$hitValue = $GLOBALS['arrFilterProp']['PROPERTY_HIT_VALUE'][0];
+$arHitVariant = CIBlockPropertyEnum::GetList([], ['IBLOCK_ID' => $arParams['IBLOCK_ID'], 'CODE' => 'HIT', 'VALUE' => $hitValue])->Fetch();
+
+if(!empty($arHitVariant['XML_ID'])) {
+    $arResult['DETAIL_SECTION_URL'] = $arLinks['ITEMS'][$arHitVariant['XML_ID']]['PROPERTY_LINK_VALUE'];
 }
 
 $cp = $this->__component;

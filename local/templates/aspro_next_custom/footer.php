@@ -67,6 +67,18 @@ if($APPLICATION->GetCurPage() === "/" || strpos($APPLICATION->GetCurPage(), '/ca
 <div id="toast-container"></div>
 
 
+<?
+CModule::IncludeModule('wl.snailshop');
+
+$APPLICATION->IncludeComponent(
+	"wl:sticker.colors",
+	"css",
+	Array(
+		"IBLOCK_ID" => WL\IBlock::getIblockIDByCode('sticker_colors'),
+	)
+);
+?>
+
 <div class="fly-btn-feedback" id="fly-btn-feedback-container">
     <a rel="nofollow" target="_blank" href="https://api.whatsapp.com/send?phone=79202488898" class="fly-btn-feedback__item fly-btn-feedback__item--whatsapp"></a>
 </div>

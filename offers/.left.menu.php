@@ -1,53 +1,60 @@
 <?
-$aMenuLinks = Array(
-	Array(
-		"Хит", 
-		SITE_DIR."/offers/hits/", 
-		Array(), 
-		Array(), 
-		"" 
+$aMenuLinks = array(
+	array(
+		"Хит",
+		"/offers/hits/",
+		[],
+		[],
+		""
 	),
-	Array(
-		"Новинки", 
-		SITE_DIR."/offers/novelty/", 
-		Array(), 
-		Array(), 
-		"" 
+	array(
+		"Новинки",
+		"/offers/novelty/",
+		[],
+		[],
+		""
 	),
-	Array(
-		"К лету", 
-		SITE_DIR."/offers/recommend/", 
-		Array(), 
-		Array(), 
-		"" 
+	array(
+		"К лету",
+		"/offers/recommend/",
+		[],
+		[],
+		""
 	),
-	Array(
-		"Скидки", 
-		SITE_DIR."/offers/discount/", 
-		Array(), 
-		Array(), 
-		"" 
+	array(
+		"Скидки",
+		"/offers/discount/",
+		[],
+		[],
+		""
 	),
-	Array(
-		"До -70%", 
-		SITE_DIR."/offers/to70discount/", 
-		Array(), 
-		Array(), 
-		"" 
+	array(
+		"До -70%",
+		"/offers/to70discount/",
+		[],
+		[],
+		""
 	),
-	Array(
-		"Топ 2024", 
-		SITE_DIR."/offers/top/", 
-		Array(), 
-		Array(), 
-		"" 
+	array(
+		"Топ 2024",
+		"/offers/top/",
+		[],
+		[],
+		""
 	),
-	Array(
-		"Для него", 
-		SITE_DIR."/offers/for_him/", 
-		Array(), 
-		Array(), 
-		"" 
+	array(
+		"Для него",
+		"/offers/for_him/",
+		[],
+		[],
+		""
+	),
+	array(
+		"Блогеры советуют",
+		"/offers/blogger_advice/",
+		[],
+		[],
+		""
 	)
 );
 ?>
