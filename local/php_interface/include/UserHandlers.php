@@ -65,95 +65,100 @@ class UserHandlers
             ];
 
             // регистрируем запись о пользователе в списке рассылки Unisender
-            try {
-                $addedContact = null;
-                $sender = new Unisender();
-                $addedContact = $sender->addContact($contact);
-                $result = $sender->pushContacts();
-            } catch (\ErrorException $e) {
-                $description = [
-                    'message' => $e->getMessage(),
-                    'code' => $e->getCode(),
-                ];
-                if ($addedContact) {
-                    $description['contact'] = $addedContact;
+
+            $apiKey = Option::get('acrit.unisender', 'ACRIT_UNISENDER_API_KEY');
+            if (!empty($apiKey)) {
+                try {
+                    $addedContact = null;
+                    $sender = new Unisender();
+                    $addedContact = $sender->addContact($contact);
+                    $result = $sender->pushContacts();
+
+                    if ($result['inserted']) {
+                        CEventLog::Add([
+                            'SEVERITY' => 'INFO',
+                            'AUDIT_TYPE_ID' => 'UNISENDER',
+                            'MODULE_ID' => Unisender::class,
+                            'ITEM_ID' => -1,
+                            'DESCRIPTION' => Loc::getMessage('USER_BEFORE_REGISTER_UNISENDER_ADDED', [
+                                '#LOGIN#' => trim($arFields['LOGIN']),
+                                '#NAME#' => trim($arFields['NAME']),
+                                '#EMAIL#' => trim($arFields['EMAIL']),
+                            ]),
+                        ]);
+                    }
+                    if ($result['updated']) {
+                        CEventLog::Add([
+                            'SEVERITY' => 'INFO',
+                            'AUDIT_TYPE_ID' => 'UNISENDER',
+                            'MODULE_ID' => Unisender::class,
+                            'ITEM_ID' => -2,
+                            'DESCRIPTION' => Loc::getMessage('USER_BEFORE_REGISTER_UNISENDER_UPDATED', [
+                                '#LOGIN#' => trim($arFields['LOGIN']),
+                                '#NAME#' => trim($arFields['NAME']),
+                                '#EMAIL#' => trim($arFields['EMAIL']),
+                            ]),
+                        ]);
+                    }
+                    if ($result['invalid']) {
+                        CEventLog::Add([
+                            'SEVERITY' => 'INFO',
+                            'AUDIT_TYPE_ID' => 'UNISENDER',
+                            'MODULE_ID' => Unisender::class,
+                            'ITEM_ID' => -3,
+                            'DESCRIPTION' => Loc::getMessage('USER_BEFORE_REGISTER_UNISENDER_INVALID', [
+                                '#LOGIN#' => trim($arFields['LOGIN']),
+                                '#NAME#' => trim($arFields['NAME']),
+                                '#EMAIL#' => trim($arFields['EMAIL']),
+                            ]),
+                        ]);
+                        mail(
+                            'director@weblipka.ru',
+                            'Clanbeauty::Unisender user registration fail',
+                            "Ошибка регистрации пользователя в Unisender\nСмотри лог: https://clanbeauty.ru/bitrix/admin/perfmon_table.php?lang=ru&table_name=b_event_log&f_AUDIT_TYPE_ID=UNISENDER&f_SEVERITY=INFO&f_ITEM_ID=-3&apply_filter=Y"
+                        );
+                    }
+                } catch (\ErrorException $e) {
+                    $description = [
+                        'message' => $e->getMessage(),
+                        'code' => $e->getCode(),
+                    ];
+                    if ($addedContact) {
+                        $description['contact'] = $addedContact;
+                    }
+                    CEventLog::Add([
+                        'SEVERITY' => 'ERROR',
+                        'AUDIT_TYPE_ID' => 'UNISENDER',
+                        'MODULE_ID' => Unisender::class,
+                        'ITEM_ID' => $e->getCode(),
+                        'DESCRIPTION' => Json::encode($description),
+                    ]);
+                    mail(
+                        'director@weblipka.ru',
+                        'Clanbeauty::Unisender critical error',
+                        "Критическая ошибка Unisender\nСмотри лог: https://clanbeauty.ru/bitrix/admin/perfmon_table.php?lang=ru&table_name=b_event_log&f_AUDIT_TYPE_ID=UNISENDER&f_SEVERITY=ERROR&apply_filter=Y"
+                    );
+                } catch (\RuntimeException $e) {
+                    $description = [
+                        'message' => $e->getMessage(),
+                        'code' => $e->getCode(),
+                    ];
+                    if ($addedContact) {
+                        $description['contact'] = $addedContact;
+                    }
+                    CEventLog::Add([
+                        'SEVERITY' => 'WARNING',
+                        'AUDIT_TYPE_ID' => 'UNISENDER',
+                        'MODULE_ID' => Unisender::class,
+                        'ITEM_ID' => $e->getCode(),
+                        'DESCRIPTION' => Json::encode($description),
+                    ]);
+                    mail(
+                        'director@weblipka.ru',
+                        'Clanbeauty::Unisender runtime error',
+                        "Ошибка API Unisender\nСмотри лог: https://clanbeauty.ru/bitrix/admin/perfmon_table.php?lang=ru&table_name=b_event_log&f_AUDIT_TYPE_ID=UNISENDER&f_SEVERITY=WARNING&apply_filter=Y"
+                    );
                 }
-                CEventLog::Add([
-                    'SEVERITY' => 'ERROR',
-                    'AUDIT_TYPE_ID' => 'UNISENDER',
-                    'MODULE_ID' => Unisender::class,
-                    'ITEM_ID' => $e->getCode(),
-                    'DESCRIPTION' => Json::encode($description),
-                ]);
-                mail(
-                    'director@weblipka.ru',
-                    'Clanbeauty::Unisender critical error',
-                    "Критическая ошибка Unisender\nСмотри лог: https://clanbeauty.ru/bitrix/admin/perfmon_table.php?lang=ru&table_name=b_event_log&f_AUDIT_TYPE_ID=UNISENDER&f_SEVERITY=ERROR&apply_filter=Y"
-                );
-            } catch (\RuntimeException $e) {
-                $description = [
-                    'message' => $e->getMessage(),
-                    'code' => $e->getCode(),
-                ];
-                if ($addedContact) {
-                    $description['contact'] = $addedContact;
-                }
-                CEventLog::Add([
-                    'SEVERITY' => 'WARNING',
-                    'AUDIT_TYPE_ID' => 'UNISENDER',
-                    'MODULE_ID' => Unisender::class,
-                    'ITEM_ID' => $e->getCode(),
-                    'DESCRIPTION' => Json::encode($description),
-                ]);
-                mail(
-                    'director@weblipka.ru',
-                    'Clanbeauty::Unisender runtime error',
-                    "Ошибка API Unisender\nСмотри лог: https://clanbeauty.ru/bitrix/admin/perfmon_table.php?lang=ru&table_name=b_event_log&f_AUDIT_TYPE_ID=UNISENDER&f_SEVERITY=WARNING&apply_filter=Y"
-                );
-            }
-            if ($result['inserted']) {
-                CEventLog::Add([
-                    'SEVERITY' => 'INFO',
-                    'AUDIT_TYPE_ID' => 'UNISENDER',
-                    'MODULE_ID' => Unisender::class,
-                    'ITEM_ID' => -1,
-                    'DESCRIPTION' => Loc::getMessage('USER_BEFORE_REGISTER_UNISENDER_ADDED', [
-                        '#LOGIN#' => trim($arFields['LOGIN']),
-                        '#NAME#' => trim($arFields['NAME']),
-                        '#EMAIL#' => trim($arFields['EMAIL']),
-                    ]),
-                ]);
-            }
-            if ($result['updated']) {
-                CEventLog::Add([
-                    'SEVERITY' => 'INFO',
-                    'AUDIT_TYPE_ID' => 'UNISENDER',
-                    'MODULE_ID' => Unisender::class,
-                    'ITEM_ID' => -2,
-                    'DESCRIPTION' => Loc::getMessage('USER_BEFORE_REGISTER_UNISENDER_UPDATED', [
-                        '#LOGIN#' => trim($arFields['LOGIN']),
-                        '#NAME#' => trim($arFields['NAME']),
-                        '#EMAIL#' => trim($arFields['EMAIL']),
-                    ]),
-                ]);
-            }
-            if ($result['invalid']) {
-                CEventLog::Add([
-                    'SEVERITY' => 'INFO',
-                    'AUDIT_TYPE_ID' => 'UNISENDER',
-                    'MODULE_ID' => Unisender::class,
-                    'ITEM_ID' => -3,
-                    'DESCRIPTION' => Loc::getMessage('USER_BEFORE_REGISTER_UNISENDER_INVALID', [
-                        '#LOGIN#' => trim($arFields['LOGIN']),
-                        '#NAME#' => trim($arFields['NAME']),
-                        '#EMAIL#' => trim($arFields['EMAIL']),
-                    ]),
-                ]);
-                mail(
-                    'director@weblipka.ru',
-                    'Clanbeauty::Unisender user registration fail',
-                    "Ошибка регистрации пользователя в Unisender\nСмотри лог: https://clanbeauty.ru/bitrix/admin/perfmon_table.php?lang=ru&table_name=b_event_log&f_AUDIT_TYPE_ID=UNISENDER&f_SEVERITY=INFO&f_ITEM_ID=-3&apply_filter=Y"
-                );
             }
         }
     }
