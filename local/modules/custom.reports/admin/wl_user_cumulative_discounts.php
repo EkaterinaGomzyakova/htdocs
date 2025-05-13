@@ -73,7 +73,7 @@ $arFilter = array_merge($arFilter, ["ACTIVE" => "Y", "=ID" => $arSaleUsers]);
 
 $dbUsers = Bitrix\Main\UserTable::getList([
 	'filter' => $arFilter,
-	'select' => ['ID', 'NAME', 'LAST_NAME', 'PERSONAL_PHONE', 'UF_DENY_SMS'],
+	'select' => ['ID', 'NAME', 'LAST_NAME', 'PERSONAL_PHONE', 'UF_DENY_SMS', 'PERSONAL_BIRTHDAY'],
 	'order' => ['ID' => 'DESC']
 ]);
 
@@ -84,6 +84,7 @@ while ($arUser = $dbUsers->fetch()) {
 		"USER_ID" => $arUser['ID'],
 		"NAME" => $arUser['NAME'] . " " . $arUser['LAST_NAME'],
 		"PHONE" => $parsedPhone->format(Format::E164),
+		"PERSONAL_BIRTHDAY" => $arUser['PERSONAL_BIRTHDAY'],
 		"DENY_SMS" => $arUser['UF_DENY_SMS'] ? 'Да' : 'Нет',
 	];
 
@@ -106,6 +107,7 @@ while ($arUser = $dbUsers->fetch()) {
 				$arUsers[$arUser['ID']]['LAST_ORDER_DATE'] = $arLastOrder['DATE_INSERT'];
 			} else {
 				unset($arUsers[$arUser['ID']]);
+				continue;
 			}
 		} else {
 			$arUsers[$arUser['ID']]['LAST_ORDER_DATE'] = $arLastOrder['DATE_INSERT'];
@@ -115,6 +117,13 @@ while ($arUser = $dbUsers->fetch()) {
 		$arUsers[$arUser['ID']]['DELIVERY_NAME'] = $arDeliveries[$deliveryId]['NAME'];
 	} else {
 		unset($arUsers[$arUser['ID']]);
+		continue;
+	}
+
+	$arUsers[$arUser['ID']]['BONUS_BALANCE'] = 0;
+	$arUserBonusAccount = CSaleUserAccount::GetByUserID($arUser['ID'], "RUB");
+	if($arUserBonusAccount) {
+		$arUsers[$arUser['ID']]['BONUS_BALANCE'] = intval($arUserBonusAccount['CURRENT_BUDGET']);
 	}
 }
 
@@ -147,7 +156,9 @@ $lAdmin->AddHeaders(array(
 	array("id" => "USER_ID", "content" => "ID", "sort" => "USER_ID", "default" => true),
 	array("id" => "NAME", "content" => "Имя",  "sort" => "NAME", "default" => true, "align" => "left"),
 	array("id" => "PHONE", "content" => "Телефон",  "sort" => "PHONE", "default" => true, "align" => "left"),
+	array("id" => "PERSONAL_BIRTHDAY", "content" => "Дата рождения",  "sort" => "PERSONAL_BIRTHDAY", "default" => true, "align" => "left"),
 	array("id" => "DISCOUNT", "content" => "Скидка",  "sort" => "DISCOUNT", "default" => true, "align" => "left"),
+	array("id" => "BONUS_BALANCE", "content" => "Бонусы",  "sort" => "BONUS_BALANCE", "default" => true, "align" => "left"),
 	array("id" => "LAST_ORDER_DATE", "content" => "Последний заказ",  "sort" => "LAST_ORDER_DATE", "default" => true, "align" => "left"),
 	array("id" => "DELIVERY_NAME", "content" => "Последняя служба доставки",  "sort" => "DELIVERY_NAME", "default" => true, "align" => "left"),
 	array("id" => "TOTAL_SUM", "content" => "Сумма покупок",  "sort" => "TOTAL_SUM", "default" => true, "align" => "left"),
@@ -170,7 +181,9 @@ while ($arResult = $dbResult->GetNext()) {
 		$row->AddViewField("USER_ID", $arResult['USER_ID']);
 		$row->AddViewField("NAME", $arResult['NAME']);
 		$row->AddViewField("PHONE", $arResult['PHONE']);
-		$row->AddViewField("DISCOUNT", $arResult['DISCOUNT'] ? $arResult['DISCOUNT'] . "%" : "—");
+		$row->AddViewField("PERSONAL_BIRTHDAY", $arResult['PERSONAL_BIRTHDAY']);
+		$row->AddViewField("DISCOUNT", $arResult['DISCOUNT'] ? $arResult['DISCOUNT'] . "%" : "0%");
+		$row->AddViewField("BONUS_BALANCE", $arResult['BONUS_BALANCE']);
 		$row->AddViewField("LAST_ORDER_DATE", $arResult['LAST_ORDER_DATE']);
 		$row->AddViewField("TOTAL_SUM", $arResult['TOTAL_SUM']);
 		$row->AddViewField("DENY_SMS", $arResult['DENY_SMS']);
