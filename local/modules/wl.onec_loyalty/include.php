@@ -1,8 +1,5 @@
-<?
-namespace WL\OnecLoyalty;
+<?php
 
 use Bitrix\Main\Loader;
 
-Loader::registerAutoLoadClasses("wl.onec_loyalty", [
-    "WL\OnecLoyalty\Loyalty" => "lib/Loyalty.php"
-]);
+Loader::registerNamespace('WL\OnecLoyalty\\', __DIR__ . '/lib');

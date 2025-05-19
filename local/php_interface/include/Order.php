@@ -23,7 +23,9 @@ use setasign\Fpdi\PdfParser\PdfParserException;
 use setasign\Fpdi\PdfParser\Type\PdfTypeException;
 use setasign\Fpdi\PdfReader\PdfReaderException;
 use SnailShop\Controller\GenerateCertificate;
-use WL\Handlers\Catalog;
+use Throwable;
+use WL\OnecLoyalty\Actions\AccrueBonusAction;
+use WL\OnecLoyalty\Tools\Log;
 
 class Order
 {
@@ -101,6 +103,17 @@ class Order
                         \CSaleUserAccount::UpdateAccount($order->getField('USER_ID'), $points, 'RUB', 'Бонусы за заказ №' . $order->getId(), $order->getId(), '');
                         self::$orderChanged = true;
                         $order->save();
+
+                        if (Loader::includeModule('wl.onec_loyalty')) {
+                            try {
+                                (new AccrueBonusAction())->run(
+                                    userId: $order->getUserId(),
+                                    sum   : $points
+                                );
+                            } catch (Throwable $exception) {
+                                Log::getInstance()->exception($exception);
+                            }
+                        }
                     }
                 }
             }
@@ -333,6 +346,17 @@ class Order
                     $descriptionForUpdateAccount,
                     $order->getId()
                 );
+
+                if (Loader::includeModule('wl.onec_loyalty')) {
+                    try {
+                        (new AccrueBonusAction())->run(
+                            userId: $order->getUserId(),
+                            sum   : $orderDeliveryPrice
+                        );
+                    } catch (Throwable $exception) {
+                        Log::getInstance()->exception($exception);
+                    }
+                }
 
                 self::$orderDeliveryBonusesEnrolled = true;
             }

@@ -12,7 +12,8 @@
         "setasign/fpdi": "^2.6",
 
         "symfony/var-dumper": "^5.4",
-        "unisender/api-wrapper": "^1.6"
+      "unisender/api-wrapper": "^1.6",
+      "monolog/monolog": "^3.9"
     },
     "replace": {
         "psr/log": "*",

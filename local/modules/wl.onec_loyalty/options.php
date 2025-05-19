@@ -1,7 +1,8 @@
 <?
-use Bitrix\Main\Localization\Loc;
+
 use Bitrix\Main\Application;
 use Bitrix\Main\Loader;
+use Bitrix\Main\Localization\Loc;
 
 Loc::loadMessages(__FILE__);
 
@@ -13,33 +14,45 @@ $url = "{$APPLICATION->getCurPage()}?mid={$module_id}&lang={$lang}";
 // подключаем наш модуль
 Loader::includeModule($module_id);
 
-$aTabs = array(
-    array(
-        "DIV" => "edit1",
-        "TAB" => "Настройки",
-        "OPTIONS" => array(
+$aTabs = [
+    [
+        "DIV"     => "edit1",
+        "TAB"     => "Настройки",
+        "OPTIONS" => [
             Loc::getMessage("FALBAR_TOTOP_OPTIONS_TAB_COMMON"),
-            array(
+            [
                 "server_url",
                 "Адрес Сервера лояльности",
                 "http://onec.clanbeauty.ru:6080/UNF_main/hs/loyaltyservice",
-                array("text", 100)
-            ),
-            array(
+                ["text", 100],
+            ],
+            [
                 "user_name",
                 "Имя пользователя",
                 "",
-                array("text", 20)
-            ),
-            array(
+                ["text", 20],
+            ],
+            [
                 "user_password",
                 "Пароль",
                 "",
-                array("text", 20)
-            ),
-        )
-    ),
-);
+                ["text", 20],
+            ],
+            [
+                "sync_relevance_period",
+                "Время релевантности бонусов (минут)",
+                "5",
+                ["text", 20],
+            ],
+            [
+                "count_attempt",
+                "Количество попыток",
+                "60",
+                ["text", 20],
+            ],
+        ],
+    ],
+];
 
 if ($request->isPost() && check_bitrix_sessid()) {
     foreach ($aTabs as $aTab) {
@@ -67,6 +80,5 @@ $tabControl->Begin(); ?>
     <input type="submit" name="apply" value="Сохранить" class="adm-btn-save" />
 
 
-
-</form>
+    </form>
 <? $tabControl->EndTab(); ?>
