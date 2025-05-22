@@ -33,7 +33,8 @@ while ($arStore = $dbResultStore->Fetch()) {
 
 $request = Bitrix\Main\Context::getCurrent()->getRequest();
 $hideZeroAmount = $request->get('hideZeroAmount') === 'Y';
-$showPictures = $request->get('showPictures') === 'Y';
+$showPictures = $request->get('hidePictures') !== 'Y';
+$showProductId = $request->get('hideProductId') !== 'Y';
 
 if (empty($_GET['groupBy'])) {
     $_GET['groupBy'] = 'section';
@@ -43,15 +44,18 @@ $groupBy = $request->get('groupBy') ?? 'none';
 $arReportData = match ($groupBy) {
     'section' => getDataBySections(
         hideZeroAmount: $hideZeroAmount,
-        showPictures  : $showPictures
+        showPictures  : $showPictures,
+        showProductId: $showProductId
     ),
     'brand'   => getDataByBrand(
         hideZeroAmount: $hideZeroAmount,
-        showPictures  : $showPictures
+        showPictures  : $showPictures,
+        showProductId: $showProductId
     ),
     'none'    => getDataWithoutGroup(
         hideZeroAmount: $hideZeroAmount,
-        showPictures  : $showPictures
+        showPictures  : $showPictures,
+        showProductId: $showProductId
     )
 };
 
@@ -89,36 +93,39 @@ $arReportData = match ($groupBy) {
         <legend>Общие:</legend>
         <div>
             <input type="checkbox"
-                   id="showPictures"
-                   name="showPictures"
+                   id="hidePictures"
+                   name="hidePictures"
                    value="Y"
-                <?= $request->get('showPictures') === 'Y' ? 'checked' : '' ?>
+                <?= $request->get('hidePictures') === 'Y' ? 'checked' : '' ?>
             >
-            <label for="showPictures">Показывать картинки</label>
+            <label for="showPictures">Скрывать картинки</label>
+        </div>
+        <div>
+            <input type="checkbox" id="hideProductId" name="hideProductId"
+                   value="Y" <?= $showProductId ? '' : 'checked' ?>>
+            <label for="hideProductId">Скрывать ID</label>
+        </div>
+        <div>
+            <input type="checkbox" id="hideZeroAmount" name="hideZeroAmount"
+                   value="Y" <?= $hideZeroAmount ? 'checked' : '' ?>>
+            <label for="hideZeroAmount">Скрывать нулевые остатки</label>
         </div>
     </fieldset>
     <fieldset>
         <legend>Группировать товары по:</legend>
         <div>
             <input type="radio" id="withoutGroup" name="groupBy"
-                   value="none" <?= $_GET['groupBy'] == 'none' ? 'checked' : '' ?>>
+                   value="none" <?= $groupBy === 'none' ? 'checked' : '' ?>>
             <label for="withoutGroup">Без группировки</label>
         </div>
         <div>
-            <input type="radio" id="section" name="groupBy" value="section" <?= $_GET['groupBy'] == 'section' ? 'checked' : '' ?>>
+            <input type="radio" id="section" name="groupBy"
+                   value="section" <?= $groupBy === 'section' ? 'checked' : '' ?>>
             <label for="section">Разделу</label>
         </div>
         <div>
-            <input type="radio" id="brand" name="groupBy" value="brand" <?= $_GET['groupBy'] == 'brand' ? 'checked' : '' ?>>
+            <input type="radio" id="brand" name="groupBy" value="brand" <?= $groupBy === 'brand' ? 'checked' : '' ?>>
             <label for="brand">Бренду</label>
-        </div>
-    </fieldset>
-
-    <fieldset>
-        <legend>Остатки:</legend>
-        <div>
-            <input type="checkbox" id="hideZeroAmount" name="hideZeroAmount" value="Y" <?= $_GET['hideZeroAmount'] == 'Y' ? 'checked' : '' ?>>
-            <label for="hideZeroAmount">Скрывать нулевые остатки</label>
         </div>
     </fieldset>
     <br>
@@ -222,7 +229,7 @@ $arReportData = match ($groupBy) {
 </table>
 <?php
 
-function getDataBySections(bool $hideZeroAmount, bool $showPictures)
+function getDataBySections(bool $hideZeroAmount, bool $showPictures = true, bool $showProductId = true)
 {
     $arReportData = [];
     $dbSections = CIBlockSection::GetList(["NAME" => "ASC"], ["IBLOCK_ID" => GOODS_IBLOCK_ID], false, ["ID"]);
@@ -238,7 +245,8 @@ function getDataBySections(bool $hideZeroAmount, bool $showPictures)
             $goods = getRow(
                 dbElement     : $dbElement,
                 hideZeroAmount: $hideZeroAmount,
-                showPictures  : $showPictures
+                showPictures  : $showPictures,
+                showProductId : $showProductId
             );
 
             $sectionData["GOODS"] = array_merge($sectionData["GOODS"], $goods);
@@ -249,7 +257,7 @@ function getDataBySections(bool $hideZeroAmount, bool $showPictures)
     return $arReportData;
 }
 
-function getDataByBrand(bool $hideZeroAmount, bool $showPictures)
+function getDataByBrand(bool $hideZeroAmount, bool $showPictures = true, bool $showProductId = true)
 {
     $arReportData = [];
 
@@ -266,7 +274,8 @@ function getDataByBrand(bool $hideZeroAmount, bool $showPictures)
             $goods = getRow(
                 dbElement     : $dbElement,
                 hideZeroAmount: $hideZeroAmount,
-                showPictures  : $showPictures
+                showPictures  : $showPictures,
+                showProductId : $showProductId
             );
 
             $sectionData["GOODS"] = array_merge($sectionData["GOODS"], $goods);
@@ -286,7 +295,7 @@ function getDataByBrand(bool $hideZeroAmount, bool $showPictures)
  *
  * @return array
  */
-function getDataWithoutGroup(bool $hideZeroAmount, bool $showPictures): array
+function getDataWithoutGroup(bool $hideZeroAmount, bool $showPictures = true, bool $showProductId = true): array
 {
     $arReportData = [];
     $dbElements = CIBlockElement::GetList(["name" => "ASC"],
@@ -302,7 +311,8 @@ function getDataWithoutGroup(bool $hideZeroAmount, bool $showPictures): array
         $goods = getRow(
             dbElement     : $dbElement,
             hideZeroAmount: $hideZeroAmount,
-            showPictures  : $showPictures
+            showPictures  : $showPictures,
+            showProductId : $showProductId
         );
 
         $sectionData["GOODS"] = array_merge($sectionData["GOODS"], $goods);
@@ -323,7 +333,7 @@ function isAllZeros(array $arr): bool
  *
  * @return array
  */
-function getRow(array $dbElement, bool $hideZeroAmount, bool $showPictures = false): array
+function getRow(array $dbElement, bool $hideZeroAmount, bool $showPictures = true, bool $showProductId = true): array
 {
     $result = [];
     $arProduct = CCatalogProduct::GetByID($dbElement["ID"]);
@@ -349,9 +359,14 @@ function getRow(array $dbElement, bool $hideZeroAmount, bool $showPictures = fal
             return $result;
         }
 
+        $productName = $dbElement["NAME"];
+        if($showProductId){
+            $productName.= ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>';
+        }
+
         $product = [
             'IMAGE'             => $showPictures ? CFile::GetPath($dbElement['PREVIEW_PICTURE']) : null,
-            "PRODUCT_NAME"      => $dbElement["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>',
+            "PRODUCT_NAME"      => $productName,
             "SKU_NAME"          => null,
             "QUANTITY"          => $arProduct["QUANTITY"],
             "QUANTITY_RESERVED" => $arProduct["QUANTITY_RESERVED"],
@@ -398,10 +413,20 @@ function getRow(array $dbElement, bool $hideZeroAmount, bool $showPictures = fal
                 continue;
             }
 
+            $productName = $dbElement["NAME"];
+            if($showProductId){
+                $productName.= ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>';
+            }
+
+            $skuName = $arSKU["NAME"];
+            if($showProductId){
+                $skuName.= ' <small style="color: #a7a7a7">ID: ' . $arSKU['ID'] . '</small>';
+            }
+
             $product = [
                 'IMAGE'             => $showPictures ? CFile::GetPath($arSKU["PREVIEW_PICTURE"]) : null,
-                "PRODUCT_NAME"      => $dbElement["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>',
-                "SKU_NAME"          => $arSKU["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $arSKU['ID'] . '</small>',
+                "PRODUCT_NAME"      => $productName,
+                "SKU_NAME"          => $skuName,
                 "QUANTITY"          => $arSKU["QUANTITY"],
                 "QUANTITY_RESERVED" => $arSKU["QUANTITY_RESERVED"],
                 "TOTAL_QUANTITY"    => $arSKU["QUANTITY"] + $arSKU["QUANTITY_RESERVED"],
