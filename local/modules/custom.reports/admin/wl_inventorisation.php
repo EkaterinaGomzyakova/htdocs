@@ -1,10 +1,12 @@
 <?php
+
 require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_before.php");
 require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/sale/include.php");
 
 $saleModulePermissions = $APPLICATION->GetGroupRight("sale");
-if ($saleModulePermissions == "D")
+if ($saleModulePermissions == "D") {
     $APPLICATION->AuthForm(GetMessage("ACCESS_DENIED"));
+}
 
 if (!CBXFeatures::IsFeatureEnabled('SaleReports')) {
     require($DOCUMENT_ROOT . "/bitrix/modules/main/include/prolog_admin_after.php");
@@ -45,188 +47,189 @@ $arReportData = match ($groupBy) {
     'section' => getDataBySections(
         hideZeroAmount: $hideZeroAmount,
         showPictures  : $showPictures,
-        showProductId: $showProductId
+        showProductId : $showProductId
     ),
     'brand'   => getDataByBrand(
         hideZeroAmount: $hideZeroAmount,
         showPictures  : $showPictures,
-        showProductId: $showProductId
+        showProductId : $showProductId
     ),
     'none'    => getDataWithoutGroup(
         hideZeroAmount: $hideZeroAmount,
         showPictures  : $showPictures,
-        showProductId: $showProductId
+        showProductId : $showProductId
     )
 };
 
 ?>
-<style>
-    .main-table {
+    <style>
+      .main-table {
         background-color: white;
         border-collapse: collapse;
         width: 100%;
-    }
+      }
 
-    .main-table td,
-    .main-table th {
+      .main-table td,
+      .main-table th {
         border: 1px solid gray;
         padding: 4px 8px;
-    }
+      }
 
-    tr.red td {
+      tr.red td {
         background-color: coral;
-    }
+      }
 
-    fieldset {
+      fieldset {
         display: inline-block;
         margin-bottom: 5px;
         vertical-align: top;
-    }
+      }
 
-    img {
+      img {
         max-width: 100px;
-    }
-</style>
+      }
+    </style>
 
-<form action="<?= $APPLICATION->GetCurPage() ?>" method="GET">
-    <fieldset>
-        <legend>Общие:</legend>
-        <div>
-            <input type="checkbox"
-                   id="hidePictures"
-                   name="hidePictures"
-                   value="Y"
-                <?= $request->get('hidePictures') === 'Y' ? 'checked' : '' ?>
-            >
-            <label for="showPictures">Скрывать картинки</label>
-        </div>
-        <div>
-            <input type="checkbox" id="hideProductId" name="hideProductId"
-                   value="Y" <?= $showProductId ? '' : 'checked' ?>>
-            <label for="hideProductId">Скрывать ID</label>
-        </div>
-        <div>
-            <input type="checkbox" id="hideZeroAmount" name="hideZeroAmount"
-                   value="Y" <?= $hideZeroAmount ? 'checked' : '' ?>>
-            <label for="hideZeroAmount">Скрывать нулевые остатки</label>
-        </div>
-    </fieldset>
-    <fieldset>
-        <legend>Группировать товары по:</legend>
-        <div>
-            <input type="radio" id="withoutGroup" name="groupBy"
-                   value="none" <?= $groupBy === 'none' ? 'checked' : '' ?>>
-            <label for="withoutGroup">Без группировки</label>
-        </div>
-        <div>
-            <input type="radio" id="section" name="groupBy"
-                   value="section" <?= $groupBy === 'section' ? 'checked' : '' ?>>
-            <label for="section">Разделу</label>
-        </div>
-        <div>
-            <input type="radio" id="brand" name="groupBy" value="brand" <?= $groupBy === 'brand' ? 'checked' : '' ?>>
-            <label for="brand">Бренду</label>
-        </div>
-    </fieldset>
-    <br>
-    <input type="submit" class="adm-btn adm-btn-save" value="Применить">
-</form>
+    <form action="<?= $APPLICATION->GetCurPage() ?>" method="GET">
+        <fieldset>
+            <legend>Общие:</legend>
+            <div>
+                <input type="checkbox"
+                       id="hidePictures"
+                       name="hidePictures"
+                       value="Y"
+                    <?= $request->get('hidePictures') === 'Y' ? 'checked' : '' ?>
+                >
+                <label for="showPictures">Скрывать картинки</label>
+            </div>
+            <div>
+                <input type="checkbox" id="hideProductId" name="hideProductId"
+                       value="Y" <?= $showProductId ? '' : 'checked' ?>>
+                <label for="hideProductId">Скрывать ID</label>
+            </div>
+            <div>
+                <input type="checkbox" id="hideZeroAmount" name="hideZeroAmount"
+                       value="Y" <?= $hideZeroAmount ? 'checked' : '' ?>>
+                <label for="hideZeroAmount">Скрывать нулевые остатки</label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend>Группировать товары по:</legend>
+            <div>
+                <input type="radio" id="withoutGroup" name="groupBy"
+                       value="none" <?= $groupBy === 'none' ? 'checked' : '' ?>>
+                <label for="withoutGroup">Без группировки</label>
+            </div>
+            <div>
+                <input type="radio" id="section" name="groupBy"
+                       value="section" <?= $groupBy === 'section' ? 'checked' : '' ?>>
+                <label for="section">Разделу</label>
+            </div>
+            <div>
+                <input type="radio" id="brand" name="groupBy"
+                       value="brand" <?= $groupBy === 'brand' ? 'checked' : '' ?>>
+                <label for="brand">Бренду</label>
+            </div>
+        </fieldset>
+        <br>
+        <input type="submit" class="adm-btn adm-btn-save" value="Применить">
+    </form>
 
-<table class="main-table">
-    <tr>
-        <?php if ($showPictures) { ?>
-        <th>
-            Картинка
-        </th>
-        <?php } ?>
-        <th>
-            Раздел/Товар
-        </th>
-        <th>
-            SKU
-        </th>
-        <?php foreach ($storages as $store) { ?>
-            <th style="width: 50px;">
-                Склад <?= $store["TITLE"] ?>
-            </th>
-            <th style="width: 50px;">
-                Склад <?= $store["TITLE"] ?><br><small>(с&nbsp;резервом)</small>
-            </th>
-        <?php } ?>
-        <th style="width: 50px;">
-            Резерв
-        </th>
-        <th style="width: 50px;">
-            Доступный остаток
-        </th>
-        <th style="width: 50px;">
-            Остаток <small>по данным из документов</small>
-        </th>
-    </tr>
-    <?php foreach ($arReportData as $section) { ?>
-        <?php if ($section['NAME']) { ?>
+    <table class="main-table">
         <tr>
-            <td colspan="7"><strong><?= $section["NAME"] ?></strong></td>
+            <?php if ($showPictures) { ?>
+                <th>
+                    Картинка
+                </th>
+            <?php } ?>
+            <th>
+                Раздел/Товар
+            </th>
+            <th>
+                SKU
+            </th>
+            <?php foreach ($storages as $store) { ?>
+                <th style="width: 50px;">
+                    Склад <?= $store["TITLE"] ?>
+                </th>
+                <th style="width: 50px;">
+                    Склад <?= $store["TITLE"] ?><br><small>(с&nbsp;резервом)</small>
+                </th>
+            <?php } ?>
+            <th style="width: 50px;">
+                Резерв
+            </th>
+            <th style="width: 50px;">
+                Доступный остаток
+            </th>
+            <th style="width: 50px;">
+                Остаток <small>по данным из документов</small>
+            </th>
         </tr>
-        <?php } ?>
-        <?php foreach ($section["GOODS"] as $product) { ?>
-            <tr <?php if ($product['TOTAL_QUANTITY'] != $product['QUANTITY'] + $product['QUANTITY_RESERVED']) {
+        <?php foreach ($arReportData as $section) { ?>
+            <?php if ($section['NAME']) { ?>
+                <tr>
+                    <td colspan="7"><strong><?= $section["NAME"] ?></strong></td>
+                </tr>
+            <?php } ?>
+            <?php foreach ($section["GOODS"] as $product) { ?>
+                <tr <?php if ($product['TOTAL_QUANTITY'] != $product['QUANTITY'] + $product['QUANTITY_RESERVED']) {
                     echo 'class="red"';
                 } ?>>
-                <?php if (in_array($product['TYPE'], [REPORT_PRODUCT_TYPE_SIMPLE, REPORT_PRODUCT_TYPE_SKU])) { ?>
-                    <?php
-                    $style = 'padding-left: 15px;';
-                    if ($product['TYPE'] == REPORT_PRODUCT_TYPE_SKU) {
-                        $style = "padding-left: 40px;";
-                    }
-                    ?>
-                    <?php if ($showPictures) { ?>
-                    <td style="<?= $style ?>">
-                        <?php if (!empty($product['IMAGE'])) { ?>
-                            <img src="<?= $product['IMAGE'] ?>" loading="lazy">
+                    <?php if (in_array($product['TYPE'], [REPORT_PRODUCT_TYPE_SIMPLE, REPORT_PRODUCT_TYPE_SKU])) { ?>
+                        <?php
+                        $style = 'padding-left: 15px;';
+                        if ($product['TYPE'] == REPORT_PRODUCT_TYPE_SKU) {
+                            $style = "padding-left: 40px;";
+                        }
+                        ?>
+                        <?php if ($showPictures) { ?>
+                            <td style="<?= $style ?>">
+                                <?php if (!empty($product['IMAGE'])) { ?>
+                                    <img src="<?= $product['IMAGE'] ?>" loading="lazy">
+                                <?php } ?>
+                            </td>
                         <?php } ?>
-                    </td>
-                    <?php } ?>
-                    <td>
-                        <?= $product["PRODUCT_NAME"] ?>
-                    </td>
-                    <td>
-                        <?= $product["SKU_NAME"] ?>
-                    </td>
-                    <?php foreach ($storages as $store) { ?>
                         <td>
-                            <?php if (!empty($product["STORE_AMOUNT"][$store["ID"]])) {
-                                echo $product["STORE_AMOUNT"][$store["ID"]];
-                            } else { ?>
-                                0
-                            <?php } ?>
+                            <?= $product["PRODUCT_NAME"] ?>
                         </td>
                         <td>
-                            <?php if (!empty($product["STORE_AMOUNT"][$store["ID"]])) {
-                                if ($store['IS_DEFAULT'] == 'Y' && $product["QUANTITY_RESERVED"] > 0) {
-                                    echo $product["STORE_AMOUNT"][$store["ID"]] - $product["QUANTITY_RESERVED"];
-                                } else {
+                            <?= $product["SKU_NAME"] ?>
+                        </td>
+                        <?php foreach ($storages as $store) { ?>
+                            <td>
+                                <?php if (!empty($product["STORE_AMOUNT"][$store["ID"]])) {
                                     echo $product["STORE_AMOUNT"][$store["ID"]];
-                                }
-                            } else { ?>
-                                0
-                            <?php } ?>
+                                } else { ?>
+                                    0
+                                <?php } ?>
+                            </td>
+                            <td>
+                                <?php if (!empty($product["STORE_AMOUNT"][$store["ID"]])) {
+                                    if ($store['IS_DEFAULT'] == 'Y' && $product["QUANTITY_RESERVED"] > 0) {
+                                        echo $product["STORE_AMOUNT"][$store["ID"]] - $product["QUANTITY_RESERVED"];
+                                    } else {
+                                        echo $product["STORE_AMOUNT"][$store["ID"]];
+                                    }
+                                } else { ?>
+                                    0
+                                <?php } ?>
+                            </td>
+                        <?php } ?>
+                        <td>
+                            <?= $product["QUANTITY_RESERVED"] ?>
+                        </td>
+                        <td>
+                            <?= $product["QUANTITY"] ?>
+                        </td>
+                        <td>
+                            <?= $product["TOTAL_QUANTITY"] ?>
                         </td>
                     <?php } ?>
-                    <td>
-                        <?= $product["QUANTITY_RESERVED"] ?>
-                    </td>
-                    <td>
-                        <?= $product["QUANTITY"] ?>
-                    </td>
-                    <td>
-                        <?= $product["TOTAL_QUANTITY"] ?>
-                    </td>
-                <?php } ?>
-            </tr>
-    <?php  }
-    } ?>
-</table>
+                </tr>
+            <?php }
+        } ?>
+    </table>
 <?php
 
 function getDataBySections(bool $hideZeroAmount, bool $showPictures = true, bool $showProductId = true)
@@ -234,10 +237,14 @@ function getDataBySections(bool $hideZeroAmount, bool $showPictures = true, bool
     $arReportData = [];
     $dbSections = CIBlockSection::GetList(["NAME" => "ASC"], ["IBLOCK_ID" => GOODS_IBLOCK_ID], false, ["ID"]);
     while ($section = $dbSections->Fetch()) {
-        $dbSectionElements = CIBlockElement::GetList(["name" => "ASC"], ["ACTIVE" => "Y", "IBLOCK_SECTION_ID" => $section["ID"]], false, false, ["IBLOCK_ID", "ID", "NAME", 'PREVIEW_PICTURE']);
+        $dbSectionElements = CIBlockElement::GetList(["name" => "ASC"],
+            ["ACTIVE" => "Y", "IBLOCK_SECTION_ID" => $section["ID"]],
+            false,
+            false,
+            ["IBLOCK_ID", "ID", "NAME", 'PREVIEW_PICTURE']);
 
         $sectionData = [
-            "NAME" => $section["NAME"],
+            "NAME"  => $section["NAME"],
             "GOODS" => [],
         ];
 
@@ -251,7 +258,9 @@ function getDataBySections(bool $hideZeroAmount, bool $showPictures = true, bool
 
             $sectionData["GOODS"] = array_merge($sectionData["GOODS"], $goods);
         }
-        if (empty($sectionData["GOODS"])) continue;
+        if (empty($sectionData["GOODS"])) {
+            continue;
+        }
         $arReportData[] = $sectionData;
     }
     return $arReportData;
@@ -261,12 +270,20 @@ function getDataByBrand(bool $hideZeroAmount, bool $showPictures = true, bool $s
 {
     $arReportData = [];
 
-    $dbBrands = CIBlockElement::GetList(['NAME' => 'ASC'], ['IBLOCK_ID' => BRANDS_IBLOCK_ID], false, false, ['ID', 'NAME']);
+    $dbBrands = CIBlockElement::GetList(['NAME' => 'ASC'],
+        ['IBLOCK_ID' => BRANDS_IBLOCK_ID],
+        false,
+        false,
+        ['ID', 'NAME']);
     while ($arBrand = $dbBrands->Fetch()) {
-        $dbBrandElements = CIBlockElement::GetList(["NAME" => "ASC"], ["ACTIVE" => "Y", "PROPERTY_BRAND" => $arBrand["ID"]], false, false, ["IBLOCK_ID", "ID", "NAME", 'PREVIEW_PICTURE']);
+        $dbBrandElements = CIBlockElement::GetList(["NAME" => "ASC"],
+            ["ACTIVE" => "Y", "PROPERTY_BRAND" => $arBrand["ID"]],
+            false,
+            false,
+            ["IBLOCK_ID", "ID", "NAME", 'PREVIEW_PICTURE']);
 
         $sectionData = [
-            "NAME" => $arBrand["NAME"],
+            "NAME"  => $arBrand["NAME"],
             "GOODS" => [],
         ];
 
@@ -360,8 +377,8 @@ function getRow(array $dbElement, bool $hideZeroAmount, bool $showPictures = tru
         }
 
         $productName = $dbElement["NAME"];
-        if($showProductId){
-            $productName.= ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>';
+        if ($showProductId) {
+            $productName .= ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>';
         }
 
         $product = [
@@ -414,13 +431,13 @@ function getRow(array $dbElement, bool $hideZeroAmount, bool $showPictures = tru
             }
 
             $productName = $dbElement["NAME"];
-            if($showProductId){
-                $productName.= ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>';
+            if ($showProductId) {
+                $productName .= ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>';
             }
 
             $skuName = $arSKU["NAME"];
-            if($showProductId){
-                $skuName.= ' <small style="color: #a7a7a7">ID: ' . $arSKU['ID'] . '</small>';
+            if ($showProductId) {
+                $skuName .= ' <small style="color: #a7a7a7">ID: ' . $arSKU['ID'] . '</small>';
             }
 
             $product = [
