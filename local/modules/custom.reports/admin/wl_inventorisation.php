@@ -143,7 +143,7 @@ $arReportData = match ($groupBy) {
                 Склад <?= $store["TITLE"] ?>
             </th>
             <th style="width: 50px;">
-                Склад <?= $store["TITLE"] ?> (с резервом)
+                Склад <?= $store["TITLE"] ?><br><small>(с&nbsp;резервом)</small>
             </th>
         <?php } ?>
         <th style="width: 50px;">
@@ -215,12 +215,7 @@ $arReportData = match ($groupBy) {
                     <td>
                         <?= $product["TOTAL_QUANTITY"] ?>
                     </td>
-                <?php } else { ?>
-                    <td colspan="7" style="padding-left: 15px;">
-                        <?= $product["PRODUCT_NAME"] ?>
-                    </td>
                 <?php } ?>
-
             </tr>
     <?php  }
     } ?>
