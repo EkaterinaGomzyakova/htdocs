@@ -8,6 +8,7 @@ use Bitrix\Sale\Delivery;
 use Bitrix\Sale\Order;
 use Bitrix\Sale\PaySystem;
 use Bitrix\Sale\Shipment;
+use Bitrix\Sale\Result;
 
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
     die();
