@@ -39,7 +39,7 @@ if (empty($_GET['groupBy'])) {
     $_GET['groupBy'] = 'section';
 }
 
-$groupBy = $request->get('groupBy');
+$groupBy = $request->get('groupBy') ?? 'none';
 $arReportData = match ($groupBy) {
     'section' => getDataBySections(
         hideZeroAmount: $hideZeroAmount,
