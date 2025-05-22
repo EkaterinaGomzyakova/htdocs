@@ -1,4 +1,4 @@
-<?
+<?php
 require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_admin_before.php");
 require_once($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/sale/include.php");
 
@@ -31,15 +31,30 @@ while ($arStore = $dbResultStore->Fetch()) {
     $storages[] = $arStore;
 }
 
+$request = Bitrix\Main\Context::getCurrent()->getRequest();
+$hideZeroAmount = $request->get('hideZeroAmount') === 'Y';
+$showPictures = $request->get('showPictures') === 'Y';
+
 if (empty($_GET['groupBy'])) {
     $_GET['groupBy'] = 'section';
 }
 
-if ($_GET['groupBy'] == 'section') {
-    $arReportData = getDataBySections();
-} elseif ($_GET['groupBy'] == 'brand') {
-    $arReportData = getDataByBrand();
-}
+$groupBy = $request->get('groupBy');
+$arReportData = match ($groupBy) {
+    'section' => getDataBySections(
+        hideZeroAmount: $hideZeroAmount,
+        showPictures  : $showPictures
+    ),
+    'brand'   => getDataByBrand(
+        hideZeroAmount: $hideZeroAmount,
+        showPictures  : $showPictures
+    ),
+    'none'    => getDataWithoutGroup(
+        hideZeroAmount: $hideZeroAmount,
+        showPictures  : $showPictures
+    )
+};
+
 ?>
 <style>
     .main-table {
@@ -71,7 +86,24 @@ if ($_GET['groupBy'] == 'section') {
 
 <form action="<?= $APPLICATION->GetCurPage() ?>" method="GET">
     <fieldset>
+        <legend>Общие:</legend>
+        <div>
+            <input type="checkbox"
+                   id="showPictures"
+                   name="showPictures"
+                   value="Y"
+                <?= $request->get('showPictures') === 'Y' ? 'checked' : '' ?>
+            >
+            <label for="showPictures">Показывать картинки</label>
+        </div>
+    </fieldset>
+    <fieldset>
         <legend>Группировать товары по:</legend>
+        <div>
+            <input type="radio" id="withoutGroup" name="groupBy"
+                   value="none" <?= $_GET['groupBy'] == 'none' ? 'checked' : '' ?>>
+            <label for="withoutGroup">Без группировки</label>
+        </div>
         <div>
             <input type="radio" id="section" name="groupBy" value="section" <?= $_GET['groupBy'] == 'section' ? 'checked' : '' ?>>
             <label for="section">Разделу</label>
@@ -95,17 +127,25 @@ if ($_GET['groupBy'] == 'section') {
 
 <table class="main-table">
     <tr>
+        <?php if ($showPictures) { ?>
         <th>
             Картинка
         </th>
+        <?php } ?>
         <th>
             Раздел/Товар
         </th>
-        <? foreach ($storages as $store) { ?>
+        <th>
+            SKU
+        </th>
+        <?php foreach ($storages as $store) { ?>
             <th style="width: 50px;">
                 Склад <?= $store["TITLE"] ?>
             </th>
-        <? } ?>
+            <th style="width: 50px;">
+                Склад <?= $store["TITLE"] ?> (с резервом)
+            </th>
+        <?php } ?>
         <th style="width: 50px;">
             Резерв
         </th>
@@ -117,41 +157,55 @@ if ($_GET['groupBy'] == 'section') {
         </th>
     </tr>
     <?php foreach ($arReportData as $section) { ?>
+        <?php if ($section['NAME']) { ?>
         <tr>
             <td colspan="7"><strong><?= $section["NAME"] ?></strong></td>
         </tr>
+        <?php } ?>
         <?php foreach ($section["GOODS"] as $product) { ?>
-            <tr <? if ($product['TOTAL_QUANTITY'] != $product['QUANTITY'] + $product['QUANTITY_RESERVED']) {
+            <tr <?php if ($product['TOTAL_QUANTITY'] != $product['QUANTITY'] + $product['QUANTITY_RESERVED']) {
                     echo 'class="red"';
                 } ?>>
-                <? if (in_array($product['TYPE'], [REPORT_PRODUCT_TYPE_SIMPLE, REPORT_PRODUCT_TYPE_SKU])) { ?>
-                    <?
+                <?php if (in_array($product['TYPE'], [REPORT_PRODUCT_TYPE_SIMPLE, REPORT_PRODUCT_TYPE_SKU])) { ?>
+                    <?php
                     $style = 'padding-left: 15px;';
                     if ($product['TYPE'] == REPORT_PRODUCT_TYPE_SKU) {
                         $style = "padding-left: 40px;";
                     }
                     ?>
+                    <?php if ($showPictures) { ?>
                     <td style="<?= $style ?>">
-                        <? if (!empty($product['IMAGE'])) { ?>
+                        <?php if (!empty($product['IMAGE'])) { ?>
                             <img src="<?= $product['IMAGE'] ?>" loading="lazy">
-                        <? } ?>
+                        <?php } ?>
                     </td>
+                    <?php } ?>
                     <td>
                         <?= $product["PRODUCT_NAME"] ?>
                     </td>
-                    <? foreach ($storages as $store) { ?>
+                    <td>
+                        <?= $product["SKU_NAME"] ?>
+                    </td>
+                    <?php foreach ($storages as $store) { ?>
                         <td>
-                            <? if (!empty($product["STORE_AMOUNT"][$store["ID"]])) {
+                            <?php if (!empty($product["STORE_AMOUNT"][$store["ID"]])) {
+                                echo $product["STORE_AMOUNT"][$store["ID"]];
+                            } else { ?>
+                                0
+                            <?php } ?>
+                        </td>
+                        <td>
+                            <?php if (!empty($product["STORE_AMOUNT"][$store["ID"]])) {
                                 if ($store['IS_DEFAULT'] == 'Y' && $product["QUANTITY_RESERVED"] > 0) {
-                                    echo $product["STORE_AMOUNT"][$store["ID"]] . ' <small><nobr>(С резервом: ' . ($product["STORE_AMOUNT"][$store["ID"]] - $product["QUANTITY_RESERVED"]) . ')</nobr></small>';
+                                    echo $product["STORE_AMOUNT"][$store["ID"]] - $product["QUANTITY_RESERVED"];
                                 } else {
                                     echo $product["STORE_AMOUNT"][$store["ID"]];
                                 }
                             } else { ?>
                                 0
-                            <? } ?>
+                            <?php } ?>
                         </td>
-                    <? } ?>
+                    <?php } ?>
                     <td>
                         <?= $product["QUANTITY_RESERVED"] ?>
                     </td>
@@ -161,11 +215,11 @@ if ($_GET['groupBy'] == 'section') {
                     <td>
                         <?= $product["TOTAL_QUANTITY"] ?>
                     </td>
-                <? } else { ?>
+                <?php } else { ?>
                     <td colspan="7" style="padding-left: 15px;">
                         <?= $product["PRODUCT_NAME"] ?>
                     </td>
-                <? } ?>
+                <?php } ?>
 
             </tr>
     <?php  }
@@ -173,7 +227,7 @@ if ($_GET['groupBy'] == 'section') {
 </table>
 <?php
 
-function getDataBySections()
+function getDataBySections(bool $hideZeroAmount, bool $showPictures)
 {
     $arReportData = [];
     $dbSections = CIBlockSection::GetList(["NAME" => "ASC"], ["IBLOCK_ID" => GOODS_IBLOCK_ID], false, ["ID"]);
@@ -186,81 +240,13 @@ function getDataBySections()
         ];
 
         while ($dbElement = $dbSectionElements->Fetch()) {
-            $arProduct = CCatalogProduct::GetByID($dbElement["ID"]);
+            $goods = getRow(
+                dbElement     : $dbElement,
+                hideZeroAmount: $hideZeroAmount,
+                showPictures  : $showPictures
+            );
 
-            if ($arProduct['TYPE'] != REPORT_PRODUCT_TYPE_WITH_SKU) {
-                $storeAmount = [];
-                $storeAmountSum = 0;
-                $arStoreProductFilter = [
-                    'PRODUCT_ID' => $dbElement['ID']
-                ];
-
-                $dbStoreProduct = CCatalogStoreProduct::GetList([], $arStoreProductFilter, false, false, ['ID', 'AMOUNT', 'STORE_ID']);
-
-                while ($arStoreProduct = $dbStoreProduct->Fetch()) {
-                    $storeAmount[$arStoreProduct['STORE_ID']] += intval($arStoreProduct['AMOUNT']);
-                    $storeAmountSum += intval($arStoreProduct['AMOUNT']);
-                }
-
-                if ($_GET['hideZeroAmount'] == "Y" && isAllZeros($storeAmount)) {
-                    continue;
-                }
-
-                $product = [
-                    'IMAGE' => CFile::GetPath($dbElement['PREVIEW_PICTURE']),
-                    "PRODUCT_NAME" => $dbElement["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>',
-                    "QUANTITY" => $arProduct["QUANTITY"],
-                    "QUANTITY_RESERVED" => $arProduct["QUANTITY_RESERVED"],
-                    "TOTAL_QUANTITY" => $arProduct["QUANTITY"] + $arProduct["QUANTITY_RESERVED"],
-                    "STORE_AMOUNT_SUM" => $storeAmountSum,
-                    "STORE_AMOUNT" => $storeAmount,
-                    "TYPE" => REPORT_PRODUCT_TYPE_SIMPLE
-                ];
-
-                $sectionData["GOODS"][] = $product;
-            } else {
-
-                $parentProduct = [
-                    "PRODUCT_NAME" => $dbElement["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>',
-                    "TYPE" => REPORT_PRODUCT_TYPE_WITH_SKU,
-                ];
-                $sectionData["GOODS"][] = $parentProduct;
-
-
-                $dbSKU = CIBlockElement::GetList([], ['IBLOCK_ID' => SKU_IBLOCK_ID, 'PROPERTY_CML2_LINK' => $dbElement['ID']], false, false, ['ID', 'IBLOCK_ID', 'NAME', 'QUANTITY', 'QUANTITY_RESERVED', 'PREVIEW_PICTURE']);
-                while ($arSKU = $dbSKU->Fetch()) {
-                    $storeAmount = [];
-                    $storeAmountSum = 0;
-
-                    $arStoreProductFilter = [
-                        'PRODUCT_ID' => $arSKU['ID']
-                    ];
-
-                    $dbStoreProduct = CCatalogStoreProduct::GetList([], $arStoreProductFilter, false, false, ['ID', 'AMOUNT', 'STORE_ID']);
-
-                    while ($arStoreProduct = $dbStoreProduct->Fetch()) {
-                        $storeAmount[$arStoreProduct['STORE_ID']] += intval($arStoreProduct['AMOUNT']);
-                        $storeAmountSum += intval($arStoreProduct['AMOUNT']);
-                    }
-
-                    if ($_GET['hideZeroAmount'] == "Y" && isAllZeros($storeAmount)) {
-                        continue;
-                    }
-
-                    $product = [
-                        'IMAGE' => CFile::GetPath($arSKU["PREVIEW_PICTURE"]),
-                        "PRODUCT_NAME" => $arSKU["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $arSKU['ID'] . '</small>',
-                        "QUANTITY" => $arSKU["QUANTITY"],
-                        "QUANTITY_2" => $arSKU["QUANTITY"],
-                        "QUANTITY_RESERVED" => $arSKU["QUANTITY_RESERVED"],
-                        "TOTAL_QUANTITY" => $arSKU["QUANTITY"] + $arSKU["QUANTITY_RESERVED"],
-                        "STORE_AMOUNT_SUM" => $storeAmountSum,
-                        "STORE_AMOUNT" => $storeAmount,
-                        "TYPE" => REPORT_PRODUCT_TYPE_SKU
-                    ];
-                    $sectionData["GOODS"][] = $product;
-                }
-            }
+            $sectionData["GOODS"] = array_merge($sectionData["GOODS"], $goods);
         }
         if (empty($sectionData["GOODS"])) continue;
         $arReportData[] = $sectionData;
@@ -268,7 +254,7 @@ function getDataBySections()
     return $arReportData;
 }
 
-function getDataByBrand()
+function getDataByBrand(bool $hideZeroAmount, bool $showPictures)
 {
     $arReportData = [];
 
@@ -282,94 +268,157 @@ function getDataByBrand()
         ];
 
         while ($dbElement = $dbBrandElements->Fetch()) {
-            $arProduct = CCatalogProduct::GetByID($dbElement["ID"]);
+            $goods = getRow(
+                dbElement     : $dbElement,
+                hideZeroAmount: $hideZeroAmount,
+                showPictures  : $showPictures
+            );
 
-            if ($arProduct['TYPE'] != REPORT_PRODUCT_TYPE_WITH_SKU) {
-                $storeAmount = [];
-                $storeAmountSum = 0;
-
-                $arStoreProductFilter = [
-                    'PRODUCT_ID' => $dbElement['ID']
-                ];
-
-                $dbStoreProduct = CCatalogStoreProduct::GetList([], $arStoreProductFilter, false, false, ['ID', 'AMOUNT', 'STORE_ID']);
-
-                while ($arStoreProduct = $dbStoreProduct->Fetch()) {
-                    $storeAmount[$arStoreProduct['STORE_ID']] += intval($arStoreProduct['AMOUNT']);
-                    $storeAmountSum += intval($arStoreProduct['AMOUNT']);
-                }
-
-                if ($_GET['hideZeroAmount'] == "Y" && isAllZeros($storeAmount)) {
-                    continue;
-                }
-
-                $product = [
-                    'IMAGE' => CFile::GetPath($dbElement['PREVIEW_PICTURE']),
-                    "PRODUCT_NAME" => $dbElement["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>',
-                    "QUANTITY" => $arProduct["QUANTITY"],
-                    "QUANTITY_RESERVED" => $arProduct["QUANTITY_RESERVED"],
-                    "TOTAL_QUANTITY" => $arProduct["QUANTITY"] + $arProduct["QUANTITY_RESERVED"],
-                    "STORE_AMOUNT_SUM" => $storeAmountSum,
-                    "STORE_AMOUNT" => $storeAmount,
-                    "TYPE" => REPORT_PRODUCT_TYPE_SIMPLE
-                ];
-
-                $sectionData["GOODS"][] = $product;
-            } else {
-
-                $parentProduct = [
-                    "PRODUCT_NAME" => $dbElement["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>',
-                    "TYPE" => REPORT_PRODUCT_TYPE_WITH_SKU,
-                ];
-                $sectionData["GOODS"][] = $parentProduct;
-
-
-                $dbSKU = CIBlockElement::GetList([], ['IBLOCK_ID' => SKU_IBLOCK_ID, 'PROPERTY_CML2_LINK' => $dbElement['ID']], false, false, ['ID', 'IBLOCK_ID', 'NAME', 'QUANTITY', 'QUANTITY_RESERVED', 'PREVIEW_PICTURE']);
-                while ($arSKU = $dbSKU->Fetch()) {
-                    $storeAmount = [];
-                    $storeAmountSum = 0;
-
-                    $arStoreProductFilter = [
-                        'PRODUCT_ID' => $arSKU['ID']
-                    ];
-
-                    $dbStoreProduct = CCatalogStoreProduct::GetList([], $arStoreProductFilter, false, false, ['ID', 'AMOUNT', 'STORE_ID']);
-
-                    while ($arStoreProduct = $dbStoreProduct->Fetch()) {
-                        $storeAmount[$arStoreProduct['STORE_ID']] += intval($arStoreProduct['AMOUNT']);
-                        $storeAmountSum += intval($arStoreProduct['AMOUNT']);
-                    }
-
-                    if ($_GET['hideZeroAmount'] == "Y" && isAllZeros($storeAmount)) {
-                        continue;
-                    }
-
-                    $product = [
-                        "IMAGE" => CFile::GetPath($arSKU['PREVIEW_PICTURE']),
-                        "PRODUCT_NAME" => $arSKU["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $arSKU['ID'] . '</small>',
-                        "QUANTITY" => $arSKU["QUANTITY"],
-                        "QUANTITY_2" => $arSKU["QUANTITY"],
-                        "QUANTITY_RESERVED" => $arSKU["QUANTITY_RESERVED"],
-                        "TOTAL_QUANTITY" => $arSKU["QUANTITY"] + $arSKU["QUANTITY_RESERVED"],
-                        "STORE_AMOUNT_SUM" => $storeAmountSum,
-                        "STORE_AMOUNT" => $storeAmount,
-                        "TYPE" => REPORT_PRODUCT_TYPE_SKU
-                    ];
-
-                    $sectionData["GOODS"][] = $product;
-                }
-            }
+            $sectionData["GOODS"] = array_merge($sectionData["GOODS"], $goods);
         }
-        if (empty($sectionData["GOODS"])) continue;
+        if (empty($sectionData["GOODS"])) {
+            continue;
+        }
         $arReportData[] = $sectionData;
     }
 
     return $arReportData;
 }
 
+/**
+ * @param bool $hideZeroAmount
+ * @param bool $showPictures
+ *
+ * @return array
+ */
+function getDataWithoutGroup(bool $hideZeroAmount, bool $showPictures): array
+{
+    $arReportData = [];
+    $dbElements = CIBlockElement::GetList(["name" => "ASC"],
+        ["ACTIVE" => "Y", "IBLOCK_ID" => GOODS_IBLOCK_ID],
+        false,
+        false,
+        ["IBLOCK_ID", "ID", "NAME", 'PREVIEW_PICTURE']);
+    $sectionData = [
+        "NAME"  => null,
+        "GOODS" => [],
+    ];
+    while ($dbElement = $dbElements->Fetch()) {
+        $goods = getRow(
+            dbElement     : $dbElement,
+            hideZeroAmount: $hideZeroAmount,
+            showPictures  : $showPictures
+        );
+
+        $sectionData["GOODS"] = array_merge($sectionData["GOODS"], $goods);
+    }
+    $arReportData[] = $sectionData;
+    return $arReportData;
+}
+
 function isAllZeros(array $arr): bool
 {
-    return array_filter($arr, fn ($num) => $num !== 0) === [];
+    return array_filter($arr, fn($num) => $num !== 0) === [];
+}
+
+/**
+ * @param array $dbElement
+ * @param bool  $hideZeroAmount
+ * @param bool  $showPictures
+ *
+ * @return array
+ */
+function getRow(array $dbElement, bool $hideZeroAmount, bool $showPictures = false): array
+{
+    $result = [];
+    $arProduct = CCatalogProduct::GetByID($dbElement["ID"]);
+    if ($arProduct['TYPE'] != REPORT_PRODUCT_TYPE_WITH_SKU) {
+        $storeAmount = [];
+        $storeAmountSum = 0;
+        $arStoreProductFilter = [
+            'PRODUCT_ID' => $dbElement['ID'],
+        ];
+
+        $dbStoreProduct = CCatalogStoreProduct::GetList([],
+            $arStoreProductFilter,
+            false,
+            false,
+            ['ID', 'AMOUNT', 'STORE_ID']);
+
+        while ($arStoreProduct = $dbStoreProduct->Fetch()) {
+            $storeAmount[$arStoreProduct['STORE_ID']] += intval($arStoreProduct['AMOUNT']);
+            $storeAmountSum += intval($arStoreProduct['AMOUNT']);
+        }
+
+        if ($hideZeroAmount && isAllZeros($storeAmount)) {
+            return $result;
+        }
+
+        $product = [
+            'IMAGE'             => $showPictures ? CFile::GetPath($dbElement['PREVIEW_PICTURE']) : null,
+            "PRODUCT_NAME"      => $dbElement["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>',
+            "SKU_NAME"          => null,
+            "QUANTITY"          => $arProduct["QUANTITY"],
+            "QUANTITY_RESERVED" => $arProduct["QUANTITY_RESERVED"],
+            "TOTAL_QUANTITY"    => $arProduct["QUANTITY"] + $arProduct["QUANTITY_RESERVED"],
+            "STORE_AMOUNT_SUM"  => $storeAmountSum,
+            "STORE_AMOUNT"      => $storeAmount,
+            "TYPE"              => REPORT_PRODUCT_TYPE_SIMPLE,
+        ];
+
+        $result[] = $product;
+    } else {
+        $parentProduct = [
+            "PRODUCT_NAME" => $dbElement["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>',
+            "TYPE"         => REPORT_PRODUCT_TYPE_WITH_SKU,
+        ];
+        $result[] = $parentProduct;
+
+        $dbSKU = CIBlockElement::GetList([],
+            ['IBLOCK_ID' => SKU_IBLOCK_ID, 'PROPERTY_CML2_LINK' => $dbElement['ID']],
+            false,
+            false,
+            ['ID', 'IBLOCK_ID', 'NAME', 'QUANTITY', 'QUANTITY_RESERVED', 'PREVIEW_PICTURE']);
+
+        while ($arSKU = $dbSKU->Fetch()) {
+            $storeAmount = [];
+            $storeAmountSum = 0;
+
+            $arStoreProductFilter = [
+                'PRODUCT_ID' => $arSKU['ID'],
+            ];
+
+            $dbStoreProduct = CCatalogStoreProduct::GetList([],
+                $arStoreProductFilter,
+                false,
+                false,
+                ['ID', 'AMOUNT', 'STORE_ID']);
+
+            while ($arStoreProduct = $dbStoreProduct->Fetch()) {
+                $storeAmount[$arStoreProduct['STORE_ID']] += intval($arStoreProduct['AMOUNT']);
+                $storeAmountSum += intval($arStoreProduct['AMOUNT']);
+            }
+
+            if ($hideZeroAmount && isAllZeros($storeAmount)) {
+                continue;
+            }
+
+            $product = [
+                'IMAGE'             => $showPictures ? CFile::GetPath($arSKU["PREVIEW_PICTURE"]) : null,
+                "PRODUCT_NAME"      => $dbElement["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $dbElement['ID'] . '</small>',
+                "SKU_NAME"          => $arSKU["NAME"] . ' <small style="color: #a7a7a7">ID: ' . $arSKU['ID'] . '</small>',
+                "QUANTITY"          => $arSKU["QUANTITY"],
+                "QUANTITY_RESERVED" => $arSKU["QUANTITY_RESERVED"],
+                "TOTAL_QUANTITY"    => $arSKU["QUANTITY"] + $arSKU["QUANTITY_RESERVED"],
+                "STORE_AMOUNT_SUM"  => $storeAmountSum,
+                "STORE_AMOUNT"      => $storeAmount,
+                "TYPE"              => REPORT_PRODUCT_TYPE_SKU,
+            ];
+            $result[] = $product;
+        }
+    }
+
+    return $result;
 }
 
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/epilog_admin.php");
