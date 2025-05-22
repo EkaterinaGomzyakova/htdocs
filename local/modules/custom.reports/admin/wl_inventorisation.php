@@ -152,9 +152,11 @@ $arReportData = match ($groupBy) {
                 <th style="width: 50px;">
                     Склад <?= $store["TITLE"] ?>
                 </th>
+                <?php if ($store['IS_DEFAULT'] === 'Y') { ?>
                 <th style="width: 50px;">
-                    Склад <?= $store["TITLE"] ?><br><small>(с&nbsp;резервом)</small>
+                    Склад <?= $store["TITLE"] ?> <small>(с&nbsp;резервом)</small>
                 </th>
+                <?php } ?>
             <?php } ?>
             <th style="width: 50px;">
                 Резерв
@@ -204,17 +206,20 @@ $arReportData = match ($groupBy) {
                                     0
                                 <?php } ?>
                             </td>
-                            <td>
-                                <?php if (!empty($product["STORE_AMOUNT"][$store["ID"]])) {
-                                    if ($store['IS_DEFAULT'] == 'Y' && $product["QUANTITY_RESERVED"] > 0) {
-                                        echo $product["STORE_AMOUNT"][$store["ID"]] - $product["QUANTITY_RESERVED"];
+                            <?php if ($store['IS_DEFAULT'] === 'Y') { ?>
+                                <td>
+                                    <?php
+                                    if (!empty($product["STORE_AMOUNT"][$store["ID"]])) {
+                                        if ($product["QUANTITY_RESERVED"] > 0) {
+                                            echo $product["STORE_AMOUNT"][$store["ID"]] - $product["QUANTITY_RESERVED"];
+                                        } else {
+                                            echo $product["STORE_AMOUNT"][$store["ID"]];
+                                        }
                                     } else {
-                                        echo $product["STORE_AMOUNT"][$store["ID"]];
-                                    }
-                                } else { ?>
-                                    0
-                                <?php } ?>
-                            </td>
+                                        echo '0';
+                                    } ?>
+                                </td>
+                            <?php } ?>
                         <?php } ?>
                         <td>
                             <?= $product["QUANTITY_RESERVED"] ?>
