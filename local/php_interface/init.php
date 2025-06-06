@@ -34,6 +34,7 @@ $eventManager->addEventHandler('main', 'OnBeforeUserRegister', [WL\UserHandlers:
 $eventManager->addEventHandler('main', 'OnAfterUserRegister', [WL\UserHandlers::class, 'OnAfterUserRegister']);
 $eventManager->addEventHandler('main', 'OnAdminContextMenuShow', [WL\MainHandlers::class, 'OnAdminContextMenuShow']);
 $eventManager->addEventHandler('main', 'OnBeforeProlog', [WL\Handlers\Main::class, 'OnBeforeProlog']);
+$eventManager->addEventHandler('main', 'OnBeforeUserUpdate', [WL\Handlers\Main::class, 'OnBeforeUserUpdateHandler']);
 $eventManager->addEventHandler("main", "OnBeforeEventAdd", [WL\Handlers\Catalog::class, 'sendOnSubscribeSubmit']);
 
 // модуль iblock

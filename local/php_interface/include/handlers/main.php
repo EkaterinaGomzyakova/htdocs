@@ -15,4 +15,12 @@ class Main
             Application::getInstance()->getContext()->getResponse()->addCookie($cookie);
         }
     }
+
+    public static function OnBeforeUserUpdateHandler(&$arFields)
+	{
+		$arUser = \CUser::GetByID($arFields['ID'])->fetch();
+        if(strlen($arUser['PERSONAL_PHONE']) > 0) {
+            $arFields['PERSONAL_MOBILE'] = $arUser['PERSONAL_PHONE'];
+        }
+	}
 }
