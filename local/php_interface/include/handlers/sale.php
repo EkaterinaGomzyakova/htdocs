@@ -2,20 +2,21 @@
 
 namespace WL\Handlers;
 
-use Bitrix\Main\Application;
 use Bitrix\Main\Config\Option;
 use Bitrix\Main\Context;
 use Bitrix\Main\Event;
-use Bitrix\Main\EventResult;
 use Bitrix\Main\Loader;
 use Bitrix\Main\Web\Cookie;
+use Bitrix\Sale as BitrixSale;
 use CSaleDiscount;
 use CSaleUserAccount;
 use CUser;
 use Exception;
+use Throwable;
+use WL\OnecLoyalty\Actions\AccrueBonusAction;
+use WL\OnecLoyalty\Tools\Log;
 use WL\Order;
 use WL\SnailShop;
-use Bitrix\Sale as BitrixSale;
 
 class Sale
 {
@@ -218,6 +219,7 @@ class Sale
      */
     public static function OnSaleOrderPaid(Event $event)
     {
+        /** @var BitrixSale\Order $order */
         $order = $event->getParameter("ENTITY");
         Loader::includeModule('sale');
 
@@ -285,6 +287,17 @@ class Sale
                                         $descriptionForUpdateAccount,
                                         $orderID
                                     );
+
+                                    if (Loader::includeModule('wl.onec_loyalty')) {
+                                        try {
+                                            (new AccrueBonusAction())->run(
+                                                userId: $userId,
+                                                sum   : $referalNumberPoints
+                                            );
+                                        } catch (Throwable $exception) {
+                                            Log::getInstance()->exception($exception);
+                                        }
+                                    }
                                 }
                             }
                         }
