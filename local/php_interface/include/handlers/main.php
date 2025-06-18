@@ -4,6 +4,8 @@ namespace WL\Handlers;
 
 use Bitrix\Main\Application;
 use Bitrix\Main\Web\Cookie;
+use Bitrix\Main\PhoneNumber\Format;
+use Bitrix\Main\PhoneNumber\Parser;
 
 class Main
 {
@@ -20,7 +22,8 @@ class Main
 	{
 		$arUser = \CUser::GetByID($arFields['ID'])->fetch();
         if(strlen($arUser['PERSONAL_PHONE']) > 0) {
-            $arFields['PERSONAL_MOBILE'] = $arUser['PERSONAL_PHONE'];
+            $parsedPhone = Parser::getInstance()->parse($arUser['PERSONAL_PHONE']);
+            $arFields['PERSONAL_MOBILE'] = $parsedPhone->format(Format::E164);
         }
 	}
 }

@@ -167,6 +167,9 @@ $arReportData = match ($groupBy) {
             <th style="width: 50px;">
                 Остаток <small>по данным из документов</small>
             </th>
+            <th style="width: 50px;">
+                Закупочная цена
+            </th>
         </tr>
         <?php foreach ($arReportData as $section) { ?>
             <?php if ($section['NAME']) { ?>
@@ -229,6 +232,9 @@ $arReportData = match ($groupBy) {
                         </td>
                         <td>
                             <?= $product["TOTAL_QUANTITY"] ?>
+                        </td>
+                        <td>
+                            <?= $product["PURCHASING_PRICE"] ?>
                         </td>
                     <?php } ?>
                 </tr>
@@ -396,6 +402,7 @@ function getRow(array $dbElement, bool $hideZeroAmount, bool $showPictures = tru
             "STORE_AMOUNT_SUM"  => $storeAmountSum,
             "STORE_AMOUNT"      => $storeAmount,
             "TYPE"              => REPORT_PRODUCT_TYPE_SIMPLE,
+            "PURCHASING_PRICE"  => $arProduct['PURCHASING_PRICE'],
         ];
 
         $result[] = $product;
@@ -410,7 +417,7 @@ function getRow(array $dbElement, bool $hideZeroAmount, bool $showPictures = tru
             ['IBLOCK_ID' => SKU_IBLOCK_ID, 'PROPERTY_CML2_LINK' => $dbElement['ID']],
             false,
             false,
-            ['ID', 'IBLOCK_ID', 'NAME', 'QUANTITY', 'QUANTITY_RESERVED', 'PREVIEW_PICTURE']);
+            ['ID', 'IBLOCK_ID', 'NAME', 'QUANTITY', 'QUANTITY_RESERVED', 'PREVIEW_PICTURE', 'PURCHASING_PRICE']);
 
         while ($arSKU = $dbSKU->Fetch()) {
             $storeAmount = [];
@@ -455,6 +462,7 @@ function getRow(array $dbElement, bool $hideZeroAmount, bool $showPictures = tru
                 "STORE_AMOUNT_SUM"  => $storeAmountSum,
                 "STORE_AMOUNT"      => $storeAmount,
                 "TYPE"              => REPORT_PRODUCT_TYPE_SKU,
+                "PURCHASING_PRICE"  => $arSKU['PURCHASING_PRICE'],
             ];
             $result[] = $product;
         }

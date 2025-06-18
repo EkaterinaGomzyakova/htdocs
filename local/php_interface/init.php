@@ -39,6 +39,7 @@ $eventManager->addEventHandler("main", "OnBeforeEventAdd", [WL\Handlers\Catalog:
 
 // модуль iblock
 $eventManager->addEventHandler('iblock', 'OnIBlockPropertyBuildList', [Clanbeauty\Properties\BasketRule::class, 'GetUserTypeDescription']);
+$eventManager->addEventHandler('iblock', 'OnBeforeIBlockElementUpdate', [Clanbeauty\IblockHandlers::class, 'PreventImageDeletion']);
 $eventManager->addEventHandler('iblock', 'OnAfterIBlockElementUpdate', [Clanbeauty\IblockHandlers::class, 'OnAfterIBlockElementUpdate']);
 $eventManager->addEventHandler('iblock', 'OnAfterIBlockElementAdd', [Clanbeauty\IblockHandlers::class, 'OnAfterIBlockElementAdd']);
 
