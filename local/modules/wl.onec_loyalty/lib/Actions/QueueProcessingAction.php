@@ -50,7 +50,15 @@ class QueueProcessingAction
                 $method = MethodEnum::tryFrom($row->getMethod());
                 $params = $row->getParams();
                 if ($method) {
+                    $this->loyalty->sendRequest(
+                        method: MethodEnum::unlockclientbonuses3_0,
+                        params: $params
+                    );
                     $resultRow = $this->loyalty->sendRequest(method: $method, params: $params);
+                    $this->loyalty->sendRequest(
+                        method: MethodEnum::unlockclientbonuses3_0,
+                        params: $params
+                    );
                 }
 
                 $row->setDateExec(new DateTime());

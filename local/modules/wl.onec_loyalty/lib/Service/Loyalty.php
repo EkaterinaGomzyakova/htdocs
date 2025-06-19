@@ -77,6 +77,10 @@ class Loyalty
      */
     public function getClientBonuses(string $phone): Result
     {
+        $this->sendRequest(
+            method: MethodEnum::unlockclientbonuses3_0,
+            params: ['Phone' => $phone]
+        );
         $result = $this->sendRequest(
             method: MethodEnum::getclientbonuses,
             params: ['Phone' => $phone]
