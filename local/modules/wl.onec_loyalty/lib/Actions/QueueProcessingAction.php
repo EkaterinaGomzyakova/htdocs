@@ -82,10 +82,11 @@ class QueueProcessingAction
 
                 switch ($method) {
                     case MethodEnum::getclientbonuses:
-                        if (!$resultRow['ClientNotFound'] && empty($resultRow['ErrorMessage'])) {
+                        $data = $resultRow->getData();
+                        if ($data['ClientNotFound'] === false && empty($data['ErrorMessage'])) {
                             $this->updateBonuses(
                                 userId        : $row->getUserId(),
-                                count         : $resultRow['BonusCount'],
+                                count         : $data['BonusCount'],
                                 currentBalance: $row->getAccount()->getCurrentBudget()
                             );
                         }
