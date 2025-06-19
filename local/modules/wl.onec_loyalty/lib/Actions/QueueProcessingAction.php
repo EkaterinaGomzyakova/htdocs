@@ -50,7 +50,15 @@ class QueueProcessingAction
                 $method = MethodEnum::tryFrom($row->getMethod());
                 $params = $row->getParams();
                 if ($method) {
+                    $this->loyalty->sendRequest(
+                        method: MethodEnum::unlockclientbonuses3_0,
+                        params: $params
+                    );
                     $resultRow = $this->loyalty->sendRequest(method: $method, params: $params);
+                    $this->loyalty->sendRequest(
+                        method: MethodEnum::unlockclientbonuses3_0,
+                        params: $params
+                    );
                 }
 
                 $row->setDateExec(new DateTime());
@@ -74,10 +82,11 @@ class QueueProcessingAction
 
                 switch ($method) {
                     case MethodEnum::getclientbonuses:
-                        if (!$resultRow['ClientNotFound'] && empty($resultRow['ErrorMessage'])) {
+                        $data = $resultRow->getData();
+                        if ($data['ClientNotFound'] === false && empty($data['ErrorMessage'])) {
                             $this->updateBonuses(
                                 userId        : $row->getUserId(),
-                                count         : $resultRow['BonusCount'],
+                                count         : $data['BonusCount'],
                                 currentBalance: $row->getAccount()->getCurrentBudget()
                             );
                         }
