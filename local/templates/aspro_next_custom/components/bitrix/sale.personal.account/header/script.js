@@ -38,12 +38,6 @@ class BonusPoints extends HTMLElement {
 
   render () {
     this.classList.add('bonus-points')
-    if (this._isActual) {
-      this.classList.remove('bonus-points__wait')
-    } else {
-      this.classList.add('bonus-points__wait')
-    }
-
     //language=HTML
     this.innerHTML = `${this._value}`
   }
