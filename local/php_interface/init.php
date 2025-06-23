@@ -56,3 +56,4 @@ $eventManager->addEventHandler('catalog', 'Bitrix\Catalog\Price::OnAfterAdd', [W
 $eventManager->addEventHandler('catalog', 'Bitrix\Catalog\Price::OnAfterUpdate', [WL\Handlers\Catalog::class, 'onPriceUpdate']);
 $eventManager->addEventHandler('catalog', 'Bitrix\Catalog\Model\Product::OnAfterAdd', [WL\Handlers\Catalog::class, 'onProductUpdate']);
 $eventManager->addEventHandler('catalog', 'Bitrix\Catalog\Model\Product::OnAfterUpdate', [WL\Handlers\Catalog::class, 'onProductUpdate']);
+$eventManager->addEventHandler('catalog', 'OnBeforeGroupUpdate', [WL\Handlers\Catalog::class, 'StopPriceRename']);

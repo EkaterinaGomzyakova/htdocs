@@ -82,4 +82,10 @@ class Catalog
 
         return true;
     }
+
+    public static function StopPriceRename($ID, &$arFields)
+    {
+    return false;// Предотвращаем изменение кода типа цен
+    }
+
 }

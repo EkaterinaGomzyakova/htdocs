@@ -72,13 +72,6 @@ class Check extends CBitrixComponent implements Controllerable
 
 
 		$timeStart = microtime(true);
-		$this->arResult['TEST']["ORDERS_UNSHIPPED_IN_TWO_DAYS"]["NAME"] = "Заказы не отгружены в течение двух дней после оплаты";
-		$this->arResult['TEST']["ORDERS_UNSHIPPED_IN_TWO_DAYS"]["VALUE"] = $this->checkOrdersUnshippedInTwoDays();
-		$time = microtime(true) - $timeStart;
-		$this->arResult['TEST']["ORDERS_UNSHIPPED_IN_TWO_DAYS"]["TIME"] = $time;
-
-
-		$timeStart = microtime(true);
 		$this->arResult['TEST']["UNPUBLISHED_COMMENTS"]["NAME"] = "Неопубликованные комментарии";
 		$this->arResult['TEST']["UNPUBLISHED_COMMENTS"]["VALUE"] = $this->checkUnpublishedComments();
 		$time = microtime(true) - $timeStart;
@@ -97,20 +90,6 @@ class Check extends CBitrixComponent implements Controllerable
 		$this->arResult['TEST']["ARTICLES_LATE_PUBLISHING"]["VALUE"] = $this->checkArticlesLong();
 		$time = microtime(true) - $timeStart;
 		$this->arResult['TEST']["ARTICLES_LATE_PUBLISHING"]['TIME'] = $time;
-
-
-		$timeStart = microtime(true);
-		$this->arResult['TEST']["ORDERS_COMPLETED_UNPAID"]["NAME"] = "Не оплаченные выполненные заказы";
-		$this->arResult['TEST']["ORDERS_COMPLETED_UNPAID"]["VALUE"] = $this->checkOrdersCompletedUnpaid();
-		$time = microtime(true) - $timeStart;
-		$this->arResult['TEST']["ORDERS_COMPLETED_UNPAID"]["TIME"] = $time;
-
-
-		$timeStart = microtime(true);
-		$this->arResult['TEST']["ORDERS_COMPLETED_UNSHIPPED"]["NAME"] = "Не отгруженные выполненные заказы";
-		$this->arResult['TEST']["ORDERS_COMPLETED_UNSHIPPED"]["VALUE"] = $this->checkOrdersCompletedUnloaded();
-		$time = microtime(true) - $timeStart;
-		$this->arResult['TEST']["ORDERS_COMPLETED_UNSHIPPED"]['TIME'] = $time;
 
 
 		$timeStart = microtime(true);
@@ -189,6 +168,12 @@ class Check extends CBitrixComponent implements Controllerable
 		$this->arResult['TEST']["GOODS_WITHOUT_SCOPE_OF_APPLICATION"]["VALUE"] = $this->checkGoodsWithoutScopeOffApplication();
 		$time = microtime(true) - $timeStart;
 		$this->arResult['TEST']["GOODS_WITHOUT_SCOPE_OF_APPLICATION"]['TIME'] = $time;
+
+		$timeStart = microtime(true);
+		$this->arResult['TEST']["GOODS_WITHOUT_BRAND"]["NAME"] = "Активные товары, где не заполнен бренд";
+		$this->arResult['TEST']["GOODS_WITHOUT_BRAND"]["VALUE"] = $this->checkGoodsWithoutBrand();
+		$time = microtime(true) - $timeStart;
+		$this->arResult['TEST']["GOODS_WITHOUT_BRAND"]['TIME'] = $time;
 
 
 		$timeStart = microtime(true);
@@ -343,51 +328,6 @@ class Check extends CBitrixComponent implements Controllerable
 
 		while ($arReceipt = $dbReceipts->fetch()) {
 			$arItems[] = ['name' => "Чек по заказу " . $arReceipt['ORDER_ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $arReceipt['ORDER_ID']];
-		}
-
-		$result = [
-			'isSuccess' => empty($arItems),
-			'items' => $arItems,
-			'methodName' => __FUNCTION__,
-		];
-
-		return $result;
-	}
-
-
-	/**
-	 * Не отгруженные выполненные заказы
-	 * @return array
-	 */
-	public static function checkOrdersUnshippedInTwoDays(): array
-	{
-		$arItems = [];
-		$arDeliveryServices = [];
-		$dbDeliveryServices = \Bitrix\Sale\Delivery\Services\Table::getList([
-			'filter' => [
-				'ACTIVE' => 'Y',
-				'=CLASS_NAME' => [
-					'\Bitrix\Sale\Delivery\Services\AutomaticProfile',
-					'\Sale\Handlers\Delivery\RussianpostHandler',
-					'\Sale\Handlers\Delivery\RussianpostProfile',
-					'\Sale\Handlers\Delivery\AreaDeliveryHandler'
-				]
-			],
-			'select' => ['ID'],
-		]);
-
-		while ($arDelivery = $dbDeliveryServices->fetch()) {
-			$arDeliveryServices[] = $arDelivery['ID'];
-		}
-
-		$arSelect = ["ID"];
-		$arFilter = ["DEDUCTED" => "N", '<=DATE_PAYED' => date('d.m.Y', strtotime('-2 days')), 'PAYED' => 'Y', 'DELIVERY_ID' => $arDeliveryServices];
-		$db_sales = Order::getList([
-			'filter' => $arFilter,
-			'select' => $arSelect,
-		]);
-		while ($ob = $db_sales->Fetch()) {
-			$arItems[] = ['name' => $ob['ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $ob['ID']];
 		}
 
 		$result = [
@@ -786,6 +726,31 @@ class Check extends CBitrixComponent implements Controllerable
 	}
 
 	/**
+	 * Имя товара, где не заполнен бренд
+	 * @return array
+	 */
+	public static function checkGoodsWithoutBrand(): array
+	{
+		$arItems = [];
+
+		$arSelect = ["ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "NAME", 'DETAIL_PAGE_URL'];
+		$arFilter = ["IBLOCK_ID" => GOODS_IBLOCK_ID, "ACTIVE" => "Y", "SECTION_GLOBAL_ACTIVE" => 'Y', "PROPERTY_BRAND" => false];
+		$res = CIBlockElement::GetList([], $arFilter, false, false, $arSelect);
+		while ($ob = $res->GetNextElement()) {
+			$arFields = $ob->GetFields();
+			$arItems[] = ['name' => $arFields['NAME'], 'url' => CIBlock::GetAdminElementEditLink($arFields['IBLOCK_ID'], $arFields['ID'])];
+		}
+
+		$result = [
+			'isSuccess' => empty($arItems),
+			'items' => $arItems,
+			'methodName' => __FUNCTION__,
+		];
+
+		return $result;
+	}
+
+	/**
 	 * Имя товара, где не заполнена область применения для всех разделов кроме: Патчи, Архив, Подарочные сертификаты, Аксессуары, Для волос, Для тела
 	 * @return array
 	 */
@@ -937,54 +902,6 @@ class Check extends CBitrixComponent implements Controllerable
 		return $result;
 	}
 
-
-	/**
-	 * Не оплаченные выполненные заказы
-	 * @return array
-	 */
-	public static function checkOrdersCompletedUnpaid(): array
-	{
-		$arItems = [];
-
-		$arFilter = ["PAYED" => "N", "STATUS_ID" => "F", '>DATE_INSERT' => date('d.m.Y', strtotime('-1 month'))];
-		$arOrders = Order::loadByFilter(['filter' => $arFilter]);
-
-		foreach ($arOrders as $d7order) {
-			$arItems[] = ['name' => $d7order->getId(), 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $d7order->getId()];
-		}
-
-		$result = [
-			'isSuccess' => empty($arItems),
-			'items' => $arItems,
-			'methodName' => __FUNCTION__,
-		];
-
-		return $result;
-	}
-
-
-	/**
-	 * Не отгруженные выполненные заказы
-	 * @return array
-	 */
-	public static function checkOrdersCompletedUnloaded(): array
-	{
-		$arItems = [];
-
-		$arFilter = ["DEDUCTED" => "N", "STATUS_ID" => "F", '>DATE_INSERT' => date('d.m.Y', strtotime('-1 month'))];
-		$arOrders = Order::loadByFilter(['filter' => $arFilter]);
-		foreach ($arOrders as $d7order) {
-			$arItems[] = ['name' => $d7order->getId(), 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $d7order->getId()];
-		}
-
-		$result = [
-			'isSuccess' => empty($arItems),
-			'items' => $arItems,
-			'methodName' => __FUNCTION__,
-		];
-
-		return $result;
-	}
 
 	/**
 	 * Заказы с неверными суммами оплат и отсутствующим флагом оплачено
