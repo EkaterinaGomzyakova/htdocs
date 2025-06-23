@@ -19,13 +19,13 @@ class CatalogHelpers
                 ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'ID' => $id],
                 false,
                 false,
-                ['ID', 'IBLOCK_ID', 'ACTIVE', 'PROPERTY_BRAND', 'PROPERTY_CML2_MANUFACTURER']
+                ['ID', 'IBLOCK_ID', 'ACTIVE', 'PROPERTY_BRAND', 'PROPERTY_BRAND_TEXT']
             )->fetch();
 
             //Автопривязка бренда
             try {
                 $brandId = null;
-                $brandName = trim($item['PROPERTY_CML2_MANUFACTURER_VALUE']);
+                $brandName = trim($item['PROPERTY_BRAND_TEXT_VALUE']);
                 if ($brandName) {
                     $iblockId = IblockUtils::getIdByCode('aspro_next_brands');
                     if (!$iblockId) {
