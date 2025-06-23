@@ -40,7 +40,7 @@ $eventManager->addEventHandler("main", "OnBeforeEventAdd", [WL\Handlers\Catalog:
 // модуль iblock
 $eventManager->addEventHandler('iblock', 'OnIBlockPropertyBuildList', [Clanbeauty\Properties\BasketRule::class, 'GetUserTypeDescription']);
 $eventManager->addEventHandler('iblock', 'OnBeforeIBlockElementUpdate', [Clanbeauty\IblockHandlers::class, 'PreventImageDeletion']);
-$eventManager->addEventHandler('iblock', 'OnBeforeIBlockElementUpdate', 'OnBeforeIBlockElementUpdateFn');
+$eventManager->addEventHandler('iblock', 'OnBeforeIBlockElementUpdate', [Clanbeauty\IblockHandlers::class, 'OnBeforeIBlockElementUpdate']);
 $eventManager->addEventHandler('iblock', 'OnAfterIBlockElementUpdate', [Clanbeauty\IblockHandlers::class, 'OnAfterIBlockElementUpdate']);
 $eventManager->addEventHandler('iblock', 'OnAfterIBlockElementAdd', [Clanbeauty\IblockHandlers::class, 'OnAfterIBlockElementAdd']);
 $eventManager->addEventHandler('iblock', 'OnBeforeIBlockSectionUpdate', [Clanbeauty\IblockHandlers::class, 'OnBeforeIBlockSectionUpdate']);
@@ -59,9 +59,3 @@ $eventManager->addEventHandler('catalog', 'Bitrix\Catalog\Price::OnAfterUpdate',
 $eventManager->addEventHandler('catalog', 'Bitrix\Catalog\Model\Product::OnAfterAdd', [WL\Handlers\Catalog::class, 'onProductUpdate']);
 $eventManager->addEventHandler('catalog', 'Bitrix\Catalog\Model\Product::OnAfterUpdate', [WL\Handlers\Catalog::class, 'onProductUpdate']);
 $eventManager->addEventHandler('catalog', 'OnBeforeGroupUpdate', [WL\Handlers\Catalog::class, 'StopPriceRename']);
-
-
-function OnBeforeIBlockElementUpdateFn($arField)
-{
-    AddMessage2Log($arField);
-}
