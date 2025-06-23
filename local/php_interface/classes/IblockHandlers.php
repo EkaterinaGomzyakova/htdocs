@@ -3,6 +3,7 @@
 namespace Clanbeauty;
 
 use CIBlockElement;
+use CIBlockSection;
 
 class IblockHandlers
 {
@@ -33,7 +34,11 @@ class IblockHandlers
     {
         switch ($arFields['IBLOCK_ID']) {
             case GOODS_IBLOCK_ID:
-                if ($arFields['CODE'] === GIFT_CODE) {
+                $originElement = CIBlockElement::GetList(
+                    arFilter: ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'ID' => $arFields['ID']],
+                    arSelectFields: ['ID', 'CODE']
+                )->Fetch();
+                if ($originElement['CODE'] === GIFT_CODE) {
                     self::preventDeactivation($arFields);
                 }
                 break;
@@ -58,7 +63,11 @@ class IblockHandlers
     {
         switch ($arParams['IBLOCK_ID']) {
             case GOODS_IBLOCK_ID:
-                if ($arParams['CODE'] === GIFT_SECTION_CODE) {
+                $originElement = CIBlockSection::GetList(
+                    arFilter: ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'ID' => $arParams['ID']],
+                    arSelect: ['ID', 'CODE']
+                )->Fetch();
+                if ($originElement['CODE'] === GIFT_SECTION_CODE) {
                     self::preventDeactivation($arParams);
                 }
                 break;
