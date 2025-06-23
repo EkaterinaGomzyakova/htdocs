@@ -40,3 +40,7 @@ define('CUMULATIVE_DISCOUNT_EXCLUDE_BRANDS_ID_ARRAY',
  * */
 define('DADATA_API_KEY', 'b55ec42d93f76c6a1edde93adcb1d26a4fd9b2cf');
 define('DADATA_SECRET_KEY', '669e406a1eab5baacdad9648776a7eb8ffd193fd');
+
+//Подарочные сертификаты
+const GIFT_CODE = 'podarochnyy_sertifikat';
+const GIFT_SECTION_CODE = 'gift-certificates';
