@@ -17,6 +17,7 @@ use WL\OnecLoyalty\Actions\AccrueBonusAction;
 use WL\OnecLoyalty\Tools\Log;
 use WL\Order;
 use WL\SnailShop;
+use Bitrix\Main\UserTable;
 
 class Sale
 {
@@ -61,12 +62,18 @@ class Sale
         global $USER;
         Loader::includeModule('wl.snailshop');
 
+        /** @var BitrixSale\Order $order */
         $order = $event->getParameter("ENTITY");
         $request = Context::getCurrent()->getRequest();
         $userStoreId = SnailShop::getUserStoreId();
         $paymentCollection = $order->getPaymentCollection();
         $propertyCollection = $order->getPropertyCollection();
         $userId = $order->getField('USER_ID');
+
+        $user = UserTable::query()
+            ->setFilter(['ID' => $userId])
+            ->setSelect(['ID', 'PERSONAL_PHONE'])
+            ->fetchObject();
 
         //Не заполнено свойство Источник
         if ($request->isAdminSection()) {
@@ -88,6 +95,11 @@ class Sale
                 foreach ($propertyCollection as $property) {
                     if ($property->getField('CODE') == "BUYER_SOURCE") {
                         $property->setValue('exist');
+                    }
+
+                    if ($property->getField('CODE') === "CARD_NUMBER") {
+                        $phone = preg_replace('/[^0-9]/', '', $user->getPersonalPhone());
+                        $property->setValue($phone);
                     }
                 }
             } elseif ($request->isAdminSection() && $userStoreId > 0) {
@@ -278,7 +290,7 @@ class Sale
                                 $descriptionForUpdateAccount = 'Начисление бонусных по купону ' . $coupon['DATA']['COUPON'];
                                 $couponPrefix = '';
                                 $userId = 0;
-                                list($couponPrefix, $userId) = explode("-", $coupon['DATA']['COUPON']);
+                                [$couponPrefix, $userId] = explode("-", $coupon['DATA']['COUPON']);
                                 if ($couponPrefix == "REF" && intval($userId) > 0 && $userId != $order->getUserId()) {
                                     CSaleUserAccount::UpdateAccount(
                                         $userId,
