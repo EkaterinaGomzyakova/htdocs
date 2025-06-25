@@ -67,6 +67,7 @@ class Sale
         $request = Context::getCurrent()->getRequest();
         $userStoreId = SnailShop::getUserStoreId();
         $paymentCollection = $order->getPaymentCollection();
+        $shipmentCollection = $order->getShipmentCollection();
         $propertyCollection = $order->getPropertyCollection();
         $userId = $order->getField('USER_ID');
 
@@ -86,6 +87,16 @@ class Sale
             }
         }
 
+        foreach ($propertyCollection as $property) {
+            if ($property->getField('CODE') === "DELIVERY_FULL_PRICE") {
+                $deliveryFullPrice = 0.0;
+                foreach($shipmentCollection->getNotSystemItems() as $shipment) {
+                    $deliveryFullPrice = $shipment->getField('DISCOUNT_PRICE');
+                }
+
+                $property->setValue($deliveryFullPrice);
+            }
+        }
 
         //Свойство $order IS_NEW недоступно в этом событии
         if ($order->getId() == 0) {
