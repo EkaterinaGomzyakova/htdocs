@@ -8,7 +8,7 @@ $APPLICATION->SetTitle("Yandex.Zen RSS");
 	Array(
 		"COUNT" => "100",
 		"FILTER_NAME" => "",
-		"IBLOCK_ID" => 21,
+		"IBLOCK_ID" => [21],
 		"SORT_FIELD" => "created",
 		"SORT_ORDER" => "desc"
 	)
