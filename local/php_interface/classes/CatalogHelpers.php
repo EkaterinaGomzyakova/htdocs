@@ -14,18 +14,32 @@ class CatalogHelpers
     {
         if ($id > 0) {
             Loader::includeModule('iblock');
-            $item = CIBlockElement::GetList(
-                [],
-                ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'ID' => $id],
-                false,
-                false,
-                ['ID', 'IBLOCK_ID', 'ACTIVE', 'PROPERTY_BRAND', 'PROPERTY_BRAND_TEXT']
-            )->fetch();
 
+            $items = [];
+            $filter = ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'ID' => $id];
+            $row = CIBlockElement::GetList(
+                arFilter      : $filter,
+                arSelectFields: [
+                    'ID',
+                    'IBLOCK_ID',
+                    'ACTIVE',
+                ]
+            )->Fetch();
+            $row['PROPERTIES'] = [];
+            $items[$row['ID']] = $row;
+
+            CIBlockElement::GetPropertyValuesArray(
+                result        : $items,
+                iblockID      : $filter['IBLOCK_ID'],
+                filter        : $filter,
+                propertyFilter: ['CODE' => ['BRAND', 'BRAND_TEXT', 'CML2_TRAITS']]
+            );
+
+            $item = array_pop($items);
             //Автопривязка бренда
             try {
                 $brandId = null;
-                $brandName = trim($item['PROPERTY_BRAND_TEXT_VALUE']);
+                $brandName = trim($item['PROPERTIES']['BRAND_TEXT']['VALUE']);
                 if ($brandName) {
                     $iblockId = IblockUtils::getIdByCode('aspro_next_brands');
                     if (!$iblockId) {
@@ -55,10 +69,24 @@ class CatalogHelpers
                     }
                 }
 
+                //Заполняем Код из 1С
+                $onecCode = null;
+                $index = array_search(
+                    needle  : 'Код',
+                    haystack: $item['PROPERTIES']['CML2_TRAITS']['DESCRIPTION'],
+                    strict  : true
+                );
+                if ($index >= 0) {
+                    $onecCode = $item['PROPERTIES']['CML2_TRAITS']['VALUE'][$index];
+                }
+
                 CIBlockElement::SetPropertyValuesEx(
                     ELEMENT_ID: $id,
                     IBLOCK_ID: GOODS_IBLOCK_ID,
-                    PROPERTY_VALUES: ['BRAND' => $brandId]
+                    PROPERTY_VALUES: [
+                        'BRAND'   => $brandId,
+                        'CODE_1C' => $onecCode,
+                    ]
                 );
             }catch (\Throwable $exception){
                 Debug::writeToFile([
@@ -66,21 +94,22 @@ class CatalogHelpers
                 ]);
             }
 
+            $brandId = $item['PROPERTIES']['BRAND']['VALUE'];
             //Активация/деактивация брендов
             if ($item['ACTIVE'] == 'Y') {
                 $el = new CIBlockElement();
-                $el->Update($item['PROPERTY_BRAND_VALUE'], ['ACTIVE' => 'Y']);
+                $el->Update($brandId, ['ACTIVE' => 'Y']);
             } else {
                 $filter = [
                     'IBLOCK_ID' => GOODS_IBLOCK_ID,
-                    'PROPERTY_BRAND' => $item['PROPERTY_BRAND_VALUE'],
+                    'PROPERTY_BRAND' => $brandId,
                     'ACTIVE' => 'Y'
                 ];
 
                 $cnt = CIBlockElement::GetList([], $filter, [], false, ['ID']);
                 if ($cnt == 0) {
                     $el = new CIBlockElement();
-                    $el->Update($item['PROPERTY_BRAND_VALUE'], ['ACTIVE' => 'N']);
+                    $el->Update($brandId, ['ACTIVE' => 'N']);
                 }
             }
             return true;

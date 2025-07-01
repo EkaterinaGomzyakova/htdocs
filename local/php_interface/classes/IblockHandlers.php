@@ -12,7 +12,6 @@ class IblockHandlers
         switch ($arFields['IBLOCK_ID']) {
             case GOODS_IBLOCK_ID:
                 CatalogHelpers::onSave($arFields['ID']);
-                self::SetCode1CProperty($arFields['ID']);
                 break;
         }
     }
@@ -22,7 +21,6 @@ class IblockHandlers
         switch ($arFields['IBLOCK_ID']) {
             case GOODS_IBLOCK_ID:
                 CatalogHelpers::onSave($arFields['ID']);
-                self::SetCode1CProperty($arFields['ID']);
                 break;
         }
     }
@@ -130,16 +128,5 @@ class IblockHandlers
     private static function preventDeactivation(array &$arFields): void
     {
         $arFields['ACTIVE'] = 'Y';
-    }
-
-    private static function SetCode1CProperty($elementId) {
-        if(empty($elementId)) {
-            return;
-        }
-        // dump('here'); die();
-        $dbElement = CIBlockElement::GetList([], ['ID' => $elementId], false, false, ['ID', 'IBLOCK_ID', 'PROPERTY_CML2_TRAITS']);
-        while($row = $dbElement->Fetch()) {
-            // dump($row);
-        }
     }
 }
