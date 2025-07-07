@@ -7,6 +7,8 @@ use CIBlockElement;
 use CUtil;
 use RuntimeException;
 use WL\IblockUtils;
+use Bitrix\Main\LoaderException;
+use WL\Log;
 
 class CatalogHelpers
 {
@@ -96,7 +98,7 @@ class CatalogHelpers
 
             $brandId = $item['PROPERTIES']['BRAND']['VALUE'];
             //Активация/деактивация брендов
-            if ($item['ACTIVE'] == 'Y') {
+            if ($item['ACTIVE'] === 'Y') {
                 $el = new CIBlockElement();
                 $el->Update($brandId, ['ACTIVE' => 'Y']);
             } else {
@@ -116,5 +118,88 @@ class CatalogHelpers
         } else {
             return false;
         }
+    }
+
+    /**
+     * На сохранение SKU
+     *
+     * @param int $id
+     *
+     * @return bool
+     * @throws LoaderException
+     */
+    public static function onSaveSku(int $id): bool
+    {
+        if ($id > 0) {
+            Loader::requireModule('iblock');
+
+            $items = [];
+            $filter = ['IBLOCK_ID' => SKU_IBLOCK_ID, 'ID' => $id, 'ACTIVE' => 'Y'];
+            $row = CIBlockElement::GetList(
+                arFilter      : $filter,
+                arSelectFields: [
+                    'ID',
+                    'IBLOCK_ID',
+                    'ACTIVE',
+                ]
+            )->Fetch();
+            $row['PROPERTIES'] = [];
+            $items[$row['ID']] = $row;
+
+            CIBlockElement::GetPropertyValuesArray(
+                result        : $items,
+                iblockID      : $filter['IBLOCK_ID'],
+                filter        : $filter,
+                propertyFilter: ['CODE' => ['VARIANT_1', 'VARIANT']]
+            );
+
+            $item = array_pop($items);
+            try {
+                $variant1CValue = trim($item['PROPERTIES']['VARIANT_1']['VALUE']);
+                if (is_numeric($variant1CValue)) {
+                    $variantValue = $variant1CValue;
+                } else {
+                    $iblockId = IblockUtils::getIdByCode('product_variant');
+                    $code = CUtil::translit(str: $variant1CValue, lang: 'ru');
+                    $filter = [
+                        '=IBLOCK_ID' => $iblockId,
+                        [
+                            'LOGIC' => 'OR',
+                            'NAME'  => $variant1CValue,
+                            'CODE'  => $code
+                        ],
+                    ];
+                    $variant = CIBlockElement::GetList(arFilter: $filter, arNavStartParams: ['nTopCount' => 1])->fetch(
+                    );
+                    if ($variant) {
+                        $variantValue = $variant['ID'];
+                    } else {
+                        $element = new CIBlockElement();
+                        $variantValue = $element->Add(
+                            arFields: [
+                                'IBLOCK_ID' => $iblockId,
+                                'NAME'      => $variant1CValue,
+                                'CODE'      => $code,
+                            ]
+                        );
+
+                        if (!$variantValue) {
+                            throw new RuntimeException($element->LAST_ERROR);
+                        }
+                    }
+                }
+
+                CIBlockElement::SetPropertyValuesEx(
+                    ELEMENT_ID     : $id,
+                    IBLOCK_ID      : SKU_IBLOCK_ID,
+                    PROPERTY_VALUES: [
+                        'VARIANT' => $variantValue,
+                    ]
+                );
+            } catch (\Throwable $exception) {
+                Log::getInstance()->exception($exception);
+            }
+        }
+        return true;
     }
 }

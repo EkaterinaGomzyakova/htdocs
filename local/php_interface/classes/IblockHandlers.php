@@ -4,23 +4,42 @@ namespace Clanbeauty;
 
 use CIBlockElement;
 use CIBlockSection;
+use Bitrix\Main\LoaderException;
 
 class IblockHandlers
 {
-    public static function OnAfterIBlockElementUpdate($arFields)
+    /**
+     * @param $arFields
+     *
+     * @return void
+     * @throws LoaderException
+     */
+    public static function OnAfterIBlockElementUpdate($arFields): void
     {
         switch ($arFields['IBLOCK_ID']) {
             case GOODS_IBLOCK_ID:
                 CatalogHelpers::onSave($arFields['ID']);
                 break;
+            case SKU_IBLOCK_ID:
+                CatalogHelpers::onSaveSku($arFields['ID']);
+                break;
         }
     }
 
-    public static function OnAfterIBlockElementAdd($arFields)
+    /**
+     * @param $arFields
+     *
+     * @return void
+     * @throws LoaderException
+     */
+    public static function OnAfterIBlockElementAdd($arFields): void
     {
         switch ($arFields['IBLOCK_ID']) {
             case GOODS_IBLOCK_ID:
                 CatalogHelpers::onSave($arFields['ID']);
+                break;
+            case SKU_IBLOCK_ID:
+                CatalogHelpers::onSaveSku($arFields['ID']);
                 break;
         }
     }
