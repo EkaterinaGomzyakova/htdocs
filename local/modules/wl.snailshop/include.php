@@ -1,4 +1,4 @@
-<?
+<?php
 use Bitrix\Main\Loader;
 $arClasses = array(
     "WL\SnailShop" => "lib/snailshop.php",
@@ -6,6 +6,7 @@ $arClasses = array(
     'WL\HL' => 'lib/HL.php',
     'WL\Iblock' => 'lib/iblock.php',
     'WL\IblockUtils' => 'lib/IblockUtils.php',
+    'WL\Log' => 'lib/Log.php',
 
     'SnailShop\\Controller\\Price' => 'lib/controllers/Price.php',
     'SnailShop\\Controller\\Goods' => 'lib/controllers/Goods.php',
