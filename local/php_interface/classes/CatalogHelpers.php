@@ -16,7 +16,7 @@ class CatalogHelpers
             Loader::includeModule('iblock');
 
             $items = [];
-            $filter = ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'ID' => $id];
+            $filter = ['IBLOCK_ID' => GOODS_IBLOCK_ID, 'ID' => $id, 'ACTIVE' => 'Y'];
             $row = CIBlockElement::GetList(
                 arFilter      : $filter,
                 arSelectFields: [

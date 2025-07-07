@@ -50,19 +50,6 @@ class Check extends CBitrixComponent implements Controllerable
 
 		$timeStartTotal = microtime(true);
 
-		$timeStart = microtime(true);
-		$this->arResult['TEST']["ORDERS_WITHOUT_RECEIPTS"]["NAME"] = "Заказы без чеков";
-		$this->arResult['TEST']["ORDERS_WITHOUT_RECEIPTS"]["VALUE"] = $this->checkOrdersWithoutReceipts();
-		$time = microtime(true) - $timeStart;
-		$this->arResult['TEST']["ORDERS_WITHOUT_RECEIPTS"]["TIME"] = $time;
-
-
-		$timeStart = microtime(true);
-		$this->arResult['TEST']["CHECKS_WITH_ERRORS"]["NAME"] = "Чеки с ошибками";
-		$this->arResult['TEST']["CHECKS_WITH_ERRORS"]["VALUE"] = $this->checkReceiptsWithErrors();
-		$time = microtime(true) - $timeStart;
-		$this->arResult['TEST']["CHECKS_WITH_ERRORS"]["TIME"] = $time;
-
 
 		$timeStart = microtime(true);
 		$this->arResult['TEST']["CHECK_WITH_MARKING_NOT_ISSUED"]["NAME"] = "Не напечатан чек для отгрузки с маркировкой";
@@ -302,32 +289,6 @@ class Check extends CBitrixComponent implements Controllerable
 			if (!empty($arProduct['STORES']) && $arProduct['QUANTITY'] + $arProduct['QUANTITY_RESERVED'] != \array_sum($arProduct['STORES'])) {
 				$arItems[] = ['name' => 'Товар с ID = ' . $arProduct['ID'], 'url' => CIBlock::GetAdminElementEditLink($arProduct['IBLOCK_ID'], $arProduct['ID'])];
 			}
-		}
-
-		$result = [
-			'isSuccess' => empty($arItems),
-			'items' => $arItems,
-			'methodName' => __FUNCTION__,
-		];
-
-		return $result;
-	}
-
-	/**
-	 * Чеки с ошибками
-	 * @return array
-	 */
-	public static function checkReceiptsWithErrors(): array
-	{
-		$arItems = [];
-
-		$dbReceipts = \Bitrix\Sale\Cashbox\Internals\CashboxCheckTable::getList([
-			'filter' => ['!STATUS' => ['Y', 'N']],
-			'select' => ['ID', 'ORDER_ID']
-		]);
-
-		while ($arReceipt = $dbReceipts->fetch()) {
-			$arItems[] = ['name' => "Чек по заказу " . $arReceipt['ORDER_ID'], 'url' => '/bitrix/admin/sale_order_view.php?ID=' . $arReceipt['ORDER_ID']];
 		}
 
 		$result = [
@@ -951,52 +912,5 @@ class Check extends CBitrixComponent implements Controllerable
 		];
 
 		return $result;
-	}
-
-
-	/**
-	 * Заказы без чеков
-	 * @return array
-	 */
-	public static function checkOrdersWithoutReceipts(): array
-	{
-		$paySystemId = array_column(
-			\Bitrix\Sale\PaySystem\Manager::getList([
-				'filter' => ['CAN_PRINT_CHECK' => 'Y', 'ACTIVE' => 'Y'],
-				'select' => ['ID'],
-			])->fetchAll(),
-			'ID'
-		);
-
-		$dbPayments = \Bitrix\Sale\PaymentCollection::getList([
-			'select' => ['ORDER_ID'],
-			'filter' => [
-				'PAID' => 'Y',
-				'PAY_SYSTEM_ID' => $paySystemId,
-				'>DATE_BILL' => date('d.m.Y', strtotime('-1 month')),
-			]
-		]);
-
-		$arItems = [];
-		while ($arPayment = $dbPayments->fetch()) {
-			$dbChecks = \Bitrix\Sale\Cashbox\Internals\CashboxCheckTable::getList([
-				'select' => ['ID'],
-				'filter' => ['ORDER_ID' => $arPayment['ORDER_ID']],
-				'count_total' => true,
-			]);
-
-			if ($dbChecks->getCount() == 0) {
-				$arItems[] = [
-					'name' => $arPayment['ORDER_ID'],
-					'url' => '/bitrix/admin/sale_order_view.php?ID=' . $arPayment['ORDER_ID'],
-				];
-			}
-		}
-
-		return [
-			'isSuccess' => empty($arItems),
-			'items' => $arItems,
-			'methodName' => __FUNCTION__,
-		];
 	}
 }

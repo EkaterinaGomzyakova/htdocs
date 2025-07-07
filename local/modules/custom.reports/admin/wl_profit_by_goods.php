@@ -145,13 +145,14 @@ while ($arOrder = $dbOrders->Fetch()) {
 		}
 		
 
-		$arElement = CIBlockElement::GetList([], ['ID' => $productId], false, false, ['ID', 'IBLOCK_ID', 'PROPERTY_BRAND'])->GetNext();
+		$arElement = CIBlockElement::GetList([], ['ID' => $productId], false, false, ['ID', 'IBLOCK_ID', 'PROPERTY_BRAND', 'PROPERTY_CODE_1C'])->GetNext();
 
 		if(!empty($filter_brand_id) && $filter_brand_id != $arElement['PROPERTY_BRAND_VALUE']) {
 			continue;
 		}
 
 		$arResult['ITEMS'][$productId]['BRAND_NAME'] = $arBrands[$arElement['PROPERTY_BRAND_VALUE']];
+		$arResult['ITEMS'][$productId]['CODE_1C'] = $arElement['PROPERTY_CODE_1C_VALUE'];
 
 		$productName = $basketItem->getField('NAME');
 		$arResult['ITEMS'][$productId]['QUANTITY'] += $basketItem->getQuantity();
@@ -200,6 +201,7 @@ $totalString = "Розница: " . CurrencyFormat($totalRetailSum, "RUB") . ",<
 $arHeaders = [
 	["id" => "NAME", "content" => "Товар", "sort" => "NAME", "default" => true],
 	["id" => "BRAND_NAME", "content" => "Бренд", "sort" => "BRAND_NAME", "default" => true],
+	["id" => "CODE_1C", "content" => "Код в 1С", "sort" => "CODE_1C", "default" => true],
 	["id" => "PRICE_RETAIL", "content" => "Розница",  "sort" => "PRICE_RETAIL", "default" => true, "align" => "left"],
 	["id" => "PRICE_PURCHASING", "content" => "Закупка",  "sort" => "PRICE_PURCHASING", "default" => true, "align" => "left"],
 	["id" => "MARGIN_BY_PIECE", "content" => "Наценка за шт.",  "sort" => "MARGIN_BY_PIECE", "default" => true, "align" => "left"],
