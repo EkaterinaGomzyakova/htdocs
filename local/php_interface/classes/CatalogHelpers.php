@@ -156,7 +156,10 @@ class CatalogHelpers
             $item = array_pop($items);
             try {
                 $variant1CValue = trim($item['PROPERTIES']['VARIANT_1']['VALUE']);
-                if (is_numeric($variant1CValue)) {
+                if(empty($variant1CValue)) {
+                    return false;
+                }
+                else if (is_numeric($variant1CValue)) {
                     $variantValue = $variant1CValue;
                 } else {
                     $iblockId = IblockUtils::getIdByCode('product_variant');
