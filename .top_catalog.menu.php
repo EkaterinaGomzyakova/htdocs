@@ -1,11 +1,11 @@
 <?
 $aMenuLinks = Array(
-	Array(
-		"Акции", 
-		"/sale/", 
-		Array(), 
-		Array("CLASS" => "icon sale_icon"), 
-		"" 
-	)
+    Array(
+        "Каталог",      // Текст на кнопке
+        "/catalog/",    // Ссылка на корневую папку каталога
+        Array(), 
+        Array(), 
+        "" 
+    )
 );
 ?>

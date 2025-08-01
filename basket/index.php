@@ -1,8 +1,10 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Корзина");
-?>
-<?if(!$USER->isAuthorized()) {?>
+
+// ВОТ ЭТА СТРОКА РЕШАЕТ ПРОБЛЕМУ
+\Bitrix\Main\Loader::includeModule('sale');
+?><?if(!$USER->isAuthorized()) {?>
 	<div class="alert alert-warning">
 		Вы не вошли в свой профиль и не можете воспользоваться персональной скидкой и копить бонусы.
 		<br>
@@ -11,7 +13,7 @@ $APPLICATION->SetTitle("Корзина");
 <? } ?>
 <?$APPLICATION->IncludeComponent(
 	"bitrix:sale.basket.basket", 
-	".default", 
+	"custom_cart", 
 	array(
 		"COLUMNS_LIST" => array(
 			0 => "NAME",
@@ -40,7 +42,7 @@ $APPLICATION->SetTitle("Корзина");
 		"PICTURE_HEIGHT" => "100",
 		"SHOW_FULL_ORDER_BUTTON" => "Y",
 		"SHOW_FAST_ORDER_BUTTON" => "Y",
-		"COMPONENT_TEMPLATE" => ".default",
+		"COMPONENT_TEMPLATE" => "custom_cart",
 		"QUANTITY_FLOAT" => "N",
 		"ACTION_VARIABLE" => "action",
 		"TEMPLATE_THEME" => "site",
@@ -73,6 +75,7 @@ $APPLICATION->SetTitle("Корзина");
 			2 => "DELETE",
 			3 => "DELAY",
 			4 => "SUM",
+			5 => "PROPERTY_VOLUME",
 		),
 		"COLUMNS_LIST_MOBILE" => array(
 			0 => "PREVIEW_PICTURE",
@@ -80,6 +83,7 @@ $APPLICATION->SetTitle("Корзина");
 			2 => "DELETE",
 			3 => "DELAY",
 			4 => "SUM",
+			5 => "PROPERTY_VOLUME",
 		),
 		"TOTAL_BLOCK_DISPLAY" => array(
 			0 => "bottom",
@@ -105,7 +109,8 @@ $APPLICATION->SetTitle("Корзина");
 		"EMPTY_BASKET_HINT_PATH" => "/catalog/",
 		"ADDITIONAL_PICT_PROP_30" => "-",
 		"DATA_LAYER_NAME" => "dataLayer",
-		"BRAND_PROPERTY" => "PROPERTY_BRAND"
+		"BRAND_PROPERTY" => "PROPERTY_BRAND",
+		"ADDITIONAL_PICT_PROP_35" => "-"
 	),
 	false
 );?>
@@ -135,16 +140,4 @@ $APPLICATION->SetTitle("Корзина");
 	),
 	false
 );?>
-
-<? $APPLICATION->IncludeComponent(
-	"bitrix:main.include",
-	"",
-	array(
-		"AREA_FILE_SHOW" => "file",
-		"PATH" => SITE_DIR . "include/basket_bottom_description.php",
-		"EDIT_TEMPLATE" => "include_area.php"
-	)
-); ?>
-
-
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

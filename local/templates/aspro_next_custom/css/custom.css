@@ -1154,3 +1154,54 @@
         display: none;
     }
 }
+
+.top-block.top-block-v1,
+#bx_incl_area_3 {
+    display: none !important;
+}
+
+/* Выравнивание основных колонок шапки */
+.logo-row .maxwidth-theme .row {
+    display: flex;
+    align-items: center;
+}
+
+/* Выравнивание группы иконок справа */
+.header-right-icons {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 20px;
+}
+
+/* Контейнер для корзины и избранного */
+.header-right-icons .pull-right.block-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/*
+ * Стили для ссылки входа/профиля
+ */
+.header-auth-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #333333;
+    transition: color 0.2s ease-in-out; /* Добавлено для плавного перехода цвета */
+}
+
+/* НОВОЕ ПРАВИЛО: Голубой цвет при наведении на кнопку входа */
+.header-auth-link:hover {
+    color: #56C9FF; /* Можете выбрать любой другой оттенок голубого */
+}
+
+.header-auth-link i.fa {
+    font-size: 20px;
+    margin-right: 8px;
+}
+
+.header-auth-link span {
+    font-size: 14px;
+}

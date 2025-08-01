@@ -1546,6 +1546,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
                     this.switchOrderSaveButtons(true);
             }
 
+           
             this.fade(actionSection, section.next);
             this.show(section.next);
 
@@ -2124,6 +2125,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
          * Edit order block nodes with this.result/this.params data
          */
         editOrder: function () {
+            
             if (!this.orderBlockNode || !this.result)
                 return;
 
@@ -2139,6 +2141,13 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
             this.mobileTotalBlockNode.style.display = this.result.SHOW_AUTH ? 'none' : '';
 
             this.checkPickUpShow();
+   
+            // 
+            BX.removeClass(this.regionBlockNode, 'bx-active');
+            this.regionBlockNode.style.display = 'none';
+
+            var sections = this.orderBlockNode.querySelectorAll('.bx-soa-section.bx-active'), i;
+            // 
 
             var sections = this.orderBlockNode.querySelectorAll('.bx-soa-section.bx-active'), i;
             for (i in sections) {
@@ -3825,7 +3834,7 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
 
                 regionNode.appendChild(regionNodeCol);
                 regionContent.appendChild(regionNode);
-                this.getBlockFooter(regionContent);
+                //this.getBlockFooter(regionContent);
             }
         },
 
@@ -5943,6 +5952,21 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
                 }
 
                 this.editPropsItems(propsNode);
+            
+
+                // Создаем заголовок "Адрес доставки"
+                var addressTitle = BX.create('LABEL', {
+                    props: { className: 'bx-soa-custom-label' },
+                    style: { fontWeight: 'bold', marginTop: '20px', display: 'block' },
+                    text: 'Адрес доставки'
+                });
+                // Находим контейнер свойств покупателя и добавляем в него заголовок
+                propsNode.querySelector('.col-sm-12.bx-soa-customer').appendChild(addressTitle);
+
+                // Вызываем функцию, которая отрисует поле выбора города
+                this.getDeliveryLocationInput(propsNode.querySelector('.col-sm-12.bx-soa-customer'));
+
+                
                 showPropMap && this.editPropsMap(propsNode);
 
                 if (this.params.HIDE_ORDER_DESCRIPTION !== 'Y') {
@@ -6040,7 +6064,12 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
                         || this.deliveryLocationInfo.city == property.getId()
                     )
                         continue;
-
+                        if (property.getId() == 27) { // Укажите ID вашего свойства
+                            continue; // Пропускаем это свойство и не выводим его
+                        }
+                        if (property.getId() == 7) { // Укажите ID вашего свойства
+                                continue; // Пропускаем это свойство и не выводим его
+                            }
                     this.getPropertyRowNode(property, propsItemsContainer, false);
                 }
             }
@@ -7229,8 +7258,15 @@ BX.namespace('BX.Sale.OrderAjaxComponent');
                     })
                 );
             }
-
             this.editMobileTotalBlock();
+            // Добавляем текст соглашения 
+            this.totalInfoBlockNode.appendChild(
+                BX.create('P', {
+                    props: { className: 'bx-soa-legals-agreement' },
+                    html: 'Оформляя заказ, вы соглашаетесь с <a href="/upload/oferta.pdf" target="_blank">Договором-офертой</a> и <a href="/include/licenses_detail.php" target="_blank">Политикой обработки персональных данных</a>.'
+                })
+            );
+            
         },
 
         editMobileTotalBlock: function () {

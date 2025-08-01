@@ -366,6 +366,7 @@ else
 					</div>
 				<? endif ?>
 
+
 				<!--	BUYER PROPS BLOCK	-->
 				<div id="bx-soa-properties" data-visited="false" class="bx-soa-section bx-active">
 					<div class="bx-soa-section-title-container">
@@ -381,7 +382,7 @@ else
 				<div id="bx-soa-region" data-visited="false" class="bx-soa-section bx-active">
 					<div class="bx-soa-section-title-container">
 						<h2 class="bx-soa-section-title col-sm-9">
-							<span class="bx-soa-section-title-count"></span><?=$arParams['MESS_REGION_BLOCK_NAME']?>
+							Адрес доставки
 						</h2>
 						<div class="col-xs-12 col-sm-3 text-right"><a href="" class="bx-soa-editstep"><?=$arParams['MESS_EDIT']?></a></div>
 					</div>
@@ -468,7 +469,6 @@ else
 				<!--	DUPLICATE MOBILE ORDER SAVE BLOCK	-->
 				<div id="bx-soa-total-mobile" style="margin-bottom: 6px;"></div>
 
-				<p class="bx-soa-legals-agreement">Нажимая на кнопку "Оформить заказ", вы даете соглашение с <a href="/upload/oferta.pdf" target="_blank">Договором-офертой</a> и <a href="/include/licenses_detail.php" target="_blank">Политикой обработки персональных данных</a>.</p>
 
 				<!--	ORDER SAVE BLOCK	-->
 				<div id="bx-soa-orderSave">
@@ -494,9 +494,6 @@ else
 						}
 						?>
 					</div>
-					<a href="javascript:void(0)" style="margin: 10px 0" class="pull-right btn btn-default btn-lg hidden-xs" data-save-button="true">
-						<?=$arParams['MESS_ORDER']?>
-					</a>
 				</div>
 
 				<div style="display: none;">
@@ -695,4 +692,5 @@ else
 		</script>
 		<?
 	}
+	
 }

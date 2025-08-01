@@ -83,12 +83,45 @@ $logoClass = ($arTheme['COLORED_LOGO']['VALUE'] !== 'Y' ? '' : ' colored');
                             <? include($_SERVER['DOCUMENT_ROOT'] . "/include/top_page/regionality.list.php"); ?>
                             </div>
                         </div>
-                    <? endif; ?>
-                    <div class="pull-left search_wrap wide_search">
-                        <div class="search-block inner-table-block">
-                        <? include($_SERVER['DOCUMENT_ROOT'] . "/include/top_page/search.title.catalog.php"); ?>
-                        </div>
-                    </div>
+                    <? endif; ?><div class="col-md-7 col-sm-6">
+    <div class="header-center-block-custom">
+        
+        <div class="header-catalog-button-wrapper">
+    <div class="menu-only">
+        <nav class="mega-menu sliced">
+            <?$APPLICATION->IncludeComponent(
+                "bitrix:menu",
+                "top_catalog_wide", // Этот шаблон отвечает за кнопку и выпадающее меню
+                array(
+                    "ROOT_MENU_TYPE" => "top_catalog", // Указываем на меню каталога
+                    "MENU_CACHE_TYPE" => "A",
+                    "MENU_CACHE_TIME" => "36000000",
+                    "MENU_CACHE_USE_GROUPS" => "Y",
+                    "MENU_CACHE_GET_VARS" => array(),
+                    "MAX_LEVEL" => "4", // Глубина вложенности (разделы, подразделы и т.д.)
+                    "CHILD_MENU_TYPE" => "left",
+                    "USE_EXT" => "Y", // Обязательно 'Y' для подключения структуры каталога
+                    "DELAY" => "N",
+                    "ALLOW_MULTI_SELECT" => "N",
+                    "COMPONENT_TEMPLATE" => "top_catalog_wide"
+                ),
+                false
+            );?>
+        </nav>
+    </div>
+</div>
+
+        <!-- Обёртка для поиска, чтобы он занял оставшееся место -->
+        <div class="header-search-block">
+            <div class="search_wrap wide_search">
+                 <div class="search-block inner-table-block">
+                    <? include($_SERVER['DOCUMENT_ROOT'] . "/include/top_page/search.title.catalog.php"); ?>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
                     <? if ($arTheme['ORDER_BASKET_VIEW']['VALUE'] !== 'NORMAL'): ?>
                         <div class="pull-right block-link">
                             <div class="phone-block with_btn">

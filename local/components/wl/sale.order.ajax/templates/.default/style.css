@@ -3501,3 +3501,83 @@ div[class*="bx-sls"] .bx-ui-sls-clear:hover:before {
         padding-bottom: 10px;
     }
 }
+
+/* Скрывает блок "Товары в заказе" на странице оформления */
+#bx-soa-basket {
+    display: none !important;
+}
+
+#bx-soa-total .bx-soa-legals-agreement {
+    margin-top: 15px; /* Отступ сверху от кнопки */
+    font-size: 10px;
+    line-height: 1.4;
+    text-align: center; /* Выравнивание по центру */
+    color: #555;
+}
+
+
+/* --- Стили для блока "Покупатель" на странице оформления --- */
+
+/* 1. Делаем блок статичным и убираем лишние рамки/фон */
+#bx-soa-properties {
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin-bottom: 20px !important; /* Добавляем отступ снизу */
+}
+
+
+
+/* 3. Заставляем контент блока быть всегда видимым */
+#bx-soa-properties .bx-soa-section-content {
+    display: block !important;
+    padding: 0 !important;
+}
+
+/* --- Новый дизайн для полей ввода --- */
+
+/* 4. Общие стили для всех полей в блоке "Покупатель" */
+#bx-soa-properties input[type="text"],
+#bx-soa-properties input[type="email"],
+#bx-soa-properties input[type="tel"],
+#bx-soa-properties textarea {
+    background-color: #ffffff !important; /* Белый фон */
+    border: 1px solid #e2dfdf !important; /* Светлая рамка */
+    border-radius: 12px !important;       /* Скругленные углы */
+    padding: 15px 20px !important;       /* Внутренние отступы */
+    height: 50px !important;             /* Высота поля */
+    box-shadow: none !important;         /* Убираем тени */
+    font-size: 14px !important;
+    transition: border-color 0.2s ease;  /* Плавный переход при фокусе */
+}
+
+/* 5. Стиль для многострочного поля Комментария */
+#bx-soa-properties textarea {
+    height: 120px !important; /* Увеличиваем высоту для поля комментария */
+    resize: none; /* Запрещаем изменение размера */
+}
+
+/* 6. Стиль поля при фокусе (когда пользователь вводит текст) */
+#bx-soa-properties input:focus,
+#bx-soa-properties textarea:focus {
+    border-color: #285b4d !important; /* Зеленая рамка при фокусе (ваш фирменный цвет) */
+}
+
+/* 7. Стиль для полей с ошибкой валидации */
+#bx-soa-properties .form-group.has-error input,
+#bx-soa-properties .form-group.has-error textarea {
+    border-color: #e83333 !important; /* Красная рамка при ошибке */
+}
+
+
+
+/* Полностью скрываем обертку оригинального блока региона, так как он теперь пуст */
+#bx-soa-region {
+    display: none !important;
+}
+
+/* Стилизуем новый заголовок "Адрес доставки", который вы создали в скрипте */
+.bx-soa-customer > .bx-soa-custom-label[style*="bold"] {
+    font-size: 1.1em; /* Или любой другой размер */
+    margin-bottom: 10px;
+}

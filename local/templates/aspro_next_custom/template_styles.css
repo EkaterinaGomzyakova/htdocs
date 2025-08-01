@@ -25792,3 +25792,63 @@ table.contacts-stores tr.item td:last-of-type {
     background: white;
     border-radius: 10px;
 }
+
+/* 1. Главный контейнер для каталога и поиска */
+.header-center-block-custom {
+  display: flex;
+  align-items: center;
+  height: 90px;
+  width: 100%;
+}
+
+/* 2. Оболочка для кнопки каталога, чтобы задать ей фиксированную ширину */
+.header-catalog-button-wrapper {
+  flex-shrink: 0; /* Запрещаем сжиматься */
+}
+
+/* 3. Прямая стилизация кнопки, которую генерирует Битрикс, под ваш дизайн */
+.header-catalog-button-wrapper .menu.top > li.full > a {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  height: 48px !important;
+  padding: 0 25px !important; /* Внутренние отступы */
+  background-color: #f0f0f0 !important; /* Светло-серый фон */
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 12px !important; /* Скругление углов */
+  color: #222222 !important; /* Цвет текста */
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 48px !important;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Состояние кнопки при наведении */
+.header-catalog-button-wrapper .menu.top > li.full > a:hover {
+  background-color: #e0e0e0 !important; /* Чуть темнее при наведении */
+  border-color: #d0d0d0 !important;
+}
+
+/* Иконка-бургер внутри кнопки */
+.header-catalog-button-wrapper .svg-burger {
+  margin-right: 12px !important;
+  width: 22px !important;
+  height: 22px !important;
+  fill: #222222 !important;
+}
+/* Убираем нижнюю линию от стандартного меню */
+.header-catalog-button-wrapper .menu.top {
+    border-bottom: none !important;
+}
+
+
+/* 4. Блок поиска, который занимает всё оставшееся место */
+.header-search-block {
+  flex-grow: 1; /* Растягиваем на всё свободное пространство */
+  width: 100%;
+  padding-left: 20px; /* Отступ от кнопки каталога */
+}
+.header-search-block .search-block {
+  width: 100% !important;
+}```
